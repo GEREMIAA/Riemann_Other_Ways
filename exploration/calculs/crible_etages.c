@@ -21,7 +21,12 @@
 // (les β_p des petits nombres premiers ; β_p = (k − j)/(p − k) pour tous les autres).
 //
 // Compilation : gcc -O3 -march=native -fopenmp crible_etages.c -o crible_etages -lm
-// Usage : ./crible_etages 5e8 grille.bin seuils.txt motifs_poids.txt sortie.bin [0]
+// Usage : ./crible_etages 5e8 grille.bin seuils.txt motifs_poids.txt sortie.bin [0] [depuis=N0] [suite]
+//   depuis=N0 : ne commencer qu'à l'entier N0 (un multiple de fils × 131 072), les cumuls partant de zéro ; les points de la
+//   grille avant N0 ne sont pas écrits (sortie.bin.txt dit lequel est le premier). Utile pour une tranche haute seule : une
+//   constante ajoutée aux cumuls ne change rien aux mesures.
+//   suite : reprendre un calcul arrêté à N' et le pousser jusqu'à N ; l'état est relu dans sortie.bin.etat, écrit à la fin de
+//   chaque passe, et la suite est ajoutée à sortie.bin. Pour ne perdre aucun point, N' + 1 doit être un multiple de fils × 131 072.
 //   motifs_poids.txt : une ligne par motif, « k h_1 … h_k » suivi des 2^k − 2 facteurs S(H)/S(H_A), pour A = 1, 2, …, 2^k − 2
 //   (A lu en binaire : le bit i dit si le membre i est gardé). Écrit par « python3 etages.py poids ».
 // Sortie, pour chaque point de la grille (float64), P motifs et K seuils :
@@ -195,7 +200,13 @@ static void segment(uint64_t lo, Etat *E, const int64_t *X, size_t g0, size_t g1
 int main(int argc, char **argv) {
     if (argc < 6) { fprintf(stderr, "usage : %s N grille.bin seuils.txt motifs_poids.txt sortie.bin [0]\n", argv[0]); return 1; }
     uint64_t N = (uint64_t)strtod(argv[1], NULL); double t0 = omp_get_wtime();
-    ZERO = (argc > 6 && argv[6][0] == '0');
+    int SUITE = 0; uint64_t depuis = 0; ZERO = 0;
+    for (int a = 6; a < argc; a++) {
+        if (!strcmp(argv[a], "0")) ZERO = 1;
+        else if (!strcmp(argv[a], "suite")) SUITE = 1;
+        else if (!strncmp(argv[a], "depuis=", 7)) depuis = (uint64_t)strtod(argv[a] + 7, NULL);
+        else { fprintf(stderr, "argument inconnu : %s\n", argv[a]); return 1; }
+    }
     FILE *fg = fopen(argv[2], "rb"); if (!fg) { perror(argv[2]); return 2; }
     fseek(fg, 0, SEEK_END); size_t G = ftell(fg) / 8; fseek(fg, 0, SEEK_SET);
     int64_t *X = malloc(8 * G); if (fread(X, 8, G, fg) != G) return 2; fclose(fg);
@@ -250,10 +261,22 @@ int main(int argc, char **argv) {
     if (T > 64) { T = 64; omp_set_num_threads(T); }
     Etat *E = calloc(T, sizeof(Etat));
     for (int t = 0; t < T; t++) { E[t].F = malloc(MM * sizeof(Fac)); E[t].lam = malloc(MM * 8); E[t].acc = malloc(NA * 8); E[t].pm = malloc(MM * 4); E[t].prod = malloc(CAP * 4); }
-    FILE *fo = fopen(argv[5], "wb"); if (!fo) { perror(argv[5]); return 2; }
-    double *cum = calloc(NA, 8), *lg = malloc(NV * 8); size_t ecrits = 0; double suivant = 0.1; int nb = NP * NB;
-    fprintf(stderr, "%s, k = %d, N = %.3g, %zu points, %d motifs, %d seuils jusqu'à %u, %d premiers pour le crible, %d fils\n", ZERO ? "étage 0" : "tous les étages", KM, (double)N, G, NP, K, QMAX, nprem, T);
-    for (uint64_t lo0 = 0; lo0 <= N; lo0 += T * SPAN) {
+    double *cum = calloc(NA, 8), *lg = malloc(NV * 8); size_t ecrits = 0; double suivant = 0.1, sec0 = 0.0; int nb = NP * NB;
+    char etat[4096]; snprintf(etat, sizeof etat, "%s.etat", argv[5]);
+    uint64_t debut = depuis, premier = 0, deja = 0, bloc = (uint64_t)T * SPAN;
+    if (SUITE) {                                                        // on reprend là où la passe précédente s'est arrêtée
+        FILE *fe = fopen(etat, "rb"); uint64_t e[3];
+        if (!fe || fread(e, 8, 3, fe) != 3 || fread(&sec0, 8, 1, fe) != 1 || fread(cum, 8, NA, fe) != NA) { fprintf(stderr, "état illisible : %s\n", etat); return 2; }
+        fclose(fe); debut = e[0]; premier = e[1]; deja = e[2];
+    }
+    if (debut % bloc) { fprintf(stderr, "le début (%llu) doit être un multiple de %llu\n", (unsigned long long)debut, (unsigned long long)bloc); return 3; }
+    size_t gdeb = 0; while (gdeb < G && (uint64_t)X[gdeb] < debut) gdeb++;
+    if (!SUITE) premier = gdeb;
+    else if (gdeb != premier + deja) { fprintf(stderr, "reprise incohérente : des points de la grille seraient perdus (la passe précédente doit finir sur un multiple de %llu, moins un)\n", (unsigned long long)bloc); return 3; }
+    FILE *fo = fopen(argv[5], SUITE ? "ab" : "wb"); if (!fo) { perror(argv[5]); return 2; }
+    fprintf(stderr, "%s, k = %d, de %.4g à %.4g, %zu points, %d motifs, %d seuils jusqu'à %u, %d premiers pour le crible, %d fils\n", ZERO ? "étage 0" : "tous les étages", KM, (double)debut, (double)N, G - gdeb, NP, K, QMAX, nprem, T);
+    uint64_t lo0 = debut;
+    for (; lo0 <= N; lo0 += T * SPAN) {
         size_t g0[65], g1[65];
         for (int t = 0; t < T; t++) {
             uint64_t lo = lo0 + t * SPAN; size_t a = 0, b = G;
@@ -274,18 +297,21 @@ int main(int argc, char **argv) {
             }
             for (size_t i = 0; i < NA; i++) cum[i] += E[t].acc[i];
         }
-        if ((double)(lo0 + T * SPAN) >= suivant * (double)N) { fprintf(stderr, "  %3.0f %%  %.0f s\n", 100 * suivant, omp_get_wtime() - t0); suivant += 0.1; }
+        if ((double)(lo0 + T * SPAN - debut) >= suivant * (double)(N - debut)) { fprintf(stderr, "  %3.0f %%  %.0f s\n", 100 * suivant, omp_get_wtime() - t0); suivant += 0.1; }
     }
     fclose(fo);
-    double sec = omp_get_wtime() - t0;
+    double sec = sec0 + omp_get_wtime() - t0;
+    FILE *fe = fopen(etat, "wb"); uint64_t e[3] = {lo0, premier, deja + ecrits};                // l'état, pour une reprise éventuelle
+    if (!fe || fwrite(e, 8, 3, fe) != 3 || fwrite(&sec, 8, 1, fe) != 1 || fwrite(cum, 8, NA, fe) != NA) { perror(etat); return 2; }
+    fclose(fe);
     char nom[4096]; snprintf(nom, sizeof nom, "%s.txt", argv[5]); FILE *ft = fopen(nom, "w");
-    fprintf(ft, "N %.0f\nk %d\netage %s\npoints %zu\nnombres_par_point %d\nseuils", (double)N, KM, ZERO ? "0" : "tous", ecrits, NV);
+    fprintf(ft, "N %.0f\nk %d\netage %s\npremier_point %llu\npoints %llu\nnombres_par_point %d\nseuils", (double)N, KM, ZERO ? "0" : "tous", (unsigned long long)premier, (unsigned long long)(deja + ecrits), NV);
     for (int k = 0; k < K; k++) fprintf(ft, " %.0f", B[k]);
     fprintf(ft, "\nmotifs");
     for (int p = 0; p < NP; p++) { fprintf(ft, " %d", mot[p].h[0]); for (int i = 1; i < KM; i++) fprintf(ft, ",%d", mot[p].h[i]); }
     if (ZERO) fprintf(ft, "\nordre X0(%d motifs x %d seuils)\nsecondes %.0f\n", NP, K, sec);
     else fprintf(ft, "\nordre X(%d motifs x %d étages x %d seuils) V(%d) psi\nsecondes %.0f\n", NP, NB, K, NP, sec);
     fclose(ft);
-    fprintf(stderr, "%zu points écrits en %.1f s\n", ecrits, sec);
-    return ecrits == G ? 0 : 5;
+    fprintf(stderr, "%zu points écrits en %.1f s\n", ecrits, sec - sec0);
+    return ecrits == G - gdeb ? 0 : 5;
 }

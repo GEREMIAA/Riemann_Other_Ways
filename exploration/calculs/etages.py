@@ -26,6 +26,14 @@
 #   ./crible_etages 5e8 grille_5e+08.bin seuils_quadruplets.txt poids_quadruplets.txt quad_5e+08.bin        (21 minutes ; 430 Mo)
 #   ./crible_etages 3e7 grille_3e+07.bin seuils_quadruplets.txt poids_quadruplets.txt quad0_3e+07.bin 0     (4 minutes ; l'étage zéro)
 #   python3 etages.py mesure quad_5e+08.bin quad0_3e+07.bin                          (écrit etages_k4_5e+08.json)
+# La tranche suivante (x de 4,85·10⁸ à 9,74·10⁹), pour dix motifs sur vingt et les 30 premiers seuils, en trois passes de 40 minutes
+# (grille_1e+10.bin est la grille de jusquou.py ; une passe reprise donne le même fichier qu'un calcul fait d'une traite) :
+#   awk 'NR % 2 == 1' poids_quadruplets.txt > poids_quadruplets_dix.txt ; head -30 seuils_quadruplets.txt > seuils_quad30.txt
+#   ./crible_etages 3570139135 grille_1e+10.bin seuils_quad30.txt poids_quadruplets_dix.txt quadh_1e+10.bin depuis=484966400
+#   ./crible_etages 6660030463 grille_1e+10.bin seuils_quad30.txt poids_quadruplets_dix.txt quadh_1e+10.bin suite
+#   ./crible_etages 9.75e9 grille_1e+10.bin seuils_quad30.txt poids_quadruplets_dix.txt quadh_1e+10.bin suite
+#   python3 etages.py mesure quadh_1e+10.bin                                              (écrit etages_k4_1e+10.json)
+#   python3 etages.py mesure quad_5e+08.bin - motifs=poids_quadruplets_dix.txt nom=dix    (les mêmes dix motifs, tranches précédentes)
 # Contrôles :
 #   ./crible_etages 1e5 grille_1e+05.bin seuils_essai.txt poids_quadruplets.txt q_1e+05.bin, puis
 #   python3 etages.py brut 1e5 q_1e+05.bin seuils_essai.txt grille_1e+05.bin poids_quadruplets.txt      (force brute, tous les étages)
@@ -59,15 +67,20 @@ def lire_poids(nom):
         if v: k = int(v[0]); out.append((tuple(int(a) for a in v[1:1 + k]), [float(a) for a in v[1 + k:]]))
     return out
 
-def lire(nom, grille=None):
+def lire(nom, grille=None, garde=None):
     meta = {}
     for l in open(nom + ".txt"):
         c, *v = l.split(); meta[c] = v
     G = int(meta["points"][0]); nv = int(meta["nombres_par_point"][0]); seuils = [int(v) for v in meta["seuils"]]; motifs = [tuple(int(a) for a in v.split(",")) for v in meta["motifs"]]
     K = len(seuils); NP = len(motifs); k = int(meta["k"][0]); zero = meta["etage"][0] == "0"; assert nv == (NP * K if zero else NP * (k - 1) * K + NP + 1)
-    A = np.memmap(nom, dtype=np.float64, mode="r", shape=(G, nv)); U = math.log(1e3) + 0.0005 * np.arange(G)
+    i0 = int(meta.get("premier_point", ["0"])[0])                                # le fichier peut ne commencer qu'au point i0 de la grille (option depuis=)
+    A = np.memmap(nom, dtype=np.float64, mode="r", shape=(G, nv)); U = math.log(1e3) + 0.0005 * (i0 + np.arange(G))
     grille = grille or os.path.join(os.path.dirname(os.path.abspath(nom)), f"grille_{float(meta['N'][0]):.0e}.bin")
-    X = np.fromfile(grille, dtype=np.int64)[:G].astype(float); assert len(X) == G
+    X = np.fromfile(grille, dtype=np.int64)[i0:i0 + G].astype(float); assert len(X) == G
+    if garde is not None:                                                        # ne garder que certains motifs (une liste de k-uplets)
+        idx = [motifs.index(H) for H in garde]; nb = K if zero else (k - 1) * K
+        cols = np.concatenate([np.arange(i * nb, (i + 1) * nb) for i in idx] + ([] if zero else [NP * nb + np.array(idx), [NP * nb + NP]]))
+        A = np.array(A)[:, cols]; motifs = [motifs[i] for i in idx]; NP = len(idx)
     return dict(A=A, G=G, K=K, NP=NP, k=k, zero=zero, seuils=seuils, motifs=motifs, U=U, X=X, N=int(meta["N"][0]), SH=np.array([serie_singuliere(H) for H in motifs]), secondes=int(meta["secondes"][0]))
 
 def brut(N, nom, seuils, grille, fichier):
@@ -175,7 +188,9 @@ if __name__ == "__main__":
         r = (brut if mode == "brut" else brut0)(int(float(sys.argv[2])), sys.argv[3], [int(float(s)) for s in open(sys.argv[4]).read().split()], sys.argv[5], sys.argv[6])
         json.dump(r, open(f"etages_{mode}_k{r['k']}_{float(r['N']):.0e}_{r['qmax']}.json", "w"))
     elif mode == "croise3": json.dump(croise3(*sys.argv[2:5]), open("etages_croise3.json", "w"))
-    elif mode == "mesure":
-        D = lire(sys.argv[2]); D0 = lire(sys.argv[3]) if len(sys.argv) > 3 else None; etiq = f"{float(D['N']):.0e}"
-        print(f"Les étages des {D['k']}-uplets : crible jusqu'à {etiq} ({D['secondes']} s), {D['G']} points, {D['NP']} motifs, {D['K']} seuils de conducteurs jusqu'à {D['seuils'][-1]}, bande {BANDE[0]:.0f}–{BANDE[1]:.0f}" + (f" ; étage zéro jusqu'à {D0['N']:.3g} ({D0['secondes']} s)" if D0 else ""))
-        json.dump(dict(N=D["N"], k=D["k"], N0=D0["N"] if D0 else None, seuils=D["seuils"], motifs=[list(H) for H in D["motifs"]], secondes=D["secondes"], secondes0=D0["secondes"] if D0 else None, fenetres=[mesure_fenetre(D, D0, a, b) for a, b in fenetres(D)]), open(f"etages_k{D['k']}_{etiq}.json", "w"))
+    elif mode == "mesure":                                                       # mesure fichier.bin [fichier0.bin | -] [motifs=fichier] [nom=suffixe]
+        opt = dict(a.split("=", 1) for a in sys.argv[3:] if "=" in a); autres = [a for a in sys.argv[3:] if "=" not in a and a != "-"]
+        garde = [H for H, _ in lire_poids(opt["motifs"])] if "motifs" in opt else None
+        D = lire(sys.argv[2], garde=garde); D0 = lire(autres[0], garde=garde) if autres else None; etiq = f"{float(D['N']):.0e}" + ("_" + opt["nom"] if "nom" in opt else "")
+        print(f"Les étages des {D['k']}-uplets : crible de {D['X'][0]:.3g} à {D['X'][-1]:.3g} ({D['secondes']} s), {D['G']} points, {D['NP']} motifs, {D['K']} seuils de conducteurs jusqu'à {D['seuils'][-1]}, bande {BANDE[0]:.0f}–{BANDE[1]:.0f}" + (f" ; étage zéro jusqu'à {D0['N']:.3g} ({D0['secondes']} s)" if D0 else ""))
+        json.dump(dict(N=D["N"], k=D["k"], N0=D0["N"] if D0 else None, seuils=D["seuils"], motifs=[list(H) for H in D["motifs"]], secondes=D["secondes"], secondes0=D0["secondes"] if D0 else None, fenetres=[mesure_fenetre(D, D0, a, b) for a, b in fenetres(D) if a >= D["U"][0] - 1e-3]), open(f"etages_k{D['k']}_{etiq}.json", "w"))
