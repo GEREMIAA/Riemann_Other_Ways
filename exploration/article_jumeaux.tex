@@ -23,7 +23,7 @@
 \author{Antony Geremia}
 \address{Independent researcher, France}
 
-\date{November 2026 (second version)}
+\date{November 2026 (third version)}
 \subjclass[2020]{11N05, 11N13, 11M26, 11Y35}
 \keywords{prime $k$-tuples, Hardy--Littlewood conjecture, explicit formula, Dirichlet $L$-functions, twin primes, matched filter}
 
@@ -31,7 +31,7 @@
 
 \begin{abstract}
 Let $W_\cH(x)=\sum \prod_i \log(p+h_i)$ count, with logarithmic weights, the primes $p\le x$ for which every $p+h_i$ is prime, for an admissible pattern $\cH=(h_1,\dots,h_k)$. The Hardy--Littlewood conjecture predicts $W_\cH(x)\sim\Sing(\cH)\,x$. A first-order heuristic, in which each member of the pattern carries the local fluctuation of the primes in its residue class, predicts that the oscillating part of $W_\cH(x)-\Sing(\cH)x$ is $\Sing(\cH)\sum_\chi c_\chi(\cH)\,\psi(x,\chi)$, with explicit coefficients. For pairs $(p,p+h)$ and a primitive character $\chi$ of conductor $q$ we show that $c_\chi=2\mu(q)\bar\chi(h)/\prod_{p\mid q}(p-2)$ if $q$ is squarefree and prime to $h$ and $\chi$ is even, and $c_\chi=0$ otherwise.
-We test the prediction numerically, with no fitted parameter, using an exact sieve up to $10^{11}$ (up to $10^{12}$ for a subset of the characters) and a matched filter in the frequency band $50\le\gamma\le6000$. For the thirty gaps $h=2,\dots,60$, the $\zeta$ term is found at $0.99\pm0.05$ times its predicted size. For the $40$ odd squarefree conductors $q\le105$ taken together (all their primitive even characters), the measured coefficients are $1.010\pm0.017$ times the predicted ones ($60\sigma$); the sign changes with the number of prime factors of $q$ as predicted, and each conductor separately is consistent with~$1$. The $28\,691$ coefficients predicted to vanish (odd characters, conductors that are not squarefree, gaps sharing a factor with $q$) are consistent with noise. For $50$ triplet patterns the same conductors give $0.983\pm0.027$, and the odd character modulo~$3$, which cannot appear for pairs, appears with opposite signs for mirror patterns. An analysis fixed on the data up to $10^{10}$ is confirmed on the new data $10^{10}<p\le10^{12}$ alone. Finally, with no parameter fitted, the predicted terms account for $36\%$ of the fluctuation power of the pair counts in the band, a power which is itself $0.59$ times that of randomly placed pairs. Nothing here is proved; the results are numerical evidence for a heuristic.
+We test the prediction numerically, with no fitted parameter, using an exact sieve up to $10^{11}$ (up to $10^{12}$ for a subset of the characters) and a matched filter in the frequency band $50\le\gamma\le6000$. For the thirty gaps $h=2,\dots,60$, the $\zeta$ term is found at $0.99\pm0.05$ times its predicted size. For the $40$ odd squarefree conductors $q\le105$ taken together (all their primitive even characters), the measured coefficients are $1.010\pm0.017$ times the predicted ones ($60\sigma$); the sign changes with the number of prime factors of $q$ as predicted, and each conductor separately is consistent with~$1$. The $28\,691$ coefficients predicted to vanish (odd characters, conductors that are not squarefree, gaps sharing a factor with $q$) are consistent with noise. For $50$ triplet patterns the same conductors give $0.983\pm0.027$, and the odd character modulo~$3$, which cannot appear for pairs, appears with opposite signs for mirror patterns. An analysis fixed on the data up to $10^{10}$ is confirmed on the new data $10^{10}<p\le10^{12}$ alone. With no parameter fitted, the predicted terms of conductor at most $105$ account for $36\%$ of the fluctuation power of the pair counts in the band, a power which is itself $0.59$ times that of randomly placed pairs. Finally, summed over all the characters of a conductor, the prediction reduces to an elementary sieve weight; a second sieve, up to $10^{10}$, then tests it for all conductors up to $2^{20}$ at once. The prediction holds with coefficient~$1$ as long as the conductors stay well below $\sqrt x$; the share of the power it explains peaks, at about two thirds, when they are of the order of $\sqrt x$; beyond, it promises more power than there is, and for conductors much larger than $x$ it gives exactly twice the signal, each pair being counted once from each member. An exact identity accounts for this. Nothing here is proved; the results are numerical evidence for a heuristic.
 \end{abstract}
 
 \maketitle
@@ -56,7 +56,9 @@ Here we look at each pattern separately and at each character separately. A one-
 \end{itemize}
 Single patterns are noisy. We use a matched filter, as in gravitational-wave searches: the expected waveform is known exactly (it is computed from the primes themselves), and we project the data on it in a wide frequency band. Noise is estimated by time slides.
 
-This second version extends the first one (10 November 2026, sieve up to $10^{10}$, eight characters) in three ways: the sieve goes to $10^{11}$ for all primitive characters of $54$ moduli and to $10^{12}$ for the characters of the first version; the analysis of the first version, left unchanged, is applied to the new data alone (Section~\ref{sec:blind}); and we measure which share of the fluctuations the prediction accounts for (Section~\ref{sec:share}).
+The second version extended the first one (10 November 2026, sieve up to $10^{10}$, eight characters) in three ways: the sieve goes to $10^{11}$ for all primitive characters of $54$ moduli and to $10^{12}$ for the characters of the first version; the analysis of the first version, left unchanged, is applied to the new data alone (Section~\ref{sec:blind}); and we measure which share of the fluctuations the prediction accounts for (Section~\ref{sec:share}).
+
+This third version adds Section~\ref{sec:level}, which answers a question left open in the second: up to which conductors does the prediction hold? Summed over the characters of a conductor, the prediction becomes a sieve weight (Lemma~\ref{lem:sieve}), which a second sieve evaluates for all conductors up to $2^{20}$.
 
 We stress that nothing below is a theorem about primes. The prediction is heuristic, and the numerical results are evidence for it, in a limited range. We have not found the pattern-by-pattern and character-by-character prediction stated in this form in the literature, but it follows from standard heuristics and may well be known to experts. The normalisation by $\sqrt x$ is the one suggested by the generalised Riemann hypothesis; none of the measurements depends on it\footnote{A formal proof of the Riemann hypothesis for $\zeta$ and for Dirichlet $L$-functions, checked by the Lean proof assistant, was announced in November 2026~\cite{Lean}. It has not yet been refereed, and we do not use it.}.
 
@@ -118,7 +120,7 @@ For triplets the odd character $\chi_3$ modulo $3$ need not vanish. The pattern 
 \end{remark}
 
 \begin{remark}\label{rem:div}
-A squarefree odd $q$ has $g(q)=\prod_{p\mid q}(p-2)$ primitive characters, of which $(g(q)+\mu(q))/2$ are even, so that for a pair $\sum_\chi|c_\chi|^2=2(g(q)+\mu(q))/g(q)^2\approx2/g(q)$ over the characters of conductor $q$. Since $\sum_{q\le Q}\mu^2(q)/g(q)=\log Q/\Sing(h)+O(1)$ (sum over odd $q$ prime to $h$; this is the sum of the Selberg sieve for twin primes~\cite{HR}), the total size of the predicted terms grows without bound with the largest conductor allowed. The first-order prediction can therefore hold only up to some conductor depending on $x$ and on the frequency; see Section~\ref{sec:share}.
+A squarefree odd $q$ has $g(q)=\prod_{p\mid q}(p-2)$ primitive characters, of which $(g(q)+\mu(q))/2$ are even, so that for a pair $\sum_\chi|c_\chi|^2=2(g(q)+\mu(q))/g(q)^2\approx2/g(q)$ over the characters of conductor $q$. Since $\sum_{q\le Q}\mu^2(q)/g(q)=\log Q/\Sing(h)+O(1)$ (sum over odd $q$ prime to $h$; this is the sum of the Selberg sieve for twin primes~\cite{HR}), the total size of the predicted terms grows without bound with the largest conductor allowed. The first-order prediction can therefore hold only up to some conductor depending on $x$ and on the frequency; this is measured in Section~\ref{sec:level}.
 \end{remark}
 
 \section{Data and method}\label{sec:method}
@@ -135,7 +137,7 @@ Checks: $\pi(10^{11})=4\,118\,054\,813$, $\pi(10^{12})=37\,607\,912\,018$, and $
 Let $f(u)=(\psi(x)-x)/\sqrt x$ and $g_\chi(u)=\psi(x,\chi)/\sqrt x$ (real and imaginary parts as separate templates when $\chi$ is complex). On an interval $u_0\le u\le u_1$ we apply a Hann window, take the discrete Fourier transform, and keep the frequencies $50\le\gamma\le6000$ (this band contains $5\,588$ zeros of $\zeta$). Below $\gamma=50$ the fluctuations of a single pattern not described by the templates dominate. For each pattern $\cH$ we compute the coefficients $\hat\beta_\cH$ of the least-squares fit of the filtered $E_\cH$ by a set of filtered templates jointly, and compare them with the predictions~\eqref{eq:pred}. No parameter is adjusted. We use two sets of templates:
 \begin{itemize}
 \item[(A)] \emph{the set of the first version}: $f$ and eight characters fitted together, namely the real characters $\chi_3,\chi_4,\chi_5,\chi_8,\chi_{12},\chi_{13}$ (moduli $3,4,5,8,12,13$; $\chi_3,\chi_4$ are odd, the others even), the complex odd character $\chi_5'$ modulo $5$ with $\chi_5'(2)=i$, and the cubic character $\chi_7$ modulo $7$ (even);
-\item[(B)] \emph{all conductors}: for each of the $54$ moduli $q$ in turn, $f$ and all primitive characters modulo $q$ fitted together ($800$ characters in all, counting $\chi$ and $\bar\chi$ once).
+\item[(B)] \emph{all conductors}: for each of the $54$ moduli $q$ in turn, $f$ and all primitive characters modulo $q$ fitted together ($7.9\cdot10^{10}$ characters in all, counting $\chi$ and $\bar\chi$ once).
 \end{itemize}
 
 \subsection*{Noise: time slides}
@@ -288,7 +290,7 @@ So far the part of $E_h$ not described by a template was treated as noise. But t
 \item The $\zeta$ term alone explains $13\%$ of the power (mean over the thirty gaps). Adding the conductors one by one raises the share steadily (Figure~\ref{fig:noise}a), to $36\%$ with all the conductors up to $105$ (from $27\%$ to $45\%$ according to the gap; $31\%$ for twin primes). At each step the share agrees with $\|P_h\|^2/\|E_h\|^2$, its expected value if the prediction is exact ($35\%$ at the end).
 \item The power of $E_h$ itself is smaller than for randomly placed pairs. If pairs were placed independently with density $\Sing(h)/\log^2x$, $W_h$ would have variance $\Sing(h)\log^2x\,dx$ on $[x,x+dx]$; simulating such a process on our grid, we find that the true in-band power is $0.59$ times the simulated one on average over the gaps (from $0.53$ to $0.67$; the same ratio is $0.18$ for the primes themselves, whose fluctuations in short intervals are well known to be smaller than those of a random set of the same density~\cite{MS}).
 \end{itemize}
-So more than a third of what looks like noise in the fluctuations of prime pairs is, in this range, the predicted oscillations of the $L$-functions of conductor at most $105$. By Remark~\ref{rem:div} the predicted terms cannot all be present for arbitrarily large conductors; our data do not show where they stop. Extrapolating the curve of Figure~\ref{fig:noise}a is not safe: a fit linear in $\log Q$ reaches the whole power near $Q\approx10^6$, a quadratic one near $Q\approx2\cdot10^4$.
+So more than a third of what looks like noise in the fluctuations of prime pairs is, in this range, the predicted oscillations of the $L$-functions of conductor at most $105$. By Remark~\ref{rem:div} the predicted terms cannot all be present for arbitrarily large conductors; these data, with $q\le105$, do not show where they stop. The next section does.
 
 \begin{figure}[t]
 \centering
@@ -297,11 +299,93 @@ So more than a third of what looks like noise in the fluctuations of prime pairs
 \label{fig:noise}
 \end{figure}
 
+\section{How far does the prediction extend?}\label{sec:level}
+
+By Remark~\ref{rem:div} the first-order prediction cannot hold for all conductors, and Section~\ref{sec:share} does not show where it stops. Taking the characters one at a time is hopeless much beyond $q\approx100$: the $424\,972$ odd squarefree conductors up to $2^{20}$ carry $7.9\cdot10^{10}$ even primitive characters. For pairs, however, the sum over all the characters of a conductor is elementary.
+
+\begin{lemma}\label{lem:sieve}
+Let $q>1$ be odd, squarefree and prime to $h$, and let $n$ be prime to $q$. Summing over the even primitive characters of conductor $q$,
+\begin{equation}\label{eq:sieve}
+\sum_{\chi}c_\chi(h)\,\chi(n)=T_q(n-h)+T_q(n+h),\quad\ T_q(m)=\prod_{p\mid q}\tau_p(m),\quad\
+\tau_p(m)=\begin{cases}-1&\text{if }p\mid m,\\ 1/(p-2)&\text{if }p\nmid m.\end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\bar\chi(h)+\bar\chi(-h)$ equals $2\bar\chi(h)$ for an even character and $0$ for an odd one, Lemma~\ref{lem:pairs} gives $\sum_\chi c_\chi(h)\chi(n)=\mu(q)g(q)^{-1}\sum_\chi\bigl(\chi(n\bar h)+\chi(-n\bar h)\bigr)$, where the sum now runs over all the primitive characters of conductor $q$, $g(q)=\prod_{p\mid q}(p-2)$ and $h\bar h\equiv1\pmod q$. By the Chinese remainder theorem, $\sum_{\chi\ \mathrm{primitive}}\chi(a)=\prod_{p\mid q}\bigl((p-1)\mathbf 1_{a\equiv1\,(p)}-1\bigr)$ for $a$ prime to $q$; multiplied by $\mu(q)g(q)^{-1}$, this product is $T_q(n-h)$ for $a=n\bar h$ and $T_q(n+h)$ for $a=-n\bar h$.
+\end{proof}
+
+We also checked~\eqref{eq:sieve} numerically, class by class, for $30$ conductors and the thirty gaps ($40\,080$ cases). So the signal predicted by~\eqref{eq:pred} for all the conductors up to $Q$ together needs no character. Put
+\[L_Q(m)=\sum_{q\le Q}T_q(m)\qquad(q\ \text{odd, squarefree, prime to }h;\ T_1=1).\]
+The prediction restricted to the conductors $q\le Q$ is then
+\begin{equation}\label{eq:PQ}
+P_{h,Q}(x)=\frac{\Sing(h)}{\sqrt x}\Bigl(\sum_{n\le x}\bigl[\Lambda(n)\,L_Q(n+h)+L_Q(n)\,\Lambda(n+h)\bigr]-2x\Bigr),
+\end{equation}
+the sum being over the odd $n$ prime to $h$. Here the pairs are counted by their smaller member, as in $W_h$; compared with~\eqref{eq:pred}, the sum over the second member runs up to $x+h$ instead of $x$ (and the terms with $(n,q)>1$, which occur only when $n$ is a power of a prime $p\le Q$, are kept; this is immaterial). This removes a boundary term: for the conductors $q\le64$, the predictor~\eqref{eq:PQ} and the character-based one of Section~\ref{sec:share} differ in the band by a relative power $1.1\cdot10^{-3}$ for $10^6<x<2\cdot10^7$, and $2.0\cdot10^{-1}$ for $3\cdot10^3<x<6\cdot10^4$, where~\eqref{eq:PQ} explains $66\%$ of the power against $53\%$.
+
+Since $T_q(m)=g(q)^{-1}\sum_{d\mid(q,m)}\mu(d)\varphi(d)$, the weight $L_Q$ is a truncated divisor sum,
+\begin{equation}\label{eq:LQ}
+L_Q(m)=\sum_{\substack{d\mid m\\ d\le Q}}\frac{\mu(d)\varphi(d)}{g(d)}\sum_{\substack{e\le Q/d\\ (e,d)=1}}\frac{1}{g(e)}
+\end{equation}
+($d$ and $e$ odd, squarefree, prime to $h$), and the inner sum is $\log(Q/d)$ times a constant, plus a constant, plus $o(1)$. So $w_Q:=\Sing(h)L_Q$ is an approximation of level $Q$ to $\Lambda$ on the integers prime to $2h$, of the kind studied by Goldston and Y{\i}ld{\i}r{\i}m~\cite{GY}: as $Q\to\infty$,
+\[w_Q(m)\longrightarrow\begin{cases}\dfrac{p-2}{p-1}\,\Lambda(m)&\text{if $m$ is a power of a prime $p\nmid2h$,}\\[1.2ex] 0&\text{for the other $m>1$ prime to $2h$.}\end{cases}\]
+Hence, for fixed $x$, $P_{h,Q}\to2E_h$ as $Q\to\infty$ (up to a factor $1+O(1/x)$ and a smooth term): pushed to all conductors, the first-order prediction counts every pair twice, once from each of its members.
+
+For any function $w$ one has the identity
+\begin{equation}\label{eq:ident}
+\Lambda(n)\Lambda(n+h)=\Lambda(n)w(n+h)+w(n)\Lambda(n+h)-w(n)w(n+h)+\bigl(\Lambda-w\bigr)(n)\,\bigl(\Lambda-w\bigr)(n+h).
+\end{equation}
+Take $w=w_Q$ on the integers prime to $2h$ and $w=0$ elsewhere, sum over $n\le x$, remove the smooth parts and divide by $\sqrt x$. This gives the exact decomposition
+\begin{equation}\label{eq:decomp}
+E_h=P_{h,Q}-a_{h,Q}+c_{h,Q},
+\end{equation}
+where $a_{h,Q}$ is the oscillating part of $\Sing(h)^2x^{-1/2}\sum_{n\le x}L_Q(n)L_Q(n+h)$, a sum which involves no prime, only the divisors $d\le Q$ of $n$ and of $n+h$, and $c_{h,Q}$ is that of $x^{-1/2}\sum_{n\le x}(\Lambda-w_Q)(n)(\Lambda-w_Q)(n+h)$. The first-order prediction amounts to neglecting $a$ and treating $c$ as uncorrelated with $P$. (In this section $E_h$ is formed with the weights $\Lambda(n)\Lambda(n+h)$, prime powers included; in the band it differs from the $E_h$ of the previous sections by a relative power $3.4\cdot10^{-4}$ for $10^6<x<2\cdot10^7$.)
+
+\subsection*{Computation}
+A second sieve finds the odd prime factors of every odd $m\le10^{10}$, hence its squarefree divisors $d\le Q$, and from a table of the coefficients in~\eqref{eq:LQ} the values $L_Q(m)$ for $32$ thresholds $Q$ from $1$ to $2^{20}$ and the thirty gaps at once; it accumulates the sums in~\eqref{eq:PQ} and~\eqref{eq:decomp} on the grid of Section~\ref{sec:method} ($63$ minutes on two cores). All its cumulative sums agree, to relative accuracy $10^{-10}$ or better, with a brute-force evaluation from the tables of $T_q$ modulo $q$, for the thirty gaps, up to $10^6$ with $Q\le4096$ and up to $3\cdot10^4$ with $Q\le2^{17}$; the identity~\eqref{eq:ident}, summed, is verified to the same accuracy.
+
+\subsection*{Results}
+We cut $u=\log x$ into five windows of length $3$, from $u=8$ to $u=23$. In each, in the band $50\le\gamma\le6000$ and on average over the thirty gaps, we compute with no fitted coefficient: the share of the power explained by~\eqref{eq:PQ}, $1-\|E_h-P_{h,Q}\|^2/\|E_h\|^2$; the ``promised'' power $\|P_{h,Q}\|^2/\|E_h\|^2$, which equals the explained share as long as the prediction is exact (Section~\ref{sec:share}); the best global coefficient $\langle P_{h,Q},E_h\rangle/\|P_{h,Q}\|^2$; and the share $1-\|c_{h,Q}\|^2/\|E_h\|^2$ explained when $a_{h,Q}$ is included. Uncertainties come from a jackknife over $20$ interleaved blocks of frequencies. Table~\ref{tab:level} and Figure~\ref{fig:level} summarise the results.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrcccccc@{}}
+\toprule
+window in $x$ & $\sqrt x$ & $Q_{100}/\sqrt x$ & peak share & $Q_{\max}$ & $Q_{\max}/\sqrt x$ & $\log Q_{\max}/\log x$ & coefficient\\
+\midrule
+$[3\cdot10^{3},\,6\cdot10^{4}]$ & $116$ & $0.47$ & $65.5\pm1.3\%$ & $64$ & $0.55$ & $0.44$ & $0.81\pm0.02$\\
+$[6\cdot10^{4},\,10^{6}]$ & $518$ & $0.76$ & $69.2\pm1.4\%$ & $512$ & $0.99$ & $0.50$ & $0.82\pm0.02$\\
+$[10^{6},\,2\cdot10^{7}]$ & $2\,322$ & $1.13$ & $66.8\pm2.0\%$ & $2\,896$ & $1.25$ & $0.51$ & $0.83\pm0.02$\\
+$[2\cdot10^{7},\,5\cdot10^{8}]$ & $10\,405$ & $1.61$ & $67.1\pm0.8\%$ & $23\,170$ & $2.23$ & $0.54$ & $0.82\pm0.01$\\
+$[5\cdot10^{8},\,10^{10}]$ & $46\,630$ & $2.79$ & $67.4\pm0.6\%$ & $262\,144$ & $5.62$ & $0.58$ & $0.80\pm0.02$\\
+\bottomrule
+\end{tabular}
+\caption{The prediction~\eqref{eq:PQ} with all the conductors $q\le Q$, in five windows (thirty gaps, band $50\le\gamma\le6000$, no fitted coefficient). $Q_{100}$: where the promised power reaches $100\%$ (interpolated); $Q_{\max}$: the threshold at which the explained share is largest, and this share; last column: the global coefficient at $Q_{\max}$. Here $\sqrt x$ and $\log x$ are taken at the centre of the window in $u$.}
+\label{tab:level}
+\end{table}
+
+\begin{itemize}
+\item \emph{For small conductors the prediction holds, with coefficient~$1$.} Take all the conductors with $\log q/\log x\le0.36$, that is $q\le64$, $256$, $724$, $2048$ in the four windows above $6\cdot10^4$: the global coefficient is $0.97\pm0.01$, $1.02\pm0.03$, $1.00\pm0.02$, $1.00\pm0.01$, and the explained share follows the promised power to within five points. Over the whole range $8\cdot10^3<x<10^{10}$, with the conductors up to $128$, it is $1.005\pm0.009$ (explained share $42\%$). More precisely, fit one free coefficient to each slice of conductors $(Q_{k-1},Q_k]$, the same for the thirty gaps, in a model truncated at $\log Q/\log x=0.36$: in the three highest windows the mean of the coefficients, $\zeta$ included, is $1.01\pm0.01$, $0.98\pm0.01$, $1.00\pm0.02$; the $33$ individual coefficients lie between $0.81$ and $1.20$, with a scatter slightly larger than their errors predict ($\chi^2=49$). This extends the test of Section~\ref{sec:law} from the conductors $q\le105$ to every slice of conductors up to $2048$ (Figure~\ref{fig:level}d).
+\item \emph{The explained share peaks at about two thirds}: $65.5$, $69.2$, $66.8$, $67.1$, $67.4\%$ in the five windows. The peak is reached for conductors of the order of $\sqrt x$: from $0.55\sqrt x$ in the lowest window to $5.6\sqrt x$ in the highest. At the peak, the exponent $\log Q/\log x$ increases slowly with $x$, from $0.44$ to $0.58$, and our data do not show where it settles. At the peak the global coefficient is between $0.80$ and $0.83$ in all five windows. The peak is the same in four sub-bands of frequencies (between $63\%$ and $68\%$ in the three highest windows).
+\item \emph{This is where the prediction has promised everything.} The promised power reaches $100\%$ for $Q$ between $0.5$ and $2.8$ times $\sqrt x$: taken at face value, the first-order terms of the conductors up to that point would account for the whole in-band power of $E_h$. At the peak the promised power is $103$ to $114\%$.
+\item \emph{Beyond, the prediction promises too much.} The explained share decreases, vanishes for $Q\approx x/7$ (in the three windows where our conductors go far enough) and becomes negative; the global coefficient slides from $1$ to $1/2$ (Figure~\ref{fig:level}c). For $Q$ much larger than $x$ the prediction is twice the signal, as it must be: in the lowest window, at $Q=2^{20}$, the global coefficient is $0.500$, the squared correlation of $P$ and $E$ is $99.99\%$ and the promised power $400.6\%$.
+\item \emph{The neglected term.} The power of $a_{h,Q}$ is below $1\%$ of that of $E_h$ for $Q\le\sqrt x/8$ in the four windows above $6\cdot10^4$ ($1.3\%$ in the lowest), and $9$ to $12\%$ at the peak; it tends to that of $E_h$ for large $Q$. With it, the explained share is $76$ to $80\%$ at the peak and increases monotonically to $100\%$ (Figure~\ref{fig:level}b), trivially so in the end, since $w_Q\to\Lambda$. What is missing at the peak lies in $c_{h,Q}$, which still carries $20$ to $24\%$ of the power.
+\item \emph{Free coefficients.} With one free coefficient per slice, the model truncated at the peak explains $72$ to $75\%$ of the power, and its coefficients decrease from about $1$ for the small conductors to about $0.6$ for the largest ($10^6<x<2\cdot10^7$). When all the conductors up to $2^{20}\approx x^{0.9}$ are included, the coefficients of the first $28$ slices, that of $\zeta$ included, lie between $0.45$ and $0.55$: this is the solution in which every conductor has coefficient $1/2$. So the coefficient $1$ of the first-order prediction is a property of models truncated well below $\sqrt x$, as those of Sections~\ref{sec:law} and~\ref{sec:share} were ($\log q/\log x\le0.3$ over most of their range); the individual coefficients are no longer determined once the conductors approach $x$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_level.pdf}
+\caption{All the conductors $q\le Q$ together, with no fitted coefficient (sieve up to $10^{10}$). (a) Share of the in-band power of $E_h$ explained by~\eqref{eq:PQ}, against $\log Q/\log x$, in five windows of $x$. (b) For $10^6<x<2\cdot10^7$: promised power, explained share (band: one standard error), and explained share when the term $a_{h,Q}$ of~\eqref{eq:decomp} is included. (c) Best global coefficient. (d) Coefficients fitted slice by slice, for three truncations, in the window of (b).}
+\label{fig:level}
+\end{figure}
+
+The level $\sqrt x$ is a familiar one. For the truncated divisor sums of~\cite{GY}, the mean values of the mixed correlations with primes (one factor $\Lambda$, one truncated sum of level $R$) are known for $R\le x^{1/2-\varepsilon}$, by the Bombieri--Vinogradov theorem, and are expected to hold beyond. What is measured here is the next order: the oscillations of size $\sqrt x$ around these mean values, in which the characters appear one by one. We do not know whether such a measurement has been made before, whether the peak value is a constant, why it should be about two thirds, nor where the slow increase of the exponent stops.
+
 \section{Discussion and limitations}
 
 \begin{enumerate}
-\item The prediction~\eqref{eq:pred} is a first-order heuristic. A derivation along the lines of the circle method, with characters, would be welcome, as would a treatment of the second-order terms and of the range of conductors in which the prediction holds (Remark~\ref{rem:div}). Nothing here bears on the existence of infinitely many twin primes or prime triplets.
-\item The test is restricted to $x\le10^{11}$ (and $10^{12}$ for a subset of characters), to conductors up to $105$, to gaps up to $60$ and triplets of diameter up to $24$, and to one frequency band.
+\item The prediction~\eqref{eq:pred} is a first-order heuristic. A derivation along the lines of the circle method, with characters, would be welcome, as would a treatment of the terms $a_{h,Q}$ and $c_{h,Q}$ of~\eqref{eq:decomp}, which carry the third of the power that the first-order prediction does not explain at its best (Section~\ref{sec:level}). Nothing here bears on the existence of infinitely many twin primes or prime triplets.
+\item The test character by character is restricted to $x\le10^{11}$ (and $10^{12}$ for a subset of characters) and to conductors up to $105$; the test of Section~\ref{sec:level}, for pairs only, to $x\le10^{10}$ and to conductors up to $2^{20}$, taken together and not one by one. Everything is restricted to gaps up to $60$, to triplets of diameter up to $24$, and to one frequency band.
 \item The time-slide noise estimate assumes approximate stationarity of the remainder along $u$. With $50$ to $120$ slides, the errors themselves are known to about $10\%$, and they are slightly conservative (Section~\ref{sec:null}).
 \item The out-of-sample test of Section~\ref{sec:blind} concerns analysis (A) only. Analysis (B) was designed after the first version; its predictions (Lemma~\ref{lem:pairs}) contain no adjustable quantity, and it was run on the data up to $10^{11}$. A partial repetition on the data $10^{11}<x\le10^{12}$ alone, which analysis (B) had not used, for the conductors $5$, $7$, $11$, $13$, $15$, $17$, $19$, $21$, $35$, $105$, gives $\kappa=0.96\pm0.08$ for pairs ($12\sigma$) and $1.10\pm0.13$ for triplets (with $\chi_3$); on this shorter window the coefficients predicted to vanish give $\chi^2=3\,463$ for $3\,198$ coefficients, against $3\,205$ for the time slides.
 \item The templates $\psi(x,\chi)$ include prime powers, while $W_\cH$ does not; the corresponding smooth terms (of size $\sqrt x$ and below) lie outside the band and do not affect the fit.
@@ -311,7 +395,7 @@ So more than a third of what looks like noise in the fluctuations of prime pairs
 \section*{Data and code availability}
 The sieve (C), the earlier sieves (Python and C), the analysis scripts and the list of patterns are available, under the MIT license, in the folder \texttt{exploration/calculs} of the repository
 \begin{center}\url{https://github.com/GEREMIAA/Riemann_Other_Ways}\end{center}
-(\texttt{crible\_motifs.c}, \texttt{caracteres.py}, \texttt{musique\_plus\_loin.py}, \texttt{synthese\_loi.py}).
+(\texttt{crible\_motifs.c}, \texttt{caracteres.py}, \texttt{musique\_plus\_loin.py}, \texttt{synthese\_loi.py}; and, for Section~\ref{sec:level}, the programs \texttt{crible\_conducteurs.c} and \texttt{jusquou.py}).
 
 \section*{Acknowledgements}
 The computations, the code and a first draft of this text were prepared with the help of an AI assistant (Claude, Anthropic). The author checked the results and the references and takes full responsibility for the content.
@@ -321,6 +405,7 @@ The computations, the code and a first draft of this text were prepared with the
 \bibitem{BK} E.~B.~Bogomolny, J.~P.~Keating, \emph{Gutzwiller's trace formula and spectral statistics: beyond the diagonal approximation}, Phys. Rev. Lett. \textbf{77} (1996), 1472--1475.
 \bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Graduate Texts in Mathematics 74, Springer, 2000.
 \bibitem{Fujii} A.~Fujii, \emph{An additive problem of prime numbers}, Acta Arith. \textbf{58} (1991), 173--179.
+\bibitem{GY} D.~A.~Goldston, C.~Y.~Y{\i}ld{\i}r{\i}m, \emph{Higher correlations of divisor sums related to primes I: triple correlations}, Integers \textbf{3} (2003), A5, \href{https://arxiv.org/abs/math/0111212}{arXiv:math/0111212}.
 \bibitem{HR} H.~Halberstam, H.-E.~Richert, \emph{Sieve Methods}, Academic Press, 1974.
 \bibitem{HL} G.~H.~Hardy, J.~E.~Littlewood, \emph{Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70.
 \bibitem{KS} J.~P.~Keating, D.~J.~Smith, \emph{Twin prime correlations from the pair correlation of Riemann zeros}, preprint (2019), \href{https://arxiv.org/abs/1903.07057}{arXiv:1903.07057}.
