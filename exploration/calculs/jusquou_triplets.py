@@ -20,9 +20,16 @@
 # On mesure le meilleur coefficient (1 prédit), la part expliquée, le coefficient qu'on trouverait sans le facteur S(H)/S(h),
 # deux coefficients libres (paires et ζ), et trois coefficients libres pour trois groupes de paires rangées selon ce facteur.
 #
-# 3. LES DEUX ÉTAGES (mode « ensemble ») : la règle des triplets pour les conducteurs ≤ Q, plus ce que la règle des paires
-# n'explique pas dans la musique de chaque paire, au volume S(H)/S(h) :
-#     P_Q(triplet) + Σ_{i<j} S(H)/S(h_ij) · [E_{h_ij} − P_Q(paire h_ij)].
+# 3. LES ÉTAGES AU NIVEAU Q (mode « etages »). À chaque étage, on garde certains membres tels quels (Λ) et l'on remplace les
+# autres par leur densité vue jusqu'au niveau Q, sachant que les premiers sont premiers (crible_etages_triplets.c) :
+#     T1 = S(H) · X_Q     un membre premier, les deux autres remplacés ensemble (la règle, crible_conducteurs_triplets.c) ;
+#     T2 = X2_Q           deux membres premiers, le troisième remplacé : poids S(H)/S(h) · Σ_{q ≤ Q} Π_{p | q} τ_p,
+#                         τ_p = −1 si p divise le troisième membre, 1/(p − ν_p) sinon (p exclu s'il ne peut pas le diviser) ;
+#     T0 = 2 S(H) · X0_Q  aucun membre premier : τ_p = −1 si p divise l'un des trois membres, ν_p/(p − ν_p) sinon (le 2 : X0
+#                         ne porte que sur les n impairs).
+# Prédictions, sans coefficient ajusté : la règle, T1 ; les deux étages, T2 − T1 (pour Q = 1, c'est l'étage des paires du
+# point 2, compté exactement) ; avec l'étage zéro, T2 − T1 + T0, qui tend vers la musique elle-même quand Q grandit
+# (T1 et T2 tendent chacun vers trois fois le compte des triplets, T0 vers une fois).
 #
 # Marche à suivre (les durées sont celles de deux cœurs) :
 #   gcc -O3 -march=native -fopenmp crible_conducteurs_triplets.c -o crible_conducteurs_triplets -lm
@@ -30,7 +37,11 @@
 #   ./crible_conducteurs_triplets 1e9 grille_1e+09.bin seuils_conducteurs.txt motifs_triplets.txt trip_1e+09.bin   (42 minutes ; 365 Mo)
 #   python3 jusquou_triplets.py mesure trip_1e+09.bin                                        (écrit jusquou_triplets_1e+09.json)
 #   python3 jusquou_triplets.py etage2 sortie_1e+11.bin              (sortie_1e+11.bin : crible_motifs.c, section « Plus loin »)
-#   python3 jusquou_triplets.py ensemble trip_1e+09.bin cond_1e+10.bin           (cond_1e+10.bin : crible_conducteurs.c, jusquou.py)
+#   gcc -O3 -march=native -fopenmp crible_etages_triplets.c -o crible_etages_triplets -lm
+#   python3 jusquou_triplets.py poids > motifs_poids.txt                                     (les facteurs S(H)/S(h) ; fichier fourni)
+#   ./crible_etages_triplets 1e9 grille_1e+09.bin seuils_conducteurs.txt motifs_poids.txt e2_1e+09.bin       (2 minutes ; 400 Mo)
+#   ./crible_etages_triplets 3e7 grille_3e+07.bin seuils_conducteurs.txt motifs_poids.txt e0_3e+07.bin 0     (11 minutes ; l'étage zéro)
+#   python3 jusquou_triplets.py etages trip_1e+09.bin e2_1e+09.bin e0_3e+07.bin              (écrit jusquou_triplets_etages_1e+09.json)
 # Contrôles :
 #   python3 jusquou_triplets.py formule                 (la formule, classe par classe, pour les 50 motifs et 14 conducteurs)
 #   python3 jusquou_triplets.py limite                  (la limite Q → ∞, sur quelques triplets)
@@ -45,6 +56,13 @@
 #                                                       (contre les caractères de musique_plus_loin.py, conducteurs ≤ 64)
 #   python3 jusquou_triplets.py etage2_brut 2.5e7 grille_2.5e+07.bin
 #                                                       (l'étage des paires en force brute, avec les deux façons de compter les paires)
+#   ./crible_etages_triplets 1e5 grille_1e+05.bin seuils_essai.txt motifs_poids.txt e2_1e+05.bin, puis
+#   python3 jusquou_triplets.py brut2 1e5 e2_1e+05.bin seuils_essai.txt grille_1e+05.bin motifs_poids.txt
+#                                                       (l'étage 2 contre la force brute, 50 motifs ; de même jusqu'à 3e4 avec
+#                                                        seuils_2p17.txt, des conducteurs jusqu'à 131 072 : 4 minutes)
+#   ./crible_etages_triplets 1e5 grille_1e+05.bin seuils_essai.txt motifs_poids.txt e0_1e+05.bin 0, puis
+#   python3 jusquou_triplets.py brut0 1e5 e0_1e+05.bin seuils_essai.txt grille_1e+05.bin motifs_poids.txt
+#                                                       (l'étage 0 contre la force brute, 50 motifs)
 # Les grilles doivent être dans le même dossier que les fichiers des cribles. Sorties : jusquou_triplets.txt.
 import sys, os, json, math, time
 import numpy as np
@@ -293,29 +311,128 @@ def etage2_brut(N, grille):
         out.append(dict(u0=u0, u1=u1, exact=s["exact"], fichier=s["fichier"]))
     return dict(N=N, fenetres=out)
 
-def ensemble(DT, DP, u0, u1, bavard=True):
-    """les deux étages : la règle des triplets (conducteurs ≤ Q) et la partie de la musique des paires que la règle des paires
-    n'explique pas, au volume S(H)/S(h) :   P_Q(triplet) + Σ_{i<j} S(H)/S(h_ij) · [E_{h_ij} − P_Q(paire h_ij)].
-    Pour Q = 1, c'est l'étage des paires seul. DT : sorties de crible_conducteurs_triplets.c ; DP : de crible_conducteurs.c."""
-    G = DT["G"]; assert DP["G"] >= G and np.array_equal(DP["X"][:G], DT["X"]) and DP["seuils"] == DT["seuils"]
-    K = DT["K"]; motifs = DT["motifs"]; SH = DT["SH"]; HS = DP["HS"]; nm = len(motifs)
-    m = (DT["U"] >= u0) & (DT["U"] <= u1); u = DT["U"][m]; B = Bande(u, u0, u1); mp = np.zeros(DP["G"], bool); mp[:G] = m; bl = blocs(B)
-    E, P, _ = signaux(DT, m); Ep, Pp, _ = paires.signaux(DP, mp)
-    Y = B(lisse(u, E)); Pf = B(lisse(u, P.reshape(nm * K, -1))).reshape(nm, K, -1)
-    NL = B(lisse(u, Ep))[:, None, :] - B(lisse(u, Pp.reshape(30 * K, -1))).reshape(30, K, -1)      # ce que la règle des paires n'explique pas
-    C = np.zeros_like(Pf)
-    for i, H in enumerate(motifs):
-        for h in (H[1] - H[0], H[2] - H[0], H[2] - H[1]): C[i] += SH[i] / paires.S(h) * NL[HS.index(h)]
-    r1 = [stats(Y, Pf[:, k], bl) for k in range(K)]; r2 = [stats(Y, Pf[:, k] + C[:, k], bl) for k in range(K)]; um = 0.5 * (u0 + u1)
-    res = dict(u0=u0, u1=u1, x0=float(DT["X"][m][0]), x1=float(DT["X"][m][-1]), seuils=DT["seuils"], rho=[math.log(q) / um for q in DT["seuils"]],
-               **{"regle_" + k: [r[k] for r in r1] for k in r1[0]}, **{"ensemble_" + k: [r[k] for r in r2] for k in r2[0]})
+# ---------------------------------------------------------------- les étages au niveau Q (crible_etages_triplets.c)
+def poids_motifs(motifs):
+    """les trois facteurs S(H)/S(h) de chaque motif (0, a, b) : pour les paires (0, a), (0, b) et (a, b)"""
+    return [(H, serie_singuliere(H) / paires.S(H[1]), serie_singuliere(H) / paires.S(H[2]), serie_singuliere(H) / paires.S(H[2] - H[1])) for H in motifs]
+
+def lire_poids(nom):
+    out = []
+    for l in open(nom):
+        v = l.split()
+        if len(v) == 6: out.append((tuple(int(a) for a in v[:3]), float(v[3]), float(v[4]), float(v[5])))
+    return out
+
+def lire_etage(nom, grille=None):
+    meta = {}
+    for l in open(nom + ".txt"):
+        k, *v = l.split(); meta[k] = v
+    G = int(meta["points"][0]); nv = int(meta["nombres_par_point"][0]); seuils = [int(v) for v in meta["seuils"]]; motifs = [tuple(int(a) for a in v.split(",")) for v in meta["motifs"]]
+    K = len(seuils); NP = len(motifs); etage = int(meta["etage"][0]); assert nv == (NP * K + 4 * NP + 1 if etage == 2 else NP * K)
+    A = np.memmap(nom, dtype=np.float64, mode="r", shape=(G, nv)); U = math.log(1e3) + 0.0005 * np.arange(G)
+    grille = grille or os.path.join(os.path.dirname(os.path.abspath(nom)), f"grille_{float(meta['N'][0]):.0e}.bin")
+    X = np.fromfile(grille, dtype=np.int64)[:G].astype(float); assert len(X) == G
+    return dict(A=A, G=G, K=K, NP=NP, seuils=seuils, motifs=motifs, U=U, X=X, N=int(meta["N"][0]), etage=etage, SH=np.array([serie_singuliere(H) for H in motifs]), secondes=int(meta["secondes"][0]))
+
+def beta2(p, H, k):
+    """étage 2 : β_p = 1/(p − ν_p) quand le membre k est remplacé ; None si p ne peut pas le diviser (p exclu)"""
+    r = [h % p for h in H]
+    return None if r[k] in (r[(k + 1) % 3], r[(k + 2) % 3]) else 1.0 / (p - len(set(r)))
+
+def crible_lambda(M):
+    sv = np.ones(M + 1, bool); sv[:2] = False
+    for i in range(2, int(M ** 0.5) + 1):
+        if sv[i]: sv[i * i::i] = False
+    Lam = np.zeros(M + 1)
+    for p in np.nonzero(sv)[0]:
+        pk = int(p)
+        while pk <= M: Lam[pk] = math.log(p); pk *= int(p)
+    return Lam
+
+def brut2(N, nom, seuils, grille, fichier_poids):
+    """l'étage 2 du programme C contre la force brute : pour chaque paire de membres premiers, le poids du troisième membre est
+    recalculé conducteur par conducteur, Π_{p | q} τ_p"""
+    K = len(seuils); QMAX = seuils[-1]; Lam = crible_lambda(N + 64); P = lire_poids(fichier_poids); NP = len(P)
+    qs = [(q, facteurs(q), next(i for i, s in enumerate(seuils) if q <= s)) for q in range(3, QMAX + 1, 2) if mobius(q) != 0]
+    X = np.fromfile(grille, dtype=np.int64); X = X[X <= N]; G = len(X)
+    Dn = np.fromfile(nom, dtype=np.float64).reshape(G, -1); assert Dn.shape[1] == NP * K + 4 * NP + 1
+    n = np.arange(1, N + 1, 2); pire = dict(X2=0.0, U=0.0, V=0.0)
+    for ip, (H, wA, wB, wC) in enumerate(P):
+        tot = np.zeros((G, K))
+        for k, w in ((2, wA), (1, wB), (0, wC)):                              # k : le membre remplacé
+            i, j = (k + 1) % 3, (k + 2) % 3; ll = Lam[n + H[i]] * Lam[n + H[j]]; occ = np.nonzero(ll)[0]; m = n[occ] + H[k]; inc = np.zeros((K, len(occ))); inc[0] = 1.0
+            for q, fq, kq in qs:
+                b = [beta2(p, H, k) for p in fq]
+                if None in b: continue
+                t = np.ones(len(occ))
+                for p, bp in zip(fq, b): t *= np.where(m % p == 0, -1.0, bp)
+                inc[kq] += t
+            c = np.concatenate([np.zeros((K, 1)), np.cumsum(np.cumsum(inc, axis=0) * ll[occ][None, :], axis=1)], axis=1)      # cumul sur les seuils, puis sur n
+            pos = np.searchsorted(n[occ], X, side="right"); tot += w * c[:, pos].T
+            u = np.concatenate([[0.0], np.cumsum(ll[occ])])[pos]; pire["U"] = max(pire["U"], float(np.max(np.abs(Dn[:, NP * K + 3 * ip + (2 - k)] - u) / (1 + np.abs(u)))))
+        pire["X2"] = max(pire["X2"], float(np.max(np.abs(Dn[:, ip * K:(ip + 1) * K] - tot) / (1 + np.abs(tot)))))
+        v = np.concatenate([[0.0], np.cumsum(Lam[n] * Lam[n + H[1]] * Lam[n + H[2]])])[(X + 1) // 2]; pire["V"] = max(pire["V"], float(np.max(np.abs(Dn[:, NP * K + 3 * NP + ip] - v) / (1 + np.abs(v)))))
+    print(f"étage 2, programme C contre force brute, N = {N}, {len(qs) + 1} conducteurs jusqu'à {QMAX}, {NP} motifs, {G} points : écarts relatifs maximaux X2 {pire['X2']:.1e}, U {pire['U']:.1e}, V {pire['V']:.1e}")
+    return dict(N=N, conducteurs=len(qs) + 1, qmax=QMAX, motifs=NP, points=G, **pire)
+
+def brut0(N, nom, seuils, grille, fichier_poids):
+    """l'étage 0 du programme C contre la force brute : Π_{p | q} τ_p pour tous les entiers impairs, τ_p = −1 si p divise l'un des
+    trois membres, ν_p/(p − ν_p) sinon"""
+    K = len(seuils); QMAX = seuils[-1]; P = lire_poids(fichier_poids); NP = len(P)
+    qs = [q for q in range(3, QMAX + 1, 2) if mobius(q) != 0]
+    X = np.fromfile(grille, dtype=np.int64); X = X[X <= N]; G = len(X)
+    Dn = np.fromfile(nom, dtype=np.float64).reshape(G, -1); assert Dn.shape[1] == NP * K
+    n = np.arange(1, N + 1, 2); pire = 0.0
+    for ip, (H, *_) in enumerate(P):
+        inc = np.zeros((K, len(n))); inc[0] = 1.0
+        for q in qs:
+            t = np.ones(q)
+            for p in facteurs(q):
+                v = nu(p, H); tp = np.full(p, v / (p - v)); tp[[(-h) % p for h in H]] = -1.0; t *= tp[np.arange(q) % p]
+            inc[next(i for i, s in enumerate(seuils) if q <= s)] += np.tile(t, (N + 1) // q + 2)[n]
+        c = np.cumsum(np.concatenate([np.zeros((K, 1)), np.cumsum(inc, axis=1)], axis=1)[:, (X + 1) // 2], axis=0).T
+        pire = max(pire, float(np.max(np.abs(Dn[:, ip * K:(ip + 1) * K] - c) / (1 + np.abs(c)))))
+    print(f"étage 0, programme C contre force brute, N = {N}, {len(qs) + 1} conducteurs jusqu'à {QMAX}, {NP} motifs, {G} points : écart relatif maximal X0 {pire:.1e}")
+    return dict(N=N, conducteurs=len(qs) + 1, qmax=QMAX, motifs=NP, points=G, X0=pire)
+
+def etages_fenetre(D1, D2, D0, u0, u1, bavard=True):
+    """Les étages au même niveau Q. T1 = S(H) · X_Q (la règle : un membre premier), T2 = X2_Q (deux membres premiers),
+    T0 = 2 S(H) · X0_Q (aucun). Prédictions, sans coefficient ajusté :
+        la règle              T1                 (elle tend vers 3 fois la musique quand Q grandit)
+        deux étages           T2 − T1            (pour Q = 1 : l'étage des paires simple ; tend vers 0)
+        avec l'étage zéro     T2 − T1 + T0       (tend vers la musique elle-même : c'est alors une tautologie)"""
+    G = D1["G"]; assert D2["G"] == G and D2["seuils"] == D1["seuils"] and D2["motifs"] == D1["motifs"] and np.array_equal(D2["X"], D1["X"])
+    K = D1["K"]; NP = D1["NP"]; SH = D1["SH"]; m = (D1["U"] >= u0) & (D1["U"] <= u1); u = D1["U"][m]; B = Bande(u, u0, u1); bl = blocs(B); x = D1["X"][m]; rx = np.sqrt(x)
+    E, P, _ = signaux(D1, m); Y = B(lisse(u, E)); f = lambda Z: B(lisse(u, Z.reshape(NP * K, -1))).reshape(NP, K, -1)
+    T1 = f(P); A2 = np.array(D2["A"][m]); X2 = A2[:, :NP * K].reshape(-1, NP, K); T2 = f(np.transpose((X2 - 3 * SH[None, :, None] * x[:, None, None]) / rx[:, None, None], (1, 2, 0)))
+    V2 = A2[:, NP * K + 3 * NP:NP * K + 4 * NP]; assert np.allclose(V2, np.array(D1["A"][m])[:, NP * K + 1:], rtol=1e-11, atol=1e-6)      # les deux cribles comptent les mêmes triplets
+    avec0 = D0 is not None and D0["G"] >= int(np.nonzero(m)[0][-1]) + 1
+    if avec0:
+        assert D0["seuils"] == D1["seuils"] and D0["motifs"] == D1["motifs"]; m0 = m[:D0["G"]]
+        # X0 porte sur les n impairs, où le poids complet vaut 2 S(H) · L (le facteur du nombre premier 2) : T0 = S(H) · (2 X0 − x)
+        T0 = f(np.transpose(SH[None, :, None] * (2 * np.array(D0["A"][m0]).reshape(-1, NP, K) - x[:, None, None]) / rx[:, None, None], (1, 2, 0)))
+    um = 0.5 * (u0 + u1); res = dict(u0=u0, u1=u1, x0=float(x[0]), x1=float(x[-1]), seuils=D1["seuils"], rho=[math.log(q) / um for q in D1["seuils"]])
+    for nom, Pm in (("regle", T1), ("deux", T2 - T1), ("t2", T2)) + ((("trois", T2 - T1 + T0), ("zero", T0)) if avec0 else ()):
+        st = [stats(Y, Pm[:, k], bl) for k in range(K)]
+        for c in st[0]: res[nom + "_" + c] = [s[c] for s in st]
+    fr = 2 * np.pi * np.fft.rfftfreq(len(u), u[1] - u[0]); fr = fr[B.garde]; fr2 = np.concatenate([fr, fr]); res["sous_bandes"] = []; D = T2 - T1
+    for g0, g1 in ((50, 200), (200, 800), (800, 2500), (2500, 6000)):          # la même mesure dans quatre sous-bandes de fréquences
+        s_ = (fr2 >= g0) & (fr2 < g1); y = Y[:, None, s_]; res["sous_bandes"].append(dict(bande=[g0, g1], deux=np.mean(1 - np.sum((y - D[:, :, s_]) ** 2, axis=2) / np.sum(y * y, axis=2), axis=0).tolist()))
+    # et si les deux étages n'avaient pas le même niveau ? T2(Q2) − T1(Q1), pour tous les couples de seuils
+    YY = np.sum(Y * Y, axis=1); y2 = np.einsum("hf,hkf->hk", Y, T2); y1 = np.einsum("hf,hkf->hk", Y, T1); g21 = np.einsum("hkf,hlf->hkl", T2, T1)
+    carte = np.mean(1 - (YY[:, None, None] + np.sum(T2 * T2, axis=2)[:, :, None] + np.sum(T1 * T1, axis=2)[:, None, :] - 2 * y2[:, :, None] + 2 * y1[:, None, :] - 2 * g21) / YY[:, None, None], axis=0)
+    ka, kb = np.unravel_index(np.argmax(carte), carte.shape); res["couple"] = dict(part=float(carte[ka, kb]), q2=D1["seuils"][ka], q1=D1["seuils"][kb])
     if bavard:
-        print(f"\nfenêtre u ∈ [{u0:.2f}, {u1:.2f}] : x de {res['x0']:.3g} à {res['x1']:.3g}")
-        print("    q ≤     ln q / ln x    règle seule      règle et paires     promis   coefficient")
-        for k, q in enumerate(DT["seuils"]):
-            print(f"  {q:>8}     {res['rho'][k]:5.3f}     {100 * r1[k]['part']:6.1f} ± {100 * r1[k]['err_part']:3.1f} %   {100 * r2[k]['part']:6.1f} ± {100 * r2[k]['err_part']:3.1f} %   {100 * r2[k]['promis']:6.1f} %   {r2[k]['coef']:.3f} ± {r2[k]['err_coef']:.3f}")
-        k1 = int(np.argmax(res["regle_part"])); k2 = int(np.argmax(res["ensemble_part"]))
-        print(f"  maximum : règle seule {100 * r1[k1]['part']:.1f} ± {100 * r1[k1]['err_part']:.1f} % (q ≤ {DT['seuils'][k1]}) ; étage des paires seul {100 * r2[0]['part']:.1f} ± {100 * r2[0]['err_part']:.1f} % ; les deux {100 * r2[k2]['part']:.1f} ± {100 * r2[k2]['err_part']:.1f} % (q ≤ {DT['seuils'][k2]})")
+        print(f"\nfenêtre u ∈ [{u0:.2f}, {u1:.2f}] : x de {res['x0']:.3g} à {res['x1']:.3g} ; x^(1/3) au milieu de la fenêtre : {math.exp(um / 3):.0f}")
+        print("    q ≤     ln q / ln x    règle (T1)       deux étages (T2 − T1)   coefficient" + ("      avec l'étage zéro     |T0|²/|E|²" if avec0 else ""))
+        for k, q in enumerate(D1["seuils"]):
+            print(f"  {q:>8}     {res['rho'][k]:5.3f}     {100 * res['regle_part'][k]:6.1f} ± {100 * res['regle_err_part'][k]:3.1f} %     {100 * res['deux_part'][k]:6.1f} ± {100 * res['deux_err_part'][k]:3.1f} %      {res['deux_coef'][k]:.3f} ± {res['deux_err_coef'][k]:.3f}"
+                  + (f"       {100 * res['trois_part'][k]:6.1f} ± {100 * res['trois_err_part'][k]:3.1f} %     {100 * res['zero_promis'][k]:6.2f} %" if avec0 else ""))
+        k1 = int(np.argmax(res["regle_part"])); k2 = int(np.argmax(res["deux_part"]))
+        print(f"  maximum : règle {100 * res['regle_part'][k1]:.1f} ± {100 * res['regle_err_part'][k1]:.1f} % (q ≤ {D1['seuils'][k1]}) ; deux étages {100 * res['deux_part'][k2]:.1f} ± {100 * res['deux_err_part'][k2]:.1f} % (q ≤ {D1['seuils'][k2]}, ln q / ln x = {res['rho'][k2]:.3f}, coefficient {res['deux_coef'][k2]:.3f}, promis {100 * res['deux_promis'][k2]:.0f} %) ; pour q = 1 : {100 * res['deux_part'][0]:.1f} %")
+        print("  deux étages, par sous-bande de fréquences : " + " ; ".join(f"γ de {b['bande'][0]} à {b['bande'][1]} : {100 * max(b['deux']):.1f} % (q ≤ {D1['seuils'][int(np.argmax(b['deux']))]})" for b in res["sous_bandes"]))
+        print(f"  niveaux libres pour les deux étages : au mieux {100 * res['couple']['part']:.1f} %, pour T2 jusqu'à {res['couple']['q2']} et T1 jusqu'à {res['couple']['q1']}")
+        print(f"  au plus grand seuil, T2 seul : meilleur coefficient {res['t2_coef'][-1]:.3f}, ressemblance {100 * res['t2_corr2'][-1]:.2f} % (⅓ et 100 % si chaque triplet y est compté trois fois)")
     return res
 
 if __name__ == "__main__":
@@ -333,10 +450,15 @@ if __name__ == "__main__":
         json.dump(res, open(f"jusquou_triplets_{etiq}.json", "w")); print(f"\n({time.time() - t0:.0f} s)")
     elif mode == "etage2": r = etage2(sys.argv[2]); json.dump(r, open(f"jusquou_triplets_etage2_{r['N']:.0e}.json", "w"))
     elif mode == "etage2_brut": r = etage2_brut(int(float(sys.argv[2])), sys.argv[3]); json.dump(r, open(f"jusquou_triplets_etage2_brut_{float(r['N']):.2g}.json", "w"))
-    elif mode == "ensemble":
-        D = lire(sys.argv[2]); DP = paires.lire(sys.argv[3]); etiq = f"{float(D['N']):.0e}"
-        print(f"Les deux étages : la règle des triplets ({sys.argv[2]}) et la musique des paires ({sys.argv[3]})")
-        json.dump([ensemble(D, DP, a, b) for a, b in fenetres(D)], open(f"jusquou_triplets_ensemble_{etiq}.json", "w"))
+    elif mode == "poids":
+        for H, wA, wB, wC in poids_motifs(lire_motifs(sys.argv[2] if len(sys.argv) > 2 else os.path.join(ici, "motifs_triplets.txt"))): print(f"{H[0]} {H[1]} {H[2]} {wA!r} {wB!r} {wC!r}")
+    elif mode in ("brut2", "brut0"):
+        r = (brut2 if mode == "brut2" else brut0)(int(float(sys.argv[2])), sys.argv[3], [int(float(s)) for s in open(sys.argv[4]).read().split()], sys.argv[5], sys.argv[6])
+        json.dump(r, open(f"jusquou_triplets_{mode}_{float(r['N']):.0e}_{r['qmax']}.json", "w"))
+    elif mode == "etages":
+        D1 = lire(sys.argv[2]); D2 = lire_etage(sys.argv[3]); D0 = lire_etage(sys.argv[4]) if len(sys.argv) > 4 else None; etiq = f"{float(D1['N']):.0e}"
+        print(f"Les étages au niveau Q : la règle ({sys.argv[2]}), l'étage 2 ({sys.argv[3]}, {D2['secondes']} s)" + (f", l'étage 0 ({sys.argv[4]}, jusqu'à {D0['N']:.3g}, {D0['secondes']} s)" if D0 else ""))
+        json.dump(dict(N=D1["N"], N0=D0["N"] if D0 else None, seuils=D1["seuils"], secondes_etage2=D2["secondes"], secondes_etage0=D0["secondes"] if D0 else None, fenetres=[etages_fenetre(D1, D2, D0, a, b) for a, b in fenetres(D1)]), open(f"jusquou_triplets_etages_{etiq}.json", "w"))
     elif mode == "croise":
         D = lire(sys.argv[2]); etiq = f"{float(D['N']):.0e}"
         json.dump([croise(D, sys.argv[3], a, b) for a, b in fenetres(D) + [(9.0, float(D["U"][-1]))]], open(f"jusquou_triplets_croise_{etiq}.json", "w"))
