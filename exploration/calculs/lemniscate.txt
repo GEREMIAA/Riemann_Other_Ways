@@ -1,0 +1,77 @@
+Les premières dérivées du sinus lemniscatique en zéro :
+   a =  1 : 1 = 
+   a =  5 : -12 = −2^2 · 3
+   a =  9 : 3 024 = 2^4 · 3^3 · 7
+   a = 13 : -4 390 848 = −2^6 · 3^4 · 7 · 11^2
+   a = 17 : 21 224 560 896 = 2^8 · 3^6 · 7^2 · 11 · 211
+   a = 21 : -257 991 277 243 392 = −2^10 · 3^7 · 7^3 · 11 · 19 · 1607
+   a = 25 : 6 628 234 834 692 624 384 = 2^12 · 3^10 · 7^3 · 11^2 · 19 · 23 · 1511
+   … jusqu'à a = 4001 : un entier de 11605 chiffres
+
+Nombres premiers 4k + 3 (inertes) : exposant de p dans sl^(a)(0), comparé à a·p/(p² − 1)
+   p =  3 : en a = 4001, exposant 1500 pour a·p/(p² − 1) = 1500.4 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -0.88 et +4.62
+   p =  7 : en a = 4001, exposant 583 pour a·p/(p² − 1) = 583.5 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -0.98 et +2.94
+   p = 11 : en a = 4001, exposant 366 pour a·p/(p² − 1) = 366.8 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -0.99 et +3.11
+   p = 19 : en a = 4001, exposant 211 pour a·p/(p² − 1) = 211.2 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -1.00 et +1.85
+   p = 23 : en a = 4001, exposant 174 pour a·p/(p² − 1) = 174.3 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -1.00 et +1.65
+   p = 31 : en a = 4001, exposant 129 pour a·p/(p² − 1) = 129.2 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -1.00 et +1.33
+   p = 43 : en a = 4001, exposant 93 pour a·p/(p² − 1) = 93.1 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -1.00 et +0.95
+   p = 47 : en a = 4001, exposant 85 pour a·p/(p² − 1) = 85.2 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -1.00 et +0.90
+   p = 59 : en a = 4001, exposant 67 pour a·p/(p² − 1) = 67.8 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -1.00 et +0.97
+   p = 67 : en a = 4001, exposant 59 pour a·p/(p² − 1) = 59.7 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -1.00 et +0.99
+   p = 71 : en a = 4001, exposant 56 pour a·p/(p² − 1) = 56.4 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -1.00 et +0.96
+   p = 79 : en a = 4001, exposant 50 pour a·p/(p² − 1) = 50.7 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -1.00 et +0.80
+   p = 83 : en a = 4001, exposant 48 pour a·p/(p² − 1) = 48.2 ; écart exposant − a·p/(p² − 1) sur tous les a : entre -0.99 et +1.34
+
+Nombres premiers 4k + 1 (décomposés) : rien de systématique
+   p =  5 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.250), maximum 0
+   p = 13 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.083), maximum 0
+   p = 17 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.062), maximum 0
+   p = 29 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.036), maximum 0
+   p = 37 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.028), maximum 0
+   p = 41 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.025), maximum 0
+   p = 53 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.019), maximum 0
+   p = 61 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.017), maximum 0
+   p = 73 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.014), maximum 0
+   p = 89 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.011), maximum 0
+   p = 97 : exposant nul pour 100.0 % des a, exposant moyen 0.000 (un entier pris au hasard : 0.010), maximum 0
+
+Tous les nombres premiers 4k + 3 jusqu'à 1000, tous les a jusqu'à 4001 : l'exposant n'est jamais à plus de 1.000 sous a·p/(p² − 1) (p = 59, a = 3421)
+Nombres premiers 4k + 1 jusqu'à 1000 qui divisent au moins une de ces dérivées : 17 sur 80 ; les premiers : 157 (dès a = 101, 26 fois), 181 (dès a = 105, 44 fois), 233 (dès a = 229, 17 fois), 337 (dès a = 193, 12 fois), 353 (dès a = 245, 11 fois), 409 (dès a = 361, 9 fois)
+Dérivées de a = 5 à a = 61, factorisées en entier : 346 facteurs premiers impairs de la forme 4k + 3, 5 de la forme 4k + 1 (47272527433 en a = 41, 64445926746077 en a = 45, 121105961 en a = 49, 1884061 en a = 57, 103631672479377281 en a = 61)
+
+Le nombre 2 (ramifié) : exposant 2000 en a = 4001, soit 0.4999·a
+
+Bilan « divisibilité contre taille » (tous les nombres premiers jusqu'à 200000) :
+      a    ln|sl^(a)(0)|    part des 4k+3    part de 2    part des 4k+1    reste (facteurs premiers plus grands)
+      41           89.5         57.0 %       15.5 %         0.00 %       27.5 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 1.318 ; taille/a : 2.183)
+     101          306.8         54.7 %       11.3 %         1.65 %       32.4 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 1.788 ; taille/a : 3.037)
+     201          745.2         52.8 %        9.3 %         0.00 %       37.9 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 2.166 ; taille/a : 3.708)
+     401         1759.7         52.3 %        7.9 %         0.00 %       39.8 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 2.482 ; taille/a : 4.388)
+     801         4064.9         51.9 %        6.8 %         0.00 %       41.3 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 2.828 ; taille/a : 5.075)
+    1201         6578.9         51.8 %        6.3 %         0.21 %       41.7 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 3.032 ; taille/a : 5.478)
+    1601         9228.7         51.9 %        6.0 %         0.00 %       42.1 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 3.191 ; taille/a : 5.764)
+    2001        11979.5         51.7 %        5.8 %         0.08 %       42.5 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 3.291 ; taille/a : 5.987)
+    2801        17708.9         51.3 %        5.5 %         0.00 %       43.2 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 3.458 ; taille/a : 6.322)
+    3201        20664.4         51.4 %        5.4 %         0.00 %       43.2 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 3.520 ; taille/a : 6.456)
+    4001        26720.2         51.4 %        5.2 %         0.02 %       43.4 %      (Σ p·ln p/(p² − 1) sur les 4k+3 ≤ a : 3.636 ; taille/a : 6.678)
+
+Le déterminant N_r de la courbe y² = x³ − x (cahier de P. Nelson, feuille 14 : N_1 = −2, N_2 = 12, N_3 = 2^7·3^4, N_4 = 2^12·3^5·5·7) :
+   N_1 = −2        (lignes 2)
+   N_2 = 2^2 · 3        (lignes 2, 3)
+   N_3 = 2^7 · 3^4        (lignes 3, 4, 6)
+   N_4 = 2^12 · 3^5 · 5 · 7        (lignes 4, 5, 6, 7)
+   N_5 = 2^21 · 3^8 · 5^2 · 7^3        (lignes 5, 6, 7, 8, 10)
+   N_6 = 2^30 · 3^13 · 5 · 7^5 · 11        (lignes 6, 7, 8, 9, 10, 11)
+   N_7 = −2^43 · 3^17 · 7^9 · 11^3        (lignes 7, 8, 9, 10, 11, 12, 14)
+   N_8 = 2^56 · 3^22 · 7^11 · 11^5 · 13        (lignes 8, 9, 10, 11, 12, 13, 14, 15)
+
+Bilan « divisibilité contre taille » pour le déterminant :
+     r        L    ln|N_r|    part des 4k+3    part de 2    part des 4k+1    reste    marge sur la borne L/p − r
+     4       16        17.4         42.8 %       47.9 %         9.27 %     0.0 %        2.5
+     8       64        98.9         58.2 %       39.2 %         2.59 %     0.0 %        4.6
+    16      256       494.8         64.0 %       33.6 %         2.42 %     0.0 %        8.7
+    32     1024      2354.7         65.0 %       29.2 %         1.85 %     3.9 %       16.7
+    64     4096     10892.9         68.0 %       25.7 %         0.39 %     5.9 %       32.7
+    96     9216     26410.9         69.9 %       23.9 %         0.55 %     5.6 %       48.7
+   128    16384     49342.2         71.6 %       22.8 %         0.41 %     5.1 %       65.7

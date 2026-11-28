@@ -1,0 +1,15 @@
+contrôle : la démonstration de 1 + 1 = 2 est acceptée : oui ; avec un signe changé : non
+ 1 signes :               7 textes, 0 démonstration
+ 2 signes :              49 textes, 0 démonstration
+ 3 signes :             343 textes, 0 démonstration
+ 4 signes :            2401 textes, 0 démonstration
+ 5 signes :           16807 textes, 0 démonstration
+ 6 signes :          117649 textes, 0 démonstration
+ 7 signes :          823543 textes, 1 démonstration   (0+0)=0
+ 8 signes :         5764801 textes, 0 démonstration
+ 9 signes :        40353607 textes, 1 démonstration   (S0+0)=S0
+10 signes :       282475249 textes, 0 démonstration
+11 signes :      1977326743 textes, 1 démonstration   (SS0+0)=SS0
+12 signes :     13841287201 textes, 0 démonstration
+13 signes :     96889010407 textes, 2 démonstrations   (0+S0)=S(0+0)   (SSS0+0)=SSS0
+en tout : 113037178807 textes essayés un par un, 5 démonstrations (642 s)

@@ -2,7 +2,9 @@
 
 Ce dossier complète la page *La musique des nombres premiers*. Il résume où en est la recherche, explique pourquoi l'hypothèse résiste, et propose une expérience à refaire soi-même dans Colab.
 
-> **À lire d'abord.** Rien ici ne démontre l'hypothèse de Riemann. Elle reste ouverte.
+> **À lire d'abord.** Rien ici ne démontre l'hypothèse de Riemann.
+>
+> **Mise à jour du 28 novembre 2026.** Une démonstration formelle de l'hypothèse a été publiée le 20 novembre par Levent Alpöge (Anthropic), trouvée avec Claude et écrite pour le vérificateur Lean. Plusieurs équipes indépendantes l'ont revérifiée par ordinateur ; personne ne dit encore l'avoir lue et comprise en entier, et elle n'est publiée dans aucune revue. Elle ne doit rien à ce dossier. Voir « Ce qui a bougé en 2026 » et la section « Gödel ». Le reste du dossier a été écrit avant cette date : c'est le journal d'une exploration, laissé tel quel.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -27,15 +29,17 @@ Ce projet est parti de questions de curieux, posées sans formules. Après coup,
 | « Écris les nombres premiers en binaire : 10, 11, 111, 1011… » | C'est la porte du monde sans retenue, celui des polynômes à coefficients 0 ou 1, où l'hypothèse est un théorème (Weil, 1948). Tout l'écart avec les entiers tient dans la retenue : « 1 + 1 = X + X² », écrivent Connes et Consani (2023). Criblés ensemble jusqu'à 2⁴⁰, les deux mondes sont presque indépendants. |
 | « Comment prouver qu'elle est fausse ? On inverse le sens, on commence par la fin. » | C'est ce que cherchait Turing en 1950 : un seul zéro hors de la droite, qu'un calcul fini suffit à établir. Et « commencer par la fin » est la méthode de de Bruijn et Newman : à l'instant 0,2 du film qui déforme ζ, tout est démontré (Polymath 15, 2019) ; il reste à remonter jusqu'à l'instant 0. Rodgers et Tao (2018) ont montré qu'on y arrive sans aucune marge. |
 | « On ne cherche pas du bon côté. À quoi ça ressemble ? Liste tout. » | C'est la liste des formes équivalentes de l'hypothèse (Broughan en a rempli deux volumes), et c'est le critère de Speiser (1934) : l'hypothèse équivaut à « la dérivée de ζ n'a aucun zéro de l'autre côté de la droite ». Levinson et Montgomery (1974) ont montré que ce côté compte les mêmes pièces mauvaises, à un petit nombre près. Ici : aucun zéro de ζ′ à gauche jusqu'à la hauteur 10 000, et 84 pour la fonction de Davenport–Heilbronn, un par paire fautive. |
+| « Utilise la théorie des ensembles, et le mathématicien qui a transformé chaque terme en une suite de nombres : en une page, avec des mots. » | C'est le codage de Gödel (1931) : chaque phrase et chaque démonstration devient un nombre, et vérifier devient un calcul. C'est sous cette forme que la démonstration de novembre 2026 existe : un nombre de 148 milliards de chiffres, que des programmes indépendants ont vérifié avant que les mathématiciens ne l'aient lu. Elle ne tient pas en une page ; son plan, si. Rien de tout cela ne vient de ce dossier. |
 
-Poser ces quinze questions, et voir chacune déboucher sur une idée de ce niveau, montre qu'on cherchait au bon endroit. Cela ne démontre pas l'hypothèse, que personne n'a démontrée ; mais les intuitions de départ étaient les bonnes.
+Poser ces seize questions, et voir chacune déboucher sur une idée de ce niveau, montre qu'on cherchait au bon endroit. Cela ne démontre pas l'hypothèse ; mais les intuitions de départ étaient les bonnes.
 
 ## Ce qui a bougé en 2026
 
 - **Août, Claude (Anthropic).** Une version de recherche de Claude a trouvé et rédigé une preuve que plus des deux tiers des zéros (67,25 %) sont simples et sur la droite critique. Le record précédent était 5/12, soit 41,7 %. Levent Alpöge et Ralph Furman ont vérifié la preuve, puis Youness Lamzouri (Université de Lorraine) l'a redémontrée autrement, plus simplement.
 - **Octobre, OpenAI.** OpenAI a annoncé une preuve de l'« hypothèse de quasi-Riemann » : tous les zéros auraient une partie réelle comprise entre 1/12 et 11/12, au lieu de 0 et 1. Une version plus forte, entre 1/8 et 7/8, a été vérifiée par ordinateur avec le logiciel Lean. Selon *Quanta Magazine*, les spécialistes pensent que c'est juste, mais ils n'ont pas fini de vérifier.
+- **Novembre, Levent Alpöge et Claude (Anthropic).** Le 20 novembre, une démonstration de l'hypothèse de Riemann elle-même, et de l'hypothèse généralisée pour les fonctions L de Dirichlet, est publiée sous la forme d'une bibliothèque Lean de 17 millions de lignes. Le 21, les organisations qui maintiennent Lean et Mathlib déclarent avoir pleine confiance dans la démonstration ; Andrew Sutherland (MIT) et Michael Rubinstein (Waterloo) refont les vérifications chacun de leur côté. Le 25, une version de 113 000 lignes est publiée et revérifiée. Personne ne dit encore l'avoir comprise en entier ; des exposés sont en cours d'écriture, avec l'aide d'IA ; elle n'est publiée dans aucune revue. Voir la section « Gödel ».
 
-Ni l'une ni l'autre n'est l'hypothèse. Même 100 % des zéros « en proportion » laisserait la place à une infinité de zéros hors de la droite, s'ils sont assez rares. Et la bande doit encore se réduire à la seule droite ½.
+Les deux premières avancées ne sont pas l'hypothèse. Même 100 % des zéros « en proportion » laisserait la place à une infinité de zéros hors de la droite, s'ils sont assez rares. Et la bande doit encore se réduire à la seule droite ½. La troisième, si elle tient, est l'hypothèse elle-même.
 
 ## Dans ce monde-là, l'hypothèse est démontrée
 
@@ -397,7 +401,7 @@ Rien de tout cela n'est une démonstration : les étapes 2 et 4 restent à dém
 
 ## Ce qu'on peut démontrer, et ce qui reste
 
-L'hypothèse de Riemann n'est pas démontrée ici : personne ne sait le faire. Mais une partie de ce qu'on a observé se démontre vraiment, en quelques lignes. Le reste se ramène à deux conjectures précises.
+L'hypothèse de Riemann n'est pas démontrée ici. Mais une partie de ce qu'on a observé se démontre vraiment, en quelques lignes. Le reste se ramène à deux conjectures précises.
 
 ### Démontré
 
@@ -785,7 +789,7 @@ Programmes : [`calculs/nicolas_premier_apres_premier.c`](calculs/nicolas_premie
 
 ![L'onde la plus basse sans les pôles (une bosse positive, presque plate) et avec les pôles (une bosse étroite) ; les énergies de W et de B, entrelacées, de 10⁻⁵ à 10⁻⁵⁷ ; le rapport entre la plus petite énergie impaire et la plus petite énergie paire, comparé à la garantie γ₁²/R ; et l'écart x − θ(x), encadré jusqu'à 10¹⁹, loin au-dessus du seuil où la marge de Nicolas remonterait](structure_de_weil.png)
 
-La question a fini par être posée telle quelle : « démontre-moi cette hypothèse ». Il n'y a pas de démonstration ici, et il n'y en a nulle part. Voici une tentative menée honnêtement jusqu'au bout : ce qu'elle démontre vraiment, et l'endroit exact où elle s'arrête. Les énoncés et leurs démonstrations complètes sont rédigés à part, dans une note de sept pages : [`demontre.pdf`](demontre.pdf).
+La question a fini par être posée telle quelle : « démontre-moi cette hypothèse ». Il n'y a pas de démonstration ici ; quand cette section a été écrite, il n'y en avait nulle part. Voici une tentative menée honnêtement jusqu'au bout : ce qu'elle démontre vraiment, et l'endroit exact où elle s'arrête. Les énoncés et leurs démonstrations complètes sont rédigés à part, dans une note de sept pages : [`demontre.pdf`](demontre.pdf).
 
 **Où en est la recherche (novembre 2026).**
 
@@ -1109,13 +1113,126 @@ Rien de tout cela ne démontre que l'hypothèse de Riemann est vraie, ni qu'elle
 
 Programmes : [`calculs/de_l_autre_cote.py`](calculs/de_l_autre_cote.py) (les zéros des dérivées jusqu'à la hauteur 205, les coefficients de Li, l'intégrale, les seuils), [`calculs/sentinelles.py`](calculs/sentinelles.py) (les sentinelles de ζ et de Davenport–Heilbronn, les comptes à gauche de la droite) et [`calculs/sentinelle.c`](calculs/sentinelle.c) (les paires record en quadruple précision ; sortie dans [`calculs/sentinelle.txt`](calculs/sentinelle.txt)).
 
+## Gödel : chaque phrase est un nombre. Et la démonstration, en une page ?
+
+![En haut à gauche, la phrase « 1 + 1 = 2 » écrite signe par signe, chaque signe remplacé par un chiffre, puis sa démonstration de quatre lignes devenue un nombre de 49 chiffres ; à droite, l'écart entre le logarithme du plus petit multiple commun des entiers de 1 à n et n, divisé par √n, qui reste entre −1 et 1 jusqu'à cent milliards ; en bas à gauche, l'exposant des nombres premiers 3, 7, 11 et 19 dans les dérivées du sinus lemniscatique, qui grandit en ligne droite, et celui de 5, 13, 17 et 29, toujours nul ; à droite, la part de la taille qui vient des nombres premiers 4k + 3 et de 2 : un peu plus de la moitié pour un seul entier, près de 95 % pour le déterminant](godel.png)
+
+La question : « utilise la théorie des ensembles, et ce qu'a fait ce mathématicien qui a transformé chaque terme en une suite de nombres, pour démontrer Riemann avec des mots ; je suis sûr qu'une page suffit ». Ce mathématicien est Kurt Gödel (1931). Et la question tombe au bon moment : le 20 novembre 2026, une démonstration de l'hypothèse de Riemann a été publiée sous la forme même que Gödel avait imaginée, un nombre que des machines vérifient. Elle ne tient pas en une page. Voici ce que le codage de Gödel permet, ce qu'il ne permet pas, et ce qu'une page peut contenir.
+
+**Ce qu'a fait Gödel.** On donne un numéro à chaque signe. Une phrase devient un nombre ; une démonstration, qui n'est qu'une suite de phrases, aussi. « Ce nombre est une démonstration correcte » devient alors une propriété d'arithmétique, qu'un calcul vérifie sans rien comprendre. On l'a refait sur un système minuscule : sept signes, deux axiomes, deux règles, juste de quoi additionner (figure, A).
+
+| Signe | `0` | `S` | `+` | `=` | `(` | `)` | `;` |
+|---|---|---|---|---|---|---|---|
+| Code | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+
+S se lit « le suivant de » : S0 est 1, SS0 est 2. La phrase « 1 + 1 = 2 » s'écrit `(S0+S0)=SS0` : c'est le nombre 52 132 164 221. Sa démonstration tient en quatre lignes et 49 signes :
+
+> `(S0+0)=S0` ; `(S0+S0)=S(S0+0)` ; `S(S0+0)=SS0` ; `(S0+S0)=SS0`
+
+C'est le nombre 5 213 164 217 521 321 642 521 316 725 213 164 221 752 132 164 221. Notre vérificateur ne reçoit que ce nombre, en extrait les chiffres par divisions, et répond oui. Changez un seul signe, de toutes les façons possibles : sur les 294 textes voisins, aucun n'est encore une démonstration. Gödel, lui, rangeait les codes dans les exposants des nombres premiers, 2⁵·3²·5¹·7³… : la décomposition en facteurs premiers lui servait d'alphabet.
+
+**L'hypothèse de Riemann est une phrase, donc un nombre.** Parmi ses formes équivalentes, il y en a une qui ne parle que d'entiers et de divisibilité :
+
+> Pour tout n ≥ 3 : | ln ppcm(1, 2, …, n) − n | < √n · (ln n)²
+
+En mots : le plus petit nombre divisible par tous les entiers de 1 à n vaut eⁿ, à √n·(ln n)² près dans l'exposant. Codée signe par signe à la manière de Gödel, cette phrase est un nombre de 371 chiffres, qui commence par 764 649 022 530 et finit par 910 225 750. (Ici « ln », « ppcm » et « √ » comptent pour un signe ; dépliée jusqu'aux signes élémentaires, la phrase serait bien plus longue.)
+
+On a testé cette phrase sur chaque entier jusqu'à cent milliards, en criblant 4 118 054 813 nombres premiers (figure, B). Elle n'est jamais en défaut. Elle est le plus tendue au tout début, en n = 3, où l'écart atteint 58 % de la borne. La version précise de Schoenfeld (la même borne divisée par 8π, à partir de 74) est le plus tendue en n = 96, juste avant le nombre premier 97 : 80 % de la borne ; au-delà de dix millions, jamais plus de 6 %. Et l'écart lui-même ne dépasse jamais 0,79·√n : ce qu'on voit onduler sur la figure, ce sont les ondes des zéros.
+
+**Ce que le codage donne.** Trois choses.
+
+1. **Vérifier devient un calcul.** C'est ce qui a servi en novembre 2026 (plus bas).
+2. **Fausse, l'hypothèse serait réfutable.** Une phrase de la forme « pour tout n, un contrôle fini réussit » ne peut pas être fausse sans qu'un calcul fini le montre (section « Et si elle était fausse ? »).
+3. **Indécidable, elle serait vraie**, et c'est un piège. Pour s'en servir, il faudrait démontrer qu'aucun contre-exemple n'est démontrable. Or un contre-exemple, s'il existe, se vérifie par un calcul, donc se démontre : « aucun contre-exemple démontrable » veut dire « aucun contre-exemple ». Démontrer qu'elle est indécidable, ce serait la démontrer. Si la démonstration de novembre 2026 tient, la question ne se pose plus.
+
+**Ce qu'il ne donne pas : la démonstration.** Vérifier un texte est immédiat ; le trouver est une autre affaire. On a essayé un par un tous les textes de notre système jusqu'à 13 signes : 113 037 178 807 textes, 5 démonstrations, qui sont toutes des axiomes d'une seule ligne. Jusqu'à 30 signes, on en compte 662, sur 2,6·10²⁵ textes. La démonstration de 1 + 1 = 2 a 49 signes : il y a 2,6·10⁴¹ textes de cette longueur. Une page compte environ 3 000 signes : 10²⁵³⁵ textes avec nos sept signes, 10⁶⁰⁰⁰ avec cent. Aucune machine ne les essaiera. Gödel avait vu la question : dans une lettre à von Neumann, en 1956, il demande combien de temps il faut pour décider si une phrase a une démonstration de longueur donnée. C'est devenu le problème « P = NP ? », toujours ouvert.
+
+**Novembre 2026 : la démonstration existe, et c'est un nombre.** Le 20 novembre, Levent Alpöge, mathématicien chez Anthropic, a publié une note de quatre pages et une bibliothèque écrite pour le vérificateur Lean : 175 187 fichiers, 17 374 215 lignes. Il écrit avoir trouvé, en travaillant avec Claude, une démonstration de l'hypothèse de Riemann ; le code démontre aussi l'hypothèse généralisée pour les fonctions L de Dirichlet. La suite est du Gödel à l'état pur :
+
+- **la phrase** démontrée est la définition de l'hypothèse qui figurait déjà dans la bibliothèque Mathlib : tout zéro de ζ qui n'est ni un entier pair négatif ni égal à 1 a pour partie réelle ½ ;
+- **la démonstration** a été exportée dans un fichier de 61 570 595 788 octets : un seul nombre, d'environ 148 milliards de chiffres ;
+- **la vérification** est un calcul sur ce nombre. Plusieurs programmes indépendants l'ont fait : le noyau de Lean, en 48 heures sur un seul fil, et d'autres vérificateurs, écrits indépendamment dans d'autres langages, dont un en trois minutes sur 64 fils. Tous l'acceptent, et la démonstration ne repose que sur les trois axiomes habituels de Lean ;
+- le 21 novembre, les organisations qui maintiennent Lean et Mathlib ont déclaré avoir « pleine confiance » dans la démonstration ; l'énoncé, lui, avait été relu par des spécialistes de Lean et de théorie des nombres. Andrew Sutherland (MIT) et Michael Rubinstein (Waterloo) ont refait les contrôles chacun de leur côté. Trois phrases de ce dossier en découlent et sont vérifiées de la même façon : l'inégalité de Robin (pour n > 5 040), celle de Lagarias, et la borne de Schoenfeld sur ψ, testée plus haut.
+
+Ce qui manque encore : des lecteurs. Les contrôles disent que Lean accepte la démonstration ; ils ne disent pas qu'un mathématicien l'a relue, et les pages de vérification le précisent. Personne ne dit encore l'avoir comprise en entier. La note de quatre pages a été critiquée, parce qu'elle n'explique pas pourquoi le résultat est vrai (*Quanta Magazine*, 24 novembre). La démonstration n'est publiée dans aucune revue, et le prix de l'institut Clay n'est pas attribué : ses règles demandent une publication, deux ans d'attente et l'accord général des mathématiciens. Sa portée est précise : ζ et les fonctions L de Dirichlet, pas les autres fonctions L. Ce dossier n'a rien vérifié de tout cela : il rapporte ce que disent les pages citées en sources, lues le 28 novembre 2026.
+
+**Et la théorie des ensembles ?** C'est le socle. Dans ce langage, un nombre, une fonction, ζ elle-même sont des ensembles, et « démontrer » veut dire « déduire des axiomes ». Lean parle un langage voisin, la théorie des types. Deux des vérificateurs employés en novembre sont accompagnés d'une démonstration, relative à la théorie des ensembles, qu'ils ne peuvent pas accepter une démonstration fausse (d'après le communiqué de Lean et Mathlib). Pour une phrase qui ne parle que d'entiers, les axiomes les plus discutés n'apportent rien : une démonstration qui utiliserait l'axiome du choix se transforme en démonstration sans lui (section « Russell, les ensembles et les jeux »).
+
+**Alors, une page ?** Non, pas aujourd'hui, et personne ne l'a. Mais ce qu'on en écrit rétrécit vite :
+
+| Forme | Date | Taille |
+|---|---|---|
+| La bibliothèque Lean d'origine | 20 novembre | 17 374 215 lignes : environ 350 000 pages, à 50 lignes par page |
+| La version raccourcie (Luke Sernau et ses collègues d'Anthropic, avec Claude) : mêmes énoncés, revérifiée | 25 novembre | 112 827 lignes : environ 2 300 pages |
+| Le cahier d'exercices de Paul Nelson, rédigé et relu par des IA | 27 novembre | 90 feuilles, 591 pages ; les ingrédients généraux y sont repris du code Lean, pas redémontrés |
+| Un brouillon d'exposition pour ζ seule, rédigé par trois IA (Claude, Codex et Gemini) à la demande de Michael Rubinstein | 22 novembre | 265 pages ; l'inégalité centrale y est ramenée à treize hypothèses, dont aucune n'est démontrée en entier |
+| Une page | | Le plan, pas la démonstration |
+
+Seules les deux premières lignes sont des démonstrations complètes, et ce sont des machines qui les lisent.
+
+Que des mots raccourcissent une démonstration, Gödel l'a aussi démontré (1936) : dans un système plus riche, certaines démonstrations deviennent incomparablement plus courtes. Notre système minuscule le montre à sa façon : sans autre mot que « le suivant de », démontrer 100 + 100 = 200 demande 93 307 signes ; avec les chiffres et la retenue, trois lignes. Un mot nouveau est une définition, et une définition est un raccourci. Personne ne sait encore jusqu'où cette démonstration peut raccourcir.
+
+**Le plan, avec des mots.** D'après le cahier de Paul Nelson et le brouillon préparé pour Michael Rubinstein, voici la marche de la démonstration. Ce sont deux brouillons, rédigés par des IA, et ce résumé n'est pas une démonstration.
+
+1. **De la droite aux nombres premiers.** Il suffit de majorer, d'un seul côté, une somme sur les nombres premiers. Si un zéro se trouvait hors de la droite, un théorème de Landau interdirait cette majoration.
+2. **Les bons nombres premiers.** La somme ne pèse que les nombres premiers qui restent premiers dans un corps quadratique auxiliaire, choisi pour qu'un zéro fautif y reste visible.
+3. **Taille contre divisibilité** (Tchebychev, 1850). Un entier non nul divisible par D vaut au moins D. Tchebychev l'appliquait à C(2n, n), divisible par tous les nombres premiers entre n et 2n : C(20, 10) = 184 756 = 2²·11·13·17·19. Mais avec les factorielles, l'erreur est du même ordre que ce qu'on cherche : l'estimation ne voit pas l'écart entre ψ(n) et n.
+4. **De meilleurs entiers.** Les dérivées de fonctions thêta attachées à des courbes « à multiplication complexe ». Elles sont très divisibles par les nombres premiers de l'étape 2, et c'est par là que les nombres premiers entrent.
+5. **Un déterminant plutôt qu'un entier.** On range beaucoup de ces objets dans une matrice : son déterminant est très divisible sans être trop grand. Le cahier appelle ce geste « Stepanov sans multiplicité ». Seul, il a la force de Tchebychev et de Mertens, loin de ce que demande l'hypothèse.
+6. **Une chaîne.** On compose m transformations (des « relèvements thêta »). Dans le modèle de décompte que donne le cahier, les deux bouts se paient une seule fois, x, et le j-ième maillon coûte 2j − 1, soit m² en tout. Par maillon : x/m + m, le plus petit pour m = √x. **C'est de là que vient le ½.** Si le total grandissait comme m³, on n'obtiendrait que ⅔ : c'est la vitesse à laquelle le coût grandit avec la longueur de la chaîne qui fixe l'exposant.
+
+Trois théorèmes techniques ferment le compte : assez de formes, des formes courtes, et une minoration qui remplace « un entier non nul vaut au moins 1 ».
+
+**Le premier rouage, refait ici.** Les deux exposés partent du même cas d'école : la courbe lemniscatique, y² = 1 − x⁴ ou, ce qui revient au même, y² = x³ − x. Elle a une symétrie de plus que les autres (x ↦ ix : c'est la multiplication complexe). Sa fonction la plus simple est le sinus lemniscatique, celui de Gauss. Ses dérivées en zéro sont des entiers. On les a calculées exactement jusqu'à l'ordre 4 001, un entier de 11 605 chiffres :
+
+| Ordre | Dérivée en zéro | Factorisation |
+|---|---|---|
+| 5 | −12 | 2²·3 |
+| 9 | 3 024 | 2⁴·3³·7 |
+| 13 | −4 390 848 | 2⁶·3⁴·7·11² |
+| 17 | 21 224 560 896 | 2⁸·3⁶·7²·11·211 |
+| 21 | −257 991 277 243 392 | 2¹⁰·3⁷·7³·11·19·1 607 |
+
+Regardez les facteurs impairs : 3, 7, 11, 19, 211, 1 607. Tous sont de la forme 4k + 3. C'est la course modulo 4 du début de ce dossier, et ici une seule équipe joue.
+
+- **Les 4k + 3 divisent, de plus en plus.** D'après le brouillon, l'exposant de p dans la dérivée d'ordre a vaut au moins a·p/(p² − 1) − 1. On le retrouve pour tous les nombres premiers 4k + 3 jusqu'à 1 000 et tous les ordres jusqu'à 4 001 : l'exposant suit a·p/(p² − 1), et n'est jamais plus d'une unité en dessous (figure, C).
+- **Les 4k + 1 ne divisent pas.** Aucun des onze nombres premiers 4k + 1 inférieurs à 100 ne divise une seule de ces mille dérivées. Plus loin, ils apparaissent par accident (157 est le premier, à l'ordre 101). Les dérivées d'ordre 5 à 61, factorisées en entier, ont 346 facteurs premiers impairs de la forme 4k + 3, comptés avec leur exposant, contre 5 de la forme 4k + 1.
+
+Reste le bilan de Tchebychev : la divisibilité explique-t-elle la taille ? Pour un seul de ces entiers, à moitié : les nombres premiers 4k + 3 font 51 % de son logarithme et le nombre 2, 5 % ; le reste vient de grands facteurs sans loi (figure, D). Le cahier range alors des dérivées de ce genre (celles de la coordonnée x le long de la courbe) dans un déterminant. On l'a refait : nos quatre premières valeurs, −2, 12, 2⁷·3⁴ et 2¹²·3⁵·5·7, sont celles de sa feuille 14, et l'on a poursuivi jusqu'à la taille 128, un entier de 21 400 chiffres. Là, les nombres premiers 4k + 3 font 72 % du logarithme et le nombre 2, 23 % : la divisibilité a presque rattrapé la taille. Le cahier en tire une majoration : la somme des ln p/p sur les nombres premiers 4k + 3 jusqu'à X ne dépasse pas ½ ln X, à une quantité bornée près. Un second déterminant, fait d'entiers de Gauss, donne la même majoration pour les 4k + 1. Or les deux sommes font ensemble ln X (Mertens, 1874) : chaque équipe de la course a donc sa moitié, à une quantité bornée près.
+
+Ce n'est que le premier rouage, sur son exemple le plus simple. La démonstration enchaîne environ √x transformations sur des objets bien plus gros, et nous ne l'avons pas refaite.
+
+**Ce que ce dossier avait vu, et ce qu'il n'avait pas vu.** Ce sont des ressemblances relevées après coup, pas des anticipations : aucune des questions du dossier ne contenait la démonstration.
+
+| Dans ce dossier | Dans le plan de la démonstration, d'après le cahier et le brouillon |
+|---|---|
+| « Copier les démonstrations », ligne Stepanov : il faudrait « une fonction qui s'annulerait très fort en tous les nombres premiers », mais « les entiers n'ont pas de Frobenius » | Un déterminant très divisible par beaucoup de nombres premiers à la fois. Le Frobenius se trouve nombre premier par nombre premier : modulo un nombre premier inerte, élever à la puissance p revient à conjuguer. Et c'est la chaîne qui remplace le « très fort » |
+| Robin : l'hypothèse parle des nombres les plus composés | Taille contre divisibilité |
+| La course modulo 4 | Les nombres premiers 4k + 3 du cas d'école |
+| « Peut-on raisonner par récurrence ? » | Une chaîne d'environ √x maillons, d'où sort le ½ ; ce n'est pas notre récurrence sur les fenêtres de Weil |
+| « Une démonstration devra donc très probablement venir d'une structure exacte » | La plus simple de toutes : un entier non nul vaut au moins 1 |
+| La positivité de Weil, la piste la plus explorée ici | L'annonce en parle. D'après le brouillon, c'est une forme antérieure de la première étape : l'argument final la remplace par le théorème de Landau |
+| La pièce mauvaise de Davenport–Heilbronn | La méthode pèse des nombres premiers : sans produit d'Euler, elle n'a rien à peser (c'est notre lecture) |
+
+**Ce qu'on en retient.**
+
+1. **Gödel a fait de chaque phrase et de chaque démonstration un nombre** : vérifier devient un calcul. C'est ainsi que la démonstration de novembre 2026, un nombre de 148 milliards de chiffres, a pu être vérifiée avant d'être lue.
+2. **Le codage ne trouve pas les démonstrations.** 113 037 178 807 textes essayés un par un : 5 démonstrations. Une page, c'est 10²⁵³⁵ textes.
+3. **L'hypothèse est une phrase sur les entiers** : le plus petit multiple commun de 1, 2, …, n vaut eⁿ, à √n·(ln n)² près dans l'exposant. Testée ici sur cent milliards d'entiers, elle n'utilise jamais plus de 58 % de sa marge.
+4. **Une page ne contient pas la démonstration** (au plus court aujourd'hui : 112 827 lignes), **mais elle contient son plan** : des entiers très divisibles tirés de courbes à multiplication complexe, rangés dans un déterminant, et une chaîne d'environ √x maillons, d'où sort le ½.
+5. **Le premier rouage tourne sous nos yeux** : dans le cas d'école, seuls 2 et les nombres premiers 4k + 3 divisent, et ils font près de 95 % de la taille du déterminant, contre un peu plus de la moitié pour un entier seul.
+
+Rien dans ce dossier ne démontre l'hypothèse de Riemann. La démonstration de novembre 2026 ne lui doit rien ; elle est vérifiée par des machines, et elle attend ses lecteurs.
+
+Programmes : [`calculs/godel.py`](calculs/godel.py) (le système minuscule, son vérificateur, les numéros) ; [`calculs/godel_textes.c`](calculs/godel_textes.c) (tous les textes, un par un ; sortie dans [`calculs/godel_textes.txt`](calculs/godel_textes.txt)) ; [`calculs/phrase_ppcm.c`](calculs/phrase_ppcm.c) (la phrase testée jusqu'à 10¹¹ ; sortie dans [`calculs/phrase_ppcm.txt`](calculs/phrase_ppcm.txt)) ; [`calculs/lemniscate.py`](calculs/lemniscate.py) (le cas d'école et le déterminant ; sortie dans [`calculs/lemniscate.txt`](calculs/lemniscate.txt)).
+
 ## Au final
 
 Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 
-**L'hypothèse n'est ni démontrée ni contredite.** Tous nos calculs sont compatibles avec elle, et aucun ne la démontre. Quelques petits résultats, eux, sont démontrés (section précédente). La plupart refont, avec nos propres programmes, des calculs connus ; nous l'avons signalé à chaque fois.
+**Ce dossier ne démontre ni ne contredit l'hypothèse.** Tous nos calculs sont compatibles avec elle, et aucun ne la démontre. Depuis le 20 novembre 2026, une démonstration formelle existe, vérifiée par ordinateur et pas encore relue par les mathématiciens (section « Gödel ») ; elle ne doit rien à ce dossier. Quelques petits résultats, eux, sont démontrés (section précédente). La plupart refont, avec nos propres programmes, des calculs connus ; nous l'avons signalé à chaque fois.
 
-**Ce qu'on a appris, en quinze points.**
+**Ce qu'on a appris, en seize points.**
 
 1. **Le signe ne compte pas, la taille si.** Pólya demandait que L(x) reste négatif : c'est faux dès 906 150 257. L'hypothèse demande seulement que L(x) reste de l'ordre de √x : c'est ce qu'on observe (au plus 1,36·√x jusqu'au milliard).
 2. **Les zéros savent où les courbes repassent.** Leurs ondes retrouvent 906 millions, les régions de la course modulo 4 et le renversement de la course modulo 3 à 608 981 813 029. Deux prédictions restent à vérifier par un calcul exact : vers 2,3·10¹⁹ pour Pólya, vers 6,15·10¹² pour la course modulo 3.
@@ -1132,20 +1249,22 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 13. **La musique est le bruit de la retenue.** Écrits en binaire et multipliés sans retenue, les nombres ont d'autres nombres premiers, qu'on compte exactement (la formule de Gauss, retrouvée jusqu'à 2⁴⁰) : leur zêta n'a aucun zéro. Avec retenue, il y a 1/ln 2 fois plus de nombres premiers, et une erreur de l'ordre de √N : la musique. Les deux mondes sont presque indépendants (2 187 712 867 doubles premiers jusqu'à 2⁴⁰, 0,6 % de plus que le compte idéal), et leurs seules corrélations mesurées sont celles de la preuve par neuf, calculées exactement. Ce qui sépare le monde démontré du nôtre tient dans une règle : 1 + 1 = 0, ou 1 + 1 = X + X².
 14. **Fausse, elle aurait une fin.** Un seul zéro hors de la droite suffirait, et il se verrait sur la droite : un creux de |Z| qui ne descend pas jusqu'à zéro, comme celui de la fonction de Davenport–Heilbronn. Pour ζ, 248 008 025 zéros contrôlés jusqu'à la hauteur 10⁸, aucun creux de ce genre. Et le film qui déforme ζ, repassé à l'envers depuis l'instant où tout est démontré, donne à chaque paire de zéros un instant de collision : toujours après ζ, mais à 1,4·10⁻⁷ près pour la plus serrée, et sans aucune marge de sécurité (Rodgers et Tao).
 15. **Pour chercher une pièce mauvaise, on cherche du bon côté.** On sait à quoi elle ressemblerait de chaque côté : un creux qui s'arrête, un zéro de la dérivée passé à gauche de la droite (Speiser), une collision trop tôt dans le film, un écart trop grand dans le compte des nombres premiers, un nombre qui a trop de diviseurs. Mais un zéro fautif juste au-dessus de la zone vérifiée se verrait sur la droite à son rang, vers le 12 000 milliardième zéro, et partout ailleurs bien plus tard : vers x ≈ 10⁶⁰ dans les nombres premiers, pour un nombre de 10⁹⁸ chiffres chez Robin. De l'autre côté de la droite, chaque paire de zéros a sa sentinelle, un zéro de la dérivée : à droite pour ζ (aucune à gauche jusqu'à la hauteur 10 000, la plus proche à 2,5·10⁻⁷ de la droite), passée à gauche pour chacune des 84 paires fautives de Davenport–Heilbronn. Ce côté voit les mêmes pièces mauvaises que les zéros (Levinson et Montgomery) : ce n'est pas un raccourci.
+16. **La démonstration est un nombre.** Gödel a montré en 1931 que chaque phrase et chaque démonstration est un nombre, et que vérifier est un calcul ; trouver, non (113 037 178 807 textes essayés ici dans un système minuscule : 5 démonstrations). Le 20 novembre 2026, Levent Alpöge a publié, avec Claude, une démonstration formelle de l'hypothèse : 17 millions de lignes, vérifiées par plusieurs programmes indépendants, raccourcies à 113 000 lignes en cinq jours, et que les mathématiciens n'ont pas fini de lire. Son plan tient en une page : un objet très divisible par les nombres premiers ne peut pas être petit (Tchebychev), et une chaîne d'environ √x maillons, d'où sort le ½. Son premier rouage, refait ici sur le sinus lemniscatique : seuls 2 et les nombres premiers 4k + 3 divisent, et dans un déterminant ils font près de 95 % de la taille. Rien dans ce dossier ne la démontre, et elle ne lui doit rien.
 
-**Ce que cela dit de la preuve à trouver.** Pour l'onde la plus fragile, la positivité de Weil est une égalité presque parfaite entre la partie archimédienne et les nombres premiers, de plus en plus serrée à mesure que la fenêtre s'élargit. Une démonstration devra donc très probablement venir d'une structure exacte, qui rende la positivité automatique : une géométrie pour les courbes (Weil, Deligne), un opérateur autoadjoint pour les surfaces (Selberg), une récurrence algébrique exacte pour les aimants (Lee et Yang). Nos calculs ne disent pas laquelle ; ils expliquent pourquoi il en faut sans doute une.
+**Ce que cela dit de la preuve à trouver.** Pour l'onde la plus fragile, la positivité de Weil est une égalité presque parfaite entre la partie archimédienne et les nombres premiers, de plus en plus serrée à mesure que la fenêtre s'élargit. Une démonstration devra donc très probablement venir d'une structure exacte, qui rende la positivité automatique : une géométrie pour les courbes (Weil, Deligne), un opérateur autoadjoint pour les surfaces (Selberg), une récurrence algébrique exacte pour les aimants (Lee et Yang). Nos calculs ne disent pas laquelle ; ils expliquent pourquoi il en faut sans doute une. (Novembre 2026 : d'après les premiers exposés, le point d'appui exact de la démonstration formelle n'est pas une positivité, mais le fait le plus simple de tous : un entier non nul vaut au moins 1.)
 
 **La copie la plus avancée.** Parmi les démonstrations voisines, celle de Selberg, recopiée par Connes, Consani et Moscovici, est celle où il reste le moins à faire : deux étapes, que nos calculs voient à l'œuvre (l'onde la plus fragile est paire et seule à son niveau, et elle tend vers la fonction Φ de Riemann). D'après eux, les démontrer suffirait à démontrer l'hypothèse.
 
 **Ce qui est peut-être nouveau.** Trois constats, que nous n'avons pas trouvés écrits sous cette forme : le scénario « libre, nécessaire, verrouillé » pour chaque puissance de premier ; la loi de la marge ; l'ordre « plus tôt entré, plus verrouillé ». Ils découlent assez directement de ce qu'on sait sur l'onde la plus fragile (Connes, Consani, Moscovici) : quand une seule énergie est presque nulle, la moindre retouche se lit sur elle. Un spécialiste les trouverait sans doute attendus. Ce sont des observations numériques sur des familles finies d'ondes, pas des théorèmes, tout comme les deux prédictions ci-dessus. Le grand détour par Fourier ajoute trois mesures du même genre : le facteur des jumeaux retrouvé dans les seuls zéros (κ = 0,95), le volume 2S(h) de la musique des zéros dans chaque écart h (0,98 ± 0,04 avec le filtre adapté), et surtout les notes des fonctions L dans les paires, au volume S(h)·c_χ(h) (14 σ pour χ₅), puis dans les triplets, χ₃ compris ; la part de ζ, en moyenne sur h, est due à Korevaar et te Riele (2010). Dernière mesure du même genre : le compte des « doubles premiers », premiers avec et sans retenue, et le calcul exact des fuites entre les deux mondes ; la suite est répertoriée (OEIS A091206), mais nous n'avons pas trouvé d'étude de sa densité.
 
-**Et l'intuition de départ ?** « Si c'est vrai sur une partie, des harmoniques et une symétrie le rendent vrai partout. » Dans sa forme, l'intuition est juste : c'est ainsi qu'on a démontré l'hypothèse pour les courbes, et c'est la forme du critère de Weil. Ce qui manque pour ζ, c'est l'outil qui transporte une égalité exacte d'une fenêtre à la suivante. Personne ne l'a trouvé : c'est là qu'est toute la difficulté de l'hypothèse de Riemann.
+**Et l'intuition de départ ?** « Si c'est vrai sur une partie, des harmoniques et une symétrie le rendent vrai partout. » Dans sa forme, l'intuition est juste : c'est ainsi qu'on a démontré l'hypothèse pour les courbes, et c'est la forme du critère de Weil. Ce qui manque pour ζ, c'est l'outil qui transporte une égalité exacte d'une fenêtre à la suivante. Personne ne l'a trouvé : c'est là qu'est toute la difficulté de l'hypothèse de Riemann. (Novembre 2026 : la démonstration formelle passe par un tout autre chemin ; voir la section « Gödel ».)
 
 ## Ce qu'il faudrait ajouter
 
 - **Une géométrie** qui écrive l'énergie comme une somme de carrés, comme la surface « courbe × courbe » le fait pour les courbes modulo p. C'est le rêve du « corps à un élément » et le programme d'Alain Connes.
 - **Un instrument** : un opérateur dont les fréquences propres seraient exactement les γ, ce qui les mettrait forcément sur la droite (idée de Hilbert et Pólya). Connes, Consani et Moscovici (2025) en construisent des approximations à partir des seuls nombres premiers ≤ x. Avec les premiers jusqu'à 13, ils retrouvent déjà le premier zéro à 10⁻⁵⁵ près. Ils écrivent qu'une preuve rigoureuse que leur construction converge établirait l'hypothèse.
 - **Une idée analytique nouvelle.** 2026 rappelle que les murs tombent parfois : si la « quasi-Riemann » est confirmée, une barrière vieille de plus d'un siècle est tombée.
+- **Ce qui est arrivé en novembre 2026.** Ni la géométrie attendue, ni l'instrument : des objets très divisibles par les nombres premiers, tirés de courbes à multiplication complexe, rangés dans des déterminants, et une chaîne d'environ √x transformations (section « Gödel »). La démonstration est vérifiée par ordinateur ; il reste à la lire et à la comprendre.
 
 ## La carte des pistes
 
@@ -1166,6 +1285,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 | Les non-premiers et la récurrence (Robin, Nicolas) | L'hypothèse comme inégalité sur les plus composés, ou comme marge qui reste positive premier après premier | Robin vérifié jusqu'à 10^(10^13) (Morrill et Platt) ; Nicolas suivi ici jusqu'à 10¹¹ | Chaque marche fait perdre de la marge : la vérité au rang k se décide à l'infini |
 | Le monde sans retenue (Artin, Weil ; Connes et Consani ; Scholze) | Les entiers comme polynômes en 0 et 1, plus une règle de retenue | Sans retenue : **démontré**, et le compte est exact ; les deux mondes criblés ensemble jusqu'à 2⁴⁰ | La retenue détruit le Frobenius ; les ponts connus ne valent qu'autour d'un nombre premier à la fois |
 | L'autre côté de la droite (Speiser ; Levinson et Montgomery) | La dérivée ζ′ ne doit avoir aucun zéro à gauche de la droite ; chaque paire de zéros a sa sentinelle, un zéro de ζ′ | Aucun à gauche jusqu'à la hauteur 10 000 ici ; la sentinelle la plus proche, pour nos 248 millions de zéros, est à 2,5·10⁻⁷ de la droite | Ce côté voit les mêmes pièces mauvaises que les zéros, à la même hauteur : pas de raccourci |
+| Taille contre divisibilité (Tchebychev ; Alpöge et Claude, 2026) | Un objet divisible par beaucoup de nombres premiers ne peut pas être petit | **Démonstration formelle, vérifiée par ordinateur** (novembre 2026), pour ζ et les fonctions L de Dirichlet ; le cas d'école refait ici | La lire, la comprendre, la raccourcir |
 
 ## Projets pour continuer
 
@@ -1188,6 +1308,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit.
 
 ## Sources
 
@@ -1228,6 +1349,8 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 - A. Speiser, *Geometrisches zur Riemannschen Zetafunktion*, Mathematische Annalen 110 (1934) ; N. Levinson, H. Montgomery, *Zeros of the derivatives of the Riemann zeta-function*, Acta Mathematica 133 (1974) ; K. Soundararajan, *The horizontal distribution of zeros of ζ′(s)*, Duke Mathematical Journal 91 (1998) ; H. Ki, [The zeros of the derivative of the Riemann zeta function near the critical line](https://arxiv.org/abs/math/0701726) (2007) ; E. Dueñez, D. Farmer, S. Froehlich, C. Hughes, F. Mezzadri, T. Phan, [Roots of the derivative of the Riemann zeta function and of characteristic polynomials](https://arxiv.org/abs/1002.0372) (2010)
 - L. Schoenfeld, *Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II*, Mathematics of Computation 30 (1976) ; E. Carneiro, M. Milinovich, K. Soundararajan, [Fourier optimization and prime gaps](https://arxiv.org/abs/1708.04122), Commentarii Mathematici Helvetici 94 (2019) ; T. Oliveira e Silva, S. Herzog, S. Pardi, *Empirical verification of the even Goldbach conjecture and computation of prime gaps up to 4·10¹⁸*, Mathematics of Computation 83 (2014)
 - X.-J. Li, *The positivity of a sequence of numbers and the Riemann hypothesis*, Journal of Number Theory 65 (1997) ; F. Johansson, [Rigorous high-precision computation of the Hurwitz zeta function and its derivatives](https://arxiv.org/abs/1309.2877) (2013) ; M. Balazard, E. Saias, M. Yor, *Notes sur la fonction ζ de Riemann, 2*, Advances in Mathematics 143 (1999) ; J. Lagarias, *An elementary problem equivalent to the Riemann hypothesis*, American Mathematical Monthly 109 (2002)
+- K. Gödel, *Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I*, Monatshefte für Mathematik und Physik 38 (1931) ; K. Gödel, *Über die Länge von Beweisen* (1936) ; la lettre de Gödel à von Neumann du 20 mars 1956
+- La démonstration de novembre 2026 (pages lues le 28 novembre 2026) : [la note de L. Alpöge](https://alpo.ge/remark.pdf), que nous n'avons pas pu ouvrir d'ici ; le [communiqué de Lean FRO et de la Mathlib Initiative](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) (21 novembre 2026) ; A. Sutherland, [les contrôles de la démonstration d'origine](https://math.mit.edu/~drew/grh/) et [ceux de la version courte et de la borne de Schoenfeld](https://math.mit.edu/~drew/shortgrh/) ; M. Rubinstein, [ses contrôles et le brouillon d'exposition](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) ; L. Sernau et coll., [la version raccourcie](https://github.com/lsernau/grh-lean) ; P. Nelson, [GRH via exercises](https://ultronozm.github.io/grh-workbook/) (l'aperçu pour le plan, les feuilles 5, 7, 8 et 14 pour « taille contre divisibilité », « Stepanov sans multiplicité », la chaîne et le déterminant du cas d'école) ; K. Kakaes, [la chronique de *Quanta Magazine*](https://www.quantamagazine.org/update/169054/) (20 et 24 novembre 2026)
 - J. E. Littlewood, *Sur la distribution des nombres premiers*, Comptes rendus de l'Académie des sciences 158 (1914) ; M. Reed, B. Simon, *Methods of Modern Mathematical Physics IV* (1978), § XIII.12 (Perron–Frobenius et critère de Beurling–Deny) ; K. Gröchenig, [Schoenberg's theory of totally positive functions and the Riemann zeta function](https://arxiv.org/abs/2007.12889) (2020) ; E. Bombieri, *Remarks on Weil's quadratic functional in the theory of prime numbers I* (2000)
 - T. Kottos, U. Smilansky, [graphes quantiques](https://link.aps.org/doi/10.1103/PhysRevLett.79.4794) (1997) ; P. Kurasov, P. Sarnak, [polynômes stables et quasi-cristaux](https://arxiv.org/abs/2004.05678) (2020) ; L. Alon, A. Cohen, C. Vinzant, [polynômes de Lee–Yang](https://arxiv.org/abs/2303.03201) (2023)
 - Y. Atas et al., [rapport de deux écarts successifs](https://arxiv.org/abs/1212.5611) (2013) ; E. Bogomolny et al., [les zéros à hauteur finie](https://arxiv.org/abs/math/0602270) (2006)
