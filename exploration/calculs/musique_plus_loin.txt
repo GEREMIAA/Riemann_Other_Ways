@@ -1,0 +1,260 @@
+Les sorties de crible_motifs.c et de musique_plus_loin.py (novembre 2026, deux cœurs).
+Pour les refaire : voir l'en-tête de crible_motifs.c et de musique_plus_loin.py.
+
+1. Le crible jusqu'à 10¹¹, avec 54 modules
+   ./crible_motifs 1e11 grille_1e+11.bin motifs_triplets.txt modules_complet.txt sortie_1e+11.bin
+N = 100000000000, 36842 points de grille, 54 modules (2461 classes), 51 motifs, 2625 nombres par point, 23842 segments, 2 fils
+fini : 485 s ; π(N) = 4118054813 ; paires h = 2, 4, 6 : 224376048 224373161 448725003 ; premier motif : 20093124
+
+2. Le crible jusqu'à 10¹², avec les modules 840, 11, 13, 17, 19
+   ./crible_motifs 1e12 grille_1e+12.bin motifs_triplets.txt modules_1e12.txt sortie_1e+12.bin
+N = 1000000000000, 41447 points de grille, 5 modules (900 classes), 51 motifs, 1064 nombres par point, 238419 segments, 2 fils
+fini : 1999 s ; π(N) = 37607912018 ; paires h = 2, 4, 6 : 1870585220 1870585459 3741217498 ; premier motif : 152850135
+
+3. python3 musique_plus_loin.py comptes sortie_1e+11.bin
+Les comptes au bout de la grille, contre Hardy–Littlewood (crible jusqu'à 1e+11) :
+   π(N) = 4118054813 ; paires de jumeaux jusqu'à N : 224376048 ; durée du crible : 485 s
+   dernier point de la grille : x = 99981927237 ; π(x) = 4117340943
+   paires : écart maximal à Hardy–Littlewood 0.0075 % ; triplets : 0.0396 % ; 1408516785 triplets en tout
+   (0, 2, 6) : 20090082 comptés, 20086469 prédits (+0.018 %)
+   (0, 2, 8) : 20082962 comptés, 20086469 prédits (-0.017 %)
+   (0, 2, 6, 8) : 1209154 comptés, 1209764 prédits (-0.050 %)
+
+4. python3 musique_plus_loin.py comptes sortie_1e+12.bin
+Les comptes au bout de la grille, contre Hardy–Littlewood (crible jusqu'à 1e+12) :
+   π(N) = 37607912018 ; paires de jumeaux jusqu'à N : 1870585220 ; durée du crible : 1999 s
+   dernier point de la grille : x = 999734198373 ; π(x) = 37598290648
+   paires : écart maximal à Hardy–Littlewood 0.0026 % ; triplets : 0.0148 % ; 10714945426 triplets en tout
+   (0, 2, 6) : 152813901 comptés, 152794550 prédits (+0.013 %)
+   (0, 2, 8) : 152783633 comptés, 152794549 prédits (-0.007 %)
+   (0, 2, 6, 8) : 8396348 comptés, 8392676 prédits (+0.044 %)
+
+5. python3 musique_plus_loin.py article sortie_1e+12.bin
+L'article, refait sur [10³, 10¹⁰] avec le nouveau crible :
+   paires         zeta : 0.980 ± 0.044 × prédit (22.2 σ ; naïve 0.021, glissements 0.044)
+   paires         chi3 : prédit 0 ; χ² = 28.0 pour 30 (glissements 30.5 ± 7.8)
+   paires         chi4 : prédit 0 ; χ² = 37.1 pour 30 (glissements 31.1 ± 7.3)
+   paires         chi5 : 1.006 ± 0.070 × prédit (14.4 σ ; naïve 0.059, glissements 0.070)
+   paires        chi5i : prédit 0 ; χ² = 26.3 pour 30 (glissements 31.1 ± 7.9)
+   paires     chi5i_im : prédit 0 ; χ² = 30.7 pour 30 (glissements 30.6 ± 10.1)
+   paires        chi7c : 1.065 ± 0.112 × prédit (9.5 σ ; naïve 0.087, glissements 0.112)
+   paires     chi7c_im : 1.100 ± 0.110 × prédit (10.0 σ ; naïve 0.085, glissements 0.110)
+   paires         chi8 : prédit 0 ; χ² = 25.9 pour 30 (glissements 31.2 ± 10.2)
+   paires        chi12 : prédit 0 ; χ² = 34.0 pour 30 (glissements 30.8 ± 10.5)
+   paires        chi13 : 0.925 ± 0.172 × prédit (5.4 σ ; naïve 0.172, glissements 0.159)
+   paires   chi7c_tout : 1.083 ± 0.079 × prédit (13.7 σ ; naïve 0.061, glissements 0.079)
+   triplets       zeta : 0.982 ± 0.068 × prédit (14.5 σ ; naïve 0.034, glissements 0.068)
+   triplets       chi3 : 0.908 ± 0.128 × prédit (7.1 σ ; naïve 0.102, glissements 0.128)
+   triplets       chi4 : prédit 0 ; χ² = 45.4 pour 50 (glissements 51.5 ± 11.0)
+   triplets       chi5 : 1.011 ± 0.100 × prédit (10.1 σ ; naïve 0.089, glissements 0.100)
+   triplets      chi5i : 1.042 ± 0.426 × prédit (2.4 σ ; naïve 0.404, glissements 0.426)
+   triplets   chi5i_im : 0.803 ± 0.408 × prédit (2.0 σ ; naïve 0.408, glissements 0.346)
+   triplets      chi7c : 0.908 ± 0.207 × prédit (4.4 σ ; naïve 0.137, glissements 0.207)
+   triplets   chi7c_im : 0.925 ± 0.141 × prédit (6.5 σ ; naïve 0.120, glissements 0.141)
+   triplets       chi8 : prédit 0 ; χ² = 51.4 pour 50 (glissements 52.1 ± 9.8)
+   triplets      chi12 : prédit 0 ; χ² = 53.9 pour 50 (glissements 51.8 ± 13.4)
+   triplets      chi13 : 0.644 ± 0.391 × prédit (1.6 σ ; naïve 0.260, glissements 0.391)
+   triplets chi5i_tout : 0.924 ± 0.287 × prédit (3.2 σ ; naïve 0.287, glissements 0.272)
+   triplets chi7c_tout : 0.918 ± 0.138 × prédit (6.7 σ ; naïve 0.091, glissements 0.138)
+
+6. python3 musique_plus_loin.py nouveau sortie_1e+12.bin
+Toute la plage, de 10³ à 1e+12 (50 glissements de l'article) :
+   paires         zeta : 0.986 ± 0.050 × prédit (19.7 σ ; naïve 0.021, glissements 0.050)
+   paires         chi3 : prédit 0 ; χ² = 25.3 pour 30 (glissements 31.7 ± 8.0)
+   paires         chi4 : prédit 0 ; χ² = 32.6 pour 30 (glissements 30.8 ± 8.5)
+   paires         chi5 : 0.977 ± 0.082 × prédit (11.9 σ ; naïve 0.060, glissements 0.082)
+   paires        chi5i : prédit 0 ; χ² = 23.5 pour 30 (glissements 30.5 ± 9.1)
+   paires     chi5i_im : prédit 0 ; χ² = 34.0 pour 30 (glissements 30.7 ± 9.2)
+   paires        chi7c : 1.102 ± 0.100 × prédit (11.0 σ ; naïve 0.093, glissements 0.100)
+   paires     chi7c_im : 1.062 ± 0.085 × prédit (12.4 σ ; naïve 0.082, glissements 0.085)
+   paires         chi8 : prédit 0 ; χ² = 20.3 pour 30 (glissements 31.4 ± 7.8)
+   paires        chi12 : prédit 0 ; χ² = 29.8 pour 30 (glissements 30.7 ± 8.9)
+   paires        chi13 : 0.950 ± 0.175 × prédit (5.4 σ ; naïve 0.173, glissements 0.175)
+   paires   chi7c_tout : 1.080 ± 0.066 × prédit (16.4 σ ; naïve 0.062, glissements 0.066)
+   triplets       zeta : 0.959 ± 0.068 × prédit (14.1 σ ; naïve 0.037, glissements 0.068)
+   triplets       chi3 : 0.950 ± 0.121 × prédit (7.9 σ ; naïve 0.108, glissements 0.121)
+   triplets       chi4 : prédit 0 ; χ² = 38.6 pour 50 (glissements 51.8 ± 11.5)
+   triplets       chi5 : 1.100 ± 0.107 × prédit (10.3 σ ; naïve 0.098, glissements 0.107)
+   triplets      chi5i : 0.728 ± 0.471 × prédit (1.5 σ ; naïve 0.444, glissements 0.471)
+   triplets   chi5i_im : 1.230 ± 0.407 × prédit (3.0 σ ; naïve 0.407, glissements 0.404)
+   triplets      chi7c : 1.004 ± 0.207 × prédit (4.9 σ ; naïve 0.153, glissements 0.207)
+   triplets   chi7c_im : 1.089 ± 0.144 × prédit (7.6 σ ; naïve 0.129, glissements 0.144)
+   triplets       chi8 : prédit 0 ; χ² = 58.8 pour 50 (glissements 51.9 ± 10.5)
+   triplets      chi12 : prédit 0 ; χ² = 65.9 pour 50 (glissements 51.4 ± 12.0)
+   triplets      chi13 : 0.932 ± 0.418 × prédit (2.2 σ ; naïve 0.282, glissements 0.418)
+   triplets chi5i_tout : 1.001 ± 0.323 × prédit (3.1 σ ; naïve 0.300, glissements 0.323)
+   triplets chi7c_tout : 1.054 ± 0.117 × prédit (9.0 σ ; naïve 0.099, glissements 0.117)
+Les seules données nouvelles, de 10¹⁰ à 1e+12 (9210 points, 60 glissements) :
+   paires         zeta : 0.974 ± 0.081 × prédit (12.0 σ ; naïve 0.050, glissements 0.081)
+   paires         chi3 : prédit 0 ; χ² = 16.3 pour 30 (glissements 30.1 ± 9.0)
+   paires         chi4 : prédit 0 ; χ² = 37.9 pour 30 (glissements 30.2 ± 8.0)
+   paires         chi5 : 1.107 ± 0.153 × prédit (7.2 σ ; naïve 0.151, glissements 0.153)
+   paires        chi5i : prédit 0 ; χ² = 20.1 pour 30 (glissements 30.1 ± 8.6)
+   paires     chi5i_im : prédit 0 ; χ² = 29.0 pour 30 (glissements 30.4 ± 8.6)
+   paires        chi7c : 1.380 ± 0.285 × prédit (4.8 σ ; naïve 0.226, glissements 0.285)
+   paires     chi7c_im : 0.868 ± 0.241 × prédit (3.6 σ ; naïve 0.241, glissements 0.213)
+   paires         chi8 : prédit 0 ; χ² = 31.8 pour 30 (glissements 30.5 ± 6.5)
+   paires        chi12 : prédit 0 ; χ² = 35.2 pour 30 (glissements 30.1 ± 8.3)
+   paires        chi13 : 0.407 ± 0.492 × prédit (0.8 σ ; naïve 0.454, glissements 0.492)
+   paires   chi7c_tout : 1.140 ± 0.174 × prédit (6.5 σ ; naïve 0.165, glissements 0.174)
+   triplets       zeta : 0.857 ± 0.173 × prédit (4.9 σ ; naïve 0.112, glissements 0.173)
+   triplets       chi3 : 1.305 ± 0.349 × prédit (3.7 σ ; naïve 0.349, glissements 0.339)
+   triplets       chi4 : prédit 0 ; χ² = 41.1 pour 50 (glissements 50.2 ± 8.6)
+   triplets       chi5 : 0.853 ± 0.325 × prédit (2.6 σ ; naïve 0.300, glissements 0.325)
+   triplets      chi5i : 0.593 ± 1.528 × prédit (0.4 σ ; naïve 1.320, glissements 1.528)
+   triplets   chi5i_im : 0.005 ± 1.323 × prédit (0.0 σ ; naïve 1.257, glissements 1.323)
+   triplets      chi7c : 1.275 ± 0.469 × prédit (2.7 σ ; naïve 0.469, glissements 0.410)
+   triplets   chi7c_im : 0.712 ± 0.426 × prédit (1.7 σ ; naïve 0.426, glissements 0.416)
+   triplets       chi8 : prédit 0 ; χ² = 63.6 pour 50 (glissements 51.0 ± 9.4)
+   triplets      chi12 : prédit 0 ; χ² = 70.4 pour 50 (glissements 50.2 ± 11.6)
+   triplets      chi13 : 1.178 ± 1.023 × prédit (1.2 σ ; naïve 0.834, glissements 1.023)
+   triplets chi5i_tout : 0.284 ± 0.961 × prédit (0.3 σ ; naïve 0.910, glissements 0.961)
+   triplets chi7c_tout : 0.967 ± 0.315 × prédit (3.1 σ ; naïve 0.315, glissements 0.294)
+
+7. python3 musique_plus_loin.py loi sortie_1e+11.bin
+q =   3 :  1 caractères (0 pairs) ; nuls χ² 29/30 (32 ± 9) ; triplets +0.924 ± 0.108
+q =   5 :  2 caractères (1 pairs) ; paires +0.992 ± 0.069 × prédit (14.4 σ) ; nuls χ² 58/66 (67 ± 13) ; triplets +1.042 ± 0.103
+q =   7 :  3 caractères (1 pairs) ; paires +1.095 ± 0.070 × prédit (15.7 σ) ; nuls χ² 81/106 (107 ± 17) ; triplets +1.011 ± 0.127
+q =  11 :  5 caractères (2 pairs) ; paires +0.947 ± 0.077 × prédit (12.4 σ) ; nuls χ² 177/170 (175 ± 20) ; triplets +0.918 ± 0.160
+q =  13 :  6 caractères (3 pairs) ; paires +0.933 ± 0.080 × prédit (11.7 σ) ; nuls χ² 181/208 (211 ± 22) ; triplets +0.806 ± 0.142
+q =  17 :  8 caractères (4 pairs) ; paires +0.900 ± 0.089 × prédit (10.1 σ) ; nuls χ² 339/304 (312 ± 25) ; triplets +1.022 ± 0.178
+q =  19 :  9 caractères (4 pairs) ; paires +0.878 ± 0.093 × prédit (9.5 σ) ; nuls χ² 285/300 (306 ± 25) ; triplets +0.743 ± 0.170
+q =  23 : 11 caractères (5 pairs) ; paires +1.119 ± 0.102 × prédit (11.0 σ) ; nuls χ² 357/350 (356 ± 29) ; triplets +0.830 ± 0.211
+q =  29 : 14 caractères (7 pairs) ; paires +1.156 ± 0.110 × prédit (10.5 σ) ; nuls χ² 445/457 (467 ± 33) ; triplets +1.078 ± 0.221
+q =  31 : 15 caractères (7 pairs) ; paires +0.937 ± 0.111 × prédit (8.4 σ) ; nuls χ² 437/480 (490 ± 35) ; triplets +0.930 ± 0.216
+q =  37 : 18 caractères (9 pairs) ; paires +1.079 ± 0.121 × prédit (8.9 σ) ; nuls χ² 555/576 (586 ± 42) ; triplets +0.761 ± 0.268
+q =  41 : 20 caractères (10 pairs) ; paires +1.127 ± 0.127 × prédit (8.8 σ) ; nuls χ² 701/686 (698 ± 37) ; triplets +0.821 ± 0.275
+q =  43 : 21 caractères (10 pairs) ; paires +1.110 ± 0.129 × prédit (8.6 σ) ; nuls χ² 667/666 (676 ± 38) ; triplets +1.015 ± 0.308
+q =  47 : 23 caractères (11 pairs) ; paires +1.119 ± 0.132 × prédit (8.5 σ) ; nuls χ² 676/712 (724 ± 38) ; triplets +0.961 ± 0.274
+q =  53 : 26 caractères (13 pairs) ; paires +1.110 ± 0.151 × prédit (7.4 σ) ; nuls χ² 819/816 (832 ± 45) ; triplets +0.769 ± 0.306
+q =  59 : 29 caractères (14 pairs) ; paires +1.285 ± 0.146 × prédit (8.8 σ) ; nuls χ² 778/898 (915 ± 47) ; triplets +1.006 ± 0.313
+q =  61 : 30 caractères (15 pairs) ; paires +1.000 ± 0.148 × prédit (6.8 σ) ; nuls χ² 876/960 (979 ± 43) ; triplets +0.938 ± 0.290
+q =  67 : 33 caractères (16 pairs) ; paires +1.127 ± 0.179 × prédit (6.3 σ) ; nuls χ² 927/1008 (1029 ± 47) ; triplets +1.281 ± 0.347
+q =  71 : 35 caractères (17 pairs) ; paires +0.863 ± 0.157 × prédit (5.5 σ) ; nuls χ² 1085/1071 (1089 ± 46) ; triplets +1.093 ± 0.369
+q =  73 : 36 caractères (18 pairs) ; paires +0.799 ± 0.158 × prédit (5.1 σ) ; nuls χ² 1063/1178 (1199 ± 46) ; triplets +0.645 ± 0.348
+q =  79 : 39 caractères (19 pairs) ; paires +0.868 ± 0.164 × prédit (5.3 σ) ; nuls χ² 1108/1192 (1210 ± 58) ; triplets +0.869 ± 0.339
+q =  83 : 41 caractères (20 pairs) ; paires +1.210 ± 0.167 × prédit (7.2 σ) ; nuls χ² 1127/1230 (1251 ± 52) ; triplets +1.190 ± 0.326
+q =  89 : 44 caractères (22 pairs) ; paires +0.821 ± 0.183 × prédit (4.5 σ) ; nuls χ² 1378/1410 (1431 ± 54) ; triplets +0.746 ± 0.376
+q =  97 : 48 caractères (24 pairs) ; paires +1.257 ± 0.177 × prédit (7.1 σ) ; nuls χ² 1551/1616 (1644 ± 57) ; triplets +0.903 ± 0.339
+q =  15 :  2 caractères (1 pairs) ; paires +1.036 ± 0.070 × prédit (14.7 σ) ; nuls χ² 76/74 (76 ± 13) ; triplets +1.027 ± 0.083
+q =  21 :  3 caractères (2 pairs) ; paires +1.040 ± 0.068 × prédit (15.4 σ) ; nuls χ² 98/104 (107 ± 15) ; triplets +0.979 ± 0.081
+q =  33 :  5 caractères (3 pairs) ; paires +0.922 ± 0.087 × prédit (10.6 σ) ; nuls χ² 179/188 (191 ± 20) ; triplets +0.842 ± 0.122
+q =  35 :  8 caractères (4 pairs) ; paires +1.024 ± 0.100 × prédit (10.2 σ) ; nuls χ² 322/328 (336 ± 27) ; triplets +1.058 ± 0.083
+q =  39 :  6 caractères (3 pairs) ; paires +0.788 ± 0.097 × prédit (8.1 σ) ; nuls χ² 222/252 (257 ± 25) ; triplets +1.049 ± 0.147
+q =  51 :  8 caractères (4 pairs) ; paires +1.008 ± 0.108 × prédit (9.3 σ) ; nuls χ² 275/318 (326 ± 25) ; triplets +0.951 ± 0.148
+q =  55 : 14 caractères (7 pairs) ; paires +0.957 ± 0.128 × prédit (7.5 σ) ; nuls χ² 550/554 (566 ± 35) ; triplets +1.127 ± 0.121
+q =  57 :  9 caractères (5 pairs) ; paires +1.102 ± 0.117 × prédit (9.4 σ) ; nuls χ² 321/355 (362 ± 31) ; triplets +0.918 ± 0.165
+q =  65 : 17 caractères (9 pairs) ; paires +0.832 ± 0.135 × prédit (6.2 σ) ; nuls χ² 691/702 (719 ± 41) ; triplets +0.938 ± 0.134
+q =  69 : 11 caractères (6 pairs) ; paires +0.911 ± 0.128 × prédit (7.1 σ) ; nuls χ² 370/426 (434 ± 31) ; triplets +1.112 ± 0.188
+q =  77 : 23 caractères (12 pairs) ; paires +0.793 ± 0.145 × prédit (5.5 σ) ; nuls χ² 766/823 (839 ± 41) ; triplets +0.898 ± 0.162
+q =  85 : 23 caractères (12 pairs) ; paires +1.052 ± 0.150 × prédit (7.0 σ) ; nuls χ² 878/906 (924 ± 49) ; triplets +0.902 ± 0.167
+q =  87 : 14 caractères (7 pairs) ; paires +1.035 ± 0.142 × prédit (7.3 σ) ; nuls χ² 560/575 (585 ± 36) ; triplets +1.084 ± 0.195
+q =  91 : 28 caractères (14 pairs) ; paires +1.262 ± 0.153 × prédit (8.3 σ) ; nuls χ² 973/1098 (1118 ± 49) ; triplets +1.097 ± 0.138
+q =  93 : 15 caractères (8 pairs) ; paires +1.037 ± 0.143 × prédit (7.3 σ) ; nuls χ² 618/587 (598 ± 35) ; triplets +1.018 ± 0.214
+q =  95 : 26 caractères (13 pairs) ; paires +1.041 ± 0.162 × prédit (6.4 σ) ; nuls χ² 968/1003 (1023 ± 50) ; triplets +0.862 ± 0.161
+q = 105 :  8 caractères (4 pairs) ; paires +1.171 ± 0.140 × prédit (8.4 σ) ; nuls χ² 371/368 (376 ± 29) ; triplets +1.146 ± 0.113
+q =   4 :  1 caractères (0 pairs) ; nuls χ² 42/30 (30 ± 9)
+q =   8 :  2 caractères (1 pairs) ; nuls χ² 49/60 (62 ± 13)
+q =   9 :  2 caractères (1 pairs) ; nuls χ² 101/120 (122 ± 19)
+q =  12 :  1 caractères (1 pairs) ; nuls χ² 40/30 (30 ± 8)
+q =  16 :  2 caractères (1 pairs) ; nuls χ² 106/120 (122 ± 15)
+q =  20 :  2 caractères (1 pairs) ; nuls χ² 107/90 (92 ± 15)
+q =  24 :  2 caractères (1 pairs) ; nuls χ² 50/60 (61 ± 12)
+q =  25 :  8 caractères (4 pairs) ; nuls χ² 448/480 (489 ± 34)
+q =  27 :  6 caractères (3 pairs) ; nuls χ² 370/360 (369 ± 35)
+q =  28 :  3 caractères (2 pairs) ; nuls χ² 153/150 (154 ± 19)
+q =  45 :  6 caractères (3 pairs) ; nuls χ² 329/360 (368 ± 30)
+q =  49 : 18 caractères (9 pairs) ; nuls χ² 1042/1080 (1106 ± 44)
+q =  63 : 10 caractères (5 pairs) ; nuls χ² 550/600 (613 ± 40)
+
+8. python3 synthese_loi.py loi_1e+11.json
+      premiers (23 conducteurs) : paires 1.018 ± 0.022 (45.8 σ ; naïve 0.022) ; triplets 0.938 ± 0.041 (22.9 σ)
+ deux_premiers (16 conducteurs) : paires 0.994 ± 0.025 (39.0 σ ; naïve 0.025) ; triplets 0.996 ± 0.036 (28.1 σ)
+trois_premiers ( 1 conducteurs) : paires 1.171 ± 0.140 (8.4 σ ; naïve 0.140) ; triplets 1.146 ± 0.113 (10.2 σ)
+          tous (40 conducteurs) : paires 1.010 ± 0.017 (60.1 σ ; naïve 0.017) ; triplets 0.983 ± 0.027 (36.7 σ)
+écarts à 1 des 40 conducteurs, en unités d'erreur : paires χ² = 41.1, le plus grand 2.19 ; triplets χ² = 18.5, le plus grand 1.51
+témoins, conducteurs_non_libres, paires : χ² = 3388 pour 3540 (glissements : 3617, rapport 0.937) ; |z| > 3 : 9, > 4 : 0, max 3.72
+témoins, conducteurs_non_libres, triplets : χ² = 6177 pour 5900 (glissements : 6072, rapport 1.017) ; |z| > 3 : 22, > 4 : 0, max 3.78
+témoins, caracteres_impairs_et_h_non_premier, paires : χ² = 23941 pour 25151 (glissements : 25621, rapport 0.934) ; |z| > 3 : 66, > 4 : 2, max 4.09
+témoins, triplets_prediction_nulle, triplets : χ² = 33747 pour 32605 (glissements : 33384, rapport 1.011) ; |z| > 3 : 110, > 4 : 5, max 4.18
+témoins, tout, paires : χ² = 27328 pour 28691 (glissements : 29237, rapport 0.935) ; |z| > 3 : 75, > 4 : 2, max 4.09
+témoins, tout, triplets : χ² = 39924 pour 38505 (glissements : 39456, rapport 1.012) ; |z| > 3 : 132, > 4 : 5, max 4.18
+résidus (mesuré − prédit)/bruit pour les 17839 coefficients à prédiction non nulle (paires) : χ² = 16500
+
+9. python3 musique_plus_loin.py variance sortie_1e+11.bin
+La fluctuation des paires contre celle de paires au hasard :
+   paires : puissance observée / puissance de Poisson, moyenne sur les 30 écarts 0.594 (de 0.531 à 0.667) ; jumeaux 0.632 ; précision de la simulation 0.5 %
+   nombres premiers : 0.177
+Part de la fluctuation des paires expliquée par la prédiction, conducteur après conducteur :
+   jusqu'à q =   5 : part expliquée, moyenne sur les 30 écarts 14.78 % (attendue si la prédiction est exacte : 14.88 %) ; jumeaux 11.17 %
+   jusqu'à q =   7 : part expliquée, moyenne sur les 30 écarts 16.65 % (attendue si la prédiction est exacte : 16.37 %) ; jumeaux 12.81 %
+   jusqu'à q =  11 : part expliquée, moyenne sur les 30 écarts 17.63 % (attendue si la prédiction est exacte : 17.47 %) ; jumeaux 12.94 %
+   jusqu'à q =  13 : part expliquée, moyenne sur les 30 écarts 18.49 % (attendue si la prédiction est exacte : 18.44 %) ; jumeaux 13.53 %
+   jusqu'à q =  15 : part expliquée, moyenne sur les 30 écarts 20.95 % (attendue si la prédiction est exacte : 20.62 %) ; jumeaux 17.48 %
+   jusqu'à q =  17 : part expliquée, moyenne sur les 30 écarts 21.64 % (attendue si la prédiction est exacte : 21.34 %) ; jumeaux 17.93 %
+   jusqu'à q =  19 : part expliquée, moyenne sur les 30 écarts 22.13 % (attendue si la prédiction est exacte : 22.08 %) ; jumeaux 18.73 %
+   jusqu'à q =  21 : part expliquée, moyenne sur les 30 écarts 23.62 % (attendue si la prédiction est exacte : 23.47 %) ; jumeaux 22.35 %
+   jusqu'à q =  23 : part expliquée, moyenne sur les 30 écarts 24.33 % (attendue si la prédiction est exacte : 24.07 %) ; jumeaux 23.23 %
+   jusqu'à q =  29 : part expliquée, moyenne sur les 30 écarts 24.95 % (attendue si la prédiction est exacte : 24.60 %) ; jumeaux 22.87 %
+   jusqu'à q =  31 : part expliquée, moyenne sur les 30 écarts 25.38 % (attendue si la prédiction est exacte : 25.03 %) ; jumeaux 23.07 %
+   jusqu'à q =  33 : part expliquée, moyenne sur les 30 écarts 26.07 % (attendue si la prédiction est exacte : 25.87 %) ; jumeaux 23.75 %
+   jusqu'à q =  35 : part expliquée, moyenne sur les 30 écarts 26.75 % (attendue si la prédiction est exacte : 26.46 %) ; jumeaux 25.76 %
+   jusqu'à q =  37 : part expliquée, moyenne sur les 30 écarts 27.18 % (attendue si la prédiction est exacte : 26.92 %) ; jumeaux 26.20 %
+   jusqu'à q =  39 : part expliquée, moyenne sur les 30 écarts 27.69 % (attendue si la prédiction est exacte : 27.51 %) ; jumeaux 27.19 %
+   jusqu'à q =  41 : part expliquée, moyenne sur les 30 écarts 28.07 % (attendue si la prédiction est exacte : 27.97 %) ; jumeaux 27.24 %
+   jusqu'à q =  43 : part expliquée, moyenne sur les 30 écarts 28.42 % (attendue si la prédiction est exacte : 28.35 %) ; jumeaux 27.26 %
+   jusqu'à q =  47 : part expliquée, moyenne sur les 30 écarts 28.72 % (attendue si la prédiction est exacte : 28.76 %) ; jumeaux 27.78 %
+   jusqu'à q =  51 : part expliquée, moyenne sur les 30 écarts 29.32 % (attendue si la prédiction est exacte : 29.25 %) ; jumeaux 27.36 %
+   jusqu'à q =  53 : part expliquée, moyenne sur les 30 écarts 29.68 % (attendue si la prédiction est exacte : 29.54 %) ; jumeaux 27.23 %
+   jusqu'à q =  55 : part expliquée, moyenne sur les 30 écarts 30.07 % (attendue si la prédiction est exacte : 29.93 %) ; jumeaux 26.74 %
+   jusqu'à q =  57 : part expliquée, moyenne sur les 30 écarts 30.60 % (attendue si la prédiction est exacte : 30.45 %) ; jumeaux 27.51 %
+   jusqu'à q =  59 : part expliquée, moyenne sur les 30 écarts 30.95 % (attendue si la prédiction est exacte : 30.80 %) ; jumeaux 27.07 %
+   jusqu'à q =  61 : part expliquée, moyenne sur les 30 écarts 31.24 % (attendue si la prédiction est exacte : 31.03 %) ; jumeaux 26.58 %
+   jusqu'à q =  65 : part expliquée, moyenne sur les 30 écarts 31.53 % (attendue si la prédiction est exacte : 31.36 %) ; jumeaux 26.35 %
+   jusqu'à q =  67 : part expliquée, moyenne sur les 30 écarts 31.90 % (attendue si la prédiction est exacte : 31.58 %) ; jumeaux 26.36 %
+   jusqu'à q =  69 : part expliquée, moyenne sur les 30 écarts 32.28 % (attendue si la prédiction est exacte : 31.91 %) ; jumeaux 27.51 %
+   jusqu'à q =  71 : part expliquée, moyenne sur les 30 écarts 32.48 % (attendue si la prédiction est exacte : 32.08 %) ; jumeaux 28.30 %
+   jusqu'à q =  73 : part expliquée, moyenne sur les 30 écarts 32.58 % (attendue si la prédiction est exacte : 32.31 %) ; jumeaux 28.47 %
+   jusqu'à q =  77 : part expliquée, moyenne sur les 30 écarts 32.86 % (attendue si la prédiction est exacte : 32.51 %) ; jumeaux 27.64 %
+   jusqu'à q =  79 : part expliquée, moyenne sur les 30 écarts 33.02 % (attendue si la prédiction est exacte : 32.71 %) ; jumeaux 27.39 %
+   jusqu'à q =  83 : part expliquée, moyenne sur les 30 écarts 33.25 % (attendue si la prédiction est exacte : 32.93 %) ; jumeaux 27.62 %
+   jusqu'à q =  85 : part expliquée, moyenne sur les 30 écarts 33.50 % (attendue si la prédiction est exacte : 33.24 %) ; jumeaux 28.25 %
+   jusqu'à q =  87 : part expliquée, moyenne sur les 30 écarts 33.84 % (attendue si la prédiction est exacte : 33.57 %) ; jumeaux 28.95 %
+   jusqu'à q =  89 : part expliquée, moyenne sur les 30 écarts 33.98 % (attendue si la prédiction est exacte : 33.75 %) ; jumeaux 29.10 %
+   jusqu'à q =  91 : part expliquée, moyenne sur les 30 écarts 34.32 % (attendue si la prédiction est exacte : 34.01 %) ; jumeaux 29.24 %
+   jusqu'à q =  93 : part expliquée, moyenne sur les 30 écarts 34.66 % (attendue si la prédiction est exacte : 34.31 %) ; jumeaux 29.46 %
+   jusqu'à q =  95 : part expliquée, moyenne sur les 30 écarts 34.94 % (attendue si la prédiction est exacte : 34.57 %) ; jumeaux 29.09 %
+   jusqu'à q =  97 : part expliquée, moyenne sur les 30 écarts 35.16 % (attendue si la prédiction est exacte : 34.79 %) ; jumeaux 29.23 %
+   jusqu'à q = 105 : part expliquée, moyenne sur les 30 écarts 35.54 % (attendue si la prédiction est exacte : 35.13 %) ; jumeaux 30.79 %
+
+10. python3 musique_plus_loin.py simulation sortie_1e+11.bin
+Les témoins, avec de vraies paires puis avec des paires simulées :
+   q = 31 : χ² des caractères impairs / χ² moyen des glissements = 0.891 pour les vraies paires ; pour des paires simulées : 1.111, 1.034, 1.205
+   q = 59 : χ² des caractères impairs / χ² moyen des glissements = 0.838 pour les vraies paires ; pour des paires simulées : 1.006, 0.981, 0.971
+   q = 73 : χ² des caractères impairs / χ² moyen des glissements = 0.878 pour les vraies paires ; pour des paires simulées : 0.971, 1.075, 0.989
+   moyenne des simulations : 1.038 ± 0.025 ; moyenne des vraies paires : 0.869
+
+11. python3 musique_plus_loin.py loi_nouveau sortie_1e+12.bin 1e11 5 7 11 13 15 17 19 21 35 105 3 4 8 12 20 24 28 40 56 60 84
+q =   5 :  2 caractères (1 pairs) ; paires +0.954 ± 0.184 × prédit (5.2 σ) ; nuls χ² 70/66 (66 ± 12) ; triplets +1.287 ± 0.397
+q =   7 :  3 caractères (1 pairs) ; paires +0.979 ± 0.194 × prédit (5.0 σ) ; nuls χ² 89/106 (106 ± 13) ; triplets +0.697 ± 0.472
+q =  11 :  5 caractères (2 pairs) ; paires +1.129 ± 0.231 × prédit (4.9 σ) ; nuls χ² 202/170 (170 ± 15) ; triplets +1.058 ± 0.525
+q =  13 :  6 caractères (3 pairs) ; paires +1.212 ± 0.263 × prédit (4.6 σ) ; nuls χ² 217/208 (208 ± 16) ; triplets +1.497 ± 0.596
+q =  15 :  2 caractères (1 pairs) ; paires +1.117 ± 0.237 × prédit (4.7 σ) ; nuls χ² 66/74 (74 ± 12) ; triplets +0.851 ± 0.325
+q =  17 :  8 caractères (4 pairs) ; paires +0.816 ± 0.301 × prédit (2.7 σ) ; nuls χ² 329/304 (305 ± 24) ; triplets +0.725 ± 0.691
+q =  19 :  9 caractères (4 pairs) ; paires +0.811 ± 0.290 × prédit (2.8 σ) ; nuls χ² 368/300 (301 ± 21) ; triplets +0.654 ± 0.689
+q =  21 :  3 caractères (2 pairs) ; paires +0.919 ± 0.284 × prédit (3.2 σ) ; nuls χ² 146/104 (104 ± 17) ; triplets +1.166 ± 0.526
+q =  35 :  8 caractères (4 pairs) ; paires +0.417 ± 0.357 × prédit (1.2 σ) ; nuls χ² 332/328 (329 ± 25) ; triplets +1.812 ± 0.344
+q = 105 :  8 caractères (4 pairs) ; paires +0.754 ± 0.484 × prédit (1.6 σ) ; nuls χ² 350/368 (369 ± 20) ; triplets +0.710 ± 0.385
+q =   3 :  1 caractères (0 pairs) ; nuls χ² 23/30 (30 ± 7) ; triplets +1.335 ± 0.502
+q =   4 :  1 caractères (0 pairs) ; nuls χ² 45/30 (30 ± 8)
+q =   8 :  2 caractères (1 pairs) ; nuls χ² 65/60 (60 ± 18)
+q =  12 :  1 caractères (1 pairs) ; nuls χ² 47/30 (30 ± 9)
+q =  20 :  2 caractères (1 pairs) ; nuls χ² 66/90 (90 ± 15)
+q =  24 :  2 caractères (1 pairs) ; nuls χ² 78/60 (60 ± 12)
+q =  28 :  3 caractères (2 pairs) ; nuls χ² 149/150 (150 ± 21)
+q =  40 :  4 caractères (2 pairs) ; nuls χ² 192/180 (180 ± 16)
+q =  56 :  6 caractères (3 pairs) ; nuls χ² 339/300 (301 ± 18)
+q =  60 :  2 caractères (1 pairs) ; nuls χ² 129/90 (90 ± 15)
+q =  84 :  3 caractères (1 pairs) ; nuls χ² 158/150 (150 ± 16)
+paires : 0.963 ± 0.078 × prédit (12.4 σ) pour les conducteurs [5, 7, 11, 13, 15, 17, 19, 21, 35, 105] ; témoins χ² = 3463 pour 3198 (glissements 3205)
+triplets : 1.105 ± 0.127 × prédit (8.7 σ) pour les conducteurs [5, 7, 11, 13, 15, 17, 19, 21, 35, 105, 3] ; témoins χ² = 4863 pour 4375 (glissements 4384)
