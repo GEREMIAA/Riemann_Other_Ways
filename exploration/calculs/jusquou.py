@@ -115,10 +115,10 @@ def blocs(B):
     return np.concatenate([b, b])                                          # chaque bloc couvre toute la bande
 
 def produits(Y, Pf, af, bl):
-    """produits scalaires par bloc de fréquences : tableaux (30, K, NB) ; et la matrice de Gram des tranches (30, K, K, NB)"""
-    K = Pf.shape[1]; out = {k: np.zeros((30, K, NB)) for k in ("YY", "PY", "PP", "aY", "aa", "Pa")}
+    """produits scalaires par bloc de fréquences : tableaux (motifs, K, NB) ; et la matrice de Gram des tranches (motifs, K, K, NB)"""
+    nm, K = Pf.shape[:2]; out = {k: np.zeros((nm, K, NB)) for k in ("YY", "PY", "PP", "aY", "aa", "Pa")}
     tr = np.concatenate([Pf[:, :1], np.diff(Pf, axis=1)], axis=1)            # tranches de conducteurs : ζ, puis ]Q_{k−1}, Q_k]
-    out["TT"] = np.zeros((30, K, K, NB)); out["TY"] = np.zeros((30, K, NB))
+    out["TT"] = np.zeros((nm, K, K, NB)); out["TY"] = np.zeros((nm, K, NB))
     for b in range(NB):
         s = bl == b; y = Y[:, None, s]; p = Pf[:, :, s]; q = af[:, :, s]; t = tr[:, :, s]
         out["YY"][:, :, b] = np.sum(y * y, axis=2); out["PY"][:, :, b] = np.sum(p * y, axis=2); out["PP"][:, :, b] = np.sum(p * p, axis=2)
@@ -127,7 +127,7 @@ def produits(Y, Pf, af, bl):
     return out
 
 def derive(s):
-    """les grandeurs mesurées, à partir des produits scalaires (tableaux (30, K)) ; moyenne sur les 30 écarts → (K,)"""
+    """les grandeurs mesurées, à partir des produits scalaires (tableaux (motifs, K)) ; moyenne sur les motifs → (K,)"""
     YY, PY, PP, aY, aa, Pa = (s[k] for k in ("YY", "PY", "PP", "aY", "aa", "Pa"))
     cc = YY + PP + aa - 2 * PY + 2 * aY - 2 * Pa                              # |E − P + a|² = |c|²
     par_ecart = dict(regle=(2 * PY - PP) / YY, promis=PP / YY, avec_a=1 - cc / YY, a=aa / YY, c=cc / YY, corr2=PY ** 2 / np.maximum(PP * YY, 1e-300),
@@ -141,8 +141,9 @@ def derive(s):
     return moy, par_ecart
 
 def mesure_fenetre(D, u0, u1, bavard=True, sous_bandes=((50, 200), (200, 800), (800, 2500), (2500, 6000))):
-    m = (D["U"] >= u0) & (D["U"] <= u1); u = D["U"][m]; E, P, a = signaux(D, m); B = Bande(u, u0, u1); K = D["K"]
-    Y = B(lisse(u, E)); Pf = B(lisse(u, P.reshape(30 * K, -1))).reshape(30, K, -1); af = B(lisse(u, a.reshape(30 * K, -1))).reshape(30, K, -1)
+    m = (D["U"] >= u0) & (D["U"] <= u1); u = D["U"][m]; E, P, a = D.get("signaux", signaux)(D, m); B = Bande(u, u0, u1); K = D["K"]; nm = E.shape[0]
+    Y = B(lisse(u, E)); Pf = B(lisse(u, P.reshape(nm * K, -1))).reshape(nm, K, -1)
+    af = B(lisse(u, a.reshape(nm * K, -1))).reshape(nm, K, -1) if a is not None else np.zeros_like(Pf)      # pas de terme négligé pour les triplets
     pr = produits(Y, Pf, af, blocs(B)); moy, par_ecart = derive({k: v.sum(axis=-1) for k, v in pr.items()})
     jk = [derive({k: v.sum(axis=-1) - v[..., b] for k, v in pr.items()})[0] for b in range(NB)]
     err = {k: np.sqrt((NB - 1) / NB * np.sum([(j[k] - np.mean([jj[k] for jj in jk], axis=0)) ** 2 for j in jk], axis=0)) for k in moy}
@@ -157,10 +158,10 @@ def mesure_fenetre(D, u0, u1, bavard=True, sous_bandes=((50, 200), (200, 800), (
                regle_par_ecart=par_ecart["regle"].T.tolist(), avec_a_par_ecart=par_ecart["avec_a"].T.tolist(), sous_bandes=sb)
     if bavard:
         print(f"\nfenêtre u ∈ [{u0:.2f}, {u1:.2f}] : x de {res['x0']:.3g} à {res['x1']:.3g}, {res['points']} points ; √x au milieu de la fenêtre : {math.exp(um / 2):.0f}")
-        print("    q ≤     ln q / ln x    règle seule      promis   coef. global    ressemblance   coef. libres    avec le terme négligé   |a|²/|E|²   |c|²/|E|²")
+        print("    q ≤     ln q / ln x    règle seule      promis   coef. global    ressemblance   coef. libres" + ("    avec le terme négligé   |a|²/|E|²   |c|²/|E|²" if a is not None else ""))
         for k, q in enumerate(D["seuils"]):
             print(f"  {q:>8}     {res['rho'][k]:5.3f}     {100 * moy['regle'][k]:6.1f} ± {100 * err['regle'][k]:3.1f} %   {100 * moy['promis'][k]:6.1f} %   {moy['coef'][k]:.3f} ± {err['coef'][k]:.3f}      {100 * moy['corr2'][k]:5.1f} %      {100 * moy['libre'][k]:5.1f} ± {100 * err['libre'][k]:3.1f} %"
-                  f"       {100 * moy['avec_a'][k]:6.1f} ± {100 * err['avec_a'][k]:3.1f} %       {100 * moy['a'][k]:6.1f} %    {100 * moy['c'][k]:6.1f} %")
+                  + (f"       {100 * moy['avec_a'][k]:6.1f} ± {100 * err['avec_a'][k]:3.1f} %       {100 * moy['a'][k]:6.1f} %    {100 * moy['c'][k]:6.1f} %" if a is not None else ""))
         kmax = int(np.argmax(moy["regle"])); print(f"  maximum de la règle seule : {100 * moy['regle'][kmax]:.1f} ± {100 * err['regle'][kmax]:.1f} % pour q ≤ {D['seuils'][kmax]} (ln q / ln x = {res['rho'][kmax]:.3f} ; q / √x = {D['seuils'][kmax] / math.exp(um / 2):.2f})")
         print("  coefficients libres des tranches (ζ, puis chaque tranche de conducteurs), pour trois troncatures :")
         for kk in sorted({min(range(K), key=lambda i: abs(res["rho"][i] - r)) for r in (0.36, 0.5, 2.0)}):
