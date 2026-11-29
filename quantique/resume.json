@@ -1,0 +1,98 @@
+{
+ "machine": "ibm_fez (IBM Heron r2, 156 qubits), plan IBM Quantum Open (gratuit)",
+ "bell_chsh": {
+  "date": "2026-11-28",
+  "job": "dc5l3l6q4uuc73aafae0",
+  "paire_qubits": [
+   143,
+   144
+  ],
+  "tirs": 8000,
+  "S_brut": 2.719,
+  "sigma": 0.016,
+  "S_corrige_lecture": 2.753,
+  "S_bruit_imite_brut": 2.785,
+  "borne_classique": 2,
+  "borne_tsirelson": 2.828
+ },
+ "shor_15": {
+  "date": "2026-11-29",
+  "a7": {
+   "job": "dc5ssv5s2omc738h84lg",
+   "probas": {
+    "0": 0.242,
+    "1": 0.01275,
+    "2": 0.22975,
+    "3": 0.009,
+    "4": 0.25375,
+    "5": 0.01275,
+    "6": 0.22825,
+    "7": 0.01175
+   },
+   "mesures_attendues": 0.954,
+   "tirs_donnant_3x5": 0.712,
+   "hasard": 0.375
+  },
+  "a11_controle": {
+   "job": "dc5su9inj2vs73dm0d10",
+   "probas": {
+    "0": 0.485,
+    "1": 0.007,
+    "2": 0.013,
+    "3": 0.003,
+    "4": 0.4675,
+    "5": 0.0055,
+    "6": 0.01575,
+    "7": 0.00325
+   },
+   "ideal": {
+    "0": 0.5,
+    "4": 0.5
+   }
+  }
+ },
+ "grover_jumeaux": {
+  "date": "2026-11-29",
+  "job": "dc5t1rls2omc738h89h0",
+  "cibles": [
+   3,
+   5,
+   11,
+   17,
+   29
+  ],
+  "hasard": 0.15625,
+  "par_tours": [
+   {
+    "tours": 0,
+    "vraie_puce": 0.158,
+    "theorie": 0.156,
+    "bruit_imite": 0.152
+   },
+   {
+    "tours": 1,
+    "vraie_puce": 0.508,
+    "theorie": 0.881,
+    "bruit_imite": 0.625
+   },
+   {
+    "tours": 2,
+    "vraie_puce": 0.36,
+    "theorie": 0.802,
+    "bruit_imite": 0.47
+   },
+   {
+    "tours": 3,
+    "vraie_puce": 0.22,
+    "theorie": 0.086,
+    "bruit_imite": 0.183
+   }
+  ],
+  "portes_2q_par_circuit": [
+   0,
+   104,
+   196,
+   306
+  ]
+ }
+}

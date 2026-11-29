@@ -1,0 +1,19 @@
+Les sorties de idees.py (29 novembre 2026).
+   python idees.py
+
+1. La transformée de Fourier des jumeaux (après un tour : 88.1 % sur les jumeaux ; part du signal gardée par la vraie puce au tour 1 : 49 %)
+   k   fréquence k/32   les cinq jumeaux seuls   puce parfaite, après un tour   vraie puce (estimation)   contrôle (5 impairs au hasard)
+   0       0.000              15.6 %                    47.3 %                      24.6 %                     47.3 %
+  16       0.500              15.6 %                     9.8 %                       6.4 %                      9.8 %
+  11       0.344               8.8 %                     5.5 %                       4.3 %                      1.4 %
+   5       0.156               8.8 %                     5.5 %                       4.3 %                      1.4 %
+  21       0.656               8.8 %                     5.5 %                       4.3 %                      1.4 %
+  27       0.844               8.8 %                     5.5 %                       4.3 %                      1.4 %
+  12       0.375               3.1 %                     2.0 %                       2.6 %                      1.4 %
+   4       0.125               3.1 %                     2.0 %                       2.6 %                      1.4 %
+   au hasard : 3.1 % par fréquence, ± 0.28 % sur 4000 tirs ; les pics 5, 11, 21 et 27 sortiraient chacun de 4.2 écarts-types
+2. Compter les jumeaux par le rythme de la balançoire (il y en a 5)
+   tours 1 à 3 (sans regarder le tour 0) : 3.95 ± 0.34 jumeaux ; λ = 0.99430 par porte ; χ² = 108 pour 1 degré(s) de liberté : l'ajustement échoue
+   tours 0 à 3 : 4.45 ± 0.27 jumeaux ; λ = 0.99395 par porte ; χ² = 130 pour 2 degré(s) de liberté : l'ajustement échoue
+   par simple tirage (tour 0, la puce tire au hasard) : 5.06 ± 0.18
+   au tour 3 : puce parfaite 8.6 %, hasard 15.6 %, vraie puce 22.0 ± 0.7 % : au-dessus du hasard, donc hors de tout mélange des deux

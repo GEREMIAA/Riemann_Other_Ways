@@ -1,0 +1,10 @@
+La sortie de fourier_jumeaux.py --prediction (29 novembre 2026). Le programme n'a pas encore tourné sur la puce.
+   python fourier_jumeaux.py --prediction
+
+Prédiction pour une puce parfaite (un tour de Grover, puis la transformée de Fourier ; en % des tirs) :
+   circuit                                   k = 0    k = 16    k = 5, 11, 21, 27 (chacune)    k = 8, 24 (chacune)    la plus haute des autres
+   jumeaux, Fourier                           47.3      9.8            5.5                          0.4                    2.0
+   autre habitude (1 modulo 4), Fourier       47.3      9.8            0.1                          9.8                    2.3
+   sans habitude, Fourier                     47.3      9.8            1.6                          0.4                    2.2
+   au hasard : 3.1 % par fréquence. Sans Fourier, un tour de Grover met 88.1 % sur les jumeaux.
+   (le simulateur de portes redonne la formule directe : vérifié)
