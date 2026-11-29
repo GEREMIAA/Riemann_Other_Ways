@@ -1,14 +1,15 @@
-# Trois expériences sur une vraie puce quantique
+# Quatre expériences sur une vraie puce quantique
 
-> **À lire d'abord.** Rien ici ne touche à l'hypothèse de Riemann, ni à l'infinité des nombres premiers jumeaux. Ce sont trois **démonstrations** (l'intrication, la recherche d'une période, l'amplification) : aucune ne bat un ordinateur classique, et aucun calcul quantique actuel ne calcule un zéro de ζ mieux qu'un ordinateur portable.
+> **À lire d'abord.** Rien ici ne touche à l'hypothèse de Riemann, ni à l'infinité des nombres premiers jumeaux. Ce sont quatre **démonstrations** (l'intrication, la recherche d'une période, l'amplification, la transformée de Fourier) : aucune ne bat un ordinateur classique, et aucun calcul quantique actuel ne calcule un zéro de ζ mieux qu'un ordinateur portable.
 
-Les 28 et 29 novembre 2026, trois programmes ont tourné sur un vrai processeur quantique : `ibm_fez`, un IBM Heron r2 de 156 qubits, avec le plan gratuit IBM Quantum Open. Ce dossier contient les programmes, les résultats bruts et les numéros des travaux IBM, pour que chacun puisse vérifier. Chaque résultat est comparé à ce que donnerait le hasard, et à ce que donnerait une puce parfaite.
+Les 28 et 29 novembre 2026, quatre programmes ont tourné sur un vrai processeur quantique : `ibm_fez`, un IBM Heron r2 de 156 qubits, avec le plan gratuit IBM Quantum Open. Ce dossier contient les programmes, les résultats bruts et les numéros des travaux IBM, pour que chacun puisse vérifier. Chaque résultat est comparé à ce que donnerait le hasard, et à ce que donnerait une puce parfaite.
 
 | Expérience | Ce qu'on mesure | Vraie puce | Puce parfaite | Hasard ou limite classique |
 |---|---|---|---|---|
 | Test de Bell | le score S de deux qubits intriqués | **2,719 ± 0,016** | 2,828 | au plus 2 |
 | Shor, 15 = 3 × 5 | la part des tirs qui donnent un facteur | **71,2 %** | 75 % | 37,5 % |
 | Grover, les jumeaux | la part des tirs qui tombent sur un jumeau, après un tour | **50,8 %** | 88,1 % | 15,6 % |
+| Fourier, les jumeaux | la part des tirs sur les quatre fréquences des jumeaux | **15,0 %** | 22,1 % | 12,5 % |
 
 ## 1. Le test de Bell : l'intrication est réelle
 
@@ -76,11 +77,41 @@ C'est l'expérience qui rejoint le reste du dépôt. Parmi les nombres de 0 à 3
 
 **Limite.** L'« oracle », la partie du circuit qui reconnaît un jumeau, est construit à partir de la liste, calculée à l'avance par un programme ordinaire, comme dans les démonstrations habituelles de Grover. La puce **ne découvre rien sur les nombres premiers**. Elle montre l'amplification quantique sur un problème du dépôt.
 
+## 4. La transformée de Fourier des jumeaux : la puce entend leurs habitudes
+
+C'était la première des « idées pour la suite » ; elle a tourné le 29 novembre. Tout le dossier d'exploration tourne autour d'une idée : la musique des jumeaux se range par *conducteurs*, les petits nombres 2, 3, 5… modulo lesquels les jumeaux ont des habitudes (tous sont impairs ; à partir de 5, tous valent 5 modulo 6). Une transformée de Fourier quantique lit exactement cela. Après un tour de Grover, le registre contient surtout les cinq jumeaux ; si on lui applique alors la transformée avant de mesurer, on ne lit plus un nombre mais une **fréquence** k, de 0 à 31. Les écarts entre jumeaux étant presque tous des multiples de 6, la mesure doit se concentrer sur k = 16 (« tous impairs ») et sur k = 5, 11, 21 et 27, les fréquences les plus proches de 1/6, 1/3, 2/3 et 5/6.
+
+![La transformée de Fourier quantique sur la puce ibm_fez : les fréquences mesurées pour les jumeaux, pour un contrôle qui a une autre habitude, et pour un contrôle sans habitude](fourier_jumeaux.png)
+
+[`fourier_jumeaux.py`](fourier_jumeaux.py) enchaîne quatre circuits dans le même travail : les jumeaux ; un contrôle qui a une **autre habitude** (1, 5, 9, 13, 17 : tous 1 modulo 4), dont les pics doivent se déplacer en k = 8 et 24 ; un contrôle **sans habitude** (1, 5, 7, 21, 31), où il ne doit rien rester ; et le tour de Grover seul. C'est le principe du contrôle a = 11 de Shor : si les pics suivent l'arithmétique quand on la change, ce n'est pas le bruit qui les fait.
+
+| Circuit | k = 5, 11, 21, 27 ensemble : puce parfaite | bruit imité | **vraie puce** | k = 8 et 24 ensemble : puce parfaite | bruit imité | **vraie puce** |
+|---|---|---|---|---|---|---|
+| Les jumeaux | 22,1 % | 16,1 % | **15,0 ± 0,6 %** | 0,8 % | 4,5 % | 5,0 % |
+| Autre habitude (1 modulo 4) | 0,3 % | 2,9 % | 4,7 % | 19,5 % | 16,0 % | **15,8 ± 0,6 %** |
+| Sans habitude | 6,4 % | 6,8 % | 8,0 % | 0,8 % | 4,0 % | 5,5 % |
+| Au hasard | 12,5 % | 12,5 % | 12,5 % | 6,2 % | 6,2 % | 6,2 % |
+
+- **Les pics suivent l'arithmétique.** Sur les quatre fréquences des jumeaux, la puce donne 15,0 % avec les jumeaux, 8,0 % sans habitude et 4,7 % avec l'autre habitude : 9,8 et 15,7 écarts-types de différence, dans le même travail. Sur k = 8 et 24, c'est l'inverse : 15,8 % avec l'autre habitude, 5,0 % avec les jumeaux (16 écarts-types).
+- **Contre le hasard seul**, les jumeaux sortent de 4,7 écarts-types (15,0 % pour 12,5 %), le contrôle de 25 (15,8 % pour 6,2 %). Et k = 16, « tous impairs », sort dans les trois circuits : 7,6, 8,0 et 8,0 %, pour 3,1 % au hasard.
+- **Le tour de Grover seul** donne 51,3 % sur les jumeaux, comme le matin même (50,8 %) : la puce était dans le même état. Chaque circuit compte 130 portes à deux qubits (104 pour Grover seul), et le tout a pris 7 secondes de temps quantique. Travail IBM : `dc60rsds2omc738hchj0`.
+
+**Ce qui est moins net, et qu'il faut dire.**
+
+- **Un seul des quatre pics des jumeaux tient debout tout seul.** k = 27 garde presque toute sa hauteur : 5,1 % pour 5,5 % en théorie, à 7 écarts-types du hasard. Les trois autres, 3,3, 3,2 et 3,4 %, ne dépassent pas le hasard (3,1 %) de façon significative. Ils dépassent seulement leurs voisines, les fréquences où rien n'est attendu, qui tombent à 2,2 % en moyenne (6 écarts-types). L'excès sur le hasard vient donc surtout de k = 27.
+- **Une dissymétrie que la théorie ne prévoit pas.** En théorie, deux fréquences écartées de 16 ont la même hauteur dès que tous les nombres marqués sont impairs : 8 et 24, 11 et 27, 5 et 21. Sur la puce, 24 dépasse 8 (9,6 % contre 6,3 %, 5 écarts-types) et 27 dépasse 11 (4 écarts-types). Le bruit imité, lui, reste symétrique (319 et 322 tirs ; 157 et 160). C'est donc un défaut réel de la puce ce jour-là, que nous n'expliquons pas.
+- **Le contrôle est plus facile que les jumeaux.** L'habitude « 1 modulo 4 » ne dépend que des deux derniers bits des nombres : deux qubits suffisent à la porter. Celle des jumeaux engage les cinq. Le contrôle garde ainsi 72 % de son signal, les pics des jumeaux 26 %. Il prouve que la puce suit le calcul ; il ne dit pas que le signal des jumeaux est aussi solide.
+- **L'estimation faite avant de lancer était trop simple.** Elle supposait que le bruit efface tout de la même façon, et annonçait 16,5 % pour les jumeaux et 11,8 % pour le contrôle. La puce a donné 15,0 % et 15,8 % : moins que prévu pour les uns, plus pour l'autre.
+
+**Le programme s'est vérifié lui-même avant de toucher la puce.** La prédiction vient d'un petit simulateur écrit en numpy, à partir de la même liste de portes que celle qui est envoyée à Qiskit. Le mode `--simu` compare d'abord le simulateur parfait de Qiskit à cette prédiction, et s'arrête s'ils ne concordent pas : ils concordent (écarts de 0,02 à 0,03, pour un seuil d'arrêt à 0,08). Vient ensuite le bruit imité, puis seulement la vraie puce.
+
+**Limite.** La transformée de Fourier n'entend pas la position des nombres, seulement leurs écarts : un ensemble décalé donnerait les mêmes pics. Les trois listes sont données à l'oracle, et un ordinateur ordinaire fait ce calcul en un instant : c'est lui qui fournit la prédiction. La puce ne découvre rien sur les nombres premiers. Enfin, c'est un seul passage de 4 000 tirs par circuit : la dissymétrie demande à être revue un autre jour avant qu'on en dise plus.
+
 ## Ce que ça ne montre pas
 
 - **Rien ici ne touche à l'hypothèse de Riemann.** Aucun calcul quantique actuel ne calcule de zéros de ζ mieux qu'un ordinateur portable.
-- Les trois expériences sont des démonstrations. Aucune ne bat un ordinateur classique : un téléphone factorise 15 et trouve les jumeaux jusqu'à 31 en un instant.
-- Le test de Bell n'est pas « sans échappatoire », le Shor n'est pas général, et l'oracle de Grover connaît la réponse : chaque limite est dite dans sa section.
+- Les quatre expériences sont des démonstrations. Aucune ne bat un ordinateur classique : un téléphone factorise 15 et trouve les jumeaux jusqu'à 31 en un instant.
+- Le test de Bell n'est pas « sans échappatoire », le Shor n'est pas général, l'oracle de Grover connaît la réponse, et la transformée de Fourier n'entend que des écarts : chaque limite est dite dans sa section.
 
 ## L'idée écartée : jouer la musique des zéros sur la puce
 
@@ -90,26 +121,9 @@ Une note au passage, calculée sur un ordinateur ordinaire (sur la machine de l'
 
 ## Idées pour la suite
 
-Quatre pistes, de la plus proche à la plus lointaine. Aucune ne promet un résultat sur les nombres premiers ; le programme de la première est prêt. Les nombres de la deuxième viennent de [`idees.py`](idees.py), un programme ordinaire (numpy seul, sans Qiskit) ; ses sorties sont dans [`idees.txt`](idees.txt).
+Quatre pistes, de la plus proche à la plus lointaine. Aucune ne promet un résultat sur les nombres premiers ; la première ne demande que de relancer un programme. Les nombres de la deuxième viennent de [`idees.py`](idees.py), un programme ordinaire (numpy seul, sans Qiskit) ; ses sorties sont dans [`idees.txt`](idees.txt).
 
-**1. Faire entendre à la puce les habitudes des jumeaux : le programme est prêt.** Tout le dossier d'exploration tourne autour d'une idée : la musique des jumeaux se range par *conducteurs*, les petits nombres 2, 3, 5… modulo lesquels les jumeaux ont des habitudes (tous sont impairs ; à partir de 5, tous valent 5 modulo 6). Une transformée de Fourier quantique lit exactement cela. Après un tour de Grover, le registre contient surtout les cinq jumeaux ; si on lui applique alors la transformée de Fourier avant de mesurer, on ne lit plus un nombre mais une fréquence k, de 0 à 31, et les résultats se concentrent sur quelques-unes.
-
-[`fourier_jumeaux.py`](fourier_jumeaux.py) enchaîne quatre circuits : les jumeaux ; un contrôle qui a une **autre habitude** (1, 5, 9, 13, 17 : tous 1 modulo 4), dont les pics doivent se déplacer ; un contrôle **sans habitude** (1, 5, 7, 21, 31), où il ne doit rien rester ; et le tour de Grover seul, pour connaître la qualité de la puce ce jour-là. C'est le principe du contrôle a = 11 de Shor : si les pics suivent l'arithmétique quand on la change, ce n'est pas le bruit qui les fait. Voici la prédiction, en part des tirs :
-
-| Circuit | k = 0 | k = 16 (« tous impairs ») | k = 5, 11, 21 et 27, ensemble | k = 8 et 24, ensemble |
-|---|---|---|---|---|
-| Les jumeaux, puce parfaite | 47,3 % | 9,8 % | **22,1 %** | 0,8 % |
-| Autre habitude (1 modulo 4), puce parfaite | 47,3 % | 9,8 % | 0,3 % | **19,5 %** |
-| Sans habitude, puce parfaite | 47,3 % | 9,8 % | 6,4 % | 0,8 % |
-| Les jumeaux, vraie puce (estimation) | 21,7 % | 5,9 % | **16,5 %** | 4,0 % |
-| Autre habitude, vraie puce (estimation) | 21,7 % | 5,9 % | 7,4 % | **11,8 %** |
-| Au hasard | 3,1 % | 3,1 % | 12,5 % | 6,2 % |
-
-Les fréquences 11/32 et 21/32 sont les plus proches de 1/3 et de 2/3 ; 5/32 et 27/32, de 1/6 et de 5/6 ; 8/32 et 24/32 valent exactement 1/4 et 3/4. L'estimation pour la vraie puce suppose qu'elle garde 42 % du signal : un peu moins qu'au premier tour de Grover (49 %), car la transformée ajoute des portes. Sur 4 000 tirs, les quatre pics des jumeaux sortiraient alors ensemble d'environ 8 écarts-types au-dessus du hasard, et les deux pics du contrôle d'environ 15.
-
-Ce que la puce entendrait ainsi, ce ne sont pas les jumeaux eux-mêmes mais leurs **écarts**, presque tous multiples de 6 : un ensemble de nombres décalé donnerait les mêmes pics. Ce serait, cette fois, un calcul où l'interférence entre les nombres joue vraiment. Il ne battrait pas pour autant un ordinateur classique (c'est lui qui donne la prédiction), et la liste des jumeaux resterait donnée à l'oracle.
-
-**Où en est ce programme.** Il est écrit, et vérifié sans Qiskit : la prédiction, l'analyse des résultats, et le circuit lui-même, simulé porte par porte par un petit simulateur en numpy (il redonne la formule directe). Les appels à Qiskit sont calqués sur ceux de `grover_jumeaux.py`, mais ils n'ont pas encore tourné : Qiskit n'était pas installé là où ce dossier a été préparé. Il faut donc lancer d'abord `python fourier_jumeaux.py --simu` : ce mode compare le simulateur parfait de Qiskit à la prédiction et s'arrête de lui-même s'ils ne concordent pas. Ensuite seulement, `--vraie --oui`. La prédiction seule s'obtient par `--prediction` ; elle est dans [`fourier_jumeaux.txt`](fourier_jumeaux.txt).
+**1. Refaire la transformée de Fourier, et comprendre sa dissymétrie.** Le programme a une option `--tirs`. Avec 16 000 tirs au lieu de 4 000, les incertitudes seraient divisées par deux : assez pour savoir si k = 27 et k = 24 dominent toujours leurs jumelles k = 11 et k = 8, ou si c'était l'humeur de la puce ce jour-là. Pour trancher sur les trois petits pics des jumeaux (3,2 à 3,4 %, presque le hasard), il en faudrait de l'ordre de 100 000.
 
 **2. Compter les jumeaux par le rythme de la balançoire : essayé, raté.** La vitesse à laquelle la balançoire de Grover monte et redescend dépend du nombre de bonnes réponses ; c'est le principe du « comptage quantique » (Brassard, Høyer et Tapp, 1998). Avec les mesures déjà faites aux tours 1, 2 et 3, et un bruit supposé effacer le signal porte après porte, l'ajustement donne 4,0 ± 0,3 jumeaux au lieu de 5, et il colle mal aux trois points. La raison est le détail relevé plus haut : le bruit ne fait pas qu'effacer. Compter ainsi demanderait des circuits plus courts ou un vrai modèle du bruit. Le comptage simple, lui, marche : au tour 0, la puce tire au hasard, et 15,8 % de jumeaux sur 4 000 tirs font 32 × 0,158 = 5,1 ± 0,2. Mais ce n'est qu'un sondage.
 
@@ -127,6 +141,7 @@ python bell_chsh.py --simu
 python shor_15.py --simu
 python shor_15.py --a 11 --simu
 python grover_jumeaux.py --simu
+python fourier_jumeaux.py --simu
 ```
 
 - `--simu` est gratuit et tourne sur l'ordinateur : un simulateur parfait, puis une imitation du bruit d'`ibm_fez` (FakeFez).
@@ -141,10 +156,10 @@ python grover_jumeaux.py --simu
 | `bell_chsh.py` | le test de Bell (inégalité CHSH) |
 | `shor_15.py` | Shor pour 15 (option `--a 7` ou `--a 11`) |
 | `grover_jumeaux.py` | Grover : les jumeaux parmi les nombres de 0 à 31 |
-| `fourier_jumeaux.py`, `fourier_jumeaux.txt` | l'idée 1 : la transformée de Fourier quantique des jumeaux (programme prêt, pas encore lancé sur la puce), et sa prédiction |
+| `fourier_jumeaux.py`, `fourier_jumeaux.txt` | la transformée de Fourier quantique des jumeaux et ses deux contrôles ; la prédiction seule (`--prediction`, sans Qiskit) |
 | `idees.py`, `idees.txt` | l'idée 2 chiffrée, et une première estimation de l'idée 1 (sans Qiskit) |
 | `resume.json` | les nombres utiles, avec les numéros des travaux IBM |
-| `resultats/*_vraie_*.json` | les résultats bruts de la vraie puce |
+| `resultats/*_vraie_*.json` | les résultats bruts de la vraie puce (et, pour la transformée de Fourier, le journal du passage : `fourier_vraie_*.log`) |
 | `resultats/*_simu_*.json` | les résultats du simulateur (parfait, puis avec le bruit imité) |
 | `requirements.txt` | les versions exactes (Qiskit 2.6.2, etc.) |
 
