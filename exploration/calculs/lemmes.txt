@@ -1,0 +1,182 @@
+Les sorties de lemmes.py (29 novembre 2026).
+Pour les refaire : voir l'en-tête de lemmes.py. carte_1e+10.json et cube_5e+08.json sont écrits par carte.py et cube.py (sections précédentes).
+
+1. Le bord du haut : la constante des poids, sur des nombres premiers, et les bords prédits contre les bords mesurés
+   python3 lemmes.py euler carte_1e+10.json cube_5e+08.json
+1. Le poids sur un nombre premier : S(h) · Σ_{q ≤ Q} β(q) − ln Q, contre γ''(h) = γ + ln 2 + Σ_{p | h} ln p/(p − 1)
+   h =  2 : γ'' = 1.270363 (e^γ'' = 3.562) ; pour Q = 10³, 10⁴, 10⁵, 10⁶, 10⁷, 2·10⁷ : 1.260877, 1.270399, 1.270243, 1.270379, 1.270372, 1.270363 ; écart final +2.8e-07
+   h =  6 : γ'' = 1.819669 (e^γ'' = 6.170) ; pour Q = 10³, 10⁴, 10⁵, 10⁶, 10⁷, 2·10⁷ : 1.812046, 1.821405, 1.819715, 1.819663, 1.819680, 1.819669 ; écart final -1.4e-07
+   h = 10 : γ'' = 1.672722 (e^γ'' = 5.327) ; pour Q = 10³, 10⁴, 10⁵, 10⁶, 10⁷, 2·10⁷ : 1.674425, 1.673192, 1.672593, 1.672717, 1.672719, 1.672723 ; écart final +8.6e-07
+   h = 30 : γ'' = 2.222028 (e^γ'' = 9.226) ; pour Q = 10³, 10⁴, 10⁵, 10⁶, 10⁷, 2·10⁷ : 2.214354, 2.222558, 2.222026, 2.222017, 2.222032, 2.222026 ; écart final -2.3e-06
+   h = 42 : γ'' = 2.143987 (e^γ'' = 8.533) ; pour Q = 10³, 10⁴, 10⁵, 10⁶, 10⁷, 2·10⁷ : 2.142981, 2.145293, 2.143999, 2.143985, 2.143992, 2.143991 ; écart final +3.6e-06
+   sur les 168 nombres premiers m de 99 000 à 101 000 (h = 2) : S(2) · L_Q(m) − ln m, moyenne et écart-type, selon Q/m :
+      Q/m :       0.003906  0.01562   0.0625     0.25      0.5        1        1        2        4       16       64      150
+      moyenne :    -4.2837  -2.8839  -1.5030  -0.1156   0.5773   1.2703  -0.0500   0.6431   0.0160  -0.0087   0.0166   0.0246
+      écart-type :  0.0025   0.0010   0.0005   0.0002   0.0001   0.0001   0.0001   0.0000   0.0000   0.0000   0.0000   0.0000
+      prédit :     -4.2748  -2.8885  -1.5022  -0.1159   0.5772   1.2704   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000      (ln(Q/m) + γ + ln 2 avant m ; puis les conducteurs m, 3m, 5m, … reprennent l'excès, 1.3203 pour le premier : le poids oscille autour de ln m)
+
+2. Les 30 écarts de 2 à 60 : γ'' va de 1.270 (h = 2 : x/3.56) à 2.222 (h = 30 et 60 : x/9.23) ; moyenne 1.6275, soit x/5.09
+   bord du haut de la carte des paires (section « La carte des conducteurs ») contre A = 1 − moyenne de γ'' / ln x, x au milieu de la tranche :
+      u de 8 à 11 : prédit A = 0.8287 (x/5.09) ; mesuré 0.8209 ± 0.0052 (x/5.48) ; écart -0.0078
+      u de 11 à 14 : prédit A = 0.8698 (x/5.09) ; mesuré 0.8446 ± 0.0047 (x/6.98) ; écart -0.0252
+      u de 14 à 17 : prédit A = 0.8950 (x/5.09) ; mesuré 0.9033 ± 0.0053 (x/4.47) ; écart +0.0083
+      u de 17 à 20 : prédit A = 0.9120 (x/5.09) ; mesuré 0.9119 ± 0.0049 (x/5.10) ; écart -0.0001
+      u de 20 à 23 : prédit A = 0.9243 (x/5.09) ; mesuré 0.9265 ± 0.0054 (x/4.86) ; écart +0.0022
+
+3. Les triplets (17 motifs, trois membres chacun) : γ'' va de 0.960 à 2.046 ; moyenne 1.5675, soit x/4.79
+      u de 14 à 17 : bord du haut prédit A = 0.899 ; mesuré sur le cube 0.931 ± 0.013
+         au-delà de 2²² (un seul membre découpé) : prédit -5.1 % de la musique ; mesuré -4.7 ± 0.5 %
+         part d'une octave de conducteurs : prédit ln 2 / ln x = 4.47 % ; mesuré, en moyenne sur les 17 octaves sous le bord : 4.82 %
+      u de 17 à 20 : bord du haut prédit A = 0.915 ; mesuré sur le cube 0.904 ± 0.023
+         au-delà de 2²² (un seul membre découpé) : prédit +9.1 % de la musique ; mesuré +11.3 ± 0.6 %
+         part d'une octave de conducteurs : prédit ln 2 / ln x = 3.75 % ; mesuré, en moyenne sur les 20 octaves sous le bord : 3.94 %
+
+2. Le bord du haut écart par écart et par familles d'écarts, et le lemme du silence, sur le fichier de carte_paires.c
+   python3 lemmes.py bords carte_1e+10.bin
+Les bords de la carte des paires, écart par écart (30 écarts, 24 seuils jusqu'à 16777216) : là où √|c|² s'annule (c : le coin « reste × reste ») contre 1 − γ''(h)/ln x
+
+fenêtre u de 14 à 17 (x de 1.2e+06 à 2.41e+07) : le bord du haut est en q = x/k ; k prédit = e^γ''(h), k mesuré :
+   h =  2 : prédit x/ 3.56 (A = 0.9180) ; mesuré x/ 3.77 (A = 0.9145 ± 0.0606)
+   h =  4 : prédit x/ 3.56 (A = 0.9180) ; mesuré x/ 2.11 (A = 0.9518 ± 0.0298)
+   h =  6 : prédit x/ 6.17 (A = 0.8826) ; mesuré x/ 3.30 (A = 0.9229 ± 0.0690)
+   h =  8 : prédit x/ 3.56 (A = 0.9180) ; mesuré x/ 1.60 (A = 0.9697 ± 0.0395)
+   h = 10 : prédit x/ 5.33 (A = 0.8921) ; mesuré x/ 4.87 (A = 0.8979 ± 0.0636)
+   h = 12 : prédit x/ 6.17 (A = 0.8826) ; mesuré x/ 6.40 (A = 0.8802 ± 0.0653)
+   h = 14 : prédit x/ 4.93 (A = 0.8971) ; mesuré x/ 3.00 (A = 0.9292 ± 0.0304)
+   h = 16 : prédit x/ 3.56 (A = 0.9180) ; mesuré x/ 1.93 (A = 0.9575 ± 0.0696)
+   h = 18 : prédit x/ 6.17 (A = 0.8826) ; mesuré x/ 5.46 (A = 0.8905 ± 0.0444)
+   h = 20 : prédit x/ 5.33 (A = 0.8921) ; mesuré x/ 2.93 (A = 0.9306 ± 0.0429)
+   h = 22 : prédit x/ 4.53 (A = 0.9026) ; mesuré x/ 4.16 (A = 0.9080 ± 0.0361)
+   h = 24 : prédit x/ 6.17 (A = 0.8826) ; mesuré x/ 3.18 (A = 0.9254 ± 0.0351)
+   h = 26 : prédit x/ 4.41 (A = 0.9043) ; mesuré x/10.54 (A = 0.8481 ± 0.0214)
+   h = 28 : prédit x/ 4.93 (A = 0.8971) ; mesuré x/ 5.42 (A = 0.8910 ± 0.0478)
+   h = 30 : prédit x/ 9.23 (A = 0.8566) ; mesuré x/ 8.00 (A = 0.8658 ± 0.0486)
+   h = 32 : prédit x/ 3.56 (A = 0.9180) ; mesuré x/ 1.43 (A = 0.9768 ± 0.0208)
+   h = 34 : prédit x/ 4.25 (A = 0.9066) ; mesuré x/ 3.39 (A = 0.9213 ± 0.0336)
+   h = 36 : prédit x/ 6.17 (A = 0.8826) ; mesuré x/ 2.25 (A = 0.9477 ± 0.0601)
+   h = 38 : prédit x/ 4.20 (A = 0.9075) ; mesuré x/ 8.56 (A = 0.8615 ± 0.0872)
+   h = 40 : prédit x/ 5.33 (A = 0.8921) ; mesuré x/ 2.43 (A = 0.9428 ± 0.0305)
+   h = 42 : prédit x/ 8.53 (A = 0.8617) ; mesuré x/ 6.03 (A = 0.8841 ± 0.0219)
+   h = 44 : prédit x/ 4.53 (A = 0.9026) ; mesuré x/14.66 (A = 0.8268 ± 0.0579)
+   h = 46 : prédit x/ 4.11 (A = 0.9088) ; mesuré x/ 6.93 (A = 0.8751 ± 0.0181)
+   h = 48 : prédit x/ 6.17 (A = 0.8826) ; mesuré x/11.43 (A = 0.8428 ± 0.0400)
+   h = 50 : prédit x/ 5.33 (A = 0.8921) ; mesuré x/ 1.47 (A = 0.9751 ± 0.0336)
+   h = 52 : prédit x/ 4.41 (A = 0.9043) ; mesuré x/ 7.39 (A = 0.8710 ± 0.0344)
+   h = 54 : prédit x/ 6.17 (A = 0.8826) ; mesuré x/ 1.90 (A = 0.9586 ± 0.0257)
+   h = 56 : prédit x/ 4.93 (A = 0.8971) ; mesuré x/12.55 (A = 0.8368 ± 0.0260)
+   h = 58 : prédit x/ 4.02 (A = 0.9103) ; mesuré x/ 3.99 (A = 0.9107 ± 0.0553)
+   h = 60 : prédit x/ 9.23 (A = 0.8566) ; mesuré x/ 8.13 (A = 0.8648 ± 0.0336)
+   moyenne des 30 écarts : prédit A = 0.8950, mesuré 0.9060 ; écart moyen en valeur absolue 0.0348 (incertitude médiane 0.0378) ; écart quadratique moyen : 1.4 incertitude
+   ln k mesuré contre γ''(h) : corrélation 29 %, pente 0.72 (1 prédit)
+   les 30 écarts                                  (30 écarts) : γ'' moyen 1.628, prédit A = 0.8950 (x/5.09) ; mesuré 0.9033 ± 0.0053 (x/4.47)
+   h puissance de 2 (2, 4, 8, 16, 32)             ( 5 écarts) : γ'' moyen 1.270, prédit A = 0.9180 (x/3.56) ; mesuré 0.9512 ± 0.0158 (x/2.13)
+   3 ne divise pas h, autres                      (15 écarts) : γ'' moyen 1.543, prédit A = 0.9004 (x/4.68) ; mesuré 0.8958 ± 0.0081 (x/5.03)
+   3 divise h                                     (10 écarts) : γ'' moyen 1.933, prédit A = 0.8753 (x/6.91) ; mesuré 0.8912 ± 0.0166 (x/5.40)
+   3 ne divise pas h                              (20 écarts) : γ'' moyen 1.475, prédit A = 0.9048 (x/4.37) ; mesuré 0.9093 ± 0.0088 (x/4.08)
+   le silence : puissance des cases (hors « reste ») dont le produit q₁ q₂ est sous π x_min / γ_max, en part de la musique de la sous-bande ; puis le plus petit produit où les cases cumulent 1 % de la musique
+      γ de   50 à  200 : π x_min / γ_max =      18895 ;  36 cases sous cette limite, puissance 5.5e-04 ; 1 % atteint pour q₁ q₂ ≤     131072, soit 6.9 fois la limite
+      γ de  200 à  800 : π x_min / γ_max =       4724 ;  25 cases sous cette limite, puissance 5.6e-04 ; 1 % atteint pour q₁ q₂ ≤      32768, soit 6.9 fois la limite
+      γ de  800 à 2500 : π x_min / γ_max =       1512 ;  16 cases sous cette limite, puissance 6.8e-04 ; 1 % atteint pour q₁ q₂ ≤      16384, soit 10.8 fois la limite
+      γ de 2500 à 6000 : π x_min / γ_max =        630 ;  12 cases sous cette limite, puissance 1.5e-03 ; 1 % atteint pour q₁ q₂ ≤       4096, soit 6.5 fois la limite
+
+fenêtre u de 17 à 20 (x de 2.42e+07 à 4.85e+08) : le bord du haut est en q = x/k ; k prédit = e^γ''(h), k mesuré :
+   h =  2 : prédit x/ 3.56 (A = 0.9313) ; mesuré x/ 4.50 (A = 0.9188 ± 0.0338)
+   h =  4 : prédit x/ 3.56 (A = 0.9313) ; mesuré x/ 2.57 (A = 0.9490 ± 0.0463)
+   h =  6 : prédit x/ 6.17 (A = 0.9016) ; mesuré x/ 7.76 (A = 0.8892 ± 0.0216)
+   h =  8 : prédit x/ 3.56 (A = 0.9313) ; mesuré x/14.60 (A = 0.8551 ± 0.0323)
+   h = 10 : prédit x/ 5.33 (A = 0.9096) ; mesuré x/ 3.21 (A = 0.9370 ± 0.0523)
+   h = 12 : prédit x/ 6.17 (A = 0.9016) ; mesuré x/ 6.64 (A = 0.8977 ± 0.0272)
+   h = 14 : prédit x/ 4.93 (A = 0.9138) ; mesuré x/ 3.99 (A = 0.9252 ± 0.0300)
+   h = 16 : prédit x/ 3.56 (A = 0.9313) ; mesuré x/ 1.86 (A = 0.9664 ± 0.0404)
+   h = 18 : prédit x/ 6.17 (A = 0.9016) ; mesuré x/16.22 (A = 0.8494 ± 0.0532)
+   h = 20 : prédit x/ 5.33 (A = 0.9096) ; mesuré x/ 5.85 (A = 0.9045 ± 0.0244)
+   h = 22 : prédit x/ 4.53 (A = 0.9184) ; mesuré x/ 3.15 (A = 0.9379 ± 0.0457)
+   h = 24 : prédit x/ 6.17 (A = 0.9016) ; mesuré x/ 6.08 (A = 0.9025 ± 0.0257)
+   h = 26 : prédit x/ 4.41 (A = 0.9198) ; mesuré x/ 2.84 (A = 0.9437 ± 0.0313)
+   h = 28 : prédit x/ 4.93 (A = 0.9138) ; mesuré x/17.14 (A = 0.8464 ± 0.0418)
+   h = 30 : prédit x/ 9.23 (A = 0.8799) ; mesuré x/ 7.59 (A = 0.8904 ± 0.0327)
+   h = 32 : prédit x/ 3.56 (A = 0.9313) ; mesuré x/ 3.16 (A = 0.9378 ± 0.0265)
+   h = 34 : prédit x/ 4.25 (A = 0.9218) ; mesuré x/ 2.83 (A = 0.9438 ± 0.0427)
+   h = 36 : prédit x/ 6.17 (A = 0.9016) ; mesuré x/12.51 (A = 0.8634 ± 0.0379)
+   h = 38 : prédit x/ 4.20 (A = 0.9225) ; mesuré x/ 4.31 (A = 0.9210 ± 0.0471)
+   h = 40 : prédit x/ 5.33 (A = 0.9096) ; mesuré x/ 3.03 (A = 0.9401 ± 0.0235)
+   h = 42 : prédit x/ 8.53 (A = 0.8841) ; mesuré x/20.93 (A = 0.8356 ± 0.0220)
+   h = 44 : prédit x/ 4.53 (A = 0.9184) ; mesuré x/10.48 (A = 0.8730 ± 0.0319)
+   h = 46 : prédit x/ 4.11 (A = 0.9236) ; mesuré x/ 7.16 (A = 0.8936 ± 0.0632)
+   h = 48 : prédit x/ 6.17 (A = 0.9016) ; mesuré x/ 5.55 (A = 0.9073 ± 0.0324)
+   h = 50 : prédit x/ 5.33 (A = 0.9096) ; mesuré x/ 8.62 (A = 0.8835 ± 0.0333)
+   h = 52 : prédit x/ 4.41 (A = 0.9198) ; mesuré x/ 2.75 (A = 0.9454 ± 0.0227)
+   h = 54 : prédit x/ 6.17 (A = 0.9016) ; mesuré x/ 1.31 (A = 0.9853 ± 0.0594)
+   h = 56 : prédit x/ 4.93 (A = 0.9138) ; mesuré x/ 2.15 (A = 0.9585 ± 0.0649)
+   h = 58 : prédit x/ 4.02 (A = 0.9248) ; mesuré x/ 1.02 (A = 0.9991 ± 0.0893)
+   h = 60 : prédit x/ 9.23 (A = 0.8799) ; mesuré x/ 3.67 (A = 0.9298 ± 0.0326)
+   moyenne des 30 écarts : prédit A = 0.9120, mesuré 0.9143 ; écart moyen en valeur absolue 0.0303 (incertitude médiane 0.0330) ; écart quadratique moyen : 1.0 incertitude
+   ln k mesuré contre γ''(h) : corrélation 35 %, pente 0.99 (1 prédit)
+   les 30 écarts                                  (30 écarts) : γ'' moyen 1.628, prédit A = 0.9120 (x/5.09) ; mesuré 0.9119 ± 0.0049 (x/5.10)
+   h puissance de 2 (2, 4, 8, 16, 32)             ( 5 écarts) : γ'' moyen 1.270, prédit A = 0.9313 (x/3.56) ; mesuré 0.9258 ± 0.0048 (x/3.94)
+   3 ne divise pas h, autres                      (15 écarts) : γ'' moyen 1.543, prédit A = 0.9166 (x/4.68) ; mesuré 0.9254 ± 0.0040 (x/3.97)
+   3 divise h                                     (10 écarts) : γ'' moyen 1.933, prédit A = 0.8955 (x/6.91) ; mesuré 0.8915 ± 0.0173 (x/7.45)
+   3 ne divise pas h                              (20 écarts) : γ'' moyen 1.475, prédit A = 0.9203 (x/4.37) ; mesuré 0.9246 ± 0.0026 (x/4.03)
+   le silence : puissance des cases (hors « reste ») dont le produit q₁ q₂ est sous π x_min / γ_max, en part de la musique de la sous-bande ; puis le plus petit produit où les cases cumulent 1 % de la musique
+      γ de   50 à  200 : π x_min / γ_max =     379522 ;  64 cases sous cette limite, puissance 3.8e-04 ; 1 % atteint pour q₁ q₂ ≤    2097152, soit 5.5 fois la limite
+      γ de  200 à  800 : π x_min / γ_max =      94880 ;  49 cases sous cette limite, puissance 4.4e-04 ; 1 % atteint pour q₁ q₂ ≤     524288, soit 5.5 fois la limite
+      γ de  800 à 2500 : π x_min / γ_max =      30362 ;  36 cases sous cette limite, puissance 6.9e-04 ; 1 % atteint pour q₁ q₂ ≤     262144, soit 8.6 fois la limite
+      γ de 2500 à 6000 : π x_min / γ_max =      12651 ;  30 cases sous cette limite, puissance 1.6e-03 ; 1 % atteint pour q₁ q₂ ≤      65536, soit 5.2 fois la limite
+
+fenêtre u de 20 à 23 (x de 4.85e+08 à 9.74e+09) : le bord du haut est en q = x/k ; k prédit = e^γ''(h), k mesuré :
+   h =  2 : prédit x/ 3.56 (A = 0.9409) ; mesuré x/ 3.52 (A = 0.9414 ± 0.0212)
+   h =  4 : prédit x/ 3.56 (A = 0.9409) ; mesuré x/ 1.11 (A = 0.9954 ± 0.0377)
+   h =  6 : prédit x/ 6.17 (A = 0.9154) ; mesuré x/ 2.94 (A = 0.9498 ± 0.0231)
+   h =  8 : prédit x/ 3.56 (A = 0.9409) ; mesuré x/ 0.27 (A = 1.0607 ± 0.0335)
+   h = 10 : prédit x/ 5.33 (A = 0.9222) ; mesuré x/ 7.33 (A = 0.9074 ± 0.0542)
+   h = 12 : prédit x/ 6.17 (A = 0.9154) ; mesuré x/ 2.04 (A = 0.9668 ± 0.0337)
+   h = 14 : prédit x/ 4.93 (A = 0.9258) ; mesuré x/ 5.37 (A = 0.9218 ± 0.0333)
+   h = 16 : prédit x/ 3.56 (A = 0.9409) ; mesuré x/ 3.76 (A = 0.9384 ± 0.0678)
+   h = 18 : prédit x/ 6.17 (A = 0.9154) ; mesuré x/ 3.70 (A = 0.9392 ± 0.0761)
+   h = 20 : prédit x/ 5.33 (A = 0.9222) ; mesuré x/ 8.11 (A = 0.9027 ± 0.0461)
+   h = 22 : prédit x/ 4.53 (A = 0.9298) ; mesuré x/ 6.50 (A = 0.9129 ± 0.0249)
+   h = 24 : prédit x/ 6.17 (A = 0.9154) ; mesuré x/19.86 (A = 0.8610 ± 0.0392)
+   h = 26 : prédit x/ 4.41 (A = 0.9310) ; mesuré x/ 4.58 (A = 0.9292 ± 0.0712)
+   h = 28 : prédit x/ 4.93 (A = 0.9258) ; mesuré x/12.88 (A = 0.8811 ± 0.0282)
+   h = 30 : prédit x/ 9.23 (A = 0.8966) ; mesuré x/17.50 (A = 0.8669 ± 0.0555)
+   h = 32 : prédit x/ 3.56 (A = 0.9409) ; mesuré x/ 0.80 (A = 1.0103 ± 0.0299)
+   h = 34 : prédit x/ 4.25 (A = 0.9327) ; mesuré x/ 2.77 (A = 0.9527 ± 0.0464)
+   h = 36 : prédit x/ 6.17 (A = 0.9154) ; mesuré x/14.76 (A = 0.8748 ± 0.0240)
+   h = 38 : prédit x/ 4.20 (A = 0.9333) ; mesuré x/ 2.88 (A = 0.9509 ± 0.0342)
+   h = 40 : prédit x/ 5.33 (A = 0.9222) ; mesuré x/ 3.45 (A = 0.9424 ± 0.0111)
+   h = 42 : prédit x/ 8.53 (A = 0.9003) ; mesuré x/44.54 (A = 0.8234 ± 0.0528)
+   h = 44 : prédit x/ 4.53 (A = 0.9298) ; mesuré x/ 3.30 (A = 0.9445 ± 0.0570)
+   h = 46 : prédit x/ 4.11 (A = 0.9343) ; mesuré x/ 3.94 (A = 0.9363 ± 0.0380)
+   h = 48 : prédit x/ 6.17 (A = 0.9154) ; mesuré x/ 1.65 (A = 0.9767 ± 0.0859)
+   h = 50 : prédit x/ 5.33 (A = 0.9222) ; mesuré x/ 9.45 (A = 0.8955 ± 0.0161)
+   h = 52 : prédit x/ 4.41 (A = 0.9310) ; mesuré x/ 0.89 (A = 1.0054 ± 0.0408)
+   h = 54 : prédit x/ 6.17 (A = 0.9154) ; mesuré x/ 6.13 (A = 0.9157 ± 0.0320)
+   h = 56 : prédit x/ 4.93 (A = 0.9258) ; mesuré x/ 5.08 (A = 0.9244 ± 0.0441)
+   h = 58 : prédit x/ 4.02 (A = 0.9353) ; mesuré x/ 3.64 (A = 0.9400 ± 0.0190)
+   h = 60 : prédit x/ 9.23 (A = 0.8966) ; mesuré x/ 7.72 (A = 0.9049 ± 0.0243)
+   moyenne des 30 écarts : prédit A = 0.9243, mesuré 0.9324 ; écart moyen en valeur absolue 0.0304 (incertitude médiane 0.0359) ; écart quadratique moyen : 1.2 incertitude
+   ln k mesuré contre γ''(h) : corrélation 64 %, pente 2.45 (1 prédit)
+   les 30 écarts                                  (30 écarts) : γ'' moyen 1.628, prédit A = 0.9243 (x/5.09) ; mesuré 0.9265 ± 0.0054 (x/4.86)
+   h puissance de 2 (2, 4, 8, 16, 32)             ( 5 écarts) : γ'' moyen 1.270, prédit A = 0.9409 (x/3.56) ; mesuré 0.9836 ± 0.0133 (x/1.42)
+   3 ne divise pas h, autres                      (15 écarts) : γ'' moyen 1.543, prédit A = 0.9282 (x/4.68) ; mesuré 0.9188 ± 0.0070 (x/5.73)
+   3 divise h                                     (10 écarts) : γ'' moyen 1.933, prédit A = 0.9101 (x/6.91) ; mesuré 0.9081 ± 0.0110 (x/7.22)
+   3 ne divise pas h                              (20 écarts) : γ'' moyen 1.475, prédit A = 0.9314 (x/4.37) ; mesuré 0.9366 ± 0.0080 (x/3.91)
+   le silence : puissance des cases (hors « reste ») dont le produit q₁ q₂ est sous π x_min / γ_max, en part de la musique de la sous-bande ; puis le plus petit produit où les cases cumulent 1 % de la musique
+      γ de   50 à  200 : π x_min / γ_max =    7622903 ; 100 cases sous cette limite, puissance 2.2e-04 ; 1 % atteint pour q₁ q₂ ≤   67108864, soit 8.8 fois la limite
+      γ de  200 à  800 : π x_min / γ_max =    1905726 ;  81 cases sous cette limite, puissance 3.3e-04 ; 1 % atteint pour q₁ q₂ ≤   16777216, soit 8.8 fois la limite
+      γ de  800 à 2500 : π x_min / γ_max =     609832 ;  72 cases sous cette limite, puissance 1.4e-03 ; 1 % atteint pour q₁ q₂ ≤    4194304, soit 6.9 fois la limite
+      γ de 2500 à 6000 : π x_min / γ_max =     254097 ;  56 cases sous cette limite, puissance 1.5e-03 ; 1 % atteint pour q₁ q₂ ≤    1048576, soit 4.1 fois la limite
+
+3. L'identité locale entre la règle et le cube, et la lecture qu'elle fait attendre
+   python3 lemmes.py ppcm cube_5e+08.json
+L'identité locale, en fractions exactes : 17 motifs, trois membres gardés tour à tour, les nombres premiers impairs jusqu'à 200, toutes les classes permises : 213180 égalités vérifiées
+   cas rencontrés : p sépare les trois membres 2205 fois ; p ne peut diviser qu'un des deux membres remplacés 60 fois ; les deux membres remplacés sont dans la même classe 30 fois ; p écarté 0 fois
+   la constante S(H) / (c_a c_b) contre Π κ_p · Π (p − 2)/(p − 1) (produits jusqu'à 200 000) : écart relatif maximal 3.6e-07
+La lecture attendue : 21.9 % de la musique vient de couples de conducteurs qui ont un facteur commun
+   part lue d'une famille de cellules, selon l'écart entre la somme des rangs de la paire et le niveau (0 : produit jusqu'à Q ; 1 : entre Q/4 et 4Q ; 2 : entre Q et 16Q ; 3 : entre 4Q et 64Q) :
+      écart :                                   0      1      2      3
+      bord net (produit ≤ Q) :               1.00   0.51   0.00   0.00
+      plus petit commun multiple ≤ Q :       1.00   0.62   0.17   0.05
+      avec le coefficient de l'identité :    1.07   0.67   0.18   0.06
+      mesuré, u de 14 à 17 :                 0.97   0.72   0.26  -0.04      ± 0.08 0.03 0.03 0.04
+      mesuré, u de 17 à 20 :                 1.04   0.73   0.27  -0.00      ± 0.10 0.08 0.02 0.03
