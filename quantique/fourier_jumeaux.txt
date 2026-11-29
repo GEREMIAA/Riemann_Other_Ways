@@ -1,4 +1,4 @@
-La sortie de fourier_jumeaux.py --prediction (29 novembre 2026). Le programme n'a pas encore tourné sur la puce.
+La sortie de fourier_jumeaux.py --prediction (29 novembre 2026).
    python fourier_jumeaux.py --prediction
 
 Prédiction pour une puce parfaite (un tour de Grover, puis la transformée de Fourier ; en % des tirs) :

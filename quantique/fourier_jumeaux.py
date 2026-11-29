@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""La transformée de Fourier quantique des jumeaux : faire entendre à la puce leurs habitudes (idée 1 du README).
+"""La transformée de Fourier quantique des jumeaux : faire entendre à la puce leurs habitudes (section 4 du README).
 
 Après un tour de Grover, le registre de 5 qubits contient surtout les cinq jumeaux 3, 5, 11, 17, 29. On lui applique alors
 une transformée de Fourier quantique, puis on mesure : on ne lit plus un nombre, mais une FRÉQUENCE k (de 0 à 31). Les
@@ -19,7 +19,13 @@ décalé donnerait les mêmes pics.
   python fourier_jumeaux.py --prediction    -> la prédiction seule (numpy ; Qiskit n'est pas nécessaire)
   python fourier_jumeaux.py --simu          -> gratuit : simulateur parfait (comparé à la prédiction) + bruit imité ibm_fez
   python fourier_jumeaux.py --vraie --oui   -> vraie puce IBM (plan gratuit vérifié avant, comme dans bell_chsh.py)
-Options : --tirs 8000 (4000 par défaut).
+Options : --tirs 8000 (4000 par défaut) ; --graine 2 (1 par défaut) : la graine du « transpileur », le programme de Qiskit
+qui pose le circuit sur la puce. Changer de graine change en général les qubits utilisés et l'ordre des portes : c'est le
+moyen de savoir si un défaut vu dans les mesures tient à ces qubits-là ou au calcul lui-même. La graine et les qubits lus
+sont écrits dans le fichier de résultats ; analyse_fourier.py range ensuite les passages par compilation.
+Le 29 novembre, les graines 2 et 3 ont pourtant choisi les mêmes cinq qubits : Qiskit prend les mieux notés du jour. D'où
+--qubits 0,1,2,3,4 : impose les cinq qubits de la puce (ils doivent être voisins sur sa carte ; à essayer d'abord avec --simu),
+et --machine ibm_fez : impose la puce, car comparer des passages n'a de sens que sur la même.
 
 La prédiction est calculée par un petit simulateur écrit ici en numpy, à partir de la MÊME liste de portes que celle qui
 est envoyée à Qiskit. La transformée est écrite sans les échanges de qubits de la fin : on retourne l'ordre des bits à la
@@ -38,6 +44,9 @@ RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "resultats")
 NQ = 5
 N = 2 ** NQ
 TIRS = int(sys.argv[sys.argv.index("--tirs") + 1]) if "--tirs" in sys.argv else 4000
+GRAINE = int(sys.argv[sys.argv.index("--graine") + 1]) if "--graine" in sys.argv else 1
+QUBITS = [int(q) for q in sys.argv[sys.argv.index("--qubits") + 1].split(",")] if "--qubits" in sys.argv else None
+assert QUBITS is None or len(set(QUBITS)) == 5, "--qubits attend cinq numéros différents, séparés par des virgules"
 JUMEAUX = [3, 5, 11, 17, 29]
 AUTRE_HABITUDE = [1, 5, 9, 13, 17]       # tous 1 modulo 4
 SANS_HABITUDE = [1, 5, 7, 21, 31]        # choisi pour que rien ne dépasse, hors k = 0 et k = 16 (voir --prediction)
@@ -49,6 +58,22 @@ CIRCUITS = [("jumeaux, Fourier", JUMEAUX, True), ("autre habitude (1 modulo 4), 
 
 def journal(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def ecrit(prefixe, contenu):
+    """Écrit les résultats dans un fichier daté à la seconde, sans jamais en remplacer un autre : deux passages lancés coup
+    sur coup ne s'écrasent plus (c'est arrivé le 29 novembre, quand le nom ne portait que la minute)."""
+    base = os.path.join(RES, f"{prefixe}_{time.strftime('%Y-%m-%d_%Hh%Mm%S')}")
+    i = 1
+    while True:
+        nom = base + ("" if i == 1 else f"_{i}") + ".json"
+        try:
+            with open(nom, "x", encoding="utf-8") as f:
+                json.dump(contenu, f, indent=1)
+            journal("Résultats écrits dans", nom)
+            return nom
+        except FileExistsError:
+            i += 1
 
 
 # ------ la liste de portes, commune à Qiskit et à la prédiction
@@ -196,6 +221,18 @@ def circuits_qiskit():
     return qcs
 
 
+def qubits_lus(circuit):
+    """pour chaque bit lu (0 à 4), le numéro du qubit de la puce qui l'a fourni ; None si Qiskit ne le dit pas"""
+    try:
+        lus = {}
+        for inst in circuit.data:
+            if inst.operation.name == "measure":
+                lus[circuit.find_bit(inst.clbits[0]).index] = circuit.find_bit(inst.qubits[0]).index
+        return [lus[i] for i in range(NQ)]
+    except Exception:
+        return None
+
+
 def main():
     if "--prediction" in sys.argv:
         affiche_prediction()
@@ -207,7 +244,6 @@ def main():
         os.makedirs(RES, exist_ok=True)
         affiche_prediction()
         qcs = circuits_qiskit()
-        date = time.strftime("%Y-%m-%d_%Hh%M")
         parfait = AerSimulator()
         r = parfait.run(transpile(qcs, parfait), shots=TIRS, seed_simulator=1).result()
         comptes = [r.get_counts(i) for i in range(len(qcs))]
@@ -221,13 +257,13 @@ def main():
         journal("vérification réussie : le circuit fait bien ce que dit la prédiction")
         r1 = analyser(comptes, "parfait")
         fez = FakeFez()
-        tq = transpile(qcs, fez, optimization_level=3, seed_transpiler=1)
-        journal("portes à 2 qubits par circuit : " + str([c.num_nonlocal_gates() for c in tq]))
+        tq = transpile(qcs, fez, optimization_level=3, seed_transpiler=GRAINE, initial_layout=QUBITS)
+        journal(f"graine {GRAINE} ; portes à 2 qubits par circuit : " + str([c.num_nonlocal_gates() for c in tq]))
         sim = AerSimulator.from_backend(fez)
         r = sim.run(tq, shots=TIRS, seed_simulator=1).result()
         r2 = analyser([r.get_counts(i) for i in range(len(qcs))], "bruit imité ibm_fez")
-        json.dump({"parfait": r1, "bruit": r2, "portes_2q": [c.num_nonlocal_gates() for c in tq]},
-                  open(f"{RES}/fourier_simu_{date}.json", "w"), indent=1)
+        ecrit("fourier_simu", {"parfait": r1, "bruit": r2, "graine": GRAINE, "portes_2q": [c.num_nonlocal_gates() for c in tq],
+                               "qubits_lus": [qubits_lus(c) for c in tq]})
         return
     if "--vraie" in sys.argv:
         if "--oui" not in sys.argv:
@@ -239,12 +275,16 @@ def main():
         os.makedirs(RES, exist_ok=True)
         verifie_prediction()
         qcs = circuits_qiskit()
-        date = time.strftime("%Y-%m-%d_%Hh%M")
         s = service_sur()
-        be = s.least_busy(operational=True, simulator=False, min_num_qubits=NQ)
+        if "--machine" in sys.argv:  # imposer la machine : comparer des passages n'a de sens que sur la même puce
+            be = s.backend(sys.argv[sys.argv.index("--machine") + 1])
+        else:
+            be = s.least_busy(operational=True, simulator=False, min_num_qubits=NQ)
         journal(f"Machine : {be.name} (file : {be.status().pending_jobs} jobs)")
-        tq = transpile(qcs, be, optimization_level=3, seed_transpiler=1)
-        journal("portes à 2 qubits par circuit : " + str([c.num_nonlocal_gates() for c in tq]))
+        tq = transpile(qcs, be, optimization_level=3, seed_transpiler=GRAINE, initial_layout=QUBITS)
+        lus = [qubits_lus(c) for c in tq]
+        journal(f"graine {GRAINE} ; portes à 2 qubits par circuit : " + str([c.num_nonlocal_gates() for c in tq]))
+        journal("qubits de la puce lus (bits 0 à 4), circuit par circuit : " + str(lus))
         sp = SamplerV2(mode=be)
         sp.options.max_execution_time = 60
         job = sp.run(tq, shots=TIRS)
@@ -256,8 +296,8 @@ def main():
         except Exception:
             u = None
         journal(f"Temps quantique consommé : {u} s")
-        json.dump({"machine": be.name, "job": job.job_id(), "usage_s": u, "portes_2q": [c.num_nonlocal_gates() for c in tq], "res": out},
-                  open(f"{RES}/fourier_vraie_{date}.json", "w"), indent=1)
+        ecrit("fourier_vraie", {"machine": be.name, "job": job.job_id(), "usage_s": u, "graine": GRAINE,
+                                "portes_2q": [c.num_nonlocal_gates() for c in tq], "qubits_lus": lus, "res": out})
         return
     print(__doc__)
 

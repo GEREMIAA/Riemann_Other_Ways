@@ -1,7 +1,19 @@
 La sortie de analyse_fourier.py (29 novembre 2026).
    python analyse_fourier.py
 
-8 passages lus dans resultats/ ; fichiers de cumul vérifiés : fourier_vraie_100k_cumul_2026-11-29.json
+10 passages lus dans resultats/ ; fichiers de cumul vérifiés : fourier_vraie_100k_cumul_2026-11-29.json
+
+PLUSIEURS COMPILATIONS   (une graine = une façon de poser le circuit sur la puce ; le rapport vaut 1 en théorie)
+   machine      graine  passages    tirs   jumeaux : k=5   k=11   k=21   k=27 (%)   rapport 27/5    autre habitude : k=8   k=24 (%)   rapport 24/8    qubits lus, bits 0 à 4 (jumeaux)
+   ibm_fez        1        8      120200            3.16   3.42   3.63   5.11       1.62 ± 0.03                      5.96   9.54        1.60 ± 0.02     (non notés)
+   ibm_fez        2        1       16000            2.98   3.84   3.79   4.52       1.52 ± 0.09                      6.12   9.32        1.52 ± 0.06     [110, 111, 109, 98, 112]
+   ibm_fez        3        1       16000            3.09   3.82   3.67   4.56       1.48 ± 0.09                      6.06   9.38        1.55 ± 0.06     [110, 111, 109, 98, 112]
+   Deux compilations donnent-elles les mêmes fréquences ? Un chi2 par circuit (31 degrés de liberté : autour de 31 si oui) :
+      graine 1 contre graine 2 : jumeaux 101, autre habitude 114, sans habitude 79, Grover seul 518
+      graine 1 contre graine 3 : jumeaux 99, autre habitude 87, sans habitude 74, Grover seul 418
+      graine 2 contre graine 3 : jumeaux 28, autre habitude 28, sans habitude 24, Grover seul 37
+
+La suite porte sur la compilation qui a le plus de tirs : ibm_fez, graine 1.
 
 1. LES PASSAGES SE RESSEMBLENT-ILS ?
    passage  travail IBM            tirs   graine  portes à 2 qubits        k=0 (jumeaux)  Grover seul sur les jumeaux

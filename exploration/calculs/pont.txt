@@ -242,7 +242,7 @@ le même rapport (puissance du coin, mesurée / bruit blanc), par sous-bande de 
    [17, 20]     0.992 (0.97 à 1.03)       0.981 (0.95 à 1.03)       0.993 (0.98 à 1.01)       1.006 (1.00 à 1.01)       
    [20, 23]     0.994 (0.96 à 1.03)       1.010 (0.99 à 1.03)       1.003 (0.99 à 1.02)       0.990 (0.99 à 0.99)       
 
-écrit pont_1e+10.json (9 s)
+écrit pont_1e+10.json (28 s)
 
 6. Les triplets : contrôle du crible pont_triplets.c par un calcul direct
    ./pont_triplets 3e4 grille_3e+04.bin seuils_essai_cube.txt motifs_cube.txt essai_pont3_3e+04.bin ; python3 pont.py brut3 essai_pont3_3e+04.bin motifs_cube.txt
@@ -343,4 +343,4 @@ au-delà de la zone de silence (seuils Q ≥ x^(c/3), c étant le bord du bas me
    [17, 20]      256 à 524288    (12)    moyenne 1.028, de 0.98 à 1.08                          moyenne 1.118 (pondérée par les incertitudes : 1.077), de 1.03 à 1.40 (10 seuils) ; au niveau 1 : 1.01 ± 0.03        1.032 1.020 0.994 1.002
                  sur tous les n impairs, aux mêmes seuils : mesuré / bruit blanc 0.867 ; plancher de la puissance du coin (quatre derniers seuils) : 26.6 % de la musique
 
-écrit pont3_5e+08.json (7 s)
+écrit pont3_5e+08.json (12 s)

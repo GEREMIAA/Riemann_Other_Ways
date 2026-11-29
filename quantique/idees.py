@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Deux idées chiffrées à partir des mesures de Grover déjà faites (section « Idées pour la suite » du README).
+"""Deux idées chiffrées à partir des mesures de Grover déjà faites, avant de lancer quoi que ce soit de plus sur la puce.
+La première a tourné depuis : c'est la section 4 du README. La seconde est l'idée 2 de sa section « Idées pour la suite ».
 
 Aucun calcul quantique ici, et pas besoin de Qiskit : seulement numpy et les résultats bruts du dossier resultats/.
 
