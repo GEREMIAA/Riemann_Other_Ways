@@ -1,0 +1,137 @@
+La sortie de analyse_fourier.py (29 novembre 2026).
+   python analyse_fourier.py
+
+8 passages lus dans resultats/ ; fichiers de cumul vérifiés : fourier_vraie_100k_cumul_2026-11-29.json
+
+1. LES PASSAGES SE RESSEMBLENT-ILS ?
+   passage  travail IBM            tirs   graine  portes à 2 qubits        k=0 (jumeaux)  Grover seul sur les jumeaux
+      1     dc60rsds2omc738hchj0    4000     1     [130, 130, 130, 104]      20.67 %         51.30 %
+      2     dc61eits2omc738hd430   16000     1     [130, 130, 130, 104]      21.32 %         51.30 %
+      3     dc61felhdvas73brq6m0   16700     1     [130, 130, 130, 104]      21.01 %         52.02 %
+      4     dc61fo6q4uuc73aaujf0   16700     1     [130, 130, 130, 104]      21.11 %         51.49 %
+      5     dc61g1uq4uuc73aauk3g   16700     1     (non noté)                21.34 %         51.25 %   (retrouvé après coup)
+      6     dc61ge2nj2vs73dm5jgg   16700     1     [130, 130, 130, 104]      21.89 %         51.37 %
+      7     dc61go6q4uuc73aaulk0   16700     1     [130, 130, 130, 104]      20.83 %         51.07 %
+      8     dc61h1ls2omc738hd7tg   16700     1     [130, 130, 130, 104]      19.17 %         47.94 %
+   Le test : un chi2 qui demande si tous les passages sortent de la même urne (32 cases par circuit).
+   jumeaux        : chi2 =  307.9 pour 217 degrés de liberté (p = 4.8e-05) ; sans le passage 8 :  191.6 pour 186 (p = 0.37) ; le passage 8 contre les autres :  116.8 pour 31 (p = 7.0e-12)
+   autre habitude : chi2 =  282.7 pour 217 degrés de liberté (p = 1.8e-03) ; sans le passage 8 :  197.5 pour 186 (p = 0.27) ; le passage 8 contre les autres :   85.8 pour 31 (p = 4.9e-07)
+   sans habitude  : chi2 =  273.1 pour 217 degrés de liberté (p = 5.8e-03) ; sans le passage 8 :  209.4 pour 186 (p = 0.11) ; le passage 8 contre les autres :   64.0 pour 31 (p = 4.4e-04)
+   Grover seul    : chi2 =  320.5 pour 217 degrés de liberté (p = 6.1e-06) ; sans le passage 8 :  202.8 pour 186 (p = 0.19) ; le passage 8 contre les autres :  119.0 pour 31 (p = 3.0e-12)
+   -> un seul passage sort du lot, le n° 8 : sans lui, les autres se ressemblent comme des tirages de la même urne. Ce passage-là trouve 47.9 % de jumeaux avec Grover seul, les autres 51.4 % : la puce s'était dégradée.
+      On le garde quand même : aucun passage n'est écarté des cumuls, et les incertitudes sont élargies pour en tenir compte.
+
+2. LES PICS, TOUS TIRS RÉUNIS
+   tirs par circuit : [120200, 120200, 120200, 120200] (8 passages)
+   part mesurée ± incertitude élargie (incertitude des tirages) ; puce parfaite ; écarts-types au-dessus du hasard (3.125 % par fréquence)
+   jumeaux :
+      k = 0                        20.94 ± 0.29 % (0.12)   parfaite 47.27 %    +60.4
+      k = 16                        7.61 ± 0.08 % (0.08)   parfaite  9.77 %    +58.6
+      k = 5, 11, 21, 27 ensemble   15.32 ± 0.15 % (0.10)   parfaite 22.09 %    +18.6
+      k = 8, 24 ensemble            4.69 ± 0.06 % (0.06)   parfaite  0.78 %    -25.7
+      k = 5                         3.16 ± 0.07 % (0.05)   parfaite  5.52 %     +0.4
+      k = 11                        3.42 ± 0.08 % (0.05)   parfaite  5.52 %     +3.6
+      k = 21                        3.63 ± 0.07 % (0.05)   parfaite  5.52 %     +7.1
+      k = 27                        5.11 ± 0.07 % (0.06)   parfaite  5.52 %    +29.3
+      k = 8                         2.07 ± 0.05 % (0.04)   parfaite  0.39 %    -19.8
+      k = 24                        2.62 ± 0.08 % (0.05)   parfaite  0.39 %     -6.1
+   autre habitude :
+      k = 0                        21.19 ± 0.32 % (0.12)   parfaite 47.27 %    +56.6
+      k = 16                        7.42 ± 0.08 % (0.08)   parfaite  9.77 %    +53.7
+      k = 5, 11, 21, 27 ensemble    4.60 ± 0.08 % (0.06)   parfaite  0.27 %   -104.4
+      k = 8, 24 ensemble           15.50 ± 0.12 % (0.10)   parfaite 19.53 %    +77.2
+      k = 5                         1.09 ± 0.03 % (0.03)   parfaite  0.07 %    -68.2
+      k = 11                        1.00 ± 0.03 % (0.03)   parfaite  0.07 %    -74.0
+      k = 21                        1.29 ± 0.04 % (0.03)   parfaite  0.07 %    -44.1
+      k = 27                        1.23 ± 0.03 % (0.03)   parfaite  0.07 %    -59.5
+      k = 8                         5.96 ± 0.07 % (0.07)   parfaite  9.77 %    +41.4
+      k = 24                        9.54 ± 0.12 % (0.08)   parfaite  9.77 %    +51.7
+   sans habitude :
+      k = 0                        22.65 ± 0.26 % (0.12)   parfaite 47.27 %    +74.6
+      k = 16                        8.10 ± 0.08 % (0.08)   parfaite  9.77 %    +63.2
+      k = 5, 11, 21, 27 ensemble    7.78 ± 0.09 % (0.08)   parfaite  6.38 %    -51.9
+      k = 8, 24 ensemble            5.38 ± 0.08 % (0.07)   parfaite  0.78 %    -10.8
+      k = 5                         1.72 ± 0.04 % (0.04)   parfaite  1.59 %    -31.6
+      k = 11                        1.57 ± 0.04 % (0.04)   parfaite  1.59 %    -43.5
+      k = 21                        2.15 ± 0.08 % (0.04)   parfaite  1.59 %    -12.4
+      k = 27                        2.34 ± 0.04 % (0.04)   parfaite  1.59 %    -18.0
+      k = 8                         2.39 ± 0.05 % (0.04)   parfaite  0.39 %    -13.8
+      k = 24                        2.99 ± 0.07 % (0.05)   parfaite  0.39 %     -2.0
+   jumeaux, les 26 fréquences où rien n'est attendu : 2.16 % en moyenne (puce parfaite 0.80 %) ; la plus haute est k = 2 : 3.59 % (puce parfaite 0.39 %)
+   Chaque pic contre la même fréquence dans les contrôles (différence en points, écarts-types, rapport) :
+      k =  5, jumeaux 3.16 % : sans habitude 1.72 % (+1.44, +17, x 1.83) ; autre habitude 1.09 % (+2.07, +27, x 2.91)
+      k = 11, jumeaux 3.42 % : sans habitude 1.57 % (+1.85, +21, x 2.18) ; autre habitude 1.00 % (+2.42, +28, x 3.42)
+      k = 21, jumeaux 3.63 % : sans habitude 2.15 % (+1.48, +14, x 1.68) ; autre habitude 1.29 % (+2.34, +28, x 2.82)
+      k = 27, jumeaux 5.11 % : sans habitude 2.34 % (+2.77, +34, x 2.18) ; autre habitude 1.23 % (+3.88, +52, x 4.15)
+      k =  8, autre habitude 5.96 % : sans habitude 2.39 % (+3.57, +41, x 2.50) ; jumeaux 2.07 % (+3.90, +45, x 2.89)
+      k = 24, autre habitude 9.54 % : sans habitude 2.99 % (+6.54, +46, x 3.19) ; jumeaux 2.62 % (+6.92, +46, x 3.64)
+      les quatre ensemble : +43 écarts-types contre le contrôle sans habitude, +63 contre l'autre habitude ; k = 8 et 24 ensemble : +80 contre les jumeaux
+   Grover seul : 50.93 ± 0.47 % sur les jumeaux (puce parfaite 88.1 %, hasard 15.6 %) ; les cinq premiers résultats sont [3, 5, 11, 17, 29], le sixième est 1 (4.63 %)
+
+3. LA DISSYMÉTRIE
+   En théorie, deux symétries donnent la même hauteur à des fréquences différentes :
+     - k et k + 16, dès que tous les nombres marqués sont impairs (sauf k = 0 et 16) ;
+     - k et 32 - k (« miroir »), dès que l'état juste avant la transformée a des amplitudes réelles, ce qui est le cas
+       après un tour de Grover parfait. Un bruit qui ne fait qu'effacer (déphasage, mélange) garde cette symétrie-là.
+   Vérifié par le calcul : 60 bruits tirés au hasard (erreurs de bit et de phase, relaxation), appliqués avant une transformée
+   parfaite, laissent P(k) et P(32 - k) égaux à mieux que 1e-12 ; une rotation de 20 degrés d'un seul qubit les sépare de 2.3 points.
+   paires « k+16 » :
+      jumeaux         k = 21 : 3.63 %   k =  5 : 3.16 %   différence +0.47 ± 0.10 points (+5 écarts-types) ; rapport 1.15 (de 1.02 à 1.29 selon le passage)
+      jumeaux         k = 27 : 5.11 %   k = 11 : 3.42 %   différence +1.69 ± 0.12 points (+14 écarts-types) ; rapport 1.50 (de 1.32 à 1.67 selon le passage)
+      autre habitude  k = 24 : 9.54 %   k =  8 : 5.96 %   différence +3.58 ± 0.16 points (+22 écarts-types) ; rapport 1.60 (de 1.51 à 1.79 selon le passage)
+   paires « miroir » :
+      jumeaux         k = 27 : 5.11 %   k =  5 : 3.16 %   différence +1.95 ± 0.12 points (+17 écarts-types) ; rapport 1.62 (de 1.50 à 1.88 selon le passage)
+      jumeaux         k = 21 : 3.63 %   k = 11 : 3.42 %   différence +0.21 ± 0.12 points (+2 écarts-types) ; rapport 1.06 (de 0.92 à 1.26 selon le passage)
+      autre habitude  k = 24 : 9.54 %   k =  8 : 5.96 %   différence +3.58 ± 0.16 points (+22 écarts-types) ; rapport 1.60 (de 1.51 à 1.79 selon le passage)
+   jumeaux        : k = 17 à 31 : 38.40 %   k = 1 à 15 : 33.05 %  (+11 écarts-types) ; k + 16 dépasse k dans 11 paires sur 15
+   autre habitude : k = 17 à 31 : 40.17 %   k = 1 à 15 : 31.22 %  (+24 écarts-types) ; k + 16 dépasse k dans 13 paires sur 15
+   sans habitude  : k = 17 à 31 : 37.49 %   k = 1 à 15 : 31.77 %  (+24 écarts-types) ; k + 16 dépasse k dans 12 paires sur 15
+   bruit imité (simulateur, 4000 tirs) : jumeaux k = 5, 11, 21, 27 : [149, 160, 176, 157] tirs ; autre habitude k = 8, 24 : [322, 319] tirs -> pas de dissymétrie visible
+
+4. LA PART DU SIGNAL GARDÉE   (mesuré - hasard) / (parfait - hasard)
+   les quatre pics des jumeaux : 29 %   les deux pics du contrôle : 70 %   Grover seul : 49 %
+   k = 0 : 40 %, 41 %, 44 %   k = 16 : 67 %, 65 %, 75 %   (jumeaux, autre habitude, sans habitude)
+   pic par pic : k = 5 : 1 %, k = 11 : 12 %, k = 21 : 21 %, k = 27 : 83 %, k = 8 : 43 %, k = 24 : 97 %
+
+5. LA MÊME MESURE, LUE PAR ÉCARTS
+   Pour chaque écart d, on calcule c(d) : la moyenne, sur tous les tirs, de cos(2 pi d k / 32).
+   Pour une puce parfaite, c(d) = 0.375 + 0.125 x (nombre de paires de nombres marqués séparés de d, modulo 32) :
+   la transformée de Fourier des fréquences compte les paires. La moyenne des sinus, s(d), vaut zéro en théorie.
+   jumeaux [3, 5, 11, 17, 29] :
+      écart d            1      2      3      4      5      6      7      8      9     10     11     12     13     14     15     16
+      paires             0      1      0      0      0      3      0      2      0      0      0      2      0      2      0      0
+      c parfait      0.375  0.500  0.375  0.375  0.375  0.750  0.375  0.625  0.375  0.375  0.375  0.625  0.375  0.625  0.375  0.375
+      c mesuré       0.183  0.243  0.127  0.185  0.124  0.304  0.140  0.268  0.125  0.137  0.100  0.267  0.132  0.269  0.135  0.219    (± 0.005 au plus)
+      s mesuré      -0.050  0.010  0.017  0.025  0.026  0.008  0.002 -0.016 -0.013 -0.021 -0.009  0.022 -0.023 -0.037 -0.025  0.000    (± 0.004 au plus)
+   autre habitude [1, 5, 9, 13, 17] :
+      écart d            1      2      3      4      5      6      7      8      9     10     11     12     13     14     15     16
+      paires             0      0      0      4      0      0      0      3      0      0      0      2      0      0      0      2
+      c parfait      0.375  0.375  0.375  0.875  0.375  0.375  0.375  0.750  0.375  0.375  0.375  0.625  0.375  0.375  0.375  0.625
+      c mesuré       0.167  0.156  0.151  0.457  0.131  0.120  0.129  0.359  0.135  0.113  0.112  0.268  0.138  0.136  0.138  0.362    (± 0.005 au plus)
+      s mesuré      -0.075  0.027  0.045  0.045 -0.041 -0.002  0.017  0.037 -0.040 -0.010  0.002  0.016 -0.043 -0.019  0.023 -0.000    (± 0.004 au plus)
+   sans habitude [1, 5, 7, 21, 31] :
+      écart d            1      2      3      4      5      6      7      8      9     10     11     12     13     14     15     16
+      paires             0      2      0      1      0      2      0      1      0      1      0      1      0      1      0      2
+      c parfait      0.375  0.625  0.375  0.500  0.375  0.625  0.375  0.500  0.375  0.500  0.375  0.500  0.375  0.500  0.375  0.625
+      c mesuré       0.201  0.312  0.149  0.280  0.133  0.277  0.138  0.234  0.131  0.200  0.131  0.235  0.129  0.225  0.152  0.392    (± 0.004 au plus)
+      s mesuré      -0.056 -0.013  0.009  0.016  0.028 -0.001  0.009 -0.014  0.005  0.020  0.004 -0.021  0.016  0.031  0.020 -0.000    (± 0.004 au plus)
+   jumeaux, écarts pairs du plus fort au plus faible : 6 (3 paires : 0.304), 14 (2 paires : 0.269), 8 (2 paires : 0.268), 12 (2 paires : 0.267), 2 (1 paire : 0.243), 16 (0 paire : 0.219), 4 (0 paire : 0.185), 10 (0 paire : 0.137)
+
+6. UN MODÈLE SIMPLE DU BRUIT REPRODUIT-IL CE QU'ON VOIT ?
+   Chaque modèle est ajusté aux trois circuits à la fois (93 nombres mesurés). L'écart aux mesures est la déviance,
+   divisée par ses degrés de liberté : autour de 1 si le modèle est juste. On donne aussi ce que le modèle prédit pour les pics.
+   mesuré :                                                     k = 8 : 5.96   k = 24 : 9.54   |   k = 5, 11, 21, 27 : 3.16, 3.42, 3.63, 5.11
+   fondu       ( 3 paramètres) déviance   20220 pour 90 :   225 fois trop   k = 8 : 6.39   k = 24 : 6.39   |   4.12, 4.12, 4.12, 4.12
+   déphasage   ( 8 paramètres) déviance   10559 pour 85 :   124 fois trop   k = 8 : 7.04   k = 24 : 7.04   |   3.69, 3.67, 3.67, 3.69
+   phases      (13 paramètres) déviance    7700 pour 80 :    96 fois trop   k = 8 : 6.54   k = 24 : 7.67   |   3.57, 3.63, 3.61, 3.65
+   portes      (23 paramètres) déviance    6778 pour 70 :    97 fois trop   k = 8 : 6.20   k = 24 : 8.00   |   3.50, 3.66, 3.60, 3.66
+   oracle      (23 paramètres) déviance    3836 pour 70 :    55 fois trop   k = 8 : 5.37   k = 24 : 9.31   |   3.28, 4.13, 3.20, 4.31
+   inclinaison (11 paramètres) déviance    8147 pour 82 :    99 fois trop   k = 8 : 6.05   k = 24 : 8.08   |   3.33, 3.30, 4.11, 4.13
+               la rotation qu'il lui faut, en degrés autour des axes x, y, z : -7.7, +9.5, +8.4   (seule la composante y compte au premier ordre ; les deux autres sont mal déterminées)
+   lecture     (13 paramètres) déviance    7610 pour 80 :    95 fois trop   k = 8 : 6.97   k = 24 : 7.66   |   3.30, 3.59, 4.12, 4.53
+               taux de lecture qu'il lui faut, qubits 0 à 4 : lire 1 à la place de 0 : 11.6 %, 5.8 %, 3.7 %, 8.0 %, 7.1 % ; lire 0 à la place de 1 : 0.0 %, 0.0 %, 0.5 %, 2.7 %, 11.8 %
+   L'épreuve : ajusté sur les deux contrôles seulement, le modèle prédit-il les jumeaux, qu'il n'a pas vus ?
+      « oracle » (déviance 1725 pour 40 sur les contrôles) prédit k = 5, 11, 21, 27 : 3.52, 4.08, 2.94, 3.90 %   (déviance 3569 pour 31 sur les jumeaux) : non.
+      « inclinaison » (déviance 5165 pour 52 sur les contrôles) prédit k = 5, 11, 21, 27 : 3.33, 3.29, 4.02, 4.06 %   (déviance 3583 pour 31 sur les jumeaux) : non.
+   -> aucun de ces modèles ne reproduit les mesures. Une rotation en trop d'une dizaine de degrés, ou des phases de quelques dizaines
+      de degrés, fabriquent bien une dissymétrie dans ce sens et de cet ordre de grandeur ; mais celle qu'on mesure reste inexpliquée.
