@@ -1,0 +1,136 @@
+La sortie de phrase_ecarts.py (30 novembre 2026).
+   python phrase_ecarts.py phrase_ecarts_morceau_a.txt phrase_ecarts_morceau_b.txt phrase_ecarts_morceau_c.txt --temoin phrase_jumeaux_morceau1.txt phrase_jumeaux_morceau2.txt
+
+1. LES PETITS x, UN PAR UN (de 2 à 10 000)
+   jumeaux  : |D_2(x)| <= racine(x) échoue pour 2 valeurs de x, la dernière x = 6 ; à partir de 7 elle tient pour chaque x.
+              Le plus serré ensuite : x = 12, D = -3.297, soit 95.2 % de racine(x)
+   cousins  : |D_4(x)| <= racine(x) échoue pour 9 valeurs de x, la dernière x = 16 ; à partir de 17 elle tient pour chaque x.
+              Le plus serré ensuite : x = 22, D = -3.978, soit 84.8 % de racine(x)
+   écart 6  : |D_6(x)| <= racine(x) échoue pour 134 valeurs de x, la dernière x = 162 ; à partir de 163 elle tient pour chaque x.
+              Le plus serré ensuite : x = 172, D = -13.011, soit 99.2 % de racine(x)
+   R(x) = pi_2(x) - pi_4(x), la course : |R(x)| <= racine(x) tient pour chaque x. Le plus serré : x = 5, R = +1, soit 44.7 % de racine(x)
+   T(x) = pi_6(x) - pi_2(x) - pi_4(x) : |T(x)| <= racine(x) échoue pour 2 valeurs de x, la dernière x = 8 ; à partir de 9 elle tient pour chaque x. Le plus serré ensuite : x = 9, T = -3, soit 100.0 % de racine(x)
+
+2. LE CRIBLE, DE 10 000 À 1e+12
+   3 morceaux, chacun parti de l'état où le précédent s'arrête ; l'intégrale suivie par le crible redonne la formule exacte à 3e-07 près au pire
+   paires jusqu'à 1e+12 : jumeaux 1870585220, cousins 1870585459, écart 6 3741217498 ; aux puissances de dix, de 10^5 à 10^12, ce sont les comptes publiés
+   contre-épreuve : dans chacune des 8 décades, le plus haut et le plus bas D_2 sont ceux de phrase_jumeaux.c (autre programme), au même endroit
+
+3. LES PHRASES PRUDENTES :  |pi_h(x) - HL_h(x)| <= racine(x)
+   jumeaux  : tient pour tous les x de 7 à 1e+12. Au-delà de 10 000, jamais plus tendue qu'en x = 17190 : D = -21.4, soit 16.3 % de racine(x). En x = 1e+12 : D = +25353.2 (+2.54 %)
+   cousins  : tient pour tous les x de 17 à 1e+12. Au-delà de 10 000, jamais plus tendue qu'en x = 71146 : D = -40.0, soit 15.0 % de racine(x). En x = 1e+12 : D = +25592.2 (+2.56 %)
+   écart 6  : tient pour tous les x de 163 à 1e+12. Au-delà de 10 000, jamais plus tendue qu'en x = 11782 : D = -33.9, soit 31.2 % de racine(x). En x = 1e+12 : D = +97764.4 (+9.78 %)
+
+4. L'ÉCART À SA VRAIE ÉCHELLE :  n_h(x) = D_h(x) ln x / racine(x)   (si les paires tombaient au hasard avec la même densité, sa taille typique serait racine(S_h))
+   jumeaux : racine(S_2) = 1.149
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
+   10^4  à 10^5       -0.4422                35083       -1.6857                79560        1.042
+   10^5  à 10^6       -0.1341               332221       -1.4769               816588        0.880
+   10^6  à 10^7       +1.4541              4265161       -1.0982              1000212        0.752
+   10^7  à 10^8       +1.4137             10310119       -0.5812             66156438        0.601
+   10^8  à 10^9       +0.2327            110788063       -1.3018            234123180        0.671
+   10^9  à 10^10      +0.5160           5688849769       -1.3746           1703987628        0.536
+   10^10 à 10^11      +1.1857          21643777741       -0.5024          47273133222        0.437
+   10^11 à 10^12      +1.1378         379403390131       +0.0198         250734779130        0.619
+   de 10 000 à 1e+12, |n_2(x)| ne dépasse jamais 1.6857 (en x = 79560), soit 1.47 fois racine(S_2) ; la barre de 2 est franchie pour la dernière fois, dans ce qu'on a vu, près de x = 1872
+   cousins : racine(S_4) = 1.149
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
+   10^4  à 10^5       -0.1732                16253       -1.6769                71146        1.050
+   10^5  à 10^6       -0.4964               805331       -1.6600               185302        1.102
+   10^6  à 10^7       +0.1228              5253173       -1.4406              1000036        0.692
+   10^7  à 10^8       +0.0739             17513813       -1.5764             48795910        0.744
+   10^8  à 10^9       +0.4830            131602637       -0.6673            163238392        0.196
+   10^9  à 10^10      +0.6919           3190430237       -1.2926           1518571462        0.633
+   10^10 à 10^11      +0.8940          71398060313       -0.7206          12918436990        0.394
+   10^11 à 10^12      +0.7901         171253535423       -0.4115         126556003966        0.338
+   de 10 000 à 1e+12, |n_4(x)| ne dépasse jamais 1.6769 (en x = 71146), soit 1.46 fois racine(S_4) ; la barre de 2 est franchie pour la dernière fois, dans ce qu'on a vu, près de x = 742
+   écart 6 : racine(S_6) = 1.625
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
+   10^4  à 10^5       -0.4711                42793       -2.9273                11782        1.668
+   10^5  à 10^6       -0.6490               444553       -2.6649               176022        1.743
+   10^6  à 10^7       -0.6654              1636577       -2.1621              2611486        1.406
+   10^7  à 10^8       -1.0110             95020357       -3.4646             42125392        2.665
+   10^8  à 10^9       -0.6605            147223249       -2.3941            467441062        1.603
+   10^9  à 10^10      -0.5013           5507484973       -2.8798           2199897102        1.693
+   10^10 à 10^11      -0.1420          13559180633       -2.6551          62915073456        1.633
+   10^11 à 10^12      +2.7899         994428734549       -2.1108         185489305716        1.383
+   de 10 000 à 1e+12, |n_6(x)| ne dépasse jamais 3.4646 (en x = 42125392), soit 2.13 fois racine(S_6) ; la barre de 2 est franchie pour la dernière fois, dans ce qu'on a vu, près de x = 994428734549
+   les trois écarts bougent-ils ensemble ? corrélation des fins de case au-delà de 10^6 (1200 cases, qui ne sont pas indépendantes) : jumeaux-cousins +0.03, jumeaux-écart 6 +0.23, cousins-écart 6 +0.44
+
+5. LES CHANGEMENTS DE SIGNE de D_h (lu juste après chaque paire, comme M. Wolf, arXiv:1107.2809)
+   jumeaux  : D_2 devient positif pour la première fois après la paire (1369391, 1369393) ; 31639 changements de signe jusqu'à 1e+12 (31039 si on lit D avant de compter la paire ; 43835 paires font passer D de négatif à positif) ;
+              D_2 > 0 pendant 30.3 % du temps (mesuré en ln x, de 2 à 1e+12) ; aux paires, D_2 n'est jamais passé à moins de 6.8e-06 de zéro : aucun signe ne tient à l'arrondi (l'intégrale est juste à 4e-07 près, une fois multipliée par S_2)
+   cousins  : D_4 devient positif pour la première fois après la paire (5206837, 5206841) ; 64829 changements de signe jusqu'à 1e+12 (65313 si on lit D avant de compter la paire ; 91163 paires font passer D de négatif à positif) ;
+              D_4 > 0 pendant 16.8 % du temps (mesuré en ln x, de 2 à 1e+12) ; aux paires, D_4 n'est jamais passé à moins de 4.4e-06 de zéro : aucun signe ne tient à l'arrondi (l'intégrale est juste à 4e-07 près, une fois multipliée par S_4)
+   écart 6  : D_6 devient positif pour la première fois après la paire (349018493647, 349018493653) ; 21641 changements de signe jusqu'à 1e+12 (21331 si on lit D avant de compter la paire ; 28103 paires font passer D de négatif à positif) ;
+              D_6 > 0 pendant 3.8 % du temps (mesuré en ln x, de 2 à 1e+12) ; aux paires, D_6 n'est jamais passé à moins de 1.4e-05 de zéro : aucun signe ne tient à l'arrondi (l'intégrale est juste à 9e-07 près, une fois multipliée par S_6)
+   jumeaux, jusqu'à 2^n :      n     ici   Wolf (intégrale par morceaux ; entre parenthèses, sa seconde colonne, par une série, « plus précise » selon lui)
+                               21      29     29
+                               22      29     29
+                               23      29     29
+                               24      29     29
+                               25      29     29
+                               26     238    238
+                               27     854    854
+                               28    1226   1226
+                               29    1226   1226
+                               30    1226   1226
+                               31    1226   1226
+                               32    2852   2854   (sa seconde colonne : 2852)   <-- différent
+                               33    7381   7383   (sa seconde colonne : 7381)   <-- différent
+                               34    9113   9115   (sa seconde colonne : 9113)   <-- différent
+                               35   12690  12682   <-- différent
+                               36   23652  23634   <-- différent
+                               37   31639  31641   <-- différent
+                               38   31639  31641   <-- différent
+                               39   31639  31641   <-- différent
+
+6. LES COURSES (des entiers, aucune intégrale)
+   R(x) = pi_2(x) - pi_4(x), les jumeaux contre les cousins
+   |R(x)| <= racine(x) tient pour chaque x jusqu'à 1e+12 ; au-delà de 10 000, jamais plus tendue qu'en x = 2391451 : R = +221, soit 14.3 % de racine(x)
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
+   10^4  à 10^5       +0.7701                36469       -1.2819                16607        0.422
+   10^5  à 10^6       +1.2161               330331       -0.7876               806261        0.421
+   10^6  à 10^7       +2.2937              9797773       +0.2790              1221659        1.270
+   10^7  à 10^8       +2.2279             10310821       -0.1339             97908341        1.094
+   10^8  à 10^9       +0.5595            159389731       -1.4045            260103167        0.684
+   10^9  à 10^10      +1.0919           5690519281       -1.0064           3837518417        0.509
+   10^10 à 10^11      +1.5912          21921254941       -1.0093          70107823913        0.720
+   10^11 à 10^12      +1.2142         122305524391       -0.5047         174174022331        0.477
+   à sa vraie échelle, |R(x)| ln x / racine(x) ne dépasse jamais 2.2937 de 10 000 à 1e+12 ; si les comptes étaient des tirages de Poisson indépendants, son écart-type serait 1.625
+   en x = 1e+12 : R = -239 ; 81073 changements de meneur et 179351 égalités depuis le début ;
+   part du temps (mesuré en ln x, de 2 à 1e+12) : R > 0 pendant 58.4 %, R < 0 pendant 30.7 %
+   T(x) = pi_6(x) - pi_2(x) - pi_4(x), l'écart 6 contre les deux autres réunis
+   |T(x)| <= racine(x) tient pour chaque x jusqu'à 1e+12 ; au-delà de 10 000, jamais plus tendue qu'en x = 15471769 : T = -977, soit 24.8 % de racine(x)
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
+   10^4  à 10^5       +1.8438                43487       -0.9501                11779        0.754
+   10^5  à 10^6       +1.3105               861353       -0.7796               243161        0.525
+   10^6  à 10^7       +1.0201              1005229       -2.9818              4452739        1.516
+   10^7  à 10^8       -0.3862             95079157       -4.1362             17252531        2.476
+   10^8  à 10^9       +0.1989            178922657       -1.7242            116250943        1.026
+   10^9  à 10^10      +0.7349           1524313429       -2.6464           3183468529        1.151
+   10^10 à 10^11      +0.2148          12906774077       -3.3540          63025915133        1.803
+   10^11 à 10^12      +2.0270         940119631903       -3.2257         185257277201        1.474
+   à sa vraie échelle, |T(x)| ln x / racine(x) ne dépasse jamais 4.1362 de 10 000 à 1e+12 ; si les comptes étaient des tirages de Poisson indépendants, son écart-type serait 2.298
+   en x = 1e+12 : T = +46819 ; 15363 changements de meneur et 32965 égalités depuis le début ;
+   part du temps (mesuré en ln x, de 2 à 1e+12) : T > 0 pendant 19.5 %, T < 0 pendant 74.7 %
+
+7. PLUS LOIN, EN QUELQUES POINTS : les comptes publiés (OEIS A007508, A080840, A080841)
+   x        D_2 / racine    n_2       D_4 / racine    n_4       D_6 / racine    n_6        R / racine   R ln x / racine     T / racine   T ln x / racine
+   10^4     -0.09211    -0.848      -0.11211    -1.033      -0.17422    -1.605       +0.02000     +0.184          +0.03000     +0.276
+   10^5     -0.07814    -0.900      -0.10343    -1.191      -0.15943    -1.836       +0.02530     +0.291          +0.02214     +0.255
+   10^6     -0.07903    -1.092      -0.10403    -1.437      -0.11006    -1.521       +0.02500     +0.345          +0.07300     +1.009
+   10^7     +0.07153    +1.153      -0.04168    -0.672      -0.09507    -1.532       +0.11321     +1.825          -0.12491     -2.013
+   10^8     -0.00558    -0.103      -0.01098    -0.202      -0.08276    -1.524       +0.00540     +0.099          -0.06620     -1.219
+   10^9     -0.02537    -0.526      -0.01986    -0.412      -0.04963    -1.028       -0.00550     -0.114          -0.00440     -0.091
+   10^10    +0.01262    +0.291      -0.01418    -0.326      -0.04537    -1.045       +0.02680     +0.617          -0.04382     -1.009
+   10^11    +0.02272    +0.575      +0.01359    +0.344      -0.04024    -1.019       +0.00913     +0.231          -0.07655     -1.939
+   10^12    +0.02535    +0.701      +0.02559    +0.707      +0.09776    +2.701       -0.00024     -0.007          +0.04682     +1.294
+   10^13    +0.02105    +0.630      +0.01825    +0.546      +0.03835    +1.148       +0.00280     +0.084          -0.00095     -0.028
+   10^14    +0.00568    +0.183      -0.03021    -0.974      -0.02939    -0.947       +0.03589     +1.157          -0.00485     -0.156
+   10^15    +0.02373    +0.820      -0.03863    -1.334      +0.02989    +1.032       +0.06236     +2.154          +0.04479     +1.547
+   10^16    +0.03143    +1.158      -0.01234    -0.455      -0.02382    -0.878       +0.04377     +1.612          -0.04292     -1.581
+   10^17    +0.01927    +0.754      -0.03061    -1.198      +0.03369    +1.319       +0.04988     +1.952          +0.04504     +1.763
+   10^18    -0.01292    -0.535      -0.00295    -0.122      +0.00392    +0.163       -0.00997     -0.413          +0.01979     +0.820
+   10^19    +0.00980    +0.429      +0.02787    +1.219      -0.03536    -1.547       -0.01807     -0.791          -0.07302     -3.195
+   les quatre phrases prudentes tiennent en chacun de ces points ; entre eux, au-delà de 1e+12, personne ici n'a regardé (pour les jumeaux : voir phrase_jumeaux.py et M. Wolf).

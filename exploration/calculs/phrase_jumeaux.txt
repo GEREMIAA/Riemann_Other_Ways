@@ -1,0 +1,55 @@
+La sortie de phrase_jumeaux.py (30 novembre 2026).
+   python phrase_jumeaux.py phrase_jumeaux_morceau1.txt phrase_jumeaux_morceau2.txt phrase_jumeaux_morceau3.txt
+
+1. LES PETITS x, UN PAR UN (de 2 à 10 000)
+   |D(x)| <= racine(x) échoue en x = 4 (D = -2.54) et en x = 6 (D = -2.58), parce que l'intégrale part de 2 ; à partir de 7, la phrase
+   tient pour chaque x. Le plus serré : x = 12, D = -3.297, soit 95.2 % de racine(x)
+
+2. LE CRIBLE, DE 10 000 À 1e+13
+   20 morceaux mis bout à bout ; pour chacun, l'intégrale suivie par le crible redonne la formule exacte à 8e-07 près au pire
+   15834664872 paires en tout ; aux puissances de dix, les comptes sont ceux de la suite A007508 de l'OEIS : vérifié de 10^5 à 10^13
+
+3. LA PHRASE PRUDENTE :  |pi2(x) - HL(x)| <= racine(x)  pour tout x >= 7
+   elle tient pour tous les x jusqu'à 1e+13. Au-delà de 10 000, elle n'est jamais plus tendue qu'en x = 17190 : D = -21.4, soit 16.3 % de racine(x)
+
+4. L'ÉCART À SA VRAIE ÉCHELLE :  n(x) = D(x) ln x / racine(x)
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (fins de case)
+   10^4  à 10^5       -0.4422                35083        -1.6857                79560        1.074
+   10^5  à 10^6       -0.1341               332221        -1.4769               816588        0.882
+   10^6  à 10^7       +1.4541              4265161        -1.0982              1000212        0.754
+   10^7  à 10^8       +1.4137             10310119        -0.5812             66156438        0.606
+   10^8  à 10^9       +0.2327            110788063        -1.3018            234123180        0.669
+   10^9  à 10^10      +0.5160           5688849769        -1.3746           1703987628        0.537
+   10^10 à 10^11      +1.1857          21643777741        -0.5024          47273133222        0.437
+   10^11 à 10^12      +1.1378         379403390131        +0.0198         250734779130        0.618
+   10^12 à 10^13      +0.9906        8518318111651        -1.0968        2264376685098        0.495
+   de 10 000 à 1e+13, |n(x)| ne dépasse jamais 1.6857 (en x = 79560). Pour un tirage au hasard de même densité (Poisson),
+   la taille typique de n(x) serait racine(2 C2) = 1.149 ; ici elle vaut 0.495 dans la dernière décade
+   (taille typique : la racine de la moyenne des carrés de n(x), relevés en fin de case).
+
+   LA PHRASE AUDACIEUSE :  |pi2(x) - HL(x)| <= 2 racine(x) / ln x  pour tout x >= 1873
+   le dernier x où elle échoue est 1872 (n = -2.040) ; ensuite elle tient pour tous les x jusqu'à 1e+13,
+   et n'est jamais plus tendue que |n| = 1.9118.
+   Pour les nombres premiers, la phrase analogue est fausse quelle que soit la constante (Littlewood, 1914), mais son premier
+   contre-exemple est hors de portée de tout crible. Pour les jumeaux, n(x) s'agite davantage (tailles typiques ci-dessus) : la barre
+   de 2 n'est qu'à quelques fois cette taille, et cette phrase-là pourrait bien tomber un jour.
+
+5. PLUS LOIN, EN QUELQUES POINTS : les comptes publiés (OEIS A007508)
+   x          pi2(x)                 HL(x)                      D(x)             D / racine(x)     n(x) = D ln x / racine(x)
+   10^4                   205                    214.2               -9.2       -0.09211          -0.8484
+   10^5                  1224                   1248.7              -24.7       -0.07814          -0.8996
+   10^6                  8169                   8248.0              -79.0       -0.07903          -1.0918
+   10^7                 58980                  58753.8             +226.2       +0.07153          +1.1529
+   10^8                440312                 440367.8              -55.8       -0.00558          -0.1028
+   10^9               3424506                3425308.2             -802.2       -0.02537          -0.5257
+   10^10             27412679               27411416.5            +1262.5       +0.01262          +0.2907
+   10^11            224376048              224368864.7            +7183.3       +0.02272          +0.5754
+   10^12           1870585220             1870559866.8           +25353.2       +0.02535          +0.7005
+   10^13          15834664872            15834598305.1           +66566.9       +0.02105          +0.6301
+   10^14         135780321665           135780264894.5           +56770.5       +0.00568          +0.1830
+   10^15        1177209242304          1177208491860.7          +750443.3       +0.02373          +0.8196
+   10^16       10304195697298         10304192554495.8         +3142802.2       +0.03143          +1.1579
+   10^17       90948839353159         90948833260989.8         +6092169.2       +0.01927          +0.7541
+   10^18      808675888577436        808675901493606.2        -12916170.3       -0.01292          -0.5353
+   10^19     7237518093734545       7237518062753712.0        +30980832.7       +0.00980          +0.4286
+   la phrase prudente tient en chacun de ces points ; entre eux, au-delà de 1e+13, personne ici n'a regardé.
