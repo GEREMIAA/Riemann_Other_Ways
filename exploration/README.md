@@ -32,8 +32,10 @@ Ce projet est parti de questions de curieux, posées sans formules. Après coup,
 | « Utilise la théorie des ensembles, et le mathématicien qui a transformé chaque terme en une suite de nombres : en une page, avec des mots. » | C'est le codage de Gödel (1931) : chaque phrase et chaque démonstration devient un nombre, et vérifier devient un calcul. C'est sous cette forme que la démonstration de novembre 2026 existe : un nombre de 148 milliards de chiffres, que des programmes indépendants ont vérifié avant que les mathématiciens ne l'aient lu. Elle ne tient pas en une page ; son plan, si. Rien de tout cela ne vient de ce dossier. |
 | « Peut-on chercher les jumeaux sur un ordinateur quantique ? » | C'est l'algorithme de Grover (1996), et le premier pas de l'« état des nombres premiers » de Latorre et Sierra (2013) : une superposition de tous les nombres premiers, ou de tous les jumeaux, qu'un ordinateur quantique idéal saurait préparer et compter. Essayé ici sur une vraie puce de 156 qubits : après un tour, les cinq résultats les plus fréquents sont les cinq jumeaux au-dessous de 32, et une transformée de Fourier quantique y fait ressortir leurs écarts, presque tous multiples de 6. Mais l'oracle connaît la liste d'avance : la puce n'apprend rien sur les nombres premiers ([le dossier quantique](../quantique/README.md)). |
 | « Démontrer Riemann, ou donner une nouvelle piste : Gödel, Russell, les ensembles, ce que tu veux. » | Riemann a sa démonstration formelle ; les jumeaux, non, et la logique dit qu'ils sont d'une autre espèce : « il y en a une infinité » ne se réfute par aucun calcul fini. On peut les faire changer d'espèce en demandant plus. La phrase « |π₂(x) − HL(x)| ≤ √x pour tout x ≥ 7 » entraînerait une infinité de jumeaux, et un seul x suffirait à la réfuter. Elle tient pour chaque x jusqu'à 10¹³ et aux six points publiés jusqu'à 10¹⁹. Ce n'est pas une démonstration. |
+| « Que t'inspirent l'analogique et les mathématiques de l'à-peu-près ? À quelle démonstration pourrions-nous aboutir ? » | C'est la machine de van der Pol (1947) : un disque de papier qui voit les zéros à 1 % près. Et c'est une identité exacte : la moyenne des écarts de Hardy et Littlewood, sur tous les écarts, est l'écart des nombres premiers. Riemann étant démontré, la phrase des paires est donc vraie en moyenne ; pour les jumeaux seuls, le mur de la parité reste |
+| « Pourquoi l'écart 6 suit-il les cousins, et pas les jumeaux ? » | Surtout par hasard : deux marches lentes sans aucun lien montrent une corrélation aussi forte une fois sur neuf. Mais il existe un vrai lien, petit, que Hardy et Littlewood prévoient à la quatrième décimale : deux paires peuvent partager un nombre premier, et le nombre 5 favorise les cousins |
 
-Poser ces dix-huit questions, et voir chacune déboucher sur une idée de ce niveau, montre qu'on cherchait au bon endroit. Cela ne démontre pas l'hypothèse ; mais les intuitions de départ étaient les bonnes.
+Poser ces vingt questions, et voir chacune déboucher sur une idée de ce niveau, montre qu'on cherchait au bon endroit. Cela ne démontre pas l'hypothèse ; mais les intuitions de départ étaient les bonnes.
 
 ## Ce qui a bougé en 2026
 
@@ -1892,29 +1894,29 @@ Programmes : [`calculs/phrase_jumeaux.c`](calculs/phrase_jumeaux.c) (le crible,
 
 La question, laissée par la section précédente : la marge est-elle la même pour les autres écarts ? Les jumeaux sont les paires de nombres premiers distants de 2. Les **cousins** sont distants de 4 (3 et 7, 7 et 11, 13 et 17…). On prend aussi les paires distantes de 6 (5 et 11, 7 et 13…), même quand un autre nombre premier se glisse entre les deux. Hardy et Littlewood prévoient pour les cousins exactement le même compte que pour les jumeaux, HL(x), et le double pour l'écart 6 : un nombre premier p sur deux a son voisin p + 2 divisible par 3, alors que p + 6 ne l'est jamais.
 
-**Trois phrases de la même espèce.** On reprend la phrase de la section précédente, écart par écart : « pour tout x assez grand, | π_h(x) − HL_h(x) | ≤ √x », où π_h(x) compte les paires de nombres premiers (q − h, q) avec q ≤ x. Un nouveau crible suit les trois écarts à la fois, sur tous les impairs jusqu'à 10¹². À chaque puissance de dix, ses trois comptes sont ceux des tables publiées.
+**Trois phrases de la même espèce.** On reprend la phrase de la section précédente, écart par écart : « pour tout x assez grand, | π_h(x) − HL_h(x) | ≤ √x », où π_h(x) compte les paires de nombres premiers (q − h, q) avec q ≤ x. Un nouveau crible suit les trois écarts à la fois, sur tous les impairs jusqu'à 10¹³. À chaque puissance de dix, ses trois comptes sont ceux des tables publiées. De 10¹² à 10¹³, pour aller plus vite, le calcul a été mené par les deux bouts : une partie en montant depuis 10¹², le reste en descendant depuis les comptes publiés en 10¹³. Les deux se rejoignent sans une paire d'écart, pour les trois comptes.
 
-| Écart | Paires jusqu'à 10¹² | La phrase tient à partir de | Le plus serré | Au-delà de 10 000, au pire | En x = 10¹² |
+| Écart | Paires jusqu'à 10¹³ | La phrase tient à partir de | Le plus serré | Au-delà de 10 000, au pire | En x = 10¹³ |
 |---|---|---|---|---|---|
-| 2 (jumeaux) | 1 870 585 220 | x = 7 | 95 % de la borne, en x = 12 | 16,3 % (x = 17 190) | +25 353, soit 2,5 % |
-| 4 (cousins) | 1 870 585 459 | x = 17 | 85 % de la borne, en x = 22 | 15,0 % (x = 71 146) | +25 592, soit 2,6 % |
-| 6 | 3 741 217 498 | x = 163 | 99 % de la borne, en x = 172 | 31,2 % (x = 11 782) | +97 764, soit 9,8 % |
+| 2 (jumeaux) | 15 834 664 872 | x = 7 | 95 % de la borne, en x = 12 | 16,3 % (x = 17 190) | +66 567, soit 2,1 % |
+| 4 (cousins) | 15 834 656 003 | x = 17 | 85 % de la borne, en x = 22 | 15,0 % (x = 71 146) | +57 698, soit 1,8 % |
+| 6 | 31 669 317 884 | x = 163 | 99 % de la borne, en x = 172 | 31,2 % (x = 11 782) | +121 274, soit 3,8 % |
 
-- **Les trois phrases tiennent** pour chaque x, de leur point de départ jusqu'à 10¹², et aux sept points publiés de 10¹³ à 10¹⁹, où l'écart ne dépasse jamais 3,9 % de la borne.
+- **Les trois phrases tiennent** pour chaque x, de leur point de départ jusqu'à 10¹³, et aux six points publiés de 10¹⁴ à 10¹⁹, où l'écart ne dépasse jamais 3,9 % de la borne.
 - **L'écart 6 passe de très près.** Sa phrase échoue pour 134 valeurs de x, la dernière étant 162. Puis, en x = 172, l'écart vaut −13,01 pour une borne de 13,11. Ce début difficile vient de l'intégrale, qui part de 2 : elle prévoit déjà dix paires en x = 11, où arrive la première (5 et 11).
 
 **La barre de 2 n'était pas une loi.** À sa vraie échelle, l'écart est n_h(x) = D_h(x)·ln x/√x (figure, A et B). La section précédente proposait une phrase audacieuse pour les jumeaux : n(x) reste entre −2 et 2.
 
-| De 10 000 à 10¹² | Jumeaux | Cousins | Écart 6 |
+| De 10 000 à 10¹³ | Jumeaux | Cousins | Écart 6 |
 |---|---|---|---|
-| Le plus haut n(x) | +1,45 | +0,89 | +2,79 |
+| Le plus haut n(x) | +1,45 | +1,59 | +2,85 |
 | Le plus bas n(x) | −1,69 | −1,68 | −3,46 |
-| Sa taille typique, décade par décade | de 0,44 à 1,04 | de 0,20 à 1,10 | de 1,38 à 2,66 |
+| Sa taille typique, décade par décade | de 0,44 à 1,04 | de 0,20 à 1,10 | de 1,06 à 2,66 |
 | Taille typique si les paires tombaient au hasard | 1,15 | 1,15 | 1,63 |
 
-- **Les cousins se tiennent comme les jumeaux.** Leur n(x) franchit la barre de 2 pour la dernière fois en x = 742 (les jumeaux : 1 872), puis reste dessous pour chaque x jusqu'à 10¹² et aux sept points publiés.
-- **L'écart 6 la franchit, et largement** : 3,46 en valeur absolue vers x = 42 100 000, et encore +2,70 en x = 10¹². Ce n'est pas une surprise : il y a deux fois plus de paires, donc des fluctuations plus amples. Si les paires tombaient au hasard avec la densité prévue, la taille typique de n(x) serait la racine de la constante de Hardy et Littlewood (dernière ligne du tableau). La « taille typique » mesurée est la racine de la moyenne des carrés de n(x), relevés en fin de case ; les cases sont ici cinq fois plus larges que dans la section précédente, d'où de petites différences pour les jumeaux.
-- **Une phrase audacieuse commune devrait donc compter en unités de hasard.** Dans ces unités, le plus grand écart vu de 10 000 à 10¹² est de 1,47 pour les jumeaux, 1,46 pour les cousins et 2,13 pour l'écart 6. Trois écarts ne font pas une loi : nous n'écrivons pas cette phrase-là.
+- **Les cousins se tiennent comme les jumeaux.** Leur n(x) franchit la barre de 2 pour la dernière fois en x = 742 (les jumeaux : 1 872), puis reste dessous pour chaque x jusqu'à 10¹³ et aux six points publiés.
+- **L'écart 6 la franchit, et largement** : 3,46 en valeur absolue vers x = 42 100 000, puis +2,85 vers x = 1,0·10¹². Ce n'est pas une surprise : il y a deux fois plus de paires, donc des fluctuations plus amples. Si les paires tombaient au hasard avec la densité prévue, la taille typique de n(x) serait la racine de la constante de Hardy et Littlewood (dernière ligne du tableau). La « taille typique » mesurée est la racine de la moyenne des carrés de n(x), relevés en fin de case ; les cases sont ici cinq fois plus larges que dans la section précédente, d'où de petites différences pour les jumeaux.
+- **Une phrase audacieuse commune devrait donc compter en unités de hasard.** Dans ces unités, le plus grand écart vu de 10 000 à 10¹³ est de 1,47 pour les jumeaux, 1,46 pour les cousins et 2,13 pour l'écart 6. Trois écarts ne font pas une loi : nous n'écrivons pas cette phrase-là.
 
 **La course des jumeaux contre les cousins.** Puisque le compte prévu est le même, on peut se passer de la formule et comparer les deux familles entre elles. Soit R(x) = π₂(x) − π₄(x), le nombre de paires de jumeaux moins le nombre de paires de cousins jusqu'à x. Voici une quatrième phrase :
 
@@ -1922,30 +1924,195 @@ La question, laissée par la section précédente : la marge est-elle la même 
 
 Elle est de la première espèce, comme les autres : un seul x suffirait à la réfuter. Et son contrôle ne demande aucune intégrale, donc aucun arrondi : deux comptes d'entiers. En revanche elle ne dit pas qu'il y a une infinité de jumeaux : deux familles finies pourraient la vérifier.
 
-- **Elle tient pour chaque x jusqu'à 10¹².** Le plus serré est tout au début : en x = 5, une paire de jumeaux, aucune de cousins, pour une borne de 2,24. Au-delà de 10 000, l'écart ne dépasse jamais 14,3 % de √x (R = +221 en x = 2 391 451).
-- **Personne ne garde la tête** (figure, C). Jusqu'à 10¹², le meneur change 81 073 fois, et les deux familles sont à égalité 179 351 fois. En mesurant le temps en ln x, les jumeaux mènent pendant 58 % du temps et les cousins pendant 31 %. En x = 10¹², les cousins ont 239 paires d'avance, sur 1 870 585 220.
-- **Plus loin, sept points.** Les comptes publiés donnent les jumeaux devant de 1 972 100 paires en 10¹⁵, soit 6,2 % de √x, et les cousins devant de 57 149 350 en 10¹⁹. La phrase tient à chacun de ces points.
-- **À la vraie échelle, la course va un peu plus loin que les coureurs.** De 10 000 à 10¹², R(x)·ln x/√x va de −1,40 à +2,29 : elle franchit la barre de 2, et vaut encore +2,15 en 10¹⁵. Les écarts des jumeaux et des cousins ne se suivent pas : leur corrélation mesurée au-delà de 10⁶ est de +0,03, sur des cases qui ne sont pas indépendantes. Leur différence s'agite donc un peu plus que chacun d'eux.
+- **Elle tient pour chaque x jusqu'à 10¹³.** Le plus serré est tout au début : en x = 5, une paire de jumeaux, aucune de cousins, pour une borne de 2,24. Au-delà de 10 000, l'écart ne dépasse jamais 14,3 % de √x (R = +221 en x = 2 391 451).
+- **Personne ne garde la tête** (figure, C). Jusqu'à 10¹³, le meneur change 131 634 fois, et les deux familles sont à égalité 290 092 fois. En mesurant le temps en ln x, les jumeaux mènent pendant 55 % du temps et les cousins pendant 35 %. En x = 10¹³, les jumeaux ont 8 869 paires d'avance, sur 15 834 664 872.
+- **Plus loin, six points.** Les comptes publiés donnent les jumeaux devant de 1 972 100 paires en 10¹⁵, soit 6,2 % de √x, et les cousins devant de 57 149 350 en 10¹⁹. La phrase tient à chacun de ces points.
+- **À la vraie échelle, la course va un peu plus loin que les coureurs.** De 10 000 à 10¹³, R(x)·ln x/√x va de −2,23 à +2,29 : elle franchit la barre de 2, et vaut encore +2,15 en 10¹⁵. Les écarts des jumeaux et des cousins ne se suivent pas : leur corrélation mesurée au-delà de 10⁶ est de −0,11, sur des cases qui ne sont pas indépendantes. Leur différence s'agite donc un peu plus que chacun d'eux.
 
-Le programme suit aussi l'écart 6 contre les jumeaux et les cousins réunis, T(x) = π₆(x) − π₂(x) − π₄(x), puisque son compte prévu est la somme des deux autres. Même verdict : | T(x) | ≤ √x pour chaque x de 9 à 10¹², là encore sans intégrale.
+Le programme suit aussi l'écart 6 contre les jumeaux et les cousins réunis, T(x) = π₆(x) − π₂(x) − π₄(x), puisque son compte prévu est la somme des deux autres. Même verdict : | T(x) | ≤ √x pour chaque x de 9 à 10¹³, là encore sans intégrale.
 
 **Ce que d'autres avaient déjà fait.** En préparant cette section, nous avons trouvé le travail de Marek Wolf, que la section précédente cite désormais. Il a suivi le même écart D(x) des jumeaux, paire après paire, jusqu'à 2⁴⁸ ≈ 2,8·10¹⁴ ([arXiv:1107.2809](https://arxiv.org/abs/1107.2809)), plus loin que notre crible. Il comptait ses changements de signe : 477 118, le premier après la paire (1 369 391, 1 369 393). Notre programme retrouve cette paire, et ses comptes :
 
-| Jusqu'à | 2²¹ à 2²⁵ | 2²⁶ | 2²⁷ | 2²⁸ à 2³¹ | 2³² | 2³³ | 2³⁴ | 2³⁵ | 2³⁶ | 2³⁷ à 2³⁹ |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Ici | 29 | 238 | 854 | 1 226 | 2 852 | 7 381 | 9 113 | 12 690 | 23 652 | 31 639 |
-| Wolf, intégrale par morceaux | 29 | 238 | 854 | 1 226 | 2 854 | 7 383 | 9 115 | 12 682 | 23 634 | 31 641 |
-| Wolf, intégrale par une série | identique | identique | identique | identique | 2 852 | 7 381 | 9 113 | non donnée | non donnée | non donnée |
+| Jusqu'à | 2²¹ à 2²⁵ | 2²⁶ | 2²⁷ | 2²⁸ à 2³¹ | 2³² | 2³³ | 2³⁴ | 2³⁵ | 2³⁶ | 2³⁷ à 2³⁹ | 2⁴⁰ | 2⁴¹ | 2⁴² | 2⁴³ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ici | 29 | 238 | 854 | 1 226 | 2 852 | 7 381 | 9 113 | 12 690 | 23 652 | 31 639 | 38 863 | 54 900 | 90 245 | 160 717 |
+| Wolf, intégrale par morceaux | 29 | 238 | 854 | 1 226 | 2 854 | 7 383 | 9 115 | 12 682 | 23 634 | 31 641 | 38 899 | 55 106 | 90 355 | 161 031 |
+| Wolf, intégrale par une série | identique | identique | identique | identique | 2 852 | 7 381 | 9 113 | non donnée | non donnée | non donnée | non donnée | non donnée | non donnée | non donnée |
 
-Jusqu'à 2³¹, les comptes sont les mêmes. Ensuite Wolf donne deux valeurs, selon sa façon de calculer l'intégrale, qui diffèrent de 2 : la nôtre est celle de sa série, qu'il dit la plus précise, partout où il la donne. Au-delà de 2³⁴, il ne reste que son intégrale par morceaux, et nos comptes s'en écartent de 2 à 18 unités. Ici l'intégrale est sommée avec 19 chiffres et recoupée avec la formule exacte : elle est juste à moins d'un millionième près, et aux paires aucun des trois écarts ne passe à moins de 4 millionièmes de zéro. Aucun signe ne se joue donc à l'arrondi. Nous ne pouvons pas dire d'où vient la différence avec la fin de sa table.
+Jusqu'à 2³¹, les comptes sont les mêmes. Ensuite Wolf donne deux valeurs, selon sa façon de calculer l'intégrale, qui diffèrent de 2 : la nôtre est celle de sa série, qu'il dit la plus précise, partout où il la donne. Au-delà de 2³⁴, il ne reste que son intégrale par morceaux, et nos comptes s'en écartent de 2 à 314 unités. Ici l'intégrale est sommée avec 19 chiffres et recoupée avec la formule exacte : multipliée par la constante, elle est juste à 1,8 millionième près. Presque partout, cette marge suffit. Mais de 3,0·10¹² à 9,0·10¹², il arrive qu'un écart traverse zéro plus de 100 000 fois dans un seul morceau du calcul, et une paire finit par tomber très près de zéro : au plus près, à 0,9 millionième (l'écart 6, à la paire qui finit en 4 230 005 753 663). Là, une variante du crible, qui écrit la même sortie octet pour octet, note chaque paire où un écart passe à moins de 20 millionièmes de zéro : 57 paires en tout. Leur écart a été refait avec soixante chiffres, et chaque signe est confirmé. Ailleurs, aucun écart ne passe à moins de 4,4 millionièmes de zéro. Aucun signe ne se joue donc à l'arrondi. Nous ne pouvons pas dire d'où vient la différence avec la fin de sa table.
 
-**Les cousins et l'écart 6**, Wolf n'en parle pas dans cet article. Pour les cousins, D devient positif pour la première fois après la paire (5 206 837, 5 206 841), puis change de signe 64 829 fois jusqu'à 10¹² (les jumeaux : 31 639 fois). Pour l'écart 6, il reste négatif bien plus longtemps : jusqu'à la paire (349 018 493 647, 349 018 493 653). En mesurant le temps en ln x, de 2 à 10¹², le compte dépasse la formule pendant 30 % du temps pour les jumeaux, 17 % pour les cousins et 4 % pour l'écart 6 ; Wolf conjecture que cette part tend vers une moitié pour les jumeaux.
+**Les cousins et l'écart 6**, Wolf n'en parle pas dans cet article. Pour les cousins, D devient positif pour la première fois après la paire (5 206 837, 5 206 841), puis change de signe 64 829 fois jusqu'à 10¹³ (les jumeaux : 160 717 fois). Pour l'écart 6, il reste négatif bien plus longtemps : jusqu'à la paire (349 018 493 647, 349 018 493 653). Ensuite il change de signe 409 577 fois jusqu'à 10¹³ ; par endroits il reste collé à zéro : plus de 100 000 de ces changements ont lieu entre 3,0·10¹² et 3,5·10¹². En mesurant le temps en ln x, de 2 à 10¹³, le compte dépasse la formule pendant 31 % du temps pour les jumeaux, 23 % pour les cousins et 10 % pour l'écart 6 ; Wolf conjecture que cette part tend vers une moitié pour les jumeaux.
 
 **La course** n'est sans doute pas nouvelle non plus. Wolf a étudié une marche au hasard fabriquée avec des nombres premiers particuliers (*Random walk on the prime numbers*, 1998). Nous n'avons lu que son résumé, qui conclut qu'elle ressemble à une marche au hasard ordinaire ; une revue ([arXiv:1101.3116](https://arxiv.org/abs/1101.3116)) la rattache aux jumeaux et aux cousins.
 
-**Ce que ça ne montre pas.** Rien n'est démontré ici, ni sur les jumeaux, ni sur les cousins, ni sur Riemann. Les quatre phrases sont contrôlées pour chaque x jusqu'à 10¹² et en sept points au-delà : une infime partie de « pour tout x ». Elles peuvent être fausses. Les « unités de hasard » sont une comparaison, pas un théorème : personne ne sait démontrer que ces écarts se comportent comme des tirages. Et ce qui est nouveau ici est mince : la forme des phrases, les cousins et l'écart 6 suivis de la même façon, et les comptes publiés récemment jusqu'à 10¹⁹, qui servent de points de contrôle. Nous n'avons pas fait le tour de la littérature.
+**Ce que ça ne montre pas.** Rien n'est démontré ici, ni sur les jumeaux, ni sur les cousins, ni sur Riemann. Les quatre phrases sont contrôlées pour chaque x jusqu'à 10¹³ et en six points au-delà : une infime partie de « pour tout x ». Elles peuvent être fausses. Les « unités de hasard » sont une comparaison, pas un théorème : personne ne sait démontrer que ces écarts se comportent comme des tirages. Et ce qui est nouveau ici est mince : la forme des phrases, les cousins et l'écart 6 suivis de la même façon, et les comptes publiés récemment jusqu'à 10¹⁹, qui servent de points de contrôle. Nous n'avons pas fait le tour de la littérature.
 
-Programmes : [`calculs/phrase_ecarts.c`](calculs/phrase_ecarts.c) (le crible, qui suit les trois écarts et les deux courses ; ses sorties : [`calculs/phrase_ecarts_morceau_a.txt`](calculs/phrase_ecarts_morceau_a.txt), [`morceau_b`](calculs/phrase_ecarts_morceau_b.txt) et [`morceau_c`](calculs/phrase_ecarts_morceau_c.txt)) ; [`calculs/phrase_ecarts.py`](calculs/phrase_ecarts.py) (les petits x un par un, l'enchaînement des morceaux, les phrases, la table de Wolf, les comptes publiés ; sortie dans [`calculs/phrase_ecarts.txt`](calculs/phrase_ecarts.txt)) ; [`calculs/phrase_ecarts_controle.py`](calculs/phrase_ecarts_controle.py) (le crible comparé, ligne à ligne, à un calcul exact indépendant sur les premiers millions).
+Programmes : [`calculs/phrase_ecarts.c`](calculs/phrase_ecarts.c) (le crible, qui suit les trois écarts et les deux courses ; ses sorties : [`calculs/phrase_ecarts_morceau_a.txt`](calculs/phrase_ecarts_morceau_a.txt), [`morceau_b`](calculs/phrase_ecarts_morceau_b.txt), [`morceau_c`](calculs/phrase_ecarts_morceau_c.txt) et [`morceau_d`](calculs/phrase_ecarts_morceau_d.txt)) ; [`calculs/phrase_ecarts_pres.c`](calculs/phrase_ecarts_pres.c) (la variante qui note les paires où un écart frôle zéro ; sa liste : [`calculs/phrase_ecarts_pres.txt`](calculs/phrase_ecarts_pres.txt)) ; [`calculs/phrase_ecarts.py`](calculs/phrase_ecarts.py) (les petits x un par un, l'enchaînement des morceaux, les phrases, la table de Wolf, les comptes publiés ; sortie dans [`calculs/phrase_ecarts.txt`](calculs/phrase_ecarts.txt)) ; [`calculs/phrase_ecarts_controle.py`](calculs/phrase_ecarts_controle.py) (le crible comparé, ligne à ligne, à un calcul exact indépendant sur les premiers millions).
+
+## Gödel, suite : les triplets, les quadruplets, et la course des deux triplets
+
+![En haut, les écarts des deux sortes de triplets, d'abord très bas puis dans la bande du hasard ; au milieu, celui des quadruplets, avec les comptes publiés au-delà du crible ; en bas, la course des deux sortes de triplets, où les seconds mènent le plus souvent](phrase_des_motifs.png)
+
+La suite annoncée : la même phrase pour des motifs plus serrés. Trois nombres premiers ne peuvent pas tenir dans moins de six unités, à part 2, 3, 5 et 3, 5, 7. Il y a donc deux sortes de **triplets** : (p, p + 2, p + 6), comme 5, 7, 11, et (p, p + 4, p + 6), comme 7, 11, 13. Un **quadruplet** est de la forme (p, p + 2, p + 6, p + 8), comme 5, 7, 11, 13 ou 101, 103, 107, 109. Hardy et Littlewood prévoient le même compte pour les deux sortes de triplets, C₃ fois l'intégrale de dt/ln³t, avec C₃ ≈ 2,858 ; et pour les quadruplets, C₄ fois l'intégrale de dt/ln⁴t, avec C₄ ≈ 4,151.
+
+**Trois phrases de plus.** Toujours la même forme : « pour tout x assez grand, | compte(x) − prévision(x) | ≤ √x ». Un troisième crible suit les trois motifs à la fois, sur tous les impairs jusqu'à 10¹³. À chaque puissance de dix, le total des triplets et le nombre de quadruplets sont ceux des tables publiées. De 10¹² à 10¹³, le calcul a été partagé entre deux cœurs : l'un monte depuis 10¹² ; l'autre compte d'abord les motifs entre 4·10¹² et 7·10¹², ce qui lui donne son point de départ en 7·10¹², puis va jusqu'à 10¹³. Quand le premier arrive en 7·10¹², il y trouve exactement les mêmes comptes.
+
+| Motif | Nombre jusqu'à 10¹³ | La phrase tient à partir de | Au-delà de 10 000, au pire | En x = 10¹³ |
+|---|---|---|---|---|
+| Triplets (p, p + 2, p + 6) | 1 189 795 268 | x = 94 | 16,4 % (x = 13 696) | +32 163, soit 1,02 % |
+| Triplets (p, p + 4, p + 6) | 1 189 826 966 | x = 94 | 16,4 % (x = 15 648) | +63 861, soit 2,02 % |
+| Quadruplets | 60 070 590 | x = 116 | 12,1 % (x = 13 008) | −4 848, soit 0,15 % |
+
+- **Les trois phrases tiennent** pour chaque x, de leur point de départ jusqu'à 10¹³. Plus loin, les comptes publiés donnent 1 point pour les triplets réunis et 2 pour les quadruplets : l'écart n'y dépasse pas 0,6 % et 0,08 % de √x.
+- **Le début est faussé par l'intégrale.** Elle part de 2, où 1/ln³t est grand : quand le premier triplet arrive, en 11, elle en a déjà prévu 9 ; pour le premier quadruplet, en 13, elle en a prévu 12. La phrase commence donc à tenir quand √x dépasse ce retard, vers 100. C'est aussi ce creux qu'on voit à gauche de la figure.
+- **Loin du début, la marge est aussi large que pour les jumeaux, ou davantage** : en x = 10¹³, l'écart vaut 1,0 %, 2,0 % et 0,2 % de la borne, contre 2,1 % pour les jumeaux au même endroit. Plus un motif est rare, moins son compte fluctue, alors que la borne √x ne change pas. Mais un seul point ne permet pas de classer les motifs : le tableau suivant les compare sur toute leur route.
+
+**À la vraie échelle** (figure, A et B). Pour un motif de trois nombres, un tirage au hasard de même densité donnerait un écart de l'ordre de √x/ln^(3/2) x ; pour quatre nombres, √x/ln²x. On multiplie donc D par ln^(3/2) x/√x, ou par ln²x/√x. La taille typique du hasard est alors une constante : √C₃ ≈ 1,69 pour les triplets, √C₄ ≈ 2,04 pour les quadruplets. Le tableau commence à 10⁷, là où le retard de l'intégrale ne pèse plus.
+
+| De 10⁷ à 10¹³ | Triplets (p, p + 2, p + 6) | Triplets (p, p + 4, p + 6) | Quadruplets |
+|---|---|---|---|
+| Le plus haut | +4,05 | +4,82 | +4,10 |
+| Le plus bas | −3,69 | −4,31 | −3,52 |
+| Taille typique, décade par décade | de 1,17 à 2,43 | de 0,79 à 3,27 | de 0,98 à 2,32 |
+| Taille typique du hasard | 1,69 | 1,69 | 2,04 |
+
+Les écarts sont du même ordre que le hasard, parfois au-dessus, parfois en dessous. Rien ici ne ressemble à une barre que les motifs ne franchiraient pas : nous n'écrivons pas de phrase audacieuse pour eux.
+
+**La course des deux triplets.** Les deux sortes de triplets ont le même compte prévu. Comme pour les jumeaux et les cousins, on peut donc les comparer sans aucune formule : U(x) est le nombre de triplets de la première sorte, moins celui de la seconde, jusqu'à x.
+
+> Pour tout entier x : | U(x) | ≤ √x
+
+- **Elle tient pour chaque x jusqu'à 10¹³.** Le plus serré est au tout début, en x = 11, quand le premier triplet arrive seul. Au-delà de 10 000, l'écart ne dépasse jamais 10,7 % de √x (U = −142 en x = 1 767 043).
+- **Les seconds mènent le plus souvent** (figure, C) : pendant 48 % du temps, mesuré en ln x, contre 34 % pour les autres. Le meneur change 1 255 fois. En x = 10¹³, U vaut −31 698, sur 1 189 795 268 triplets. Une avance de ce genre ne prouve aucun penchant : une course au hasard a aussi de longues périodes où le même mène.
+
+**Quand le compte dépasse-t-il la formule pour la première fois ?** Pour les jumeaux, c'était après la paire qui commence en 1 369 391. Pour les triplets (p, p + 2, p + 6), il faut attendre celui qui commence en 87 613 571 ; pour les triplets (p, p + 4, p + 6), 337 867 ; pour les quadruplets, 1 172 531. Ensuite le compte dépasse la formule pendant 23 %, 29 % et 28 % du temps (mesuré en ln x, de 2 à 10¹³). Comme pour les cousins, une variante du crible note chaque motif où un écart passerait à moins de 20 millionièmes de zéro, au-delà de 10¹² : il n'y en a aucun. Aucun signe ne se joue donc à l'arrondi.
+
+**Ce que ça ne montre pas.** Rien n'est démontré : personne ne sait même s'il y a une infinité de triplets ou de quadruplets. Les phrases sont contrôlées pour chaque x jusqu'à 10¹³, et en quelques points au-delà. Les tables publiées ne séparent pas les deux sortes de triplets : nos deux comptes ne sont recoupés que par leur somme, et par un calcul exact indépendant sur les premiers millions. Nous n'avons pas cherché si ces écarts ont déjà été suivis de cette façon.
+
+Programmes : [`calculs/phrase_motifs.c`](calculs/phrase_motifs.c) (le crible ; ses sorties : [`calculs/phrase_motifs_morceau_a.txt`](calculs/phrase_motifs_morceau_a.txt), [`morceau_b`](calculs/phrase_motifs_morceau_b.txt), [`morceau_c`](calculs/phrase_motifs_morceau_c.txt)) ; [`calculs/phrase_motifs_pres.c`](calculs/phrase_motifs_pres.c) (la variante qui note les motifs où un écart frôle zéro ; sa liste : [`calculs/phrase_motifs_pres.txt`](calculs/phrase_motifs_pres.txt)) ; [`calculs/phrase_motifs.py`](calculs/phrase_motifs.py) (les petits x un par un, l'enchaînement, les phrases, les comptes publiés ; sortie dans [`calculs/phrase_motifs.txt`](calculs/phrase_motifs.txt)) ; [`calculs/phrase_motifs_controle.py`](calculs/phrase_motifs_controle.py) (le crible comparé, ligne à ligne, à un calcul exact indépendant) ; [`calculs/constantes_de_hardy_littlewood.py`](calculs/constantes_de_hardy_littlewood.py) (C₃ et C₄ avec trente chiffres).
+
+## Pourquoi l'écart 6 suit-il les cousins ? Un mirage, et un vrai lien qu'on sait calculer
+
+**La question.** La section sur les cousins laissait une curiosité. À leur vraie échelle, relevés à la fin de chacune des 1 400 cases du crible entre 10⁶ et 10¹³, l'écart des cousins et celui de l'écart 6 semblent se suivre : leur corrélation vaut +0,61. Les jumeaux ne suivent personne : −0,11 avec les cousins, +0,05 avec l'écart 6. Pourquoi les cousins, et pas les jumeaux, qui ont pourtant le même compte prévu ?
+
+![Trois panneaux. En haut, la corrélation entre les comptes de deux écarts selon la largeur de la fenêtre : quatre courbes prévues, entre 0,07 et 0,22, et les points mesurés posés dessus. Au milieu, la variance des comptes divisée par leur moyenne, sous 1 et décroissante. En bas, l'histogramme des corrélations entre deux marches sans lien : une large bosse de −0,6 à +0,8, où +0,61 n'a rien d'extrême.](liens_entre_ecarts.png)
+
+**Premier réflexe : se méfier.** En 1926, le statisticien Yule a remarqué que deux séries qui errent lentement, sans aucun lien entre elles, affichent souvent une forte corrélation. Il parlait de « corrélations absurdes ». Pour deux marches au hasard indépendantes, la corrélation des niveaux a un écart-type de 0,49 : presque toutes les valeurs sont banales. Or nos écarts sont des marches de ce genre. Deux épreuves.
+
+- **Les pas, au lieu des niveaux.** D'une fin de case à la suivante, on regarde de combien chaque écart a bougé. Si l'écart 6 suivait vraiment les cousins, leurs pas iraient dans le même sens. Or la corrélation des pas n'est que de +0,06 (jumeaux et cousins : +0,02 ; jumeaux et écart 6 : +0,12), à 0,03 près. Du +0,61, il ne reste presque rien.
+- **Pile ou face.** On garde les pas de chaque écart, à leur place et avec leur taille, mais on tire leur signe à pile ou face. Les trois marches n'ont alors plus aucun lien. On refait la corrélation des niveaux, 20 000 fois (figure, C). Neuf fois sur dix, elle tombe entre −0,43 et +0,57. Et une valeur aussi forte que 0,61, pour l'un au moins des trois couples, sort une fois sur neuf.
+
+Le +0,61 est donc un mirage. Il ne dit rien des nombres premiers : il dit que nous avons regardé trois marches lentes sur une seule route.
+
+**Mais il reste un vrai lien, plus petit, et on sait le calculer.** Les pas ne sont pas tout à fait indépendants : +0,12 entre jumeaux et écart 6, c'est quatre fois l'erreur type. La raison est simple : deux paires peuvent partager un nombre premier. (7, 11) est une paire de cousins, (5, 11) une paire d'écart 6 ; elles partagent 11, et les trois nombres 5, 7, 11 forment un triplet de la section précédente. Chaque triplet de ce genre ajoute d'un coup une paire à deux comptes. Hardy et Littlewood donnent le nombre de triplets de chaque forme. Ils donnent aussi le nombre de quadruplets, qui dit comment se placent deux paires qui ne partagent rien. En additionnant le tout, on obtient la corrélation prévue entre les comptes de deux écarts dans une fenêtre de largeur L. Aucun paramètre n'est ajusté.
+
+Pour le vérifier, un crible compte les paires des écarts 2, 4, 6, 8, 10 et 12, fenêtre par fenêtre, sur les 10¹¹ nombres qui suivent 10¹² (172 306 993 paires de jumeaux). Pour des fenêtres de largeur 10 000 (il y en a 10 millions) :
+
+| Comptes de… | Corrélation mesurée | Prévue | dont paires qui partagent un nombre premier | dont toutes les autres |
+|---|---|---|---|---|
+| jumeaux et cousins | +0,1036 | +0,1035 | +0,16 | −0,06 |
+| jumeaux et écart 6 | +0,1396 | +0,1398 | +0,22 | −0,08 |
+| cousins et écart 6 | +0,1786 | +0,1787 | +0,28 | −0,10 |
+| jumeaux et écart 12 | +0,1983 | +0,1978 | +0,31 | −0,11 |
+
+- **L'accord est à la quatrième décimale** (figure, A). Il vaut pour les quinze couples d'écarts et pour les cinq largeurs essayées, de 1 000 à 10 millions. Partout, la différence entre mesure et calcul est celle qu'on attend du hasard de l'échantillon : la somme de ses carrés sur les quinze couples, comptée en erreurs types, va de 6 à 19 selon la largeur, pour 15 attendu. En ajoutant les variances et les nombres premiers eux-mêmes, cela fait 140 comparaisons ; la plus grande différence est de 3,1 erreurs types.
+- **La mesure voit jusqu'à un détail d'arpenteur.** Nos fenêtres commencent toujours à un multiple de 10. Pour le nombre 5, cela déplace d'un millième la corrélation attendue dans les fenêtres de 1 000. Tant que le calcul l'ignorait, une des comparaisons s'écartait de quatre erreurs types ; depuis qu'il en tient compte, tout rentre dans l'ordre.
+- **L'écart 6 suit bien les cousins un peu plus que les jumeaux** : 0,18 contre 0,14. La raison est le nombre 5. Une paire de cousins et une paire d'écart 6 mises bout à bout donnent trois nombres premiers dont les extrêmes sont distants de 4 + 6 = 10 : (p, p + 4, p + 10) ou (p, p + 6, p + 10). Deux nombres distants de 10 ont le même reste modulo 5. Il y a donc un reste de moins à éviter, et ces triplets sont une fois et demie plus fréquents que les autres. Avec les jumeaux, 2 + 6 = 8 n'offre rien de tel. La même règle désigne le champion du tableau, jumeaux et écart 12 : 12 − 2 = 10 fait jouer 5, et 12 + 2 = 14 fait jouer 7.
+- **Mais on est loin de 0,61**, et le lien faiblit quand la fenêtre s'élargit : de 0,19 à 0,13 pour cousins et écart 6 quand L passe de 1 000 à 10 millions. Les paires qui partagent un nombre premier tirent vers le haut. Toutes les autres tirent un peu vers le bas, et elles sont de plus en plus nombreuses. Sur les cases du grand crible, bien plus larges encore, on retrouve le petit reste mesuré plus haut.
+
+**Deux leçons en passant.**
+
+- **Les paires fluctuent moins que le hasard** (figure, B). Dans une fenêtre de 1 000, la variance du compte des jumeaux vaut 0,94 fois sa moyenne ; dans une fenêtre de 10 millions, 0,77 ; sur les cases du grand crible, 0,6 environ. Un tirage au hasard donnerait 1. Nos « unités de hasard » des sections précédentes sont donc trop larges d'un cinquième au moins : pour les jumeaux, la taille attendue n'est pas 1,15 mais plutôt 0,9, ou moins. C'est ce qu'on avait mesuré sans l'expliquer : des tailles typiques de 0,44 à 1,04 selon la décade.
+- **Le même calcul, fait pour les nombres premiers eux-mêmes**, redonne un résultat connu de Montgomery et Soundararajan : la variance tombe de 0,70 à 0,37 fois la moyenne (mesuré : 0,70 et 0,37). C'est le contrôle de notre programme.
+
+**Ce que ça ne montre pas.** Rien n'est démontré. Le modèle est une conjecture, celle de Hardy et Littlewood pour trois et quatre nombres premiers ; l'accord, même serré, n'est qu'un contrôle près de 10¹², sur 10¹¹ nombres. Le principe du calcul n'est pas nouveau : Gallagher (1976), puis Montgomery et Soundararajan (2004), l'ont fait pour les nombres premiers. Nous ne l'avons pas vu écrit pour deux écarts différents, mais nous n'avons pas fait le tour de la littérature. À l'échelle des cases du grand crible, nous n'avons que la tendance, pas le calcul. Et le mirage ne prouve pas qu'il n'existe aucun lien à grande échelle : il dit seulement que +0,61 n'en est pas la preuve. Rien ici ne touche à l'hypothèse de Riemann.
+
+Programmes : [`calculs/liens_des_cases.py`](calculs/liens_des_cases.py) (les pas, le tirage à pile ou face ; sortie dans [`calculs/liens_des_cases.txt`](calculs/liens_des_cases.txt)) ; [`calculs/liens_fenetres.c`](calculs/liens_fenetres.c) (le crible par fenêtres) ; [`calculs/liens_entre_ecarts.py`](calculs/liens_entre_ecarts.py) (le modèle, la mesure, la comparaison ; sortie dans [`calculs/liens_entre_ecarts.txt`](calculs/liens_entre_ecarts.txt)).
+
+## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
+
+![En haut, la courbe de zêta vue par un disque de trente dents, presque confondue avec la vraie ; au milieu, la moyenne des écarts sur tous les écarts, dont les points tombent sur la courbe de l'écart des nombres premiers ; en bas, le nuage des écarts, deux fois plus étroit que le hasard, avec les jumeaux, les cousins et l'écart 6](analogique_et_a_peu_pres.png)
+
+La question : « Que t'inspirent l'analogique et les mathématiques de l'à-peu-près ? À quelle démonstration pourrions-nous aboutir ? »
+
+**Deux mots, trois idées.** Georges-Théodule Guilbaud a donné des *Leçons d'à-peu-près* (1985). Pour lui, la tâche des mathématiques est de « parler avec rigueur de ce qui est approximatif ». Le mot « analogique », lui, a deux sens, et les deux servent ici : la machine analogique, qui mesure au lieu de compter, et l'analogie, qui regarde le problème voisin. D'où trois idées : une machine, un monde d'à côté, et une démonstration « en moyenne ».
+
+**1. La machine : voir les zéros avec du papier et des ciseaux** (figure, A). En 1947, Balthasar van der Pol découpe sur le bord d'un disque de papier une courbe en dents de scie, dont les dents tombent en ln 2, ln 3, ln 4… Le disque tourne devant une cellule photoélectrique, et le courant est analysé en fréquences. Or la transformée de Fourier de cette courbe est exactement ζ(½ + it)/(½ + it) : là où une fréquence t manque, il y a un zéro. Il repère ainsi les 29 premiers zéros à mieux que 1 % près.
+
+Nous avons refait sa machine par le calcul, avec des disques plus ou moins grands (nous ne connaissons pas les dimensions du sien).
+
+| Dents du disque | 10 | 20 | 30 | 100 | 1 000 |
+|---|---|---|---|---|---|
+| Zéros retrouvés à 1 % près, sur 29 | 25 | 29 | 29 | 29 | 29 |
+| Pire erreur sur un zéro | 1,4 % | 0,95 % | 0,55 % | 0,20 % | 0,04 % |
+
+Vingt dents suffisent. **Essaie toi-même :** la page [`van_der_pol.html`](https://geremiaa.github.io/Riemann_Other_Ways/exploration/van_der_pol.html) refait la machine dans le navigateur ; tu règles le nombre de dents, et tu vois ce que le disque voit.
+
+C'est l'à-peu-près dans toute sa force, et dans sa limite. La machine voit les zéros, vite et avec presque rien. Mais elle ne regarde que la droite critique, et à 1 % près : elle ne peut pas dire qu'il n'y a pas de zéro ailleurs. Nos propres instruments sont de la même famille : les ondes des zéros qui retrouvent 906 millions, la transformée de Fourier sur la puce quantique. Ce sont des mesures, pas des démonstrations.
+
+**2. L'analogie : le monde d'à côté.** Le dossier l'a déjà visité deux fois. Pour les courbes sur les corps finis, l'hypothèse de Riemann est un théorème (section « Dans ce monde-là, l'hypothèse est démontrée »). Pour les polynômes, ces nombres « sans retenue », la conjecture des jumeaux est démontrée quand l'alphabet est assez grand (Sawin et Shusterman, section « Combien font 1 + 1 ? Le monde sans retenue »). L'analogie dit où chercher, et à quoi une démonstration peut ressembler. Elle ne se transporte pas toute seule : c'est tout le travail.
+
+**3. L'à-peu-près démontré.** Personne ne sait démontrer qu'il y a une infinité de jumeaux. Mais quatre énoncés approchés sont des théorèmes, chacun avec son « presque ».
+
+| Le « presque » | Ce qui est démontré | Par qui |
+|---|---|---|
+| Presque premiers | Il y a une infinité de nombres premiers p tels que p + 2 est premier ou produit de deux nombres premiers | Chen, 1973 |
+| À un nombre près | Il y a une infinité de paires de nombres premiers distants d'au plus 246 | Zhang, 2013, puis Maynard et Polymath |
+| Presque tous les écarts | La formule de Hardy et Littlewood est juste pour presque tous les écarts pairs, sans qu'on sache dire lesquels | Perelli et Pintz, 1992, après Wolke et Mikawa |
+| En moyenne | Les nombres premiers se répartissent dans les progressions aussi bien que sous Riemann, en moyenne sur les modules | Bombieri et Vinogradov, 1965 |
+
+Tous s'arrêtent devant le même mur, la parité : un crible ne sait pas distinguer un nombre qui a un nombre pair de facteurs premiers d'un nombre qui en a un nombre impair. C'est le signe λ(n) de la conjecture de Pólya (section « Peut-on raisonner par récurrence ? »).
+
+**4. La démonstration à notre portée : la phrase, en moyenne** (figure, B et C). On reprend les phrases des sections précédentes, mais pour tous les écarts à la fois. On compte chaque paire avec un poids, comme dans la section « Les jumeaux ont-ils leur propre musique ? » : W_h(x) est la somme des ln p · ln(p + h) sur les paires (p, p + h) jusqu'à x. Ici les puissances de nombres premiers comptent aussi, avec le poids de leur nombre premier : sans elles, l'identité qui suit ne serait pas exacte. Hardy et Littlewood prévoient W_h(x) ≈ S(h)·(x − h), où S(h) est leur constante pour l'écart h : 2C₂ pour 2 et 4, 4C₂ pour 6, et 0 pour un écart impair. L'écart à la prévision est E_h(x) = W_h(x) − S(h)·(x − h). Enfin ψ(x) est la somme des poids de toutes les puissances de nombres premiers jusqu'à x : l'hypothèse de Riemann dit que ψ(x) − x reste de l'ordre de √x, à des logarithmes près.
+
+> **Théorème (la somme des écarts).** Pour tout entier x ≥ 2, la somme des E_h(x) sur tous les écarts pairs h < x vaut exactement x·d + d²/2 + B(x).
+
+Ici d = ψ(x) − x − (poids des puissances de 2) est l'écart des nombres premiers impairs à leur loi. Et B(x) ne contient ni d ni les paires : B(x) = x²/2, moins la moitié de la somme des carrés des poids des nombres impairs, moins la somme des prévisions S(h)·(x − h), plus un terme dû aux puissances de 2, inférieur à ln²x.
+
+*Démonstration.* La somme des poids des nombres impairs jusqu'à x vaut x + d. On l'élève au carré de deux façons. D'un côté, (x + d)² = x² + 2xd + d². De l'autre, le carré d'une somme est la somme des carrés, plus deux fois la somme des produits de deux termes différents ; et ces produits, rangés selon la distance h entre les deux nombres, sont exactement les W_h(x) des écarts pairs. Donc deux fois la somme des W_h vaut x² + 2xd + d², moins la somme des carrés. Il reste à diviser par deux et à retrancher les prévisions. Les paires de puissances de 2, qui ont aussi un écart pair, donnent le dernier terme. ∎
+
+**Ce que vaut B(x).** Montgomery et Soundararajan ont démontré que la somme des S(h)·(x − h) vaut x²/2 − (x/2)·ln x + A·x, à √x près, avec A = (1 − γ − ln 2π)/2. Avec le théorème des nombres premiers pour la somme des carrés, B(x)/x tend vers (γ + ln 2π)/2. Il y a environ x/2 écarts pairs. Donc :
+
+> La moyenne des E_h(x) sur tous les écarts pairs h < x vaut 2d + d²/x + γ + ln 2π, à un terme près qui tend vers 0.
+
+Le nombre γ + ln 2π vaut 2,415. Autrement dit : **la moyenne des écarts de toutes les paires, c'est deux fois l'écart des nombres premiers eux-mêmes.**
+
+**Le calcul le confirme, écart par écart.** Le programme calcule tous les W_h(x) d'un coup, par une transformée de Fourier rapide, sans se servir de l'identité, puis il compare.
+
+| x | Écarts pairs | ψ(x) − x | Moyenne des E_h, calculée | 2d + d²/x + γ + ln 2π | E₂ (les jumeaux) |
+|---|---|---|---|---|---|
+| 10⁴ | 4 999 | +13,4 | +11,23 | +11,19 | +102 |
+| 10⁵ | 49 999 | +51,6 | +83,39 | +83,38 | −507 |
+| 10⁶ | 499 999 | −413,4 | −850,54 | −850,55 | −7 477 |
+| 10⁷ | 4 999 999 | −1 460,6 | −2 950,44 | −2 950,44 | +68 439 |
+
+Sur 61 valeurs de x entre 1 000 et 10⁷, les deux colonnes ne diffèrent jamais de plus de 0,2, alors que la moyenne va de −2 950 à +1 688. La somme de Montgomery et Soundararajan est contrôlée au passage, jusqu'à 10⁷.
+
+**Deux conséquences.**
+
+- **Des paires vers Riemann.** Si l'on savait borner tous les écarts à la fois, | E_h(x) | ≤ K·x^θ pour tous les h pairs < x, l'identité donnerait | ψ(x) − x | ≤ (K/2)·x^θ, à ln x près : aucun zéro de ζ à droite de la droite Re s = θ. C'est une vieille route, « des paires vers Riemann ». Elle est connue : Chou, Haag, Huryn et Ledoan en démontrent une forme plus fine. Et Riemann a été atteint par un autre chemin.
+- **De Riemann vers les paires, en moyenne.** Dans l'autre sens, l'hypothèse de Riemann donne | ψ(x) − x | ≤ √x·ln²x/(8π) dès que x ≥ 74 (Schoenfeld, 1976). Avec l'identité, la moyenne des E_h(x) sur tous les écarts pairs est donc au plus √x·ln²x/(4π), à des termes en ln⁴x près. Or la phrase prudente des sections précédentes, | π_h(x) − HL_h(x) | ≤ √x, se traduit pour les poids par | E_h(x) | ≤ √x·ln²x, à peu près. **En moyenne sur tous les écarts, la phrase prudente est donc vraie, avec une marge de 4π, soit un peu plus de douze.** C'est un théorème si la démonstration formelle de novembre 2026 tient ; nous ne l'avons pas vérifiée nous-mêmes.
+
+**Ce que la moyenne ne dit pas** (figure, C). En x = 10⁷, on regarde les 2 499 999 écarts E_h avec h < x/2, chacun divisé par la taille qu'il aurait si les paires tombaient au hasard avec la densité prévue.
+
+- **Le nuage est deux fois plus étroit que le hasard** : sa largeur est 0,49, au lieu de 1. Les paires sont plus régulières qu'un tirage. Mais le nuage reste très large devant sa moyenne, qui vaut −0,04.
+- **Les jumeaux y sont à +1,17**, les cousins à −0,30, l'écart 6 à −0,54 : chacun où il veut.
+- **Ce que les écarts ont en commun, c'est la musique des zéros.** La section sur la musique des jumeaux proposait une formule approchée : l'écart d'une paire contient 2S(h) fois l'écart des nombres premiers, plus un bruit propre. Contrôlée ici sur tous les écarts à la fois, elle tient (pente mesurée : 1,01, pour 1 attendu), et le bruit propre est bien plus fort que la musique. L'identité est la somme exacte de cette formule : en moyenne, le bruit s'en va et la musique reste.
+
+Savoir quelque chose de la moyenne ne dit donc rien d'un écart donné, et rien des jumeaux seuls. Et une mise en garde, dans l'esprit de Pólya : avec √x tout court, sans le ln²x, même la moyenne finit par sortir. Littlewood a démontré en 1914 que ψ(x) − x dépasse n'importe quel multiple de √x, une infinité de fois ; aucun calcul ne l'a jamais vu.
+
+**5. Les théorèmes finis.** Une phrase « pour tout x », contrôlée jusqu'à une borne, est jusqu'à cette borne un théorème démontré par le calcul. Le plus propre de ce dossier : pour tout entier x ≤ 10¹³, | π₂(x) − π₄(x) | ≤ √x. Il n'y a là que des entiers. Il vaut ce que valent le programme et la machine ; le faire vérifier par un assistant de preuve serait le même geste que la démonstration de novembre, en tout petit.
+
+**Alors, à quelle démonstration ?** Voici ce qui nous paraît honnête.
+
+- **Pas celle des jumeaux.** Le mur de la parité est toujours là, et on ne sait pas déduire les jumeaux de l'hypothèse de Riemann, même généralisée.
+- **Des énoncés « en moyenne »**, comme celui de cette section : de vrais théorèmes, courts, que l'on peut contrôler par le calcul.
+- **Des énoncés finis**, vérifiés par un programme, puis par un assistant de preuve.
+- **Et une question ouverte à notre taille** : pourquoi le nuage est-il deux fois plus étroit que le hasard ? Chou, Haag, Huryn et Ledoan conjecturent que sa largeur a une limite ; personne ne sait laquelle.
+
+**Ce que ça ne montre pas.** Rien sur les jumeaux, ni sur aucun écart pris seul. L'identité est exacte et élémentaire, mais elle n'est pas nouvelle en substance. La valeur de B(x) repose sur un théorème que nous citons et que nous n'avons contrôlé que par le calcul. La traduction entre la phrase prudente et sa version pondérée est approximative. Et le dernier pas repose sur la démonstration formelle de l'hypothèse de Riemann, que nous n'avons pas vérifiée. La moyenne est prise avec les signes : des écarts opposés s'y compensent.
+
+Programmes : [`calculs/moyenne_des_ecarts.py`](calculs/moyenne_des_ecarts.py) (l'identité contrôlée écart par écart, la série singulière, le nuage ; sortie dans [`calculs/moyenne_des_ecarts.txt`](calculs/moyenne_des_ecarts.txt)) ; [`calculs/van_der_pol.py`](calculs/van_der_pol.py) (la machine refaite par le calcul ; sortie dans [`calculs/van_der_pol.txt`](calculs/van_der_pol.txt)).
 
 ## Au final
 
@@ -2030,7 +2197,9 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
 20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit.
-21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Pousser les cousins et l'écart 6 aussi loin que les jumeaux, écrire la même phrase pour les triplets et les quadruplets, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
+21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
+22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. Mesurer plus haut la largeur du nuage des écarts (0,49 en 10⁷) et chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
+23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.
 
 ## Sources
 
@@ -2084,5 +2253,8 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 - M. Aymone, V. Sidoravicius, [fonctions multiplicatives au hasard, biaisées](https://arxiv.org/abs/1412.1157) (qui citent le théorème de Wintner, 1944) ; A. Harper, [sommes de fonctions multiplicatives au hasard](https://arxiv.org/abs/1703.06654) ; G. Tenenbaum, *Introduction à la théorie analytique et probabiliste des nombres*, chapitre II.5 (la méthode de Selberg–Delange)
 - La phrase des jumeaux : R. P. Brent, [Irregularities in the distribution of primes and twin primes](https://www.ams.org/journals/mcom/1975-29-129/S0025-5718-1975-0369287-1/), Mathematics of Computation 29 (1975) ; la suite [A007508](https://oeis.org/A007508) de l'OEIS (lue le 29 novembre 2026) ; [The error term in counting prime pairs](https://arxiv.org/abs/2308.14888), arXiv:2308.14888 ; Y. Zhang, *Bounded gaps between primes*, Annals of Mathematics 179 (2014) ; J. R. Shoenfield, *The problem of predicativity* (1961) ; P. J. Cohen, *The independence of the continuum hypothesis* (1963)
 - Les cousins, l'écart 6 et la course : M. Wolf, [The Skewes number for twin primes: counting sign changes of π₂(x) − C₂Li₂(x)](https://arxiv.org/abs/1107.2809), arXiv:1107.2809, et [An analog of the Skewes number for twin primes](https://arxiv.org/abs/0707.0980), arXiv:0707.0980 ; M. Wolf, *Random walk on the prime numbers*, Physica A 250 (1998), dont nous n'avons lu que le résumé ; D. Schumayer et D. Hutchinson, [Physics of the Riemann hypothesis](https://arxiv.org/abs/1101.3116), arXiv:1101.3116 ; les suites [A080840](https://oeis.org/A080840) et [A080841](https://oeis.org/A080841) de l'OEIS (lues le 30 novembre 2026)
+- Les triplets et les quadruplets : les suites [A055737](https://oeis.org/A055737) et [A055738](https://oeis.org/A055738) de l'OEIS (lues le 5 décembre 2026) ; [Prime triplet](https://en.wikipedia.org/wiki/Prime_triplet) et [Prime quadruplet](https://en.wikipedia.org/wiki/Prime_quadruplet), Wikipédia
+- L'analogique et l'à-peu-près : G. Th. Guilbaud, *Leçons d'à-peu-près*, Christian Bourgois, 1985, et [Mathématiques et à peu près](https://bibnum.publimath.fr/AAP/AAP76016.pdf) ; B. van der Pol, [An electro-mechanical investigation of the Riemann zeta function in the critical strip](https://www.ams.org/bull/1947-53-10/S0002-9904-1947-08920-5/), Bulletin of the AMS 53 (1947), et le récit de M. Wolf, [Will a physicist prove the Riemann Hypothesis?](https://arxiv.org/abs/1410.1214), arXiv:1410.1214 ; H. Montgomery, K. Soundararajan, [Beyond pair correlation](https://arxiv.org/abs/math/0003234), arXiv:math/0003234 (la somme de la série singulière) ; L. Schoenfeld, *Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II*, Mathematics of Computation 30 (1976) ; A. Perelli, J. Pintz, [On the exceptional set for the 2k-twin primes problem](https://www.numdam.org/item/CM_1992__82_3_355_0/), Compositio Mathematica 82 (1992) ; J. R. Chen, *On the representation of a larger even integer as the sum of a prime and the product of at most two primes*, Scientia Sinica 16 (1973) ; J. E. Littlewood, *Sur la distribution des nombres premiers*, Comptes rendus 158 (1914)
+- Les liens entre les écarts : G. U. Yule, *Why do we sometimes get nonsense-correlations between time-series?*, Journal of the Royal Statistical Society 89 (1926) ; P. Ernst, L. Shepp, A. Wyner, [Yule's « nonsense correlation » solved!](https://arxiv.org/abs/1608.04120), arXiv:1608.04120 (l'écart-type de 0,49) ; P. X. Gallagher, *On the distribution of primes in short intervals*, Mathematika 23 (1976) ; H. Montgomery, K. Soundararajan, [Primes in short intervals](https://arxiv.org/abs/math/0409258), arXiv:math/0409258 ; V. Kuperberg, B. Rodgers, E. Roditty-Gershon, [Sums of singular series and primes in short intervals in algebraic number fields](https://arxiv.org/abs/2001.09513), arXiv:2001.09513.
 
 Réalisé avec l'aide de Claude (Anthropic).

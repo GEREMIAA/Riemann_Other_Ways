@@ -1,0 +1,32 @@
+La sortie de moyenne_des_ecarts.py (5 décembre 2026).
+
+1. LA SÉRIE SINGULIÈRE (théorème de Montgomery et Soundararajan) :  somme des (H - h) S(h) pour h < H
+        H            somme                    H²/2 - (H/2) ln H + A H        différence / racine(H)      (A = (1 - gamma - ln 2 pi)/2)
+         1000               495841.203               495838.576       +0.0831
+        10000             49946882.053             49946872.834       +0.0922
+       100000           4999353602.050           4999353599.090       +0.0094
+      1000000         499992384711.412         499992384698.355       +0.0131
+     10000000       49999912334043.281       49999912334058.086       -0.0047
+
+2. L'IDENTITÉ, vérifiée écart par écart (transformée de Fourier rapide)
+        x      psi(x) - x       d        somme directe des E_h       x d + d²/2 + B(x)        différence     c(x) = 2B/x
+       10000      +13.397      +4.386                +56143.28                +56143.28    -5.46e-10    2.4552
+      100000      +51.564     +40.474              +4169634.91              +4169634.91    +1.29e-06    2.4290
+     1000000     -413.403    -426.572            -425267436.77            -425267436.77    -1.22e-04    2.4278
+    10000000    -1460.597   -1476.539          -14752200724.84          -14752200724.81    -2.59e-02    2.4199
+   c(x) tend vers gamma + ln 2 pi = 2.4151
+
+3. LA MOYENNE DES ÉCARTS, ET L'ÉCART DES NOMBRES PREMIERS
+        x      écarts pairs      moyenne des E_h      2 d + d²/x + gamma + ln 2 pi      E_2 (jumeaux)     E_4 (cousins)     E_6
+       10000        4999           +11.2309            +11.1886                    +102.3          -112.0          +260.0
+      100000       49999           +83.3944            +83.3788                    -506.8         -1814.4         -2758.8
+     1000000      499999          -850.5366           -850.5475                   -7476.6        -12339.2         -9432.7
+    10000000     4999999         -2950.4407          -2950.4450                  +68438.8        -17303.2        -44477.0
+
+4. LA DISPERSION, en x = 10000000 : chaque E_h divisé par racine(S(h) (x - h)) ln x, pour h < x/2
+   moyenne -0.0444, écart-type 0.4910, part des écarts positifs 46.4 %
+   2 × somme des E_h² / (x² ln²x) = 0.2445   (la conjecture de l'erreur des paires, arXiv:2308.14888, dit que ce nombre a une limite)
+   mode commun : E_h comparé à S(h) [D(x) - D(h) + D(x - h)], où D(t) = psi(t) - t : pente 1.011, corrélation +0.072
+
+5. SUR 61 VALEURS DE x, de 1 000 à 10 000 000 : la moyenne des E_h et 2 d + d²/x + gamma + ln 2 pi ne diffèrent jamais de plus de 0.165
+   (alors que la moyenne elle-même va de -2950.4 à +1688.1)

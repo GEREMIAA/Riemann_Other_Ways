@@ -1,5 +1,5 @@
-La sortie de phrase_ecarts.py (30 novembre 2026).
-   python phrase_ecarts.py phrase_ecarts_morceau_a.txt phrase_ecarts_morceau_b.txt phrase_ecarts_morceau_c.txt --temoin phrase_jumeaux_morceau1.txt phrase_jumeaux_morceau2.txt
+La sortie de phrase_ecarts.py (5 décembre 2026).
+   python phrase_ecarts.py phrase_ecarts_morceau_a.txt phrase_ecarts_morceau_b.txt phrase_ecarts_morceau_c.txt phrase_ecarts_morceau_d.txt --temoin phrase_jumeaux_morceau1.txt phrase_jumeaux_morceau2.txt phrase_jumeaux_morceau3.txt --pres phrase_ecarts_pres.txt
 
 1. LES PETITS x, UN PAR UN (de 2 à 10 000)
    jumeaux  : |D_2(x)| <= racine(x) échoue pour 2 valeurs de x, la dernière x = 6 ; à partir de 7 elle tient pour chaque x.
@@ -11,15 +11,15 @@ La sortie de phrase_ecarts.py (30 novembre 2026).
    R(x) = pi_2(x) - pi_4(x), la course : |R(x)| <= racine(x) tient pour chaque x. Le plus serré : x = 5, R = +1, soit 44.7 % de racine(x)
    T(x) = pi_6(x) - pi_2(x) - pi_4(x) : |T(x)| <= racine(x) échoue pour 2 valeurs de x, la dernière x = 8 ; à partir de 9 elle tient pour chaque x. Le plus serré ensuite : x = 9, T = -3, soit 100.0 % de racine(x)
 
-2. LE CRIBLE, DE 10 000 À 1e+12
-   3 morceaux, chacun parti de l'état où le précédent s'arrête ; l'intégrale suivie par le crible redonne la formule exacte à 3e-07 près au pire
-   paires jusqu'à 1e+12 : jumeaux 1870585220, cousins 1870585459, écart 6 3741217498 ; aux puissances de dix, de 10^5 à 10^12, ce sont les comptes publiés
-   contre-épreuve : dans chacune des 8 décades, le plus haut et le plus bas D_2 sont ceux de phrase_jumeaux.c (autre programme), au même endroit
+2. LE CRIBLE, DE 10 000 À 1e+13
+   22 morceaux, chacun parti de l'état où le précédent s'arrête ; l'intégrale suivie par le crible redonne la formule exacte à 7e-07 près au pire
+   paires jusqu'à 1e+13 : jumeaux 15834664872, cousins 15834656003, écart 6 31669317884 ; aux puissances de dix, de 10^5 à 10^13, ce sont les comptes publiés
+   contre-épreuve : dans chacune des 9 décades, le plus haut et le plus bas D_2 sont ceux de phrase_jumeaux.c (autre programme), au même endroit
 
 3. LES PHRASES PRUDENTES :  |pi_h(x) - HL_h(x)| <= racine(x)
-   jumeaux  : tient pour tous les x de 7 à 1e+12. Au-delà de 10 000, jamais plus tendue qu'en x = 17190 : D = -21.4, soit 16.3 % de racine(x). En x = 1e+12 : D = +25353.2 (+2.54 %)
-   cousins  : tient pour tous les x de 17 à 1e+12. Au-delà de 10 000, jamais plus tendue qu'en x = 71146 : D = -40.0, soit 15.0 % de racine(x). En x = 1e+12 : D = +25592.2 (+2.56 %)
-   écart 6  : tient pour tous les x de 163 à 1e+12. Au-delà de 10 000, jamais plus tendue qu'en x = 11782 : D = -33.9, soit 31.2 % de racine(x). En x = 1e+12 : D = +97764.4 (+9.78 %)
+   jumeaux  : tient pour tous les x de 7 à 1e+13. Au-delà de 10 000, jamais plus tendue qu'en x = 17190 : D = -21.4, soit 16.3 % de racine(x). En x = 1e+13 : D = +66566.9 (+2.11 %)
+   cousins  : tient pour tous les x de 17 à 1e+13. Au-delà de 10 000, jamais plus tendue qu'en x = 71146 : D = -40.0, soit 15.0 % de racine(x). En x = 1e+13 : D = +57697.9 (+1.82 %)
+   écart 6  : tient pour tous les x de 163 à 1e+13. Au-delà de 10 000, jamais plus tendue qu'en x = 11782 : D = -33.9, soit 31.2 % de racine(x). En x = 1e+13 : D = +121273.9 (+3.84 %)
 
 4. L'ÉCART À SA VRAIE ÉCHELLE :  n_h(x) = D_h(x) ln x / racine(x)   (si les paires tombaient au hasard avec la même densité, sa taille typique serait racine(S_h))
    jumeaux : racine(S_2) = 1.149
@@ -32,7 +32,8 @@ La sortie de phrase_ecarts.py (30 novembre 2026).
    10^9  à 10^10      +0.5160           5688849769       -1.3746           1703987628        0.536
    10^10 à 10^11      +1.1857          21643777741       -0.5024          47273133222        0.437
    10^11 à 10^12      +1.1378         379403390131       +0.0198         250734779130        0.619
-   de 10 000 à 1e+12, |n_2(x)| ne dépasse jamais 1.6857 (en x = 79560), soit 1.47 fois racine(S_2) ; la barre de 2 est franchie pour la dernière fois, dans ce qu'on a vu, près de x = 1872
+   10^12 à 10^13      +0.9906        8518318111651       -1.0968        2264376685098        0.496
+   de 10 000 à 1e+13, |n_2(x)| ne dépasse jamais 1.6857 (en x = 79560), soit 1.47 fois racine(S_2) ; la barre de 2 est franchie pour la dernière fois, dans ce qu'on a vu, près de x = 1872
    cousins : racine(S_4) = 1.149
    décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
    10^4  à 10^5       -0.1732                16253       -1.6769                71146        1.050
@@ -43,7 +44,8 @@ La sortie de phrase_ecarts.py (30 novembre 2026).
    10^9  à 10^10      +0.6919           3190430237       -1.2926           1518571462        0.633
    10^10 à 10^11      +0.8940          71398060313       -0.7206          12918436990        0.394
    10^11 à 10^12      +0.7901         171253535423       -0.4115         126556003966        0.338
-   de 10 000 à 1e+12, |n_4(x)| ne dépasse jamais 1.6769 (en x = 71146), soit 1.46 fois racine(S_4) ; la barre de 2 est franchie pour la dernière fois, dans ce qu'on a vu, près de x = 742
+   10^12 à 10^13      +1.5864        3175555239671       +0.0313        1367553742882        0.832
+   de 10 000 à 1e+13, |n_4(x)| ne dépasse jamais 1.6769 (en x = 71146), soit 1.46 fois racine(S_4) ; la barre de 2 est franchie pour la dernière fois, dans ce qu'on a vu, près de x = 742
    écart 6 : racine(S_6) = 1.625
    décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
    10^4  à 10^5       -0.4711                42793       -2.9273                11782        1.668
@@ -54,16 +56,20 @@ La sortie de phrase_ecarts.py (30 novembre 2026).
    10^9  à 10^10      -0.5013           5507484973       -2.8798           2199897102        1.693
    10^10 à 10^11      -0.1420          13559180633       -2.6551          62915073456        1.633
    10^11 à 10^12      +2.7899         994428734549       -2.1108         185489305716        1.383
-   de 10 000 à 1e+12, |n_6(x)| ne dépasse jamais 3.4646 (en x = 42125392), soit 2.13 fois racine(S_6) ; la barre de 2 est franchie pour la dernière fois, dans ce qu'on a vu, près de x = 994428734549
-   les trois écarts bougent-ils ensemble ? corrélation des fins de case au-delà de 10^6 (1200 cases, qui ne sont pas indépendantes) : jumeaux-cousins +0.03, jumeaux-écart 6 +0.23, cousins-écart 6 +0.44
+   10^12 à 10^13      +2.8508        1009683280847       -0.3448        4712726251696        1.065
+   de 10 000 à 1e+13, |n_6(x)| ne dépasse jamais 3.4646 (en x = 42125392), soit 2.13 fois racine(S_6) ; la barre de 2 est franchie pour la dernière fois, dans ce qu'on a vu, près de x = 1170874850617
+   les trois écarts bougent-ils ensemble ? corrélation des fins de case au-delà de 10^6 (1400 cases, qui ne sont pas indépendantes) : jumeaux-cousins -0.11, jumeaux-écart 6 +0.05, cousins-écart 6 +0.61
 
 5. LES CHANGEMENTS DE SIGNE de D_h (lu juste après chaque paire, comme M. Wolf, arXiv:1107.2809)
-   jumeaux  : D_2 devient positif pour la première fois après la paire (1369391, 1369393) ; 31639 changements de signe jusqu'à 1e+12 (31039 si on lit D avant de compter la paire ; 43835 paires font passer D de négatif à positif) ;
-              D_2 > 0 pendant 30.3 % du temps (mesuré en ln x, de 2 à 1e+12) ; aux paires, D_2 n'est jamais passé à moins de 6.8e-06 de zéro : aucun signe ne tient à l'arrondi (l'intégrale est juste à 4e-07 près, une fois multipliée par S_2)
-   cousins  : D_4 devient positif pour la première fois après la paire (5206837, 5206841) ; 64829 changements de signe jusqu'à 1e+12 (65313 si on lit D avant de compter la paire ; 91163 paires font passer D de négatif à positif) ;
-              D_4 > 0 pendant 16.8 % du temps (mesuré en ln x, de 2 à 1e+12) ; aux paires, D_4 n'est jamais passé à moins de 4.4e-06 de zéro : aucun signe ne tient à l'arrondi (l'intégrale est juste à 4e-07 près, une fois multipliée par S_4)
-   écart 6  : D_6 devient positif pour la première fois après la paire (349018493647, 349018493653) ; 21641 changements de signe jusqu'à 1e+12 (21331 si on lit D avant de compter la paire ; 28103 paires font passer D de négatif à positif) ;
-              D_6 > 0 pendant 3.8 % du temps (mesuré en ln x, de 2 à 1e+12) ; aux paires, D_6 n'est jamais passé à moins de 1.4e-05 de zéro : aucun signe ne tient à l'arrondi (l'intégrale est juste à 9e-07 près, une fois multipliée par S_6)
+   jumeaux  : D_2 devient positif pour la première fois après la paire (1369391, 1369393) ; 160717 changements de signe jusqu'à 1e+13 (159423 si on lit D avant de compter la paire ; 223506 paires font passer D de négatif à positif) ;
+              D_2 > 0 pendant 31.0 % du temps (mesuré en ln x, de 2 à 1e+13) ; aux paires, D_2 n'est jamais passé à moins de 1.8e-06 de zéro ; c'est moins que trois fois la précision de l'intégrale (9e-07, une fois multipliée par S_2) dans 1 morceau(x) : le signe y est refait à part (ci-dessous)
+   cousins  : D_4 devient positif pour la première fois après la paire (5206837, 5206841) ; 64829 changements de signe jusqu'à 1e+13 (65313 si on lit D avant de compter la paire ; 91163 paires font passer D de négatif à positif) ;
+              D_4 > 0 pendant 23.3 % du temps (mesuré en ln x, de 2 à 1e+13) ; aux paires, D_4 n'est jamais passé à moins de 4.4e-06 de zéro : aucun signe ne tient à l'arrondi (l'intégrale est juste à 9e-07 près, une fois multipliée par S_4)
+   écart 6  : D_6 devient positif pour la première fois après la paire (349018493647, 349018493653) ; 409577 changements de signe jusqu'à 1e+13 (409295 si on lit D avant de compter la paire ; 537444 paires font passer D de négatif à positif) ;
+              D_6 > 0 pendant 9.9 % du temps (mesuré en ln x, de 2 à 1e+13) ; aux paires, D_6 n'est jamais passé à moins de 6.8e-07 de zéro ; c'est moins que trois fois la précision de l'intégrale (2e-06, une fois multipliée par S_6) dans 4 morceau(x) : le signe y est refait à part (ci-dessous)
+   contrôle exact : 13 morceaux ont été criblés par phrase_ecarts_pres.c (même sortie, octet pour octet), qui note chaque paire où |D_h| < 2e-05 ;
+              57 paires notées (jumeaux 16, cousins 0, écart 6 41), D_h refait avec 60 chiffres : chaque signe est confirmé ; entre le crible et le calcul exact, 1.3e-06 au pire
+              le passage le plus serré : écart 6, paire finissant en 4230005753663, à 8.83e-07 de zéro (le crible disait 6.84e-07)
    jumeaux, jusqu'à 2^n :      n     ici   Wolf (intégrale par morceaux ; entre parenthèses, sa seconde colonne, par une série, « plus précise » selon lui)
                                21      29     29
                                22      29     29
@@ -84,10 +90,14 @@ La sortie de phrase_ecarts.py (30 novembre 2026).
                                37   31639  31641   <-- différent
                                38   31639  31641   <-- différent
                                39   31639  31641   <-- différent
+                               40   38863  38899   <-- différent
+                               41   54900  55106   <-- différent
+                               42   90245  90355   <-- différent
+                               43  160717 161031   <-- différent
 
 6. LES COURSES (des entiers, aucune intégrale)
    R(x) = pi_2(x) - pi_4(x), les jumeaux contre les cousins
-   |R(x)| <= racine(x) tient pour chaque x jusqu'à 1e+12 ; au-delà de 10 000, jamais plus tendue qu'en x = 2391451 : R = +221, soit 14.3 % de racine(x)
+   |R(x)| <= racine(x) tient pour chaque x jusqu'à 1e+13 ; au-delà de 10 000, jamais plus tendue qu'en x = 2391451 : R = +221, soit 14.3 % de racine(x)
    décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
    10^4  à 10^5       +0.7701                36469       -1.2819                16607        0.422
    10^5  à 10^6       +1.2161               330331       -0.7876               806261        0.421
@@ -97,11 +107,12 @@ La sortie de phrase_ecarts.py (30 novembre 2026).
    10^9  à 10^10      +1.0919           5690519281       -1.0064           3837518417        0.509
    10^10 à 10^11      +1.5912          21921254941       -1.0093          70107823913        0.720
    10^11 à 10^12      +1.2142         122305524391       -0.5047         174174022331        0.477
-   à sa vraie échelle, |R(x)| ln x / racine(x) ne dépasse jamais 2.2937 de 10 000 à 1e+12 ; si les comptes étaient des tirages de Poisson indépendants, son écart-type serait 1.625
-   en x = 1e+12 : R = -239 ; 81073 changements de meneur et 179351 égalités depuis le début ;
-   part du temps (mesuré en ln x, de 2 à 1e+12) : R > 0 pendant 58.4 %, R < 0 pendant 30.7 %
+   10^12 à 10^13      +0.5388        8523127870261       -2.2334        2086390359401        1.140
+   à sa vraie échelle, |R(x)| ln x / racine(x) ne dépasse jamais 2.2937 de 10 000 à 1e+13 ; si les comptes étaient des tirages de Poisson indépendants, son écart-type serait 1.625
+   en x = 1e+13 : R = +8869 ; 131634 changements de meneur et 290092 égalités depuis le début ;
+   part du temps (mesuré en ln x, de 2 à 1e+13) : R > 0 pendant 54.6 %, R < 0 pendant 35.3 %
    T(x) = pi_6(x) - pi_2(x) - pi_4(x), l'écart 6 contre les deux autres réunis
-   |T(x)| <= racine(x) tient pour chaque x jusqu'à 1e+12 ; au-delà de 10 000, jamais plus tendue qu'en x = 15471769 : T = -977, soit 24.8 % de racine(x)
+   |T(x)| <= racine(x) tient pour chaque x jusqu'à 1e+13 ; au-delà de 10 000, jamais plus tendue qu'en x = 15471769 : T = -977, soit 24.8 % de racine(x)
    décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
    10^4  à 10^5       +1.8438                43487       -0.9501                11779        0.754
    10^5  à 10^6       +1.3105               861353       -0.7796               243161        0.525
@@ -111,9 +122,10 @@ La sortie de phrase_ecarts.py (30 novembre 2026).
    10^9  à 10^10      +0.7349           1524313429       -2.6464           3183468529        1.151
    10^10 à 10^11      +0.2148          12906774077       -3.3540          63025915133        1.803
    10^11 à 10^12      +2.0270         940119631903       -3.2257         185257277201        1.474
-   à sa vraie échelle, |T(x)| ln x / racine(x) ne dépasse jamais 4.1362 de 10 000 à 1e+12 ; si les comptes étaient des tirages de Poisson indépendants, son écart-type serait 2.298
-   en x = 1e+12 : T = +46819 ; 15363 changements de meneur et 32965 égalités depuis le début ;
-   part du temps (mesuré en ln x, de 2 à 1e+12) : T > 0 pendant 19.5 %, T < 0 pendant 74.7 %
+   10^12 à 10^13      +2.2320        1368299465657       -1.6191        4367511501079        1.047
+   à sa vraie échelle, |T(x)| ln x / racine(x) ne dépasse jamais 4.1362 de 10 000 à 1e+13 ; si les comptes étaient des tirages de Poisson indépendants, son écart-type serait 2.298
+   en x = 1e+13 : T = -2991 ; 136198 changements de meneur et 289886 égalités depuis le début ;
+   part du temps (mesuré en ln x, de 2 à 1e+13) : T > 0 pendant 21.8 %, T < 0 pendant 72.8 %
 
 7. PLUS LOIN, EN QUELQUES POINTS : les comptes publiés (OEIS A007508, A080840, A080841)
    x        D_2 / racine    n_2       D_4 / racine    n_4       D_6 / racine    n_6        R / racine   R ln x / racine     T / racine   T ln x / racine
@@ -133,4 +145,4 @@ La sortie de phrase_ecarts.py (30 novembre 2026).
    10^17    +0.01927    +0.754      -0.03061    -1.198      +0.03369    +1.319       +0.04988     +1.952          +0.04504     +1.763
    10^18    -0.01292    -0.535      -0.00295    -0.122      +0.00392    +0.163       -0.00997     -0.413          +0.01979     +0.820
    10^19    +0.00980    +0.429      +0.02787    +1.219      -0.03536    -1.547       -0.01807     -0.791          -0.07302     -3.195
-   les quatre phrases prudentes tiennent en chacun de ces points ; entre eux, au-delà de 1e+12, personne ici n'a regardé (pour les jumeaux : voir phrase_jumeaux.py et M. Wolf).
+   les quatre phrases prudentes tiennent en chacun de ces points ; entre eux, au-delà de 1e+13, personne ici n'a regardé (pour les jumeaux : voir phrase_jumeaux.py et M. Wolf).

@@ -20,7 +20,8 @@ comparer à la table de Marek Wolf (arXiv:1107.2809), qui a suivi cet écart jus
   python phrase_ecarts.py etat phrase_ecarts_morceau_a.txt > etat_b.txt     l'état à la fin du morceau a, pour lancer le suivant
   ...
   python phrase_ecarts.py phrase_ecarts_morceau_a.txt phrase_ecarts_morceau_b.txt phrase_ecarts_morceau_c.txt     le rapport
-  (--json f.json pour garder les nombres ; --temoin f1.txt f2.txt : les sorties de phrase_jumeaux.c, pour la contre-épreuve)
+  (--json f.json pour garder les nombres ; --temoin f1.txt f2.txt : les sorties de phrase_jumeaux.c, pour la contre-épreuve ;
+   --pres f.txt : les paires où D_h frôle zéro, notées par phrase_ecarts_pres.c, pour refaire leur signe avec trente chiffres)
 
 HONNÊTETÉ : rien ici ne démontre quoi que ce soit, ni sur les jumeaux, ni sur les cousins, ni sur l'hypothèse de Riemann. Ce sont
 des phrases précises, qu'un calcul pourrait réfuter, et qui ne le sont pas jusqu'où on a regardé.
@@ -46,7 +47,7 @@ OEIS = {2: [2, 8, 35, 205, 1224, 8169, 58980, 440312, 3424506, 27412679, 2243760
             20608382726528, 181897677174736, 1617351806911338, 14475036013703374]}                                # A080841
 # M. Wolf, arXiv:1107.2809, table I : nombre de changements de signe de pi_2(x) - 2 C2 Li2(x) jusqu'à 2^n (colonne principale)
 WOLF = {21: 29, 22: 29, 23: 29, 24: 29, 25: 29, 26: 238, 27: 854, 28: 1226, 29: 1226, 30: 1226, 31: 1226, 32: 2854, 33: 7383, 34: 9115,
-        35: 12682, 36: 23634, 37: 31641, 38: 31641, 39: 31641, 40: 38899}
+        35: 12682, 36: 23634, 37: 31641, 38: 31641, 39: 31641, 40: 38899, 41: 55106, 42: 90355, 43: 161031}
 WOLF_SERIE = {32: 2852, 33: 7381, 34: 9113}      # sa seconde colonne (l'intégrale calculée par une série), là où elle diffère
 PAR_DECADE = 200
 
@@ -289,11 +290,14 @@ def lire_temoin(noms):
 
 
 def rapport():
-    noms = [a for a in sys.argv[1:] if not a.startswith("--") and not a.endswith(".json")]
+    args, nom_pres = list(sys.argv[1:]), None
+    if "--pres" in args:
+        i = args.index("--pres"); nom_pres = args[i + 1]; del args[i:i + 2]
+    noms = [a for a in args if not a.startswith("--") and not a.endswith(".json")]
     temoin = []
-    if "--temoin" in sys.argv:
-        i = sys.argv.index("--temoin")
-        temoin = [a for a in sys.argv[i + 1:] if not a.startswith("--") and not a.endswith(".json")]
+    if "--temoin" in args:
+        i = args.index("--temoin")
+        temoin = [a for a in args[i + 1:] if not a.startswith("--") and not a.endswith(".json")]
         noms = [a for a in noms if a not in temoin]
     B = {}
     # ------ 1. les petits x, un par un
@@ -335,8 +339,11 @@ def rapport():
     tot = {"k": dict(s0.k), "nA": dict(s0.nA), "nB": dict(s0.nB), "nC": dict(s0.nC), "haut": dict(s0.haut), "meneR": s0.meneR, "egalR": s0.egalR, "meneT": s0.meneT, "egalT": s0.egalT,
            "posR": s0.posR, "negR": s0.negR, "posT": s0.posT, "negT": s0.negT}
     premier, pres = dict(s0.premier), {h: 1e300 for h in ECARTS}
+    tendus = []                                                   # (morceau, h) : D_h y frôle zéro de plus près que 3 fois la précision de l'intégrale
     for m in morceaux:
         LA = Li2(m["A"])
+        m["ecart_I"] = max([abs(float(j["I"] - (Li2(x) - LA))) for x, j in m["jalons"].items()] + [abs(float(m["I"] - (Li2(m["B"]) - LA)))])
+        tendus += [(m, h) for h in ECARTS if m["fin"][h]["pres"] <= 3 * float(S[h]) * m["ecart_I"]]
         for x, j in sorted(m["jalons"].items()):
             pire_ecart = max(pire_ecart, abs(float(j["I"] - (Li2(x) - LA))))
             J[x] = {c: ({h: tot[c][h] + j[c][h] for h in ECARTS} if isinstance(tot[c], dict) else tot[c] + j[c]) for c in tot}
@@ -468,11 +475,52 @@ def rapport():
     dit(f"   les trois écarts bougent-ils ensemble ? corrélation des fins de case au-delà de 10^6 ({len(communs)} cases, qui ne sont pas indépendantes) :"
         f" jumeaux-cousins {B['correlations']['2-4']:+.2f}, jumeaux-écart 6 {B['correlations']['2-6']:+.2f}, cousins-écart 6 {B['correlations']['4-6']:+.2f}")
 
+    # ------ les paires où D_h frôle zéro : le signe refait avec trente chiffres (fichiers écrits par phrase_ecarts_pres.c)
+    exact = {"seuil": None, "morceaux": 0, "paires": {h: 0 for h in ECARTS}, "pire_ecart": 0.0, "plus_pres": None, "tendus": []}
+    relus = {}
+    if nom_pres:
+        cle = None
+        for ligne in open(nom_pres, encoding="utf-8"):
+            t = ligne.split()
+            if t[0] == "#":
+                cle = (int(t[2]), int(t[4])); relus[cle] = {"seuil": float(t[6]), "ev": [], "fini": False}
+            elif t[0] == "pres":
+                relus[cle]["ev"].append((int(t[1]), int(t[2]), int(t[3]), float(t[4]), float(t[5])))
+            elif t[0] == "fini":
+                relus[cle]["fini"] = True
+    par_bornes = {(m["A"], m["B"]): m for m in morceaux}
+    for cle, r in sorted(relus.items()):
+        m = par_bornes[cle]; assert r["fini"]
+        exact["seuil"] = r["seuil"]; exact["morceaux"] += 1
+        for h in ECARTS:                                          # le fichier dit bien la même chose que la sortie du crible
+            ev = [min(abs(e[3]), abs(e[4])) for e in r["ev"] if e[0] == h]
+            if m["fin"][h]["pres"] < r["seuil"]:
+                assert ev and abs(min(ev) - m["fin"][h]["pres"]) <= 1e-3 * m["fin"][h]["pres"], (cle, h)
+            else:
+                assert not ev, (cle, h)
+        for h, q, K, Dg, Dp in r["ev"]:
+            vrai = K - S[h] * Li2(q)                              # D_h(q), la paire comptée, avec 60 chiffres
+            assert signe(vrai) == signe(Dp) and signe(vrai - 1) == signe(Dg), (cle, h, q)
+            exact["paires"][h] += 1
+            exact["pire_ecart"] = max(exact["pire_ecart"], abs(float(vrai) - Dp))
+            v = min(abs(float(vrai)), abs(float(vrai - 1)))
+            if exact["plus_pres"] is None or v < exact["plus_pres"]["distance"]:
+                exact["plus_pres"] = {"h": h, "q": q, "distance": v, "crible": Dp if abs(Dp) < abs(Dg) else Dg}
+    for m, h in tendus:
+        assert (m["A"], m["B"]) in relus, ("morceau à repasser avec phrase_ecarts_pres.c", m["A"], m["B"], h, m["fin"][h]["pres"], float(S[h]) * m["ecart_I"])
+        exact["tendus"].append({"A": m["A"], "B": m["B"], "h": h, "pres": m["fin"][h]["pres"], "precision": float(S[h]) * m["ecart_I"]})
+    exact["relus"] = [list(c) for c in sorted(relus)]
+    ailleurs = [(m["fin"][h]["pres"], m["fin"][h]["pres"] / (float(S[h]) * m["ecart_I"])) for m in morceaux if (m["A"], m["B"]) not in relus for h in ECARTS]
+    exact["pres_ailleurs"], exact["marge_ailleurs"] = min(v for v, r in ailleurs), min(r for v, r in ailleurs)
+    exact["passages_par_zero_dans_un_morceau"] = max(m["fin"][h]["nA"] for m in morceaux for h in ECARTS)
+    exact["passages_par_morceau"] = {h: max(({"n": m["fin"][h]["nA"], "A": m["A"], "B": m["B"]} for m in morceaux), key=lambda d: d["n"]) for h in ECARTS}
+    assert exact["marge_ailleurs"] > 3
+
     # ------ 5. les changements de signe
     dit("\n5. LES CHANGEMENTS DE SIGNE de D_h (lu juste après chaque paire, comme M. Wolf, arXiv:1107.2809)")
     lX2 = math.log(X) - math.log(2)
     B["signes"] = {"premier": premier, "total": {h: tot["nA"][h] for h in ECARTS}, "avant_la_paire": {h: tot["nB"][h] for h in ECARTS}, "montees": {h: tot["nC"][h] for h in ECARTS},
-                   "part_du_temps_positif": {h: tot["haut"][h] / lX2 for h in ECARTS}, "au_plus_pres_de_zero": pres, "wolf": [],
+                   "part_du_temps_positif": {h: tot["haut"][h] / lX2 for h in ECARTS}, "au_plus_pres_de_zero": pres, "controle_exact": exact, "wolf": [],
                    "jalons": [{"x": x, "nA": J[x]["nA"], "positif": {h: J[x]["haut"][h] / (math.log(x) - math.log(2)) for h in ECARTS}} for x in sorted(J)]}
     for h in ECARTS:
         if not premier[h]:
@@ -480,9 +528,16 @@ def rapport():
             continue
         dit(f"   {NOM[h]:8s} : D_{h} devient positif pour la première fois après la paire ({premier[h] - h}, {premier[h]}) ; {tot['nA'][h]} changements de signe jusqu'à {X:.0e}"
             f" ({tot['nB'][h]} si on lit D avant de compter la paire ; {tot['nC'][h]} paires font passer D de négatif à positif) ;")
-        dit(f"              D_{h} > 0 pendant {100 * tot['haut'][h] / lX2:.1f} % du temps (mesuré en ln x, de 2 à {X:.0e}) ; aux paires, D_{h} n'est jamais passé à moins de {pres[h]:.1e} de zéro :"
-            f" aucun signe ne tient à l'arrondi (l'intégrale est juste à {float(S[h]) * pire_ecart:.0e} près, une fois multipliée par S_{h})")
-        assert pres[h] > 3 * float(S[h]) * pire_ecart
+        th = [t for t in exact["tendus"] if t["h"] == h]
+        dit(f"              D_{h} > 0 pendant {100 * tot['haut'][h] / lX2:.1f} % du temps (mesuré en ln x, de 2 à {X:.0e}) ; aux paires, D_{h} n'est jamais passé à moins de {pres[h]:.1e} de zéro"
+            + (f" : aucun signe ne tient à l'arrondi (l'intégrale est juste à {float(S[h]) * pire_ecart:.0e} près, une fois multipliée par S_{h})" if not th else
+               f" ; c'est moins que trois fois la précision de l'intégrale ({float(S[h]) * pire_ecart:.0e}, une fois multipliée par S_{h}) dans {len(th)} morceau(x) : le signe y est refait à part (ci-dessous)"))
+    if exact["morceaux"]:
+        np_ = sum(exact["paires"].values()); pp = exact["plus_pres"]
+        dit(f"   contrôle exact : {exact['morceaux']} morceaux ont été criblés par phrase_ecarts_pres.c (même sortie, octet pour octet), qui note chaque paire où |D_h| < {exact['seuil']:.0e} ;")
+        dit(f"              {np_} paires notées (" + ", ".join(f"{NOM[h]} {exact['paires'][h]}" for h in ECARTS) + f"), D_h refait avec 60 chiffres : chaque signe est confirmé ; entre le crible et le calcul exact, {exact['pire_ecart']:.1e} au pire")
+        if pp:
+            dit(f"              le passage le plus serré : écart {pp['h']}, paire finissant en {pp['q']}, à {pp['distance']:.2e} de zéro (le crible disait {abs(pp['crible']):.2e})")
     dit("   jumeaux, jusqu'à 2^n :      n     ici   Wolf (intégrale par morceaux ; entre parenthèses, sa seconde colonne, par une série, « plus précise » selon lui)")
     for e in sorted(WOLF):
         if 2 ** e <= X:

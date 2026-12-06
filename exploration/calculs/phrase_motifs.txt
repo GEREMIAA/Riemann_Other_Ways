@@ -1,0 +1,99 @@
+La sortie de phrase_motifs.py (5 décembre 2026).
+   python phrase_motifs.py phrase_motifs_morceau_a.txt phrase_motifs_morceau_b.txt phrase_motifs_morceau_c.txt --pres phrase_motifs_pres.txt
+
+1. LES PETITS x, UN PAR UN (de 2 à 10 000)
+   triplets (p, p+2, p+6)   : 55 jusqu'à 10 000. |D(x)| <= racine(x) échoue pour 91 valeurs de x, la dernière x = 93 ; à partir de 94 elle tient pour chaque x.
+                              Le plus serré ensuite : x = 94, D = -9.682, soit 99.9 % de racine(x). L'intégrale part de 2 : elle prévoit déjà 8.7 motifs quand arrive le premier.
+   triplets (p, p+4, p+6)   : 57 jusqu'à 10 000. |D(x)| <= racine(x) échoue pour 91 valeurs de x, la dernière x = 93 ; à partir de 94 elle tient pour chaque x.
+                              Le plus serré ensuite : x = 94, D = -9.682, soit 99.9 % de racine(x). L'intégrale part de 2 : elle prévoit déjà 8.7 motifs quand arrive le premier.
+   quadruplets              : 12 jusqu'à 10 000. |D(x)| <= racine(x) échoue pour 113 valeurs de x, la dernière x = 115 ; à partir de 116 elle tient pour chaque x.
+                              Le plus serré ensuite : x = 116, D = -10.742, soit 99.7 % de racine(x). L'intégrale part de 2 : elle prévoit déjà 11.6 motifs quand arrive le premier.
+   la course U(x) = pi_A(x) - pi_B(x) : |U(x)| <= racine(x) tient pour chaque x. Le plus serré : x = 11, U = +1, soit 30.2 % de racine(x)
+
+2. LE CRIBLE, DE 10 000 À 1e+13
+   20 morceaux, chacun parti de l'état où le précédent s'arrête ; les deux intégrales suivies par le crible redonnent les formules exactes à 7e-09 près au pire
+   jusqu'à 1e+13 : 1189795268 triplets (p, p+2, p+6), 1189826966 triplets (p, p+4, p+6), 60070590 quadruplets
+   aux puissances de dix, de 10^5 à 10^13 : le total des triplets et le compte des quadruplets sont ceux des tables publiées (A055737 ; A055738 moins un)
+
+3. LES PHRASES PRUDENTES :  |compte(x) - prévision(x)| <= racine(x)
+   triplets (p, p+2, p+6)   : tient pour tous les x de 94 à 1e+13. Au-delà de 10 000, jamais plus tendue qu'en x = 13696 : D = -19.2, soit 16.4 % de racine(x). En x = 1e+13 : D = +32162.7 (+1.017 %)
+   triplets (p, p+4, p+6)   : tient pour tous les x de 94 à 1e+13. Au-delà de 10 000, jamais plus tendue qu'en x = 15648 : D = -20.5, soit 16.4 % de racine(x). En x = 1e+13 : D = +63860.7 (+2.019 %)
+   quadruplets              : tient pour tous les x de 116 à 1e+13. Au-delà de 10 000, jamais plus tendue qu'en x = 13008 : D = -13.8, soit 12.1 % de racine(x). En x = 1e+13 : D = -4848.4 (-0.153 %)
+
+4. L'ÉCART À SA VRAIE ÉCHELLE :  D ln^(3/2) x / racine(x) pour les triplets, D ln² x / racine(x) pour les quadruplets
+   (si les motifs tombaient au hasard avec la même densité, sa taille typique serait racine(C3) ou racine(C4))
+   triplets (p, p+2, p+6) : racine de la constante = 1.691
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
+   10^4  à 10^5       -1.9287                44777       -4.8146                13696        3.281
+   10^5  à 10^6       -1.5968               432167       -3.9179               186586        2.628
+   10^6  à 10^7       -0.3726              4688777       -3.0121              1582582        2.020
+   10^7  à 10^8       +0.9105             99969347       -2.5717             41323972        1.433
+   10^8  à 10^9       +1.4725            108554297       -3.5553            645468406        1.905
+   10^9  à 10^10      -0.3259           1154478467       -3.6896           2380339192        2.060
+   10^10 à 10^11      +1.6577          96213919433       -2.3458          10346243866        1.168
+   10^11 à 10^12      +4.0487         527135482967       +0.1729         112586043082        2.431
+   10^12 à 10^13      +2.9467        1006465056137       +0.3695        3818248746886        1.751
+   triplets (p, p+4, p+6) : racine de la constante = 1.691
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
+   10^4  à 10^5       -2.3768                24109       -4.9160                15648        3.363
+   10^5  à 10^6       +1.9224               682153       -3.9908               101112        1.929
+   10^6  à 10^7       +3.2838              1758439       -0.2981              1020978        1.611
+   10^7  à 10^8       +2.3136             15132349       -0.5272             55718022        1.257
+   10^8  à 10^9       +1.3699            129565759       -2.0667            512067138        0.786
+   10^9  à 10^10      -0.0282           1009019203       -4.1787           8382267702        1.995
+   10^10 à 10^11      -2.2351          92649011113       -4.3064          11053566612        3.265
+   10^11 à 10^12      +1.8964         641978217079       -3.9867         111377945142        2.164
+   10^12 à 10^13      +4.8227        4284358373179       -0.2363        1732661062968        2.743
+   quadruplets : racine de la constante = 2.037
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
+   10^4  à 10^5       -5.9886                25309      -10.8638                13008        7.256
+   10^5  à 10^6       -2.9246               681259       -7.8014               240048        5.225
+   10^6  à 10^7       +3.4802              8748589       -3.4222              1002348        2.146
+   10^7  à 10^8       +4.0966             16977229       +0.5514             95073948        2.318
+   10^8  à 10^9       +1.5276            191403349       -3.3250            573058698        1.439
+   10^9  à 10^10      +0.6436           3009891559       -3.2994           8286023358        1.299
+   10^10 à 10^11      +0.3479          66545198149       -3.5215          10927950288        1.435
+   10^11 à 10^12      +3.0848         526912450789       -1.9451         113522334558        1.954
+   10^12 à 10^13      +3.0156        1011398478619       -1.9246        9115866391608        0.981
+
+5. LES CHANGEMENTS DE SIGNE de D (lu juste après chaque motif)
+   triplets (p, p+2, p+6)   : D devient positif pour la première fois après le motif qui finit en 87613577 (il commence en 87613571) ; 93 changements de signe jusqu'à 1e+13 ;
+                              D > 0 pendant 23.1 % du temps (mesuré en ln x, de 2 à 1e+13) ; aux motifs, D n'est jamais passé à moins de 2.0e-03 de zéro (l'intégrale est juste à 2e-08 près, une fois multipliée par la constante)
+   triplets (p, p+4, p+6)   : D devient positif pour la première fois après le motif qui finit en 337873 (il commence en 337867) ; 2461 changements de signe jusqu'à 1e+13 ;
+                              D > 0 pendant 29.4 % du temps (mesuré en ln x, de 2 à 1e+13) ; aux motifs, D n'est jamais passé à moins de 1.4e-04 de zéro (l'intégrale est juste à 2e-08 près, une fois multipliée par la constante)
+   quadruplets              : D devient positif pour la première fois après le motif qui finit en 1172539 (il commence en 1172531) ; 7094 changements de signe jusqu'à 1e+13 ;
+                              D > 0 pendant 27.9 % du temps (mesuré en ln x, de 2 à 1e+13) ; aux motifs, D n'est jamais passé à moins de 2.4e-05 de zéro (l'intégrale est juste à 3e-08 près, une fois multipliée par la constante)
+   contrôle exact : 18 morceaux ont été criblés par phrase_motifs_pres.c (même sortie, octet pour octet), qui note chaque motif où |D| < 2e-05 ;
+                   0 motifs notés (A : 0, B : 0, Q : 0)
+
+6. LA COURSE DES DEUX SORTES DE TRIPLETS (des entiers, aucune intégrale) :  U(x) = pi_A(x) - pi_B(x)
+   |U(x)| <= racine(x) tient pour chaque x jusqu'à 1e+13 ; au-delà de 10 000, jamais plus tendue qu'en x = 1767043 : U = -142, soit 10.68 % de racine(x)
+   décade            le plus haut         en x =              le plus bas          en x =         taille typique (racine de la moyenne des carrés, fins de case)
+   10^4  à 10^5       +1.4886                98873       -0.9029                58369        0.549
+   10^5  à 10^6       +1.3562               100523       -4.8047               566443        2.413
+   10^6  à 10^7       -0.6942              4703147       -5.8280              1767043        3.548
+   10^7  à 10^8       +0.5903             94747427       -3.9875             30303073        2.508
+   10^8  à 10^9       +1.1124            150457217       -2.5249            449583373        1.323
+   10^9  à 10^10      +2.5026           9598779737       -2.4753           2376781639        1.038
+   10^10 à 10^11      +4.9783          44699522057       +1.0387          10095497443        3.407
+   10^11 à 10^12      +5.7385         499741267217       +1.1580         972030139699        3.949
+   10^12 à 10^13      +2.4200        1381423379423       -3.8688        4294134407119        1.930
+   à l'échelle ln^(3/2) x / racine(x) ; si les deux comptes étaient des tirages au hasard indépendants, la taille typique serait racine(2 C3) = 2.391
+   en x = 1e+13 : U = -31698 ; 1255 changements de meneur et 2829 égalités depuis le début ;
+   part du temps (mesuré en ln x, de 2 à 1e+13) : A devant pendant 33.9 %, B devant pendant 48.3 %
+
+7. PLUS LOIN, EN QUELQUES POINTS : les comptes publiés (OEIS A055737 pour les triplets des deux sortes réunis, A055738 pour les quadruplets)
+   x        triplets A + B : D / racine     à l'échelle ln^(3/2)/racine        quadruplets : D / racine     à l'échelle ln²/racine
+   10^4     -0.26687            -7.460                        -0.12170            -10.324
+   10^5     -0.16355            -6.389                        -0.04704            -6.235
+   10^6     -0.05533            -2.841                        -0.01768            -3.374
+   10^7     +0.01187            +0.768                        +0.01140            +2.962
+   10^8     +0.01743            +1.378                        +0.00334            +1.132
+   10^9     -0.01105            -1.042                        -0.00028            -0.120
+   10^10    -0.05011            -5.536                        -0.00546            -2.894
+   10^11    -0.01449            -1.847                        -0.00202            -1.295
+   10^12    +0.02814            +4.086                        +0.00370            +2.825
+   10^13    +0.03037            +4.973                        -0.00153            -1.374
+   10^14    +0.00608            +1.113                        +0.00061            +0.634
+   10^15                                                           +0.00083            +0.988
+   (pour les triplets réunis, la borne est 2 racine(x) : c'est la somme de deux phrases) ; entre ces points, au-delà de 1e+13, personne ici n'a regardé.

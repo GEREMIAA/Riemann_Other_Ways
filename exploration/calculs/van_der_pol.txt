@@ -1,0 +1,13 @@
+La sortie de van_der_pol.py (5 décembre 2026).
+
+Les vrais zéros entre 0 et 100 : 29, de 14.134725 à 98.831194 (les dix premiers sont ceux des tables)
+
+Ce que voit un disque arrêté à la dent X : chaque vrai zéro, et le creux le plus proche
+   dents X    zéros retrouvés à 1 % près    pire écart relatif    pire écart en t     hauteur moyenne des creux
+       10          25 sur 29                  1.421 %          1.2045              0.0043
+       20          29 sur 29                  0.950 %          0.1362              0.0017
+       30          29 sur 29                  0.553 %          0.0782              0.0013
+       60          29 sur 29                  0.522 %          0.0738              0.0008
+      100          29 sur 29                  0.200 %          0.0386              0.0007
+      300          29 sur 29                  0.249 %          0.0352              0.0004
+     1000          29 sur 29                  0.044 %          0.0110              0.0002

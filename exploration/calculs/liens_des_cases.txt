@@ -1,0 +1,30 @@
+La sortie de liens_des_cases.py (5 décembre 2026).
+   python liens_des_cases.py phrase_ecarts_morceau_a.txt phrase_ecarts_morceau_b.txt phrase_ecarts_morceau_c.txt phrase_ecarts_morceau_d.txt
+
+LES TROIS ÉCARTS SE SUIVENT-ILS ?   1400 fins de case, de 10^6 à 10^13 (cases de 0.005 en log10 x : chacune couvre 1.16 % de x)
+
+1. LES NIVEAUX : corrélation des n_h(x) = D_h(x) ln x / racine(x), relevés en fin de case
+   jumeaux et cousins : -0.109 ; jumeaux et écart 6 : +0.052 ; cousins et écart 6 : +0.614
+
+2. LES ACCROISSEMENTS d'une fin de case à la suivante, divisés par la racine du nombre de paires attendu
+   décade            cases    variance (1 pour un tirage au hasard)       corrélation des accroissements
+                              jumeaux  cousins  écart 6                  jum.-cou.  jum.-éc. 6  cou.-éc. 6
+   10^6  à 10^7       199     0.591    0.555    0.661                    +0.106     +0.196      +0.121
+   10^7  à 10^8       200     0.689    0.574    0.697                    -0.082     +0.019      +0.108
+   10^8  à 10^9       200     0.652    0.503    0.672                    -0.088     +0.177      +0.118
+   10^9  à 10^10      200     0.526    0.589    0.583                    +0.138     +0.147      +0.079
+   10^10 à 10^11      200     0.616    0.484    0.568                    +0.037     +0.015      +0.007
+   10^11 à 10^12      200     0.510    0.479    0.545                    +0.011     +0.081      +0.019
+   10^12 à 10^13      200     0.613    0.563    0.536                    +0.026     +0.180      -0.055
+   ensemble           1399     0.602    0.536    0.612                    +0.020     +0.116      +0.061     (erreur type des corrélations : 0.027)
+   d'une case à la suivante, les accroissements d'un même écart sont presque indépendants : corrélation -0.061, -0.040, -0.062
+
+3. L'ÉPREUVE : mêmes accroissements, signes tirés à pile ou face (20000 tirages, même point de départ en 10^6)
+   jumeaux et cousins : 9 tirages sur 10 entre -0.43 et +0.57 (médiane +0.09, écart-type 0.30) ; aussi loin de zéro que la valeur observée (-0.11) : 75.3 % des tirages
+   jumeaux et écart 6 : 9 tirages sur 10 entre -0.45 et +0.56 (médiane +0.08, écart-type 0.30) ; aussi loin de zéro que la valeur observée (+0.05) : 88.5 % des tirages
+   cousins et écart 6 : 9 tirages sur 10 entre -0.43 et +0.57 (médiane +0.11, écart-type 0.30) ; aussi loin de zéro que la valeur observée (+0.61) : 3.9 % des tirages
+   au moins une des trois corrélations aussi forte que la plus forte observée (0.61) : 10.9 % des tirages
+
+4. VERDICT
+   La corrélation des niveaux (+0.61 au plus) ne se retrouve pas dans les accroissements (+0.12 au plus) ; des marches sans aucun lien
+   en donnent d'aussi fortes une fois sur 9. Ce n'est donc pas une loi. Le petit lien qui reste dans les accroissements est étudié par liens_entre_ecarts.py.
