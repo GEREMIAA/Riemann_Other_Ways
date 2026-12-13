@@ -1,0 +1,16 @@
+ÉCART 2 : la route entière, de 0 à x, d'après Hardy et Littlewood
+   x = 10^5.5 : variance du compte recentré / moyenne 0.20126 ; sans recentrer +0.07501 ; pente / 2 S(h) 1.00375 ; variance de M -57.0
+   x = 10^6.0 : variance du compte recentré / moyenne 0.22727 ; sans recentrer +0.12886 ; pente / 2 S(h) 1.00199 ; variance de M -115.9
+   x = 10^6.5 : variance du compte recentré / moyenne 0.24985 ; sans recentrer +0.17059 ; pente / 2 S(h) 1.00079 ; variance de M -247.9
+   x = 10^7.0 : variance du compte recentré / moyenne 0.26857 ; sans recentrer +0.20315 ; pente / 2 S(h) 1.00040 ; variance de M -550.8
+   x = 10^7.5 : variance du compte recentré / moyenne 0.28465 ; sans recentrer +0.22999 ; pente / 2 S(h) 1.00015 ; variance de M -1253.9
+   droite ajustée sur les quatre premiers points : 0.5159 - 3.986 / ln x
+   en 10^7,5 elle annonce 0.28514 ; le calcul donne 0.28465 ; différence -0.00049
+ÉCART 6 : la route entière, de 0 à x, d'après Hardy et Littlewood
+   x = 10^5.5 : variance du compte recentré / moyenne 0.15759 ; sans recentrer -0.09070 ; pente / 2 S(h) 1.00472 ; variance de M -55.9
+   x = 10^6.0 : variance du compte recentré / moyenne 0.18823 ; sans recentrer -0.00687 ; pente / 2 S(h) 1.00226 ; variance de M -114.8
+   x = 10^6.5 : variance du compte recentré / moyenne 0.21366 ; sans recentrer +0.05577 ; pente / 2 S(h) 1.00098 ; variance de M -246.8
+   x = 10^7.0 : variance du compte recentré / moyenne 0.23496 ; sans recentrer +0.10438 ; pente / 2 S(h) 1.00041 ; variance de M -549.7
+   x = 10^7.5 : variance du compte recentré / moyenne 0.25314 ; sans recentrer +0.14390 ; pente / 2 S(h) 1.00019 ; variance de M -1252.8
+   droite ajustée sur les quatre premiers points : 0.5191 - 4.575 / ln x
+   en 10^7,5 elle annonce 0.25418 ; le calcul donne 0.25314 ; différence -0.00104

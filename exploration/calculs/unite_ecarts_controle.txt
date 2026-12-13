@@ -1,0 +1,4 @@
+de 0 à 1 999 872, 10 jalons au hasard : les 500 comptes de paires et le compte des nombres premiers sont identiques à chaque jalon ;
+   somme des 1 / ln p : plus grand désaccord 1.8e-12
+de 4999999488 à 5020000000, 3 jalons : les 500 comptes de paires et le compte des nombres premiers sont identiques à chaque jalon ;
+   somme des 1 / ln p (faite mot par mot) : plus grand désaccord 6.4e-09

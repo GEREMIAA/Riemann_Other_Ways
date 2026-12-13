@@ -1,0 +1,114 @@
+L'UNITÉ DE HASARD, MESURÉE SUR 500 ÉCARTS (h = 2, 4, ..., 1000), JUSQU'À 1e+13
+
+1. CONTRÔLES
+   aux puissances de dix, de 10^7 à 10^13, les comptes des écarts 2, 4 et 6 sont ceux des tables publiées (A007508, A080840, A080841),
+   et le nombre de nombres premiers est celui de la table A006880 (en 1e+13 : 346065536839)
+   en x = 1e+13 : jumeaux : 15834664872 paires, prévu 15834598302.6 (avec Li2 depuis 2 : 15834598305.1) ; cousins : 15834656003 paires, prévu 15834598302.1 (avec Li2 depuis 2 : 15834598305.1) ; écart 6 : 31669317884 paires, prévu 31669196603.5 (avec Li2 depuis 2 : 31669196610.1)
+   en tout : 11945967598340 paires comptées, pour 500 écarts ; S(h) vaut en moyenne 1.9922 sur ces écarts (de 1.3203 à 4.2250)
+   somme des 1 / ln p jusqu'à 1e+13 : 11992963449.030 ; intégrale de 2 à x de dt / ln² t : 11992967424.774 ; M = -3975.744
+
+2. EN UNITÉS DE POISSON, SANS RIEN CORRIGER : z = (compte - prévu) / racine(prévu) ; un tirage au hasard donnerait une taille de 1, centrée sur 0
+   décade            jalons    taille (racine de la moyenne des z²)    moyenne des z    centre attendu (voir 3)    part des z négatifs
+   10^6  à 10^7       199            0.534                             -0.264            -0.293                  71.9 %
+   10^7  à 10^8       200            0.550                             -0.240            -0.230                  68.7 %
+   10^8  à 10^9       200            0.568                             -0.198            -0.188                  64.5 %
+   10^9  à 10^10      200            0.558                             -0.144            -0.158                  60.4 %
+   10^10 à 10^11      200            0.592                             -0.136            -0.138                  59.4 %
+   10^11 à 10^12      200            0.601                             -0.154            -0.123                  60.3 %
+   10^12 à 10^13      201            0.600                             -0.133            -0.111                  58.2 %
+   ensemble                             0.572                             -0.181            -0.177                  63.3 %
+
+3. LE CENTRE DU NUAGE
+   mesuré : la moyenne, sur les écarts, de D_h(x) / S(h) ; attendu d'après les nombres premiers : 2 M(x) ; dont le retard régulier : - Li2(racine(x)) / 2
+   (tous trois multipliés par ln² x / racine(x), l'échelle où ils restent de taille fixe)
+        x              mesuré     attendu (premiers)    retard régulier    attendu (150 zéros)
+           1011584   -3.459        -3.869               -3.308              -3.482
+          10000000   -4.061        -4.111               -2.974              -3.739
+         100000000   -3.547        -3.266               -2.753              -3.155
+        1000000000   -2.323        -2.606               -2.606              -2.523
+       10000000000   -1.242        -1.730               -2.507              -1.645
+      100000000000   -2.635        -2.107               -2.437              -2.147
+     1000000000000   -3.212        -2.330               -2.385              -2.340
+    10000000000000   -1.765        -2.253               -2.344              -2.347
+   sur les 1400 jalons de la grille : le centre mesuré suit le centre attendu avec une pente de 1.025 (1 si l'heuristique est juste) et une corrélation de +0.765
+   une fois le retard régulier retiré des deux (il ne reste que l'oscillation) : pente 0.979, corrélation +0.726
+   le retard régulier seul : pente 1.073 ; ce qu'il laisse : 0.597 ; ce que laisse le centre attendu complet : 0.398 (taille du centre mesuré : 2.899 ; de l'oscillation attendue : 0.454)
+   avec les 150 premiers zéros de zêta à la place de la somme sur les nombres premiers : l'oscillation de 2 M(x) suit celle des zéros avec une pente de 1.013 et une corrélation de +0.931 ; le centre mesuré : pente 1.024, corrélation +0.739
+   le centre est-il proportionnel à S(h) ? pour chaque famille : pente de la moyenne des D_h(x) sur M(x), divisée par le S(h) moyen de la famille (2 attendu)
+      tous les écarts                 500 écarts, S moyen 1.992 : pente / S = 2.068, corrélation +0.750
+      ni 3, ni 5, ni 7 ne divise h    229 écarts, S moyen 1.367 : pente / S = 1.953, corrélation +0.642
+      3 divise h                      166 écarts, S moyen 2.983 : pente / S = 2.117, corrélation +0.538
+      3 ne divise pas h               334 écarts, S moyen 1.500 : pente / S = 2.021, corrélation +0.732
+      5 divise h                      100 écarts, S moyen 2.472 : pente / S = 1.884, corrélation +0.729
+      h multiple de 30                 33 écarts, S moyen 3.687 : pente / S = 1.693, corrélation +0.564
+      h <= 100                         50 écarts, S moyen 1.945 : pente / S = 1.748, corrélation +0.550
+      h > 900                          50 écarts, S moyen 1.981 : pente / S = 1.886, corrélation +0.615
+   en unités de Poisson : le centre mesuré (moyenne des z sur les écarts, à x fixé) a pour taille 0.191 le long de la route ; une fois le centre attendu retiré, 0.023
+
+4. L'UNITÉ MESURÉE : la largeur du nuage autour de son centre attendu (racine de la moyenne des zc²) ; un tirage au hasard donnerait 1
+   décade            unité     variance     moyenne des zc    part des zc négatifs    (avec le seul retard régulier : unité, moyenne)
+   10^6  à 10^7     0.461     0.213        +0.028             47.3 %                        0.462   +0.005
+   10^7  à 10^8     0.491     0.241        -0.010             50.5 %                        0.493   -0.025
+   10^8  à 10^9     0.531     0.282        -0.010             50.7 %                        0.532   -0.019
+   10^9  à 10^10    0.538     0.290        +0.014             49.4 %                        0.539   +0.010
+   10^10 à 10^11    0.575     0.331        +0.002             49.6 %                        0.575   -0.001
+   10^11 à 10^12    0.580     0.337        -0.030             51.6 %                        0.581   -0.032
+   10^12 à 10^13    0.584     0.340        -0.022             51.1 %                        0.584   -0.023
+   ensemble          0.539     0.291        -0.004             50.0 %                        0.540   -0.012
+   d'une décade à la suivante, la variance grandit en moyenne de +0.022 (droite des moindres carrés sur les 7 décades)
+   la forme du nuage : 31.7 % des points (un par écart et par jalon) sont à plus d'une unité du centre, 4.54 % à plus de deux, 0.276 % à plus de trois (courbe en cloche : 31,7 %, 4,55 %, 0,270 %)
+   la mémoire d'une route : corrélation entre son écart en x et son écart plus loin : un dixième de décade plus loin, +0.85 ; une demi-décade plus loin, +0.48 ; une décade plus loin, +0.24 ; deux décades plus loin, +0.08
+   d'un écart à l'autre, la taille typique sur toute la route (racine de la moyenne des zc² de cet écart) va de 0.28 (écart 508) à 1.00 (écart 620) ;
+   médiane 0.512 ; la moitié des écarts entre 0.45 et 0.60
+   à x fixé, le nuage des écarts : sa largeur autour du centre attendu, puis la moyenne et l'écart-type des z bruts
+      x =         1011584 : 0.460   (z bruts : moyenne -0.323, centre attendu -0.356, écart-type 0.465, à 0.015 près)
+      x =        10000000 : 0.484   (z bruts : moyenne -0.326, centre attendu -0.329, écart-type 0.488, à 0.015 près)
+      x =       100000000 : 0.510   (z bruts : moyenne -0.253, centre attendu -0.231, écart-type 0.512, à 0.016 près)
+      x =      1000000000 : 0.536   (z bruts : moyenne -0.147, centre attendu -0.165, écart-type 0.536, à 0.017 près)
+      x =     10000000000 : 0.539   (z bruts : moyenne -0.072, centre attendu -0.099, écart-type 0.538, à 0.017 près)
+      x =    100000000000 : 0.577   (z bruts : moyenne -0.136, centre attendu -0.111, écart-type 0.577, à 0.018 près)
+      x =   1000000000000 : 0.580   (z bruts : moyenne -0.157, centre attendu -0.113, écart-type 0.580, à 0.018 près)
+      x =  10000000000000 : 0.605   (z bruts : moyenne -0.087, centre attendu -0.101, écart-type 0.606, à 0.019 près)
+   l'unité dépend-elle de l'écart ?
+      famille d'écarts                  nombre    S(h) moyen    unité     moyenne des zc
+      tous les écarts                   500      1.992       0.539      -0.004
+      ni 3, ni 5, ni 7 ne divise h      229      1.367       0.548      +0.004
+      3 divise h                        166      2.983       0.531      -0.011
+      3 ne divise pas h                 334      1.500       0.543      -0.001
+      5 divise h                        100      2.472       0.537      +0.010
+      h multiple de 30                   33      3.687       0.550      +0.039
+      h <= 100                           50      1.945       0.543      +0.027
+      h > 900                            50      1.981       0.529      +0.013
+      corrélation entre S(h) et la taille typique de l'écart h : -0.048 (erreur type 0.045)
+      deux écarts se suivent-ils ? corrélation moyenne entre deux routes recentrées : -0.000 (sans recentrer : +0.011)
+
+5. LES PAS d'un jalon au suivant (cases de 1/200 de décade, soit 1,16 % de x), divisés par la racine du nombre de paires attendu
+   décade            variance des pas (1 pour un tirage au hasard)    une fois le centre retiré    d'un pas au suivant, corrélation
+   10^6  à 10^7             0.601                                         0.509                        -0.067
+   10^7  à 10^8             0.608                                         0.512                        -0.083
+   10^8  à 10^9             0.583                                         0.519                        -0.069
+   10^9  à 10^10            0.582                                         0.523                        -0.059
+   10^10 à 10^11            0.564                                         0.522                        -0.055
+   10^11 à 10^12            0.561                                         0.523                        -0.049
+   10^12 à 10^13            0.548                                         0.518                        -0.045
+   ensemble                    0.578                                         0.518
+
+6. LE PLUS GRAND ÉCART DE CHAQUE ROUTE (jalons de la grille, de 1e+06 à 1e+13)
+   en unités mesurées (écart au centre attendu, divisé par l'unité de sa décade), sur les 500 écarts : le plus petit 1.53, la médiane 2.54, neuf sur dix en dessous de 3.28, le plus grand 4.80 (écart 36)
+   en unités de Poisson, sans recentrer : le plus petit 0.82, la médiane 1.44, neuf sur dix en dessous de 1.85, le plus grand 2.34 (écart 620)
+   jumeaux  : plus grand écart = 3.03 unités mesurées (en x = 4265856) : 405 écarts sur 500 font moins ; taille typique sur la route 0.54 (298 écarts sur 500 font moins) ; brut : 1.17 (90 font moins)
+   cousins  : plus grand écart = 2.28 unités mesurées (en x = 3235936569344) : 135 écarts sur 500 font moins ; taille typique sur la route 0.45 (127 écarts sur 500 font moins) ; brut : 1.25 (134 font moins)
+   écart 6  : plus grand écart = 3.41 unités mesurées (en x = 42169600) : 471 écarts sur 500 font moins ; taille typique sur la route 0.83 (489 écarts sur 500 font moins) ; brut : 1.94 (473 font moins)
+
+7. CE QUE DEVIENNENT LES NOMBRES DES AUTRES SECTIONS
+   à l'échelle n = D ln x / racine(x), un tirage au hasard a pour taille racine(S) fois 1.092 en x = 1e+06 et fois 1.037 en x = 1e+13 (et non racine(S) tout court)
+   l'unité mesurée, à l'échelle n, décade par décade (unité de la décade fois racine(S) fois ce facteur), et la taille typique de n (racine de la moyenne des n², aux jalons) :
+   jumeaux  : racine(S) = 1.149 ; unité mesurée : 0.57, 0.60, 0.65, 0.65, 0.69, 0.69, 0.70 (de 0.57 à 0.70) ; taille de n : 0.76, 0.61, 0.67, 0.54, 0.44, 0.62, 0.50
+              centre attendu de n : de -0.41 à -0.06 (-0.37 en 1e+06, -0.10 en 1e+13) ; en 1e+13 la barre de +2 est à 3.0 unités mesurées du centre, celle de -2 à 2.7 ; le plus grand |n| aux jalons depuis 1e+06 : 1.46
+   cousins  : racine(S) = 1.149 ; unité mesurée : 0.57, 0.60, 0.65, 0.65, 0.69, 0.69, 0.70 (de 0.57 à 0.70) ; taille de n : 0.68, 0.74, 0.19, 0.63, 0.39, 0.34, 0.83
+              centre attendu de n : de -0.41 à -0.06 (-0.37 en 1e+06, -0.10 en 1e+13) ; en 1e+13 la barre de +2 est à 3.0 unités mesurées du centre, celle de -2 à 2.7 ; le plus grand |n| aux jalons depuis 1e+06 : 1.49
+   écart 6  : racine(S) = 1.625 ; unité mesurée : 0.81, 0.85, 0.91, 0.92, 0.98, 0.98, 0.98 (de 0.81 à 0.98) ; taille de n : 1.36, 2.65, 1.60, 1.69, 1.63, 1.37, 1.08
+              centre attendu de n : de -0.81 à -0.11 (-0.74 en 1e+06, -0.20 en 1e+13) ; en 1e+13 la barre de +2 est à 2.2 unités mesurées du centre, celle de -2 à 1.8 ; le plus grand |n| aux jalons depuis 1e+06 : 3.37
+   la barre de 2 des jumeaux vaut 1.74 fois racine(S). La même barre pour chaque écart (|n| > 1.74 racine(S(h))) est franchie par 126 écarts sur 500 à un jalon au moins entre 1e+06 et 1e+13
+   décade par décade, le nombre d'écarts qui la franchissent à un jalon au moins : 25, 20, 17, 15, 28, 25, 35 (en moyenne 23.6 sur 500, soit 4.7 % par décade)
+   part des points (un par écart et par jalon) au-delà de la barre : 0.35 % ; les jumeaux : 0 jalons, les cousins : 0, l'écart 6 : 71
