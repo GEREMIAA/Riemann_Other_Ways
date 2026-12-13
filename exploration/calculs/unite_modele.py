@@ -60,6 +60,16 @@ def crible(n):
     return np.nonzero(s)[0]
 
 
+def queue(m, P):
+    """produit, sur les nombres premiers p > PT, de (1 - m/p) / (1 - 1/p)^m : celui d'un ensemble de m nombres qui ne se confondent pas
+    modulo p. La liste P s'arrête ; au-delà, le logarithme du produit vaut - m (m - 1) / 2 fois la somme des 1/p², qu'on estime par
+    l'intégrale de dt / (t² ln t). Ce reste est minuscule (quelques milliardièmes), mais les variances de N et de M sont des différences
+    de très grands nombres, et il y compte ; la variance du compte recentré, elle, n'en dépend pas."""
+    g = P[P > PT].astype(np.float64); n = float(P[-1]); z = math.log(n)
+    reste = (1 - 1 / z + 2 / z ** 2 - 6 / z ** 3 + 24 / z ** 4) / (n * z)
+    return math.exp(float(np.sum(np.log1p(-m / g) - m * np.log1p(-1 / g))) - m * (m - 1) / 2 * reste)
+
+
 def series(h, J, P):
     """S4(j), série singulière de {-h, 0, j - h, j}, pour j = 0..J (les cases 0 et h ne servent pas) ; puis S(h) et S3, celle de {-h, 0, h}.
     Série singulière d'un ensemble de k entiers : produit sur p de (1 - nu_p / p) / (1 - 1/p)^k, nu_p = nombre de restes distincts modulo p."""
@@ -70,10 +80,9 @@ def series(h, J, P):
         val *= np.resize(tab, J + 1)                                                   # le facteur ne dépend que de j modulo p
         S2 *= (1 - len({(-h) % p, 0}) / p) / d ** 2
         S3 *= (1 - len({(-h) % p, 0, h % p}) / p) / d ** 3
-    g = P[P > PT].astype(np.float64)                                                   # au-delà : quatre restes distincts, sauf si p divise j, j - h ou j + h
-    val *= float(np.exp(np.sum(np.log1p(-4 / g) - 4 * np.log1p(-1 / g))))
-    S2 *= float(np.exp(np.sum(np.log1p(-2 / g) - 2 * np.log1p(-1 / g))))
-    S3 *= float(np.exp(np.sum(np.log1p(-3 / g) - 3 * np.log1p(-1 / g))))
+    val *= queue(4, P)                                                                 # au-delà : quatre restes distincts, sauf si p divise j, j - h ou j + h
+    S2 *= queue(2, P)
+    S3 *= queue(3, P)
     for p in P[(P > PT) & (P <= J + h)]:
         p = int(p); f2 = (1 - 2 / p) / (1 - 4 / p); f3 = (1 - 3 / p) / (1 - 4 / p)
         val[p::p] *= f2                                                                # p divise j : deux restes
@@ -99,8 +108,7 @@ def series3(h, L, P):
         p = int(p); d = 1 - 1 / p
         tab = np.array([(1 - len({(-h) % p, 0, r}) / p) / d ** 3 for r in range(p)])
         val *= np.resize(np.roll(tab, L % p), n)                                       # l'indice i porte j = i - L
-    g = P[P > PT].astype(np.float64)
-    val *= float(np.exp(np.sum(np.log1p(-3 / g) - 3 * np.log1p(-1 / g))))
+    val *= queue(3, P)
     for p in P[(P > PT) & (P <= L + h)]:
         p = int(p); f = (1 - 2 / p) / (1 - 3 / p)
         val[L % p::p] *= f                                                             # p divise j
@@ -114,8 +122,7 @@ def series2(L, P):
     for p in P[P <= PT]:
         p = int(p); d = 1 - 1 / p
         val *= np.resize(np.array([(1 - len({0, r}) / p) / d ** 2 for r in range(p)]), L + 1)
-    g = P[P > PT].astype(np.float64)
-    val *= float(np.exp(np.sum(np.log1p(-2 / g) - 2 * np.log1p(-1 / g))))
+    val *= queue(2, P)
     for p in P[(P > PT) & (P <= L)]:
         p = int(p); val[p::p] *= (1 - 1 / p) / (1 - 2 / p)
     return val

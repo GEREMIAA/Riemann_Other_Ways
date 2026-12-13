@@ -1,0 +1,48 @@
+CE QUE PRÉVOIENT HARDY ET LITTLEWOOD POUR L'UNITÉ DES TRIPLETS ET DES QUADRUPLETS (un tirage au hasard : 1)
+
+1. CONTRÔLE : pour les paires, la route jusqu'à 10^7, refaite ici et par les fonctions de unite_modele.py
+   écart 2 : variance recentrée 0.26857 (là-bas 0.26857) ; sans recentrer +0.20283 (+0.20283) ; pente / 2 S = 1.00040 ; variance de M -553.4 (-553.4)
+   écart 6 : variance recentrée 0.23496 (là-bas 0.23496) ; sans recentrer +0.10374 (+0.10374) ; pente / 2 S = 1.00041 ; variance de M -552.4 (-552.4)
+
+2. LA ROUTE ENTIÈRE, de 0 à x : variance du compte recentré, divisée par le compte prévu
+   mesurée : moyenne sur tous les motifs de la famille et sur les jalons de x à x * 10^0,1 (pour 10^6) ou de x / 10^0,1 à x * 10^0,1 ; l'erreur type vient de la dispersion entre motifs
+   prévue  : moyenne sur un échantillon de motifs (ceux du dossier, et d'autres tirés au sort)
+             triplets : (2, 6), (4, 6), (6, 36), (6, 52), (12, 44), (18, 40), (32, 42), (32, 56), (36, 60), (42, 60), (48, 50), (54, 58)
+             quadruplets : (2, 6, 8), (8, 20, 36), (10, 22, 36), (12, 18, 28), (12, 22, 34), (18, 28, 34), (22, 24, 34), (22, 28, 36), (24, 26, 30)
+
+   triplets
+      x = 10^5,5  : prévue 0.427 (de 0.353 à 0.468) ; sans recentrer +0.298 ; pente / k S : de 1.0208 à 1.0613
+      x = 10^6    : prévue 0.484 (de 0.421 à 0.521) ; sans recentrer +0.396 ; pente / k S : de 1.0134 à 1.0405 ; mesurée 0.501 ± 0.035
+      x = 10^6,5  : prévue 0.527 (de 0.472 à 0.561) ; sans recentrer +0.465 ; pente / k S : de 1.0072 à 1.0246 ; mesurée 0.496 ± 0.039
+      x = 10^7    : prévue 0.560 (de 0.512 à 0.590) ; sans recentrer +0.515 ; pente / k S : de 1.0039 à 1.0139 ; mesurée 0.613 ± 0.041
+      triplets (p, p+4, p+6) : prévue 0.468, 0.521, 0.561, 0.590
+      triplets (p, p+2, p+6) : prévue 0.465, 0.520, 0.560, 0.590
+
+   quadruplets
+      x = 10^5,5  : prévue 0.608 (de 0.564 à 0.644) ; sans recentrer +0.509 ; pente / k S : de 1.1097 à 1.2764
+      x = 10^6    : prévue 0.685 (de 0.665 à 0.718) ; sans recentrer +0.629 ; pente / k S : de 1.0875 à 1.2470 ; mesurée 0.761 ± 0.047
+      x = 10^6,5  : prévue 0.738 (de 0.725 à 0.768) ; sans recentrer +0.706 ; pente / k S : de 1.0657 à 1.2131 ; mesurée 0.820 ± 0.047
+      x = 10^7    : prévue 0.775 (de 0.762 à 0.801) ; sans recentrer +0.756 ; pente / k S : de 1.0466 à 1.1727 ; mesurée 0.839 ± 0.051
+      quadruplets (p, p+2, p+6, p+8) : prévue 0.644, 0.718, 0.768, 0.801
+
+3. UN ESSAI DE PROLONGEMENT : la valeur prévue, ajustée par une droite a - b / ln x sur ses 4 points, puis prolongée
+   (le modèle n'est calculé que jusqu'à 10^7 ; au-delà, c'est la droite qui parle : un pari, pas un calcul)
+   triplets : prévue 0.4269, 0.4837, 0.5268, 0.5600 ; droite : 1.051 - 7.88 / ln x ; plus grand écart à la droite : 0.0027
+      décade            variance mesurée    prolongée      (en racine : unité mesurée, prolongée)
+      10^6  à 10^7         0.517            0.525                0.719   0.724
+      10^7  à 10^8         0.668            0.595                0.818   0.771
+      10^8  à 10^9         0.682            0.649                0.826   0.805
+      10^9  à 10^10        0.673            0.691                0.821   0.831
+      10^10 à 10^11        0.712            0.725                0.844   0.852
+      10^11 à 10^12        0.667            0.754                0.817   0.868
+      10^12 à 10^13        0.703            0.777                0.839   0.882
+      si la droite continuait sans fin, la variance tendrait vers 1.05 et l'unité vers 1.03 : rien ne le garantit
+   quadruplets : prévue 0.6078, 0.6850, 0.7382, 0.7746 ; droite : 1.394 - 9.89 / ln x ; plus grand écart à la droite : 0.0066
+      décade            variance mesurée    prolongée      (en racine : unité mesurée, prolongée)
+      10^7  à 10^8         0.842            0.821                0.918   0.906
+      10^8  à 10^9         0.856            0.889                0.925   0.943
+      10^9  à 10^10        0.846            0.942                0.920   0.971
+      10^10 à 10^11        0.841            0.985                0.917   0.993
+      10^11 à 10^12        0.900            1.021                0.948   1.010
+      10^12 à 10^13        0.888            1.051                0.942   1.025
+      si la droite continuait sans fin, la variance tendrait vers 1.39 et l'unité vers 1.18 : rien ne le garantit

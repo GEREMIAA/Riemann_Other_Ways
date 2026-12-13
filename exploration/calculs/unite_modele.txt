@@ -3,7 +3,7 @@ CE QUE PRÉVOIENT HARDY ET LITTLEWOOD POUR LA VARIANCE D'UN COMPTE DE PAIRES (un
 1. CONTRÔLE : fenêtre étroite, densité fixe (ln x = ln 10^12), contre liens_entre_ecarts.txt (qui aligne ses fenêtres sur les multiples de 10)
    écart 2, largeur    10000 : 0.9083   (là-bas : 0.9086)
    écart 2, largeur  1000000 : 0.8225   (là-bas : 0.8231)
-   écart 2, largeur 10000000 : 0.7695   (là-bas : 0.7705)
+   écart 2, largeur 10000000 : 0.7693   (là-bas : 0.7705)
    écart 6, largeur    10000 : 0.9967   (là-bas : 0.9970)
    écart 6, largeur  1000000 : 0.8815   (là-bas : 0.8822)
    avec les nombres premiers, pour une fenêtre de 10 000 qui part de 10^12 (là-bas : variance / moyenne des nombres premiers 0,6162 ; corrélations 0,3595 et 0,4856) :
@@ -23,42 +23,42 @@ CE QUE PRÉVOIENT HARDY ET LITTLEWOOD POUR LA VARIANCE D'UN COMPTE DE PAIRES (un
    10^6.5      1 pas ( 1.012)        0.601 ± 0.010       0.600 (0.563 à 0.616)          0.541 ± 0.009       0.521 (0.451 à 0.547)    
    10^6.5      5 pas ( 1.059)        0.539 ± 0.009       0.497 (0.457 à 0.514)          0.491 ± 0.008       0.459 (0.403 à 0.481)    
    10^6.5     20 pas ( 1.259)        0.422 ± 0.011       0.401 (0.358 à 0.419)          0.411 ± 0.011       0.400 (0.356 à 0.418)    
-   10^6.5     50 pas ( 1.778)        0.370 ± 0.014       0.336 (0.291 à 0.354)          0.366 ± 0.014       0.357 (0.322 à 0.374)    
-   10^6.5    100 pas ( 3.162)        0.331 ± 0.015       0.290 (0.246 à 0.309)          0.329 ± 0.015       0.327 (0.298 à 0.341)    
+   10^6.5     50 pas ( 1.778)        0.370 ± 0.014       0.335 (0.291 à 0.354)          0.366 ± 0.014       0.357 (0.322 à 0.374)    
+   10^6.5    100 pas ( 3.162)        0.331 ± 0.015       0.289 (0.245 à 0.308)          0.329 ± 0.015       0.327 (0.298 à 0.341)    
    10^7.5      1 pas ( 1.012)        0.593 ± 0.009       0.587 (0.555 à 0.600)          0.522 ± 0.009       0.525 (0.469 à 0.546)    
-   10^7.5      5 pas ( 1.059)        0.514 ± 0.008       0.498 (0.464 à 0.512)          0.472 ± 0.008       0.468 (0.423 à 0.487)    
-   10^7.5     20 pas ( 1.259)        0.432 ± 0.012       0.415 (0.379 à 0.430)          0.423 ± 0.011       0.413 (0.377 à 0.429)    
+   10^7.5      5 pas ( 1.059)        0.514 ± 0.008       0.497 (0.463 à 0.512)          0.472 ± 0.008       0.468 (0.423 à 0.487)    
+   10^7.5     20 pas ( 1.259)        0.432 ± 0.012       0.414 (0.378 à 0.430)          0.423 ± 0.011       0.413 (0.377 à 0.429)    
 
    3 divise h
    départ      largeur (b / a)        brute : mesurée       prévue (de ... à ...)        recentrée : mesurée       prévue (de ... à ...)
    10^6.5      1 pas ( 1.012)        0.632 ± 0.016       0.638 (0.635 à 0.643)          0.506 ± 0.013       0.491 (0.467 à 0.502)    
    10^6.5      5 pas ( 1.059)        0.514 ± 0.012       0.501 (0.492 à 0.507)          0.424 ± 0.010       0.430 (0.411 à 0.439)    
    10^6.5     20 pas ( 1.259)        0.376 ± 0.014       0.373 (0.359 à 0.382)          0.354 ± 0.013       0.371 (0.356 à 0.380)    
-   10^6.5     50 pas ( 1.778)        0.303 ± 0.017       0.289 (0.271 à 0.299)          0.293 ± 0.016       0.329 (0.317 à 0.338)    
-   10^6.5    100 pas ( 3.162)        0.297 ± 0.024       0.231 (0.211 à 0.242)          0.291 ± 0.024       0.300 (0.289 à 0.307)    
+   10^6.5     50 pas ( 1.778)        0.303 ± 0.017       0.288 (0.270 à 0.299)          0.293 ± 0.016       0.329 (0.317 à 0.338)    
+   10^6.5    100 pas ( 3.162)        0.297 ± 0.024       0.230 (0.210 à 0.241)          0.291 ± 0.024       0.300 (0.289 à 0.307)    
    10^7.5      1 pas ( 1.012)        0.632 ± 0.015       0.613 (0.610 à 0.617)          0.475 ± 0.011       0.499 (0.481 à 0.509)    
    10^7.5      5 pas ( 1.059)        0.523 ± 0.012       0.497 (0.489 à 0.503)          0.436 ± 0.010       0.443 (0.428 à 0.452)    
-   10^7.5     20 pas ( 1.259)        0.402 ± 0.014       0.391 (0.379 à 0.399)          0.384 ± 0.014       0.388 (0.376 à 0.396)    
+   10^7.5     20 pas ( 1.259)        0.402 ± 0.014       0.390 (0.378 à 0.398)          0.384 ± 0.014       0.388 (0.376 à 0.396)    
 
 3. LA ROUTE ENTIÈRE, de 0 à x
    mesurée : moyenne, sur les écarts de la famille et sur les 41 jalons de x / 10^0,1 à x * 10^0,1, du carré de l'écart recentré divisé par le compte prévu
    prévue  : sur le même échantillon d'écarts ; le modèle donne aussi la pente du compte des paires sur les nombres premiers, que la formule du centre dit égale à 2 S(h)
    x = 10^5,5
       3 ne divise pas h  : recentrée, mesurée 0.206 ± 0.014, prévue 0.190 (de 0.168 à 0.205) ; sans recentrer, prévue +0.057 (de -0.016 à +0.091) ; pente prévue / 2 S(h) : de 1.0038 à 1.0127
-      3 divise h         : recentrée, mesurée 0.190 ± 0.020, prévue 0.152 (de 0.142 à 0.159) ; sans recentrer, prévue -0.093 (de -0.142 à -0.070) ; pente prévue / 2 S(h) : de 1.0047 à 1.0122
+      3 divise h         : recentrée, mesurée 0.190 ± 0.020, prévue 0.152 (de 0.142 à 0.159) ; sans recentrer, prévue -0.094 (de -0.143 à -0.070) ; pente prévue / 2 S(h) : de 1.0047 à 1.0122
       jumeaux, cousins, écart 6 : prévue, recentrée 0.201, 0.200, 0.158 ; sans recentrer +0.075, +0.075, -0.091 ; variance prévue de M : -57.0 (négative : là le modèle se trompe)
    x = 10^6
       3 ne divise pas h  : recentrée, mesurée 0.208 ± 0.014, prévue 0.216 (de 0.195 à 0.229) ; sans recentrer, prévue +0.108 (de +0.044 à +0.136) ; pente prévue / 2 S(h) : de 1.0017 à 1.0062
-      3 divise h         : recentrée, mesurée 0.198 ± 0.017, prévue 0.182 (de 0.172 à 0.188) ; sans recentrer, prévue -0.018 (de -0.056 à -0.000) ; pente prévue / 2 S(h) : de 1.0023 à 1.0060
-      jumeaux, cousins, écart 6 : prévue, recentrée 0.227, 0.227, 0.188 ; sans recentrer +0.129, +0.130, -0.007 ; variance prévue de M : -115.8 (négative : là le modèle se trompe)
+      3 divise h         : recentrée, mesurée 0.198 ± 0.017, prévue 0.182 (de 0.172 à 0.188) ; sans recentrer, prévue -0.018 (de -0.057 à -0.001) ; pente prévue / 2 S(h) : de 1.0023 à 1.0060
+      jumeaux, cousins, écart 6 : prévue, recentrée 0.227, 0.227, 0.188 ; sans recentrer +0.129, +0.130, -0.007 ; variance prévue de M : -116.0 (négative : là le modèle se trompe)
    x = 10^6,5
-      3 ne divise pas h  : recentrée, mesurée 0.231 ± 0.015, prévue 0.238 (de 0.217 à 0.250) ; sans recentrer, prévue +0.149 (de +0.093 à +0.173) ; pente prévue / 2 S(h) : de 1.0007 à 1.0030
-      3 divise h         : recentrée, mesurée 0.168 ± 0.015, prévue 0.207 (de 0.198 à 0.214) ; sans recentrer, prévue +0.043 (de +0.011 à +0.057) ; pente prévue / 2 S(h) : de 1.0010 à 1.0029
-      jumeaux, cousins, écart 6 : prévue, recentrée 0.250, 0.250, 0.214 ; sans recentrer +0.171, +0.171, +0.056 ; variance prévue de M : -247.5 (négative : là le modèle se trompe)
+      3 ne divise pas h  : recentrée, mesurée 0.231 ± 0.015, prévue 0.238 (de 0.217 à 0.250) ; sans recentrer, prévue +0.149 (de +0.092 à +0.172) ; pente prévue / 2 S(h) : de 1.0007 à 1.0030
+      3 divise h         : recentrée, mesurée 0.168 ± 0.015, prévue 0.207 (de 0.198 à 0.214) ; sans recentrer, prévue +0.042 (de +0.010 à +0.056) ; pente prévue / 2 S(h) : de 1.0010 à 1.0029
+      jumeaux, cousins, écart 6 : prévue, recentrée 0.250, 0.250, 0.214 ; sans recentrer +0.170, +0.171, +0.056 ; variance prévue de M : -248.3 (négative : là le modèle se trompe)
    x = 10^7
-      3 ne divise pas h  : recentrée, mesurée 0.228 ± 0.017, prévue 0.257 (de 0.236 à 0.269) ; sans recentrer, prévue +0.183 (de +0.133 à +0.204) ; pente prévue / 2 S(h) : de 1.0004 à 1.0014
-      3 divise h         : recentrée, mesurée 0.237 ± 0.030, prévue 0.228 (de 0.220 à 0.235) ; sans recentrer, prévue +0.092 (de +0.064 à +0.105) ; pente prévue / 2 S(h) : de 1.0004 à 1.0013
-      jumeaux, cousins, écart 6 : prévue, recentrée 0.269, 0.269, 0.235 ; sans recentrer +0.203, +0.204, +0.105 ; variance prévue de M : -547.9 (négative : là le modèle se trompe)
+      3 ne divise pas h  : recentrée, mesurée 0.228 ± 0.017, prévue 0.257 (de 0.236 à 0.269) ; sans recentrer, prévue +0.182 (de +0.132 à +0.203) ; pente prévue / 2 S(h) : de 1.0004 à 1.0014
+      3 divise h         : recentrée, mesurée 0.237 ± 0.030, prévue 0.228 (de 0.220 à 0.235) ; sans recentrer, prévue +0.090 (de +0.063 à +0.104) ; pente prévue / 2 S(h) : de 1.0004 à 1.0013
+      jumeaux, cousins, écart 6 : prévue, recentrée 0.269, 0.269, 0.235 ; sans recentrer +0.203, +0.203, +0.104 ; variance prévue de M : -553.4 (négative : là le modèle se trompe)
 
 4. UN ESSAI DE PROLONGEMENT : la valeur prévue pour la route recentrée, ajustée par une droite a - b / ln x sur ses 4 points, puis prolongée
    (le modèle n'est calculé que jusqu'à 10^7 ; au-delà, c'est la droite qui parle, pas le modèle : un pari, pas un calcul)

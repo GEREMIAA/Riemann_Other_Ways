@@ -1968,16 +1968,17 @@ La suite annoncée : la même phrase pour des motifs plus serrés. Trois nombre
 - **Le début est faussé par l'intégrale.** Elle part de 2, où 1/ln³t est grand : quand le premier triplet arrive, en 11, elle en a déjà prévu 9 ; pour le premier quadruplet, en 13, elle en a prévu 12. La phrase commence donc à tenir quand √x dépasse ce retard, vers 100. C'est aussi ce creux qu'on voit à gauche de la figure.
 - **Loin du début, la marge est aussi large que pour les jumeaux, ou davantage** : en x = 10¹³, l'écart vaut 1,0 %, 2,0 % et 0,2 % de la borne, contre 2,1 % pour les jumeaux au même endroit. Plus un motif est rare, moins son compte fluctue, alors que la borne √x ne change pas. Mais un seul point ne permet pas de classer les motifs : le tableau suivant les compare sur toute leur route.
 
-**À la vraie échelle** (figure, A et B). Pour un motif de trois nombres, un tirage au hasard de même densité donnerait un écart de l'ordre de √x/ln^(3/2) x ; pour quatre nombres, √x/ln²x. On multiplie donc D par ln^(3/2) x/√x, ou par ln²x/√x. La taille typique du hasard est alors une constante : √C₃ ≈ 1,69 pour les triplets, √C₄ ≈ 2,04 pour les quadruplets. Le tableau commence à 10⁷, là où le retard de l'intégrale ne pèse plus. Pour les paires, cette taille du hasard s'est révélée trop large de près du double, une fois mesurée sur 500 écarts (section « Que vaut un tirage au hasard ? », plus bas). Pour les triplets et les quadruplets, nous ne l'avons pas mesurée : la bande claire de la figure et la dernière ligne du tableau restent celles d'un tirage au hasard, sans doute trop larges elles aussi.
+**À la vraie échelle** (figure, A et B). Pour un motif de trois nombres, un tirage au hasard de même densité donnerait un écart de l'ordre de √x/ln^(3/2) x ; pour quatre nombres, √x/ln²x. On multiplie donc D par ln^(3/2) x/√x, ou par ln²x/√x. La taille typique du hasard est alors une constante : √C₃ ≈ 1,69 pour les triplets, √C₄ ≈ 2,04 pour les quadruplets. Le tableau commence à 10⁷, là où le retard de l'intégrale ne pèse plus. Pour les paires, cette taille du hasard s'est révélée trop large de près du double, une fois mesurée sur 500 écarts (section « Que vaut un tirage au hasard ? », plus bas). Pour les triplets et les quadruplets, la même mesure a été faite sur 335 et 420 motifs suivis ensemble (section « Et pour trois ou quatre nombres ? », plus bas) : la taille mesurée vaut 0,8 fois celle du hasard pour les triplets, 0,9 fois pour les quadruplets. Ce sont les deux dernières lignes du tableau ; la bande claire de la figure reste celle d'un tirage au hasard.
 
 | De 10⁷ à 10¹³ | Triplets (p, p + 2, p + 6) | Triplets (p, p + 4, p + 6) | Quadruplets |
 |---|---|---|---|
 | Le plus haut | +4,05 | +4,82 | +4,10 |
 | Le plus bas | −3,69 | −4,31 | −3,52 |
 | Taille typique, décade par décade | de 1,17 à 2,43 | de 0,79 à 3,27 | de 0,98 à 2,32 |
-| Taille typique du hasard | 1,69 | 1,69 | 2,04 |
+| Taille d'un tirage au hasard (elle tend vers 1,69 et 2,04) | de 1,79 à 1,88 | de 1,79 à 1,88 | de 2,20 à 2,36 |
+| Taille typique mesurée sur 335 triplets et 420 quadruplets | de 1,47 à 1,54 | de 1,47 à 1,54 | de 2,06 à 2,17 |
 
-Les écarts sont du même ordre que le hasard, parfois au-dessus, parfois en dessous. Rien ici ne ressemble à une barre que les motifs ne franchiraient pas : nous n'écrivons pas de phrase audacieuse pour eux.
+Les écarts sont du même ordre que le hasard, parfois au-dessus, parfois en dessous. Parmi les 335 triplets suivis ensemble, 278 s'agitent moins que les triplets (p, p + 2, p + 6) et 322 moins que les triplets (p, p + 4, p + 6) ; parmi les 420 quadruplets, 138 s'agitent moins que ceux du dossier. Rien ici ne ressemble à une barre que les motifs ne franchiraient pas : nous n'écrivons pas de phrase audacieuse pour eux.
 
 **La course des deux triplets.** Les deux sortes de triplets ont le même compte prévu. Comme pour les jumeaux et les cousins, on peut donc les comparer sans aucune formule : U(x) est le nombre de triplets de la première sorte, moins celui de la seconde, jusqu'à x.
 
@@ -2106,11 +2107,62 @@ Les fenêtres partent de x = 3,2 millions. La mesure est connue à 0,01 près da
 - **Ni les jumeaux ni les cousins n'en font partie** ; l'écart 6, si, à 71 jalons.
 - **Ce que cela change pour la phrase audacieuse.** Avec l'ancienne unité, la barre de 2 semblait à 1,7 fois la taille typique. Elle est à trois unités mesurées environ. Si les jumeaux se comportent comme les autres écarts, elle a quelques chances sur cent de tomber à chaque décade : elle tombera sans doute un jour, mais rien ne dit que ce sera à portée de calcul.
 
-**Ce que ça corrige.** Les sections sur la phrase des jumeaux, sur les cousins et sur les liens entre écarts ont été reprises : partout où l'on comparait à la racine de la constante (1,15 pour les jumeaux et les cousins, 1,63 pour l'écart 6), on compare maintenant à l'unité mesurée, à partir du centre attendu. Les comptes, les phrases et les figures de ces sections ne changent pas. Pour les triplets et les quadruplets, la mesure reste à faire.
+**Ce que ça corrige.** Les sections sur la phrase des jumeaux, sur les cousins et sur les liens entre écarts ont été reprises : partout où l'on comparait à la racine de la constante (1,15 pour les jumeaux et les cousins, 1,63 pour l'écart 6), on compare maintenant à l'unité mesurée, à partir du centre attendu. Les comptes, les phrases et les figures de ces sections ne changent pas. Pour les triplets et les quadruplets, la mesure est faite dans la section suivante.
 
 **Ce que ça ne montre pas.** Rien n'est démontré. L'unité est une mesure, de 10⁶ à 10¹³, sur 500 écarts qui ne dépassent pas 1 000 : personne ne sait démontrer que ces écarts ont une taille typique, ni dire où va celle-ci quand x grandit. Le calcul d'après Hardy et Littlewood retrouve l'unité, mais il repose sur une conjecture, employée ici pour des fenêtres bien plus larges que celles où on la croit sûre ; il n'est fait que jusqu'à 10⁷, pour 26 écarts, et au-delà ce n'est plus qu'une droite prolongée. Un accord, même serré, n'est pas une démonstration. La formule du centre n'est pas de nous, et nous n'avons pas cherché si ce calcul de l'unité a déjà été fait. Rien ici ne dit qu'il y a une infinité de jumeaux, et rien ne touche à l'hypothèse de Riemann.
 
 Programmes : [`calculs/unite_ecarts.c`](calculs/unite_ecarts.c) (le crible des 500 écarts ; ses sorties : [`calculs/unite_ecarts_paires.txt`](calculs/unite_ecarts_paires.txt) pour les paires, [`calculs/unite_ecarts_premiers.txt`](calculs/unite_ecarts_premiers.txt) pour les nombres premiers) ; [`calculs/unite_de_hasard.py`](calculs/unite_de_hasard.py) (le compte prévu, le centre, l'unité, les rangs, la barre ; sortie dans [`calculs/unite_de_hasard.txt`](calculs/unite_de_hasard.txt)) ; [`calculs/unite_modele.py`](calculs/unite_modele.py) (ce que prévoient Hardy et Littlewood, de la fenêtre étroite à la route entière ; sortie dans [`calculs/unite_modele.txt`](calculs/unite_modele.txt)) ; [`calculs/unite_modele_cinquieme.py`](calculs/unite_modele_cinquieme.py) (le cinquième point ; sortie dans [`calculs/unite_modele_cinquieme.txt`](calculs/unite_modele_cinquieme.txt)) ; [`calculs/unite_ecarts_controle.py`](calculs/unite_ecarts_controle.py) (le crible comparé à un calcul exact indépendant ; sortie dans [`calculs/unite_ecarts_controle.txt`](calculs/unite_ecarts_controle.txt)).
+
+## Et pour trois ou quatre nombres ? L'unité de hasard des triplets et des quadruplets
+
+![En haut, les écarts de 335 comptes de triplets, divisés par la taille d'un tirage au hasard : le nuage occupe les quatre cinquièmes de cette taille, et les deux triplets du dossier y vont et viennent ; au milieu, les 420 quadruplets, dont le nuage est presque aussi large qu'un tirage ; en bas, l'unité mesurée décade par décade pour les paires, les triplets et les quadruplets, à côté de celle que donne le calcul d'après Hardy et Littlewood](unite_des_motifs.png)
+
+La section sur les triplets et les quadruplets comparait leurs écarts à la taille d'un tirage au hasard, sans savoir ce que cette taille vaut vraiment. Pour les paires, elle s'est révélée trop large de près du double. On refait donc la mesure pour trois et quatre nombres, de la même façon.
+
+**La mesure.** Un quatrième crible suit ensemble, jusqu'à 10¹³, tous les triplets qui tiennent dans 60 nombres et tous les quadruplets qui tiennent dans 36 : 335 motifs de triplets, 420 de quadruplets. Un motif est gardé s'il laisse un reste libre modulo 3 ; sinon, l'un de ses nombres est toujours multiple de 3. Le crible compte 644 335 131 744 triplets et 59 953 158 342 quadruplets. Pour les trois motifs du dossier, il retrouve exactement les comptes de la section sur les triplets, et ceux des tables publiées à chaque puissance de dix. Pour chaque motif, on retire le compte de Hardy et Littlewood, puis le centre attendu, et on divise par la racine du compte : un tirage au hasard vaudrait 1.
+
+| Unité mesurée, de … à … | 10⁶ à 10⁷ | 10⁷ à 10⁸ | 10⁸ à 10⁹ | 10⁹ à 10¹⁰ | 10¹⁰ à 10¹¹ | 10¹¹ à 10¹² | 10¹² à 10¹³ |
+|---|---|---|---|---|---|---|---|
+| Paires (500 écarts) | 0,46 | 0,49 | 0,53 | 0,54 | 0,57 | 0,58 | 0,58 |
+| Triplets (335 motifs) | 0,72 | 0,82 | 0,83 | 0,82 | 0,84 | 0,82 | 0,84 |
+| Quadruplets (420 motifs) |  | 0,92 | 0,92 | 0,92 | 0,92 | 0,95 | 0,94 |
+
+- **Plus un motif est rare, plus il ressemble à un tirage au hasard** (figure, C) : l'unité vaut en moyenne 0,5 pour les paires, 0,8 pour les triplets, 0,9 pour les quadruplets.
+- **Pour les triplets, elle ne monte plus après 10⁷** : entre 0,82 et 0,84. Pour les quadruplets, entre 0,92 et 0,95. Celle des paires, elle, continue de monter.
+- **Le nuage a toujours la forme d'une cloche.** À plus de deux unités du centre, on trouve 4,4 % des points pour les triplets et 4,5 % pour les quadruplets ; une courbe de Gauss donnerait 4,6 %.
+- **Le centre est trop petit pour être contrôlé.** Le centre attendu vaut 0,08 unité de hasard pour les triplets et 0,04 pour les quadruplets. Or les motifs se ressemblent un peu (deux triplets peuvent avoir une paire en commun), et la moyenne des 335 triplets garde un bruit de 0,10. On retire quand même ce centre, pour faire comme avec les paires ; cela ne change presque rien à l'unité.
+- **L'unité dépend peu du motif** : 0,84 pour le tiers des triplets les plus serrés, 0,79 pour le tiers des plus larges.
+- **Une route de triplets oublie moins vite qu'une route de paires** : entre son écart en x et son écart en 10x, la corrélation est de 0,36, contre 0,24.
+
+**Les motifs du dossier parmi les autres** (figure, A et B).
+
+| | Triplets (p, p + 2, p + 6) | Triplets (p, p + 4, p + 6) | Quadruplets (p, p + 2, p + 6, p + 8) |
+|---|---|---|---|
+| Taille typique sur la route, en unités de hasard | 0,98 | 1,18 | 0,77 |
+| Motifs qui s'agitent moins | 278 sur 335 | 322 sur 335 | 138 sur 420 |
+| Le plus grand écart au centre, en unités mesurées | 2,7 | 3,2 | 2,2 |
+
+La médiane des 335 triplets est 0,76, celle des 420 quadruplets 0,85. Les deux triplets du dossier sont donc parmi les plus agités : 56 et 12 motifs sur 335 font plus qu'eux, et le plus agité atteint 1,39. Mais nous les avions choisis d'avance, et ce sont les deux triplets les plus serrés : ce n'est pas la preuve qu'ils soient à part. Les quadruplets du dossier, eux, sont un peu plus calmes que la médiane.
+
+**Ce que prévoient Hardy et Littlewood.** Le calcul de la section précédente a été récrit pour un motif quelconque ; pour les paires, les deux programmes donnent les mêmes nombres. Il est fait pour 12 triplets et 9 quadruplets (ceux du dossier, et d'autres tirés au sort), et jusqu'à 10⁷ seulement, comme pour les paires.
+
+| Variance du compte, centre retiré, sur la route jusqu'à | 10⁶ | 3,2 millions | 10⁷ |
+|---|---|---|---|
+| Triplets : mesuré | 0,50 | 0,50 | 0,61 |
+| Triplets : prévu | 0,48 | 0,53 | 0,56 |
+| Quadruplets : mesuré | 0,76 | 0,82 | 0,84 |
+| Quadruplets : prévu | 0,68 | 0,74 | 0,77 |
+
+- **Le calcul donne le bon ordre de grandeur, et le bon classement** : plus de régularité pour les triplets que pour les quadruplets, et pour les paires que pour les triplets. Pour les triplets, il ne s'écarte pas de la mesure de plus de 0,06 ; pour les quadruplets, il est en dessous, de 0,06 à 0,08. La mesure n'est connue ici qu'à 0,05 près.
+- **Il donne encore la formule du centre**, à peu près : en 10⁷, la pente vaut 3S à 1 % près au pire pour les triplets, et 4S à 17 % près pour les quadruplets ; l'écart diminue quand x grandit.
+- **Mais on ne peut pas le prolonger comme pour les paires.** Pour les paires, les valeurs calculées s'alignaient sur une droite en 1/ln x. Ici elles ne s'alignent plus : pour les triplets (p, p + 2, p + 6) et pour les quadruplets du dossier, un cinquième point, calculé jusqu'à 32 millions, tombe à 0,010 et 0,023 sous la droite des quatre premiers ; pour les jumeaux, à 0,0005.
+- **Une indication, quand même.** Les cinq valeurs approchent de leur limite plus vite que celles des paires. Ajustées par a − b/ln^p x, elles donnent p = 2,8 pour ces triplets et 4,1 pour ces quadruplets, et une unité qui tendrait vers 0,85 et 0,95 : à peu près là où la mesure se tient déjà. Pour les jumeaux, le même ajustement donne p = 1,1 et une unité qui tendrait vers 0,71. Avec trois réglages pour cinq points, ce n'est qu'une indication.
+
+**Ce que ça corrige.** Dans la section sur les triplets et les quadruplets, la « taille typique du hasard » (1,69 et 2,04) était trop large d'un cinquième pour les triplets, et d'un dixième pour les quadruplets : bien moins que pour les paires. Le tableau de cette section donne maintenant la taille mesurée. Ses comptes, ses phrases et sa figure ne changent pas.
+
+**Ce que ça ne montre pas.** Rien n'est démontré : personne ne sait même s'il y a une infinité de triplets. L'unité est une mesure, jusqu'à 10¹³, sur des motifs qui tiennent dans 60 nombres ou dans 36. Ces motifs ne sont pas indépendants les uns des autres. Le calcul d'après Hardy et Littlewood repose sur une conjecture, et il n'est fait que jusqu'à 10⁷, pour une vingtaine de motifs ; ce qu'il suggère pour la suite n'est qu'un ajustement. Rien ici ne touche à l'hypothèse de Riemann.
+
+Programmes : [`calculs/unite_motifs.c`](calculs/unite_motifs.c) (le crible des 755 motifs ; ses sorties : [`calculs/unite_motifs_comptes.txt`](calculs/unite_motifs_comptes.txt) et [`calculs/unite_motifs_premiers.txt`](calculs/unite_motifs_premiers.txt)) ; [`calculs/unite_motifs.py`](calculs/unite_motifs.py) (le compte prévu, le centre, l'unité, les rangs ; sortie dans [`calculs/unite_motifs.txt`](calculs/unite_motifs.txt)) ; [`calculs/unite_motifs_modele.py`](calculs/unite_motifs_modele.py) (ce que prévoient Hardy et Littlewood pour un motif quelconque ; sortie dans [`calculs/unite_motifs_modele.txt`](calculs/unite_motifs_modele.txt)) ; [`calculs/unite_motifs_cinquieme.py`](calculs/unite_motifs_cinquieme.py) (le cinquième point, pour les jumeaux, un triplet et un quadruplet ; sortie dans [`calculs/unite_motifs_cinquieme.txt`](calculs/unite_motifs_cinquieme.txt)) ; [`calculs/unite_motifs_controle.py`](calculs/unite_motifs_controle.py) (le crible comparé à un calcul exact indépendant ; sortie dans [`calculs/unite_motifs_controle.txt`](calculs/unite_motifs_controle.txt)).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -2283,7 +2335,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.
-24. **L'unité de hasard, plus loin.** Pousser le calcul d'après Hardy et Littlewood au-delà de 10⁷ : il faut une formule pour les sommes de séries singulières, comme celle de Montgomery et Soundararajan pour les nombres premiers. On saurait alors si la variance tend bien vers la moitié de celle du hasard. Mesurer l'unité des triplets et des quadruplets, en suivant des centaines de motifs à la fois. Pousser les 500 écarts jusqu'à 10¹⁴. Et chercher si l'écart 6 est agité pour une raison, ou par hasard.
+24. **L'unité de hasard, plus loin.** Pousser le calcul d'après Hardy et Littlewood au-delà de 10⁷ : il faut une formule pour les sommes de séries singulières, comme celle de Montgomery et Soundararajan pour les nombres premiers. On saurait alors si la variance tend bien vers la moitié de celle du hasard. Pour les triplets et les quadruplets, dont l'unité est maintenant mesurée, pousser le même calcul bien au-delà de 10⁷, pour voir si leur unité s'arrête sous 1 ou finit par l'atteindre. Pousser les 500 écarts jusqu'à 10¹⁴. Et chercher si l'écart 6 est agité pour une raison, ou par hasard.
 
 ## Sources
 

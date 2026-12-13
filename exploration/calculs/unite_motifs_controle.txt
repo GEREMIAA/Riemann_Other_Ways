@@ -1,0 +1,4 @@
+de 0 à 1 999 872, 8 jalons au hasard : les comptes des 335 triplets et des 420 quadruplets, et celui des nombres premiers, sont identiques à chaque jalon ;
+   sommes des 1 / ln p, 1 / ln² p, 1 / ln³ p : plus grands désaccords 4.1e-12, 2.3e-13, 2.7e-14
+de 4999999488 à 5020000000, 3 jalons : les comptes des 335 triplets et des 420 quadruplets, et celui des nombres premiers, sont identiques à chaque jalon ;
+   sommes des 1 / ln p, 1 / ln² p, 1 / ln³ p (faites mot par mot) : plus grands désaccords 6.4e-09, 5.9e-10, 4.0e-11

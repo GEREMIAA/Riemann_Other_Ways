@@ -1,0 +1,100 @@
+L'UNITÉ DE HASARD DES TRIPLETS ET DES QUADRUPLETS : 335 TRIPLETS (dans 60 nombres au plus), 420 QUADRUPLETS (dans 36), JUSQU'À 1e+13
+
+1. CONTRÔLES
+   aux puissances de dix, de 10^7 à 10^13 : le total des deux triplets du dossier et le compte de ses quadruplets sont ceux des tables publiées
+   (A055737 ; A055738 moins un), et le nombre de nombres premiers est celui de la table A006880
+   en 10^13, les trois comptes sont ceux de phrase_motifs.txt : 1189795268 triplets (p, p+2, p+6), 1189826966 triplets (p, p+4, p+6), 60070590 quadruplets (p, p+2, p+6, p+8)
+   triplets (p, p+2, p+6)           : S = 2.858248596 ; en 1e+13 : compte 1189795268, prévu 1189763098.7 (avec l'intégrale depuis 2, comme phrase_motifs.py : 1189763105.3)
+   triplets (p, p+4, p+6)           : S = 2.858248596 ; en 1e+13 : compte 1189826966, prévu 1189763098.3 (avec l'intégrale depuis 2, comme phrase_motifs.py : 1189763105.3)
+   quadruplets (p, p+2, p+6, p+8)   : S = 4.151180864 ; en 1e+13 : compte 60070590, prévu 60075428.0 (avec l'intégrale depuis 2, comme phrase_motifs.py : 60075438.4)
+   la somme des 1 / ln p est la même que celle de unite_ecarts.c aux 726 jalons communs, à 3.8e-06 près
+   en tout : 644335131744 triplets et 59953158342 quadruplets comptés ; S(T) va de 2.858 à 11.433 pour les triplets, de 4.151 à 24.907 pour les quadruplets
+   M_3 = -146.036 et M_4 = -5.439 en 1e+13
+
+=========== LES TRIPLETS : 335 motifs, 700 jalons de 10^6 à 1e+13 (100 par décade)
+
+2. EN UNITÉS DE POISSON, SANS RIEN CORRIGER (un tirage au hasard : taille 1, centrée sur 0)
+   décade            taille (racine de la moyenne des z²)    moyenne des z    centre attendu    part des z négatifs
+   10^6  à 10^7             0.730                             -0.148           -0.088            58.7 %
+   10^7  à 10^8             0.842                             -0.245           -0.104            61.5 %
+   10^8  à 10^9             0.845                             -0.214           -0.095            60.1 %
+   10^9  à 10^10            0.825                             -0.081           -0.083            53.4 %
+   10^10 à 10^11            0.842                             -0.004           -0.070            51.2 %
+   10^11 à 10^12            0.815                             +0.001           -0.060            49.2 %
+   10^12 à 10^13            0.842                             -0.071           -0.051            53.0 %
+
+3. LE CENTRE DU NUAGE : mesuré (moyenne des D_T / S(T)) contre attendu (3 M_3), tous deux multipliés par ln^3 x / racine(x)
+   le centre mesuré suit le centre attendu avec une pente de 1.120 (1 si l'heuristique est juste) et une corrélation de +0.059
+   en unités de Poisson : le centre attendu a pour taille 0.082 le long de la route ; le centre mesuré 0.152 ; une fois le centre attendu retiré, 0.099
+   le bruit d'une moyenne sur 335 motifs qui se ressemblent un peu (corrélation moyenne +0.013) : 0.104. Le centre attendu est donc trop petit pour être contrôlé ici.
+
+4. L'UNITÉ MESURÉE : la largeur du nuage autour du centre attendu (un tirage au hasard : 1)
+   décade            unité     variance     moyenne des zc    part des zc négatifs
+   10^6  à 10^7     0.719     0.517        -0.060             54.0 %
+   10^7  à 10^8     0.818     0.668        -0.141             56.9 %
+   10^8  à 10^9     0.826     0.682        -0.119             55.5 %
+   10^9  à 10^10    0.821     0.673        +0.001             49.5 %
+   10^10 à 10^11    0.844     0.712        +0.066             47.6 %
+   10^11 à 10^12    0.817     0.667        +0.061             46.3 %
+   10^12 à 10^13    0.839     0.703        -0.020             50.5 %
+   ensemble          0.813     0.661        -0.030             51.5 %
+   la forme du nuage : 31.9 % des points à plus d'une unité du centre, 4.44 % à plus de deux, 0.243 % à plus de trois (courbe en cloche : 31,7 %, 4,55 %, 0,270 %)
+   d'un motif à l'autre, la taille typique sur toute la route va de 0.37 (50, 60) à 1.39 (22, 24) ; médiane 0.756 ; la moitié des motifs entre 0.66 et 0.91
+   dépend-elle du motif ?
+      les plus serrés (dans 36 nombres au plus)   117 motifs : unité 0.840
+      les moyens                                  111 motifs : unité 0.806
+      les plus larges (plus de 50)                107 motifs : unité 0.789
+      S(T) petite (au plus 3.77)                  112 motifs : unité 0.841
+      S(T) grande (plus de 4.82)                  105 motifs : unité 0.799
+      corrélation de la taille typique avec S(T) : -0.073 ; avec le diamètre du motif : -0.127 (erreur type 0.055)
+      deux motifs se suivent-ils ? corrélation moyenne entre deux routes recentrées : +0.013
+      la mémoire d'une route : un dixième de décade plus loin, +0.89 ; une demi-décade plus loin, +0.59 ; une décade plus loin, +0.36
+
+5. LES MOTIFS DU DOSSIER PARMI LES AUTRES
+   le plus grand écart de chaque route, en unités mesurées : le plus petit 1.22, la médiane 2.41, neuf sur dix en dessous de 3.15, le plus grand 4.16 (4, 58)
+   triplets (p, p+2, p+6) : taille typique sur la route 0.98 (278 motifs sur 335 font moins) ; plus grand écart 2.69 unités mesurées (228 font moins)
+        à l'échelle de la section (D ln^1.5 x / racine(x)) : racine(S) = 1.691 ; un tirage au hasard : de 1.79 à 1.95 ; unité mesurée, décade par décade : 1.38, 1.54, 1.53, 1.50, 1.53, 1.47, 1.50 ; taille de l'écart : 1.84, 1.38, 1.88, 2.04, 1.17, 2.42, 1.75
+   triplets (p, p+4, p+6) : taille typique sur la route 1.18 (322 motifs sur 335 font moins) ; plus grand écart 3.17 unités mesurées (303 font moins)
+        à l'échelle de la section (D ln^1.5 x / racine(x)) : racine(S) = 1.691 ; un tirage au hasard : de 1.79 à 1.95 ; unité mesurée, décade par décade : 1.38, 1.54, 1.53, 1.50, 1.53, 1.47, 1.50 ; taille de l'écart : 1.80, 1.35, 0.78, 1.96, 3.27, 2.17, 2.72
+
+=========== LES QUADRUPLETS : 420 motifs, 601 jalons de 10^7 à 1e+13 (100 par décade)
+
+2. EN UNITÉS DE POISSON, SANS RIEN CORRIGER (un tirage au hasard : taille 1, centrée sur 0)
+   décade            taille (racine de la moyenne des z²)    moyenne des z    centre attendu    part des z négatifs
+   10^7  à 10^8             0.927                             -0.167           -0.052            57.4 %
+   10^8  à 10^9             0.935                             -0.230           -0.046            59.9 %
+   10^9  à 10^10            0.924                             -0.103           -0.038            54.0 %
+   10^10 à 10^11            0.919                             -0.083           -0.031            54.1 %
+   10^11 à 10^12            0.948                             +0.036           -0.025            48.4 %
+   10^12 à 10^13            0.941                             +0.056           -0.020            47.2 %
+
+3. LE CENTRE DU NUAGE : mesuré (moyenne des D_T / S(T)) contre attendu (4 M_4), tous deux multipliés par ln^4 x / racine(x)
+   le centre mesuré suit le centre attendu avec une pente de 1.613 (1 si l'heuristique est juste) et une corrélation de +0.214
+   en unités de Poisson : le centre attendu a pour taille 0.038 le long de la route ; le centre mesuré 0.148 ; une fois le centre attendu retiré, 0.124
+   le bruit d'une moyenne sur 420 motifs qui se ressemblent un peu (corrélation moyenne +0.017) : 0.128. Le centre attendu est donc trop petit pour être contrôlé ici.
+
+4. L'UNITÉ MESURÉE : la largeur du nuage autour du centre attendu (un tirage au hasard : 1)
+   décade            unité     variance     moyenne des zc    part des zc négatifs
+   10^7  à 10^8     0.918     0.842        -0.115             55.2 %
+   10^8  à 10^9     0.925     0.856        -0.184             58.0 %
+   10^9  à 10^10    0.920     0.846        -0.064             52.4 %
+   10^10 à 10^11    0.917     0.841        -0.053             52.8 %
+   10^11 à 10^12    0.948     0.900        +0.061             47.5 %
+   10^12 à 10^13    0.942     0.888        +0.076             46.3 %
+   ensemble          0.928     0.862        -0.046             52.0 %
+   la forme du nuage : 31.7 % des points à plus d'une unité du centre, 4.54 % à plus de deux, 0.284 % à plus de trois (courbe en cloche : 31,7 %, 4,55 %, 0,270 %)
+   d'un motif à l'autre, la taille typique sur toute la route va de 0.39 (6, 14, 26) à 1.78 (6, 18, 32) ; médiane 0.849 ; la moitié des motifs entre 0.73 et 1.03
+   dépend-elle du motif ?
+      les plus serrés (dans 28 nombres au plus)   164 motifs : unité 0.956
+      les moyens                                  156 motifs : unité 0.930
+      les plus larges (plus de 34)                100 motifs : unité 0.879
+      S(T) petite (au plus 8.30)                  159 motifs : unité 0.945
+      S(T) grande (plus de 11.07)                 131 motifs : unité 0.956
+      corrélation de la taille typique avec S(T) : +0.051 ; avec le diamètre du motif : -0.130 (erreur type 0.049)
+      deux motifs se suivent-ils ? corrélation moyenne entre deux routes recentrées : +0.017
+      la mémoire d'une route : un dixième de décade plus loin, +0.91 ; une demi-décade plus loin, +0.62 ; une décade plus loin, +0.37
+
+5. LES MOTIFS DU DOSSIER PARMI LES AUTRES
+   le plus grand écart de chaque route, en unités mesurées : le plus petit 1.19, la médiane 2.29, neuf sur dix en dessous de 3.00, le plus grand 4.36 (2, 8, 18)
+   quadruplets (p, p+2, p+6, p+8) : taille typique sur la route 0.77 (138 motifs sur 420 font moins) ; plus grand écart 2.22 unités mesurées (189 font moins)
+        à l'échelle de la section (D ln^2 x / racine(x)) : racine(S) = 2.037 ; un tirage au hasard : de 2.20 à 2.40 ; unité mesurée, décade par décade : 2.17, 2.14, 2.09, 2.06, 2.11, 2.08 ; taille de l'écart : 2.87, 1.38, 1.21, 1.42, 1.95, 1.01
