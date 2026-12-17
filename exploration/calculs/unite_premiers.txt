@@ -1,0 +1,25 @@
+LE PREMIER BARREAU : l'unité de hasard des nombres premiers seuls (k = 1), et l'hypothèse de Riemann
+(1601 jalons de 10^5 à 10^13, également espacés en logarithme ; comptes de unite_ecarts.c ; pi(10^13) et li(10^13) - pi(10^13) = 108 971 retrouvés)
+
+1. y(x) = (pi(x) - li(x)) ln x / racine(x)
+   mesuré   : moyenne -1.208 ; écart type 0.246 ; de -2.059 à -0.453
+   annoncé  : moyenne -1.144 (le biais, - li(racine x) ln x / (2 racine x)) ; écart type 0.215 (racine de 2 + gamma - ln 4 pi = 0.04619)
+   une fois le biais retiré : moyenne -0.064 ; carré moyen 0.0545, pour 0.0462 annoncé (Cramér ; les 150 premiers zéros en font 0.0413)
+   et la musique : corrélation entre ce reste et l'onde des 150 premiers zéros : 0.913 ; écart quadratique entre les deux : 0.111
+   la borne de Schoenfeld, racine(x) ln x / (8 pi) : jamais atteinte ; |pi(x) - li(x)| en vaut au plus 35.5 % (en x = 175744) et 2.9 % en 10^13
+
+2. L'UNITÉ DE HASARD, décade par décade : racine de la moyenne de (pi(x) - li(x))^2 / li(x) (un tirage au hasard : 1)
+   annoncée : racine de la moyenne de (biais^2 + 0,0462) racine(x)^2 / (ln^2 x li(x))
+      10^5  à 10^6  : mesurée 0.394 ; annoncée 0.343 ; à titre de repère, racine(1,046 / ln x) au milieu de la décade : 0.287
+      10^6  à 10^7  : mesurée 0.333 ; annoncée 0.304 ; à titre de repère, racine(1,046 / ln x) au milieu de la décade : 0.264
+      10^7  à 10^8  : mesurée 0.296 ; annoncée 0.276 ; à titre de repère, racine(1,046 / ln x) au milieu de la décade : 0.246
+      10^8  à 10^9  : mesurée 0.265 ; annoncée 0.254 ; à titre de repère, racine(1,046 / ln x) au milieu de la décade : 0.231
+      10^9  à 10^10 : mesurée 0.242 ; annoncée 0.237 ; à titre de repère, racine(1,046 / ln x) au milieu de la décade : 0.219
+      10^10 à 10^11 : mesurée 0.227 ; annoncée 0.223 ; à titre de repère, racine(1,046 / ln x) au milieu de la décade : 0.208
+      10^11 à 10^12 : mesurée 0.215 ; annoncée 0.212 ; à titre de repère, racine(1,046 / ln x) au milieu de la décade : 0.199
+      10^12 à 10^13 : mesurée 0.204 ; annoncée 0.202 ; à titre de repère, racine(1,046 / ln x) au milieu de la décade : 0.191
+
+3. À CÔTÉ DU MODÈLE DE HARDY ET LITTLEWOOD
+   pour k = 1, le modèle donne variance / moyenne = 0 - (gamma + ln 2 pi) / ln x = -2.415 / ln x : une variance négative, impossible.
+   l'hypothèse de Riemann donne le vrai terme : (biais^2 + 0.0462) / ln x, positif. La limite est la même, 0 ; le terme suivant, non.
+   C'est le seul barreau où l'on puisse comparer le modèle à un théorème (si la démonstration de novembre 2026 tient).

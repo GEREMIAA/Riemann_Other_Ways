@@ -1,0 +1,64 @@
+LE TERME SUIVANT DE LA LIMITE : variance / moyenne = 1 - 1/k! - B / ln x + ..., avec B = (k gamma + lambda) / (k - 1)!
+
+1. LAMBDA, pour quelques motifs
+   nombres premiers seuls (k = 1)        : lambda = 1.8378770664   (ln 2 pi = 1.8378770664)
+   jumeaux                                : lambda = 2.5310242470   (ln 4 pi = 2.5310242470)
+   cousins                                : lambda = 2.5310242470
+   écart 6                                : lambda = 3.0803303913
+   écart 30                               : lambda = 3.4826898694
+   triplets (p, p + 2, p + 6)             : lambda = 3.7734775719
+   triplets (p, p + 4, p + 6)             : lambda = 3.7734775719
+   quadruplets (p, p + 2, p + 6, p + 8)   : lambda = 5.0159308968
+   contrôle : la table (formule de l'en-tête), avec ou sans un nombre premier ordinaire de plus, redonne la forme simple de lambda
+   pour neuf motifs (plus grand écart : 6.0e-14)
+   pour k = 1 : T(J) = 1 - (ln J + gamma - 1 + ln 2 pi) = - ln J + 2 - gamma - ln 2 pi, et B = gamma + ln 2 pi : c'est le résultat
+   démontré de Montgomery et Soundararajan (somme des (J - h) S(h), et variance H (ln(N/H) - gamma - ln 2 pi) pour une fenêtre H)
+
+2. LES SOMMES DE unite_series.c CONTRE LE POLYNÔME ANNONCÉ (un seul signe de j : la moitié de T(J) ; J de 10^5 à 10^11)
+   a) on impose le premier coefficient, on laisse libres les autres : le deuxième, mesuré, à côté de celui qu'on annonce
+   b) on impose les deux premiers : ce qui reste doit être un polynôme de degré k - 2 (une constante pour les paires)
+   jumeaux
+      lissée 1 fois : coefficient de (ln J)^1 mesuré -2.0319, annoncé -2.0339 (rapport 0.9990) ; les deux imposés, le reste suit un polynôme de degré 0 à 0.044 près (la somme va jusqu'à -147)
+      lissée 2 fois : coefficient de (ln J)^1 mesuré -1.6543, annoncé -1.6552 (rapport 0.9994) ; les deux imposés, le reste suit un polynôme de degré 0 à 0.039 près (la somme va jusqu'à -142)
+   cousins
+      lissée 1 fois : coefficient de (ln J)^1 mesuré -2.0328, annoncé -2.0339 (rapport 0.9995) ; les deux imposés, le reste suit un polynôme de degré 0 à 0.050 près (la somme va jusqu'à -147)
+      lissée 2 fois : coefficient de (ln J)^1 mesuré -1.6543, annoncé -1.6552 (rapport 0.9994) ; les deux imposés, le reste suit un polynôme de degré 0 à 0.023 près (la somme va jusqu'à -142)
+   écart 6
+      lissée 1 fois : coefficient de (ln J)^1 mesuré -2.8646, annoncé -2.8646 (rapport 1.0000) ; les deux imposés, le reste suit un polynôme de degré 0 à 0.014 près (la somme va jusqu'à -97)
+      lissée 2 fois : coefficient de (ln J)^1 mesuré -2.6754, annoncé -2.6752 (rapport 1.0001) ; les deux imposés, le reste suit un polynôme de degré 0 à 0.005 près (la somme va jusqu'à -94)
+   triplets (p, p + 2, p + 6)
+      lissée 1 fois : coefficient de (ln J)^2 mesuré -0.7971, annoncé -0.7881 (rapport 1.0114) ; les deux imposés, le reste suit un polynôme de degré 1 à 0.443 près (la somme va jusqu'à -777)
+      lissée 2 fois : coefficient de (ln J)^2 mesuré -0.7090, annoncé -0.7006 (rapport 1.0120) ; les deux imposés, le reste suit un polynôme de degré 1 à 0.249 près (la somme va jusqu'à -739)
+   triplets (p, p + 4, p + 6)
+      lissée 1 fois : coefficient de (ln J)^2 mesuré -0.7971, annoncé -0.7881 (rapport 1.0114) ; les deux imposés, le reste suit un polynôme de degré 1 à 0.443 près (la somme va jusqu'à -777)
+      lissée 2 fois : coefficient de (ln J)^2 mesuré -0.7090, annoncé -0.7006 (rapport 1.0120) ; les deux imposés, le reste suit un polynôme de degré 1 à 0.249 près (la somme va jusqu'à -739)
+   quadruplets (p, p + 2, p + 6, p + 8)
+      lissée 1 fois : coefficient de (ln J)^3 mesuré -0.2365, annoncé -0.2539 (rapport 0.9314) ; les deux imposés, le reste suit un polynôme de degré 2 à 6.306 près (la somme va jusqu'à -4558)
+      lissée 2 fois : coefficient de (ln J)^3 mesuré -0.2317, annoncé -0.2339 (rapport 0.9908) ; les deux imposés, le reste suit un polynôme de degré 2 à 3.790 près (la somme va jusqu'à -4270)
+
+3. LA VARIANCE : B annoncé, à côté de ce que donnent les routes calculées par unite_limite.py (x de 10^5,5 à 10^11, ou à 10^10)
+   mesuré : on impose la limite 1 - 1/k! et on ajuste b / ln x + c / ln² x + d / ln³ x ; -b est à comparer à B
+   puis on impose aussi B, on ajuste c / ln² x + d / ln³ x : écart aux points, et épreuve (sans les deux derniers points, on les annonce)
+   jumeaux                                  : B annoncé 3.685, mesuré 3.724   |   limite et B imposés : à 0.00040 près ; épreuve +0.0002 et +0.0002   |   unité en 10^13, 10^20, 10^100 : 0.614, 0.648, 0.696
+   cousins                                  : B annoncé 3.685, mesuré 3.794   |   limite et B imposés : à 0.00045 près ; épreuve +0.0003 et +0.0004   |   unité en 10^13, 10^20, 10^100 : 0.614, 0.648, 0.696
+   écart 6                                  : B annoncé 4.235, mesuré 4.337   |   limite et B imposés : à 0.00039 près ; épreuve +0.0003 et +0.0003   |   unité en 10^13, 10^20, 10^100 : 0.599, 0.639, 0.694
+   triplets (p, p + 2, p + 6)               : B annoncé 2.753, mesuré 3.724   |   limite et B imposés : à 0.00408 près ; épreuve +0.0029 et +0.0031   |   unité en 10^13, 10^20, 10^100 : 0.853, 0.877, 0.906
+   triplets (p, p + 4, p + 6)               : B annoncé 2.753, mesuré 3.625   |   limite et B imposés : à 0.00363 près ; épreuve +0.0026 et +0.0029   |   unité en 10^13, 10^20, 10^100 : 0.852, 0.877, 0.906
+   quadruplets (p, p + 2, p + 6, p + 8)     : B annoncé 1.221, mesuré 3.822   |   limite et B imposés : à 0.00965 près ; épreuve +0.0083 et +0.0090   |   unité en 10^13, 10^20, 10^100 : 0.954, 0.965, 0.976
+   paires (moyenne de l'échantillon)        : B annoncé 4.066, mesuré 4.006   |   limite et B imposés : à 0.00025 près ; épreuve -0.0001 et -0.0001   |   unité en 10^13, 10^20, 10^100 : 0.604, 0.642, 0.695
+   triplets (moyenne de l'échantillon)      : B annoncé 3.002, mesuré 3.743   |   limite et B imposés : à 0.00194 près ; épreuve +0.0021 et +0.0025   |   unité en 10^13, 10^20, 10^100 : 0.845, 0.873, 0.906
+   quadruplets (moyenne de l'échantillon)   : B annoncé 1.349, mesuré 3.903   |   limite et B imposés : à 0.00672 près ; épreuve +0.0074 et +0.0086   |   unité en 10^13, 10^20, 10^100 : 0.950, 0.963, 0.976
+   Pour les paires, B annoncé et B mesuré s'accordent à 1 ou 3 % près, et l'ajustement reste aussi bon quand on impose B.
+   Pour les triplets et les quadruplets, B ne se lit pas dans les routes : les termes suivants (en 1 / ln² x, 1 / ln³ x) sont trop gros,
+   et l'ajustement à trois réglages n'est pas fiable. Leur second coefficient n'est contrôlé que par les sommes (partie 2).
+
+4. LA FORMULE À DEUX TERMES, 1 - 1/k! - B / ln x, à côté du calcul complet de unite_limite.py (variance / moyenne, route de 0 à x)
+   jumeaux                                10^6 : 0.2332 (0.2273) ; 10^7 : 0.2713 (0.2686) ; 10^8 : 0.2999 (0.2984) ; 10^9 : 0.3222 (0.3213) ; 10^10 : 0.3399 (0.3394) ; 10^11 : 0.3545 (0.3541)
+   écart 6                                10^6 : 0.1935 (0.1882) ; 10^7 : 0.2373 (0.2350) ; 10^8 : 0.2701 (0.2689) ; 10^9 : 0.2957 (0.2950) ; 10^10 : 0.3161 (0.3157) ; 10^11 : 0.3328 (0.3326)
+   triplets (p, p + 2, p + 6)             10^6 : 0.6341 (0.5204) ; 10^7 : 0.6626 (0.5900) ; 10^8 : 0.6839 (0.6322) ; 10^9 : 0.7005 (0.6614) ; 10^10 : 0.7138 (0.6830) ; 10^11 : 0.7247 (0.6997)
+   quadruplets (p, p + 2, p + 6, p + 8)   10^6 : 0.8700 (0.7176) ; 10^7 : 0.8826 (0.8008) ; 10^8 : 0.8921 (0.8402) ; 10^9 : 0.8994 (0.8621) ; 10^10 : 0.9053 (0.8768) ; 10^11 : 0.9101 (0.8875)
+   (entre parenthèses : le calcul complet)
+
+   Pour les jumeaux : variance / moyenne = 1/2 - (2 gamma + ln 4 pi) / ln x + ... ; 2 gamma + ln 4 pi = 3.68546.
+   Ce que cela dit : dans le modèle, on connaît maintenant la limite et la vitesse à laquelle on s'en approche.
+   Ce que cela ne dit pas : que le calcul soit une démonstration, ni que les nombres premiers suivent le modèle.

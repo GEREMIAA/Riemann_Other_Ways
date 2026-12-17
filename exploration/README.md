@@ -5,6 +5,8 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 > **À lire d'abord.** Rien ici ne démontre l'hypothèse de Riemann.
 >
 > **Mise à jour du 28 novembre 2026.** Une démonstration formelle de l'hypothèse a été publiée le 20 novembre par Levent Alpöge (Anthropic), trouvée avec Claude et écrite pour le vérificateur Lean. Plusieurs équipes indépendantes l'ont revérifiée par ordinateur ; personne ne dit encore l'avoir lue et comprise en entier, et elle n'est publiée dans aucune revue. Elle ne doit rien à ce dossier. Voir « Ce qui a bougé en 2026 » et la section « Gödel ». Le reste du dossier a été écrit avant cette date : c'est le journal d'une exploration, laissé tel quel.
+>
+> **Mise à jour du 17 décembre 2026.** Les vérifications par ordinateur tiennent toujours ; des exposés lisibles paraissent, mais personne ne dit encore avoir lu la démonstration en entier, et le prix Clay n'est pas attribué. Ce dossier s'en sert maintenant comme d'un théorème en un endroit (le barreau des nombres premiers seuls), en le disant, et il regarde par le calcul la grandeur que majore son premier chaînon lisible : voir les trois dernières sections avant « L'analogique et l'à-peu-près ». Il ne démontre toujours rien lui-même.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -42,6 +44,7 @@ Poser ces vingt questions, et voir chacune déboucher sur une idée de ce niveau
 - **Août, Claude (Anthropic).** Une version de recherche de Claude a trouvé et rédigé une preuve que plus des deux tiers des zéros (67,25 %) sont simples et sur la droite critique. Le record précédent était 5/12, soit 41,7 %. Levent Alpöge et Ralph Furman ont vérifié la preuve, puis Youness Lamzouri (Université de Lorraine) l'a redémontrée autrement, plus simplement.
 - **Octobre, OpenAI.** OpenAI a annoncé une preuve de l'« hypothèse de quasi-Riemann » : tous les zéros auraient une partie réelle comprise entre 1/12 et 11/12, au lieu de 0 et 1. Une version plus forte, entre 1/8 et 7/8, a été vérifiée par ordinateur avec le logiciel Lean. Selon *Quanta Magazine*, les spécialistes pensent que c'est juste, mais ils n'ont pas fini de vérifier.
 - **Novembre, Levent Alpöge et Claude (Anthropic).** Le 20 novembre, une démonstration de l'hypothèse de Riemann elle-même, et de l'hypothèse généralisée pour les fonctions L de Dirichlet, est publiée sous la forme d'une bibliothèque Lean de 17 millions de lignes. Le 21, les organisations qui maintiennent Lean et Mathlib déclarent avoir pleine confiance dans la démonstration ; Andrew Sutherland (MIT) et Michael Rubinstein (Waterloo) refont les vérifications chacun de leur côté. Le 25, une version de 113 000 lignes est publiée et revérifiée. Personne ne dit encore l'avoir comprise en entier ; des exposés sont en cours d'écriture, avec l'aide d'IA ; elle n'est publiée dans aucune revue. Voir la section « Gödel ».
+- **Décembre.** Des exposés de la démonstration paraissent (W. Banks, M. Rubinstein, O. Holtz) ; l'institut Clay répète qu'il attendra deux ans et une publication ; une seconde démonstration, plus courte, est annoncée le 8 par Alpöge, et OpenAI en revendique une le 12 pour d'autres fonctions (les fonctions zêta de Dedekind), sans vérification indépendante connue ce jour-là. Personne ne dit encore avoir lu en entier celle de novembre.
 
 Les deux premières avancées ne sont pas l'hypothèse. Même 100 % des zéros « en proportion » laisserait la place à une infinité de zéros hors de la droite, s'ils sont assez rares. Et la bande doit encore se réduire à la seule droite ½. La troisième, si elle tient, est l'hypothèse elle-même.
 
@@ -2239,6 +2242,127 @@ Pour les nombres premiers seuls (k = 1), la même formule donne 0, et c'est un r
 
 Programmes : [`calculs/unite_series.c`](calculs/unite_series.c) (les sommes de séries singulières, au fil de l'eau ; deux heures et demie de calcul sur un cœur pour tout refaire ; ses sorties, 20 Mo en binaire, ne sont pas gardées ici) ; [`calculs/unite_limite.py`](calculs/unite_limite.py) (les poids, les contrôles, la limite, la comparaison à la mesure ; sortie dans [`calculs/unite_limite.txt`](calculs/unite_limite.txt) ; les valeurs du modèle qu'il tire des sommes sont gardées dans [`calculs/unite_limite_valeurs.txt`](calculs/unite_limite_valeurs.txt), d'où il sait refaire ses tables).
 
+## Le terme suivant, calculé à la main : la moitié, moins (2γ + ln 4π) / ln x
+
+**La question.** La section précédente donnait la limite du modèle, 1 − 1/k!, et laissait la suite à un ajustement. Ici on calcule le terme suivant : celui qui dit à quelle vitesse on s'approche de la limite.
+
+**Le résultat.** Pour un motif de k nombres, dans le modèle de Hardy et Littlewood :
+
+> variance / moyenne = 1 − 1/k! − B / ln x + …, avec **B = (k·γ + λ) / (k − 1)!** et **λ = ln 2π + la somme, sur les nombres premiers p, de (k − ν) · ln p / (p − 1)**.
+
+γ = 0,5772… est la constante d'Euler. ν est le nombre de restes différents que laissent les k nombres du motif quand on les divise par p. Seuls comptent donc les nombres premiers où deux nombres du motif laissent le même reste : pour les jumeaux, il n'y a que p = 2, et λ = ln 2π + ln 2 = ln 4π.
+
+> **Pour les jumeaux : variance / moyenne = 1/2 − (2γ + ln 4π) / ln x + …, et 2γ + ln 4π = 3,685.**
+
+| Motif | λ | B |
+|---|---|---|
+| Nombres premiers seuls (k = 1) | 1,838 | 2,415 |
+| Jumeaux, cousins | 2,531 | 3,685 |
+| Écart 6 | 3,080 | 4,235 |
+| Triplets du dossier | 3,773 | 2,753 |
+| Quadruplets du dossier | 5,016 | 1,221 |
+
+**D'où cela vient.** On reprend la somme du point 3 de la section précédente, sans rien y jeter. La série d'un couple de motifs décalés de j est un produit de fonctions de j et des j − δ (δ : une différence entre deux nombres du motif), et chacune est une somme sur des diviseurs. Quand on arrête la somme à J, ce sont les grands diviseurs qui manquent. Deux cas donnent un terme en (ln J)^(k − 1) : un grand diviseur de j tout seul, et un grand diviseur de j accompagné d'un petit nombre premier qui divise un j − δ. Pour chaque nombre premier ordinaire, les deux parts s'annulent exactement. Il ne reste que γ, 2π, et les nombres premiers où le motif se replie. La forme du poids fait le reste.
+
+**Trois contrôles.**
+
+- **Pour k = 1, c'est un résultat démontré.** La formule donne B = γ + ln 2π, et pour la somme lissée −ln J + 2 − γ − ln 2π : ce sont exactement la variance H · (ln(N/H) − γ − ln 2π) et la somme de Montgomery et Soundararajan.
+- **Les sommes jusqu'à 10¹¹.** On impose le premier coefficient et on mesure le second. Pour les jumeaux, les cousins et l'écart 6, il vaut entre 0,999 et 1,000 fois la valeur annoncée ; pour les triplets du dossier, 1,01 fois ; pour les quadruplets, où le bruit est plus fort, entre 0,93 et 0,99 fois. Avec les deux coefficients imposés, il ne reste pour les paires qu'une constante, à 0,05 près sur six décades, pour une somme qui descend à −147.
+- **La variance.** Pour les paires, le B qu'on tire des routes calculées vaut entre 0,99 et 1,03 fois le B annoncé, et la formule à deux termes rejoint le calcul complet :
+
+| Variance / moyenne, route jusqu'à | 10⁶ | 10⁸ | 10¹⁰ | 10¹¹ |
+|---|---|---|---|---|
+| Jumeaux : la formule à deux termes | 0,233 | 0,300 | 0,340 | 0,354 |
+| Jumeaux : le calcul complet | 0,227 | 0,298 | 0,339 | 0,354 |
+| Triplets (p, p + 2, p + 6) : la formule à deux termes | 0,634 | 0,684 | 0,714 | 0,725 |
+| Triplets (p, p + 2, p + 6) : le calcul complet | 0,520 | 0,632 | 0,683 | 0,700 |
+| Quadruplets du dossier : la formule à deux termes | 0,870 | 0,892 | 0,905 | 0,910 |
+| Quadruplets du dossier : le calcul complet | 0,718 | 0,840 | 0,877 | 0,887 |
+
+Pour les triplets et les quadruplets, la formule à deux termes est encore loin du calcul complet en 10¹¹ : les termes suivants sont gros, et B ne se lit pas dans les routes. Leur second coefficient n'est contrôlé que par les sommes.
+
+**Ce que ça change.**
+
+- **On sait pourquoi la limite est si loin.** Pour les jumeaux, l'unité est la racine de 1/2 − 3,685 / ln x. Pour être à 0,01 de sa limite 0,707, il faut à peu près ln x = 260 : x = 10¹¹³.
+- **Les tableaux de la section précédente tiennent** : avec la limite et B imposés, l'unité prévue des paires en 10¹³, 10²⁰ et 10¹⁰⁰ reste 0,604, 0,642 et 0,695.
+- **Une famille de constantes.** Pour les nombres premiers seuls, γ + ln 2π ; pour les jumeaux, 2γ + ln 4π. La première est connue (Montgomery et Soundararajan, 2004) ; nous n'avons pas trouvé la seconde écrite ailleurs, sans avoir cherché longtemps.
+
+**Ce que ça ne montre pas.** Ce calcul n'est pas une démonstration : on y échange des sommes sans le justifier, et on y néglige les cas où deux diviseurs sont grands à la fois. Les contrôles le confirment au millième pour les paires, au centième pour les triplets, à quelques centièmes pour les quadruplets. Et tout se passe à l'intérieur du modèle, qui est une conjecture : rien ne dit que les vrais nombres premiers s'approchent de la limite à cette vitesse. La section suivante montre même un cas où le modèle se trompe sur ce terme.
+
+Programme : [`calculs/unite_suite.py`](calculs/unite_suite.py) (λ, les deux coefficients, les contrôles ; sortie dans [`calculs/unite_suite.txt`](calculs/unite_suite.txt)).
+
+## Le barreau du bas : les nombres premiers seuls, et l'hypothèse démontrée
+
+**La question.** La formule 1 − 1/k! donne 0 pour k = 1 : les nombres premiers eux-mêmes, comptés sur toute la route, n'auraient presque rien d'un tirage au hasard. Pour ce barreau-là, on n'a pas besoin d'un modèle : c'est l'hypothèse de Riemann qui répond. Et depuis le 20 novembre 2026 il en existe une démonstration formelle, vérifiée par ordinateur (section « Gödel », et section suivante). On s'en sert ici comme d'un théorème, en le disant.
+
+![L'unité de hasard mesurée et attendue pour les nombres premiers seuls, les paires, les triplets et les quadruplets ; l'axe est gradué en 1/ln x, l'infini au bord droit ; les limites sont 0, 0,707, 0,913 et 0,979](unite_echelle.png)
+
+**Ce que dit l'hypothèse.** Posons y(x) = (π(x) − li(x)) · ln x / √x. Si tous les zéros sont sur la droite :
+
+- y(x) tourne autour de −(1 + 2/ln x + …) : c'est le biais de Tchebychev, π(x) est le plus souvent sous li(x) ;
+- autour de ce biais, y(x) est la somme des ondes des zéros, et son carré vaut en moyenne 2 + γ − ln 4π = 0,0462 (Cramér, 1922, si les zéros sont simples) ;
+- | π(x) − li(x) | reste sous √x · ln x / (8π) dès que x dépasse 2 657 (Schoenfeld, 1976 ; la borne jumelle, pour ψ(x), a été vérifiée en Lean le 26 novembre à partir de la démonstration, d'après la page du MIT).
+
+L'unité de hasard des nombres premiers seuls vaut donc à peu près la racine de 1,05 / ln x. Elle tend vers zéro.
+
+**La mesure.** Nos cribles ont compté les nombres premiers à 1 601 jalons, de 10⁵ à 10¹³.
+
+| Unité, de … à … | 10⁵ à 10⁶ | 10⁶ à 10⁷ | 10⁷ à 10⁸ | 10⁸ à 10⁹ | 10⁹ à 10¹⁰ | 10¹⁰ à 10¹¹ | 10¹¹ à 10¹² | 10¹² à 10¹³ |
+|---|---|---|---|---|---|---|---|---|
+| Nombres premiers seuls : mesurée | 0,39 | 0,33 | 0,30 | 0,26 | 0,24 | 0,23 | 0,22 | 0,20 |
+| D'après l'hypothèse de Riemann | 0,34 | 0,30 | 0,28 | 0,25 | 0,24 | 0,22 | 0,21 | 0,20 |
+
+- **L'unité tombe, et de mieux en mieux comme annoncé** : 0,39 contre 0,34 dans la première décade, 0,204 contre 0,202 dans la dernière.
+- **Le biais et les ondes.** y(x) vaut −1,21 en moyenne, pour un biais annoncé de −1,14. Une fois le biais retiré, le carré moyen du reste est 0,054, pour 0,046 annoncé, et ce reste suit l'onde des 150 premiers zéros (corrélation 0,91).
+- **La borne de Schoenfeld** n'est jamais approchée : | π(x) − li(x) | en vaut au plus 35 %, et 3 % en 10¹³.
+
+**Le modèle se trompe ici.** Pour k = 1, la formule de la section précédente donne variance / moyenne = −(γ + ln 2π) / ln x = −2,415 / ln x : une variance négative, ce qui est impossible. L'hypothèse de Riemann donne le vrai terme, +1,05 / ln x. La limite est la même, zéro ; l'ordre de grandeur aussi ; le terme suivant, non. C'est le seul barreau où le modèle peut être comparé à un théorème, et il y perd. Ce n'est qu'une demi-surprise : à notre connaissance, Montgomery et Soundararajan ne conjecturent leur formule que pour des fenêtres bien plus courtes que la route entière. Pour les paires, la mesure reste un peu sous le modèle : nous ne savons pas si c'est le même défaut.
+
+**L'échelle complète.**
+
+| Motif | Limite de l'unité | Ce qui la porte |
+|---|---|---|
+| Nombres premiers seuls | 0 | L'hypothèse de Riemann : démonstration formelle de novembre 2026, vérifiée par ordinateur, pas encore relue |
+| Paires | 0,707 | Le modèle de Hardy et Littlewood : une conjecture |
+| Triplets | 0,913 | La même conjecture |
+| Quadruplets | 0,979 | La même conjecture |
+
+**Ce que ça ne montre pas.** Nous n'avons rien vérifié de la démonstration de novembre : si elle tombait, le barreau du bas redeviendrait une conjecture, très bien vérifiée par le calcul. La valeur 0,046 suppose que tous les zéros sont simples, ce qu'on ne sait pas (on le sait pour deux tiers d'entre eux depuis août 2026). Et notre mesure compare des comptes à des formules : elle ne démontre rien, ni pour Riemann, ni pour les jumeaux.
+
+Programme : [`calculs/unite_premiers.py`](calculs/unite_premiers.py) (sortie dans [`calculs/unite_premiers.txt`](calculs/unite_premiers.txt)).
+
+## « Sers-toi de la démonstration, et démontrons-la » : le critère à sens unique, regardé de près
+
+**La demande** (17 décembre 2026) : utiliser la découverte de novembre pour démontrer l'hypothèse nous-mêmes. La réponse honnête tient en trois phrases. La démonstration existe, et ce dossier n'y est pour rien. Nous ne pouvons pas la refaire : même raccourcie, elle fait 113 000 lignes écrites pour une machine. Mais on peut s'en servir (la section précédente), on peut la faire revérifier chez soi (plus bas), et on peut regarder de près ce qu'un humain sait déjà en lire : c'est ce qui suit.
+
+**Où en est la lecture, au 17 décembre.** D'après les pages citées en sources, que nous n'avons lues que par des résumés :
+
+- **Les machines.** Les contrôles tiennent toujours : cinq énoncés (l'hypothèse pour ζ, et pour toutes les fonctions L de Dirichlet), les trois axiomes ordinaires, plusieurs vérificateurs indépendants. Les pages de vérification du MIT disent elles-mêmes ce que cela établit : les énoncés découlent des axiomes d'après ces vérificateurs. Cela ne dit pas qu'un mathématicien a lu ou compris l'argument.
+- **Les humains.** Des exposés paraissent : celui de William Banks (une quarantaine de pages), l'esquisse de Michael Rubinstein, une note de six pages d'Olga Holtz, écrite avec une IA, qui laisse à Lean la majoration arithmétique et le dit. Personne ne dit encore avoir lu la démonstration en entier.
+- **Le prix.** L'institut Clay a répété le 4 décembre qu'il attendrait deux ans et une publication.
+- **La suite.** Une seconde démonstration, plus courte, est annoncée le 8 décembre (seuls ses énoncés sont publiés). OpenAI en revendique une le 12 décembre pour d'autres fonctions, les fonctions zêta de Dedekind ; aucune vérification indépendante n'en était connue ce jour-là.
+- **Les jumeaux.** L'hypothèse de Riemann, même généralisée, n'entraîne pas la conjecture des nombres premiers jumeaux : celle-ci reste ouverte.
+
+**Ce qu'un particulier peut faire : la revérifier.** D'après la page du MIT sur la version courte, celle-ci (794 fichiers, 113 000 lignes, dont 76 000 de code) a été revérifiée en 2 h 30 environ sur un ordinateur de bureau à 16 cœurs et 128 Go de mémoire ; l'un des vérificateurs indépendants, seul, demande 28 minutes et 7 Go. La version d'origine, elle, demande une centaine de gigaoctets. Nous ne l'avons pas fait : la machine où ce dossier est calculé n'a pas Lean. Ce serait une vérification de plus, pas une lecture.
+
+**Le chaînon lisible.** C'est l'étape 1 du plan de la section « Gödel » : « de la droite aux nombres premiers ». La note de six pages lui donne une forme précise. On fixe Q = 18 480, et un nombre premier d qui laisse le reste 9 239 quand on le divise par Q. On ne garde que les nombres premiers p qui laissent le reste 1 modulo Q et qui ne sont pas des carrés modulo d, chacun avec le poids 2 ln p (et quelques puissances de nombres premiers). Leur somme, pesée par 1/p − 1/y, vaut à peu près ln y / 3 840, plus une constante. On appelle R(y) ce qui reste.
+
+> **Le critère.** Si, pour chaque d permis, R(y) ne dépasse pas une quantité à peine plus grande que C / √y, d'un seul côté et en moyenne sur les quatrièmes puissances y = j⁴, alors l'hypothèse de Riemann est vraie.
+
+Un seul côté suffit, et c'est un théorème de Landau (1905) qui le permet. Avec une majoration d'un seul côté, on fabrique une fonction qui ne change pas de signe. L'intégrale d'une telle fonction ne peut cesser d'exister qu'en un point de l'axe réel. Or un zéro hors de la droite critique la ferait cesser d'exister ailleurs, plus à droite, hors de l'axe réel : c'est impossible. Tout le reste de la démonstration, les 113 000 lignes, sert à établir la majoration.
+
+**Ce que nous avons calculé.** La grandeur R(y), pour le plus petit d permis (9 239 lui-même), jusqu'à 10¹⁵ : 3 885 980 403 termes. La constante de R n'est pas calculée à part : elle est réglée sur la dernière décade. Une erreur sur elle est multipliée par √y : les deux dernières décades ne testent donc rien, et on lit le résultat de 10³ à 10¹³.
+
+![La somme sur les nombres premiers que majore la démonstration : √y · R(y) reste dans une bande de 10³ à 10¹³, et les sommes du critère divisées par T² restent bornées](critere.png)
+
+- **√y · R(y) reste dans une bande**, entre −0,01 et +0,25, de 10³ à 10¹³, pendant que √y est multiplié par 100 000. Un zéro de partie réelle 0,6 y ajouterait une onde 10 fois plus haute à la fin qu'au début.
+- **Sans aucun réglage**, la différence entre la somme en y et la somme deux décades plus haut, multipliée par √y, reste entre −0,02 et +0,24 sur le même trajet.
+- **Les sommes du critère**, divisées par T², restent entre +0,03 et +0,44 pour T jusqu'à 1 778. Le critère demande seulement qu'elles ne grandissent pas plus vite qu'une puissance de T à peine supérieure à 2 : la marge est large.
+
+**Ce que ça ne montre pas.** Rien, au sens d'une démonstration : un calcul fini ne majore pas une somme pour tous les y, et c'est exactement ce que la machine a vérifié et que nous n'avons pas refait. La constante de R(y) n'est pas calculée à part : seule la forme de R est testée, et le réglage laisse une incertitude de quelques centièmes en 10¹³. Un seul d est regardé, quand le critère les demande tous. Le critère est recopié d'une note que nous n'avons lue que par un résumé ; si nous l'avons mal transcrit, le calcul reste un test de l'hypothèse généralisée pour cette famille de nombres premiers, pas un test de la démonstration. Notre dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde, avec ses propres cribles, la grandeur que la démonstration tient.
+
+Programmes : [`calculs/critere_premiers.c`](calculs/critere_premiers.c) (le crible ; sortie dans [`calculs/critere_premiers.txt`](calculs/critere_premiers.txt)) ; [`calculs/critere.py`](calculs/critere.py) (sortie dans [`calculs/critere.txt`](calculs/critere.txt)).
+
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
 ![En haut, la courbe de zêta vue par un disque de trente dents, presque confondue avec la vraie ; au milieu, la moyenne des écarts sur tous les écarts, dont les points tombent sur la courbe de l'écart des nombres premiers ; en bas, le nuage des écarts, deux fois plus étroit que le hasard, avec les jumeaux, les cousins et l'écart 6](analogique_et_a_peu_pres.png)
@@ -2406,11 +2530,11 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, la regarder pour d'autres d, et faire revérifier la version courte sur un ordinateur personnel.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.
-24. **L'unité de hasard, plus loin.** La limite du modèle est trouvée (1 − 1/k! pour un motif de k nombres), mais par un raisonnement : l'écrire comme une démonstration, à partir des sommes de séries singulières, comme Montgomery et Soundararajan l'ont fait pour les nombres premiers ; chercher si elle est déjà dans la littérature ; calculer à la main le terme suivant, en 1/ln x, que le calcul ne donne ici que par ajustement. Comprendre pourquoi la mesure reste un peu sous le modèle pour les paires. Pousser les 500 écarts jusqu'à 10¹⁴. Et chercher si l'écart 6 est agité pour une raison, ou par hasard.
+24. **L'unité de hasard, plus loin.** La limite du modèle (1 − 1/k!) et le terme suivant (B / ln x, avec 2γ + ln 4π pour les jumeaux) sont trouvés, mais par un calcul qui n'est pas une démonstration : justifier l'échange des sommes et borner les cas où deux diviseurs sont grands, comme Montgomery et Soundararajan l'ont fait pour les nombres premiers ; chercher si ces constantes sont déjà dans la littérature ; calculer le terme constant de la somme, qui demande des caractères de Dirichlet. Comprendre pourquoi la mesure reste un peu sous le modèle pour les paires, et si c'est le défaut que le modèle montre pour les nombres premiers seuls. Pousser les 500 écarts jusqu'à 10¹⁴. Et chercher si l'écart 6 est agité pour une raison, ou par hasard.
 
 ## Sources
 
@@ -2468,5 +2592,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 - L'analogique et l'à-peu-près : G. Th. Guilbaud, *Leçons d'à-peu-près*, Christian Bourgois, 1985, et [Mathématiques et à peu près](https://bibnum.publimath.fr/AAP/AAP76016.pdf) ; B. van der Pol, [An electro-mechanical investigation of the Riemann zeta function in the critical strip](https://www.ams.org/bull/1947-53-10/S0002-9904-1947-08920-5/), Bulletin of the AMS 53 (1947), et le récit de M. Wolf, [Will a physicist prove the Riemann Hypothesis?](https://arxiv.org/abs/1410.1214), arXiv:1410.1214 ; H. Montgomery, K. Soundararajan, [Beyond pair correlation](https://arxiv.org/abs/math/0003234), arXiv:math/0003234 (la somme de la série singulière) ; L. Schoenfeld, *Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II*, Mathematics of Computation 30 (1976) ; A. Perelli, J. Pintz, [On the exceptional set for the 2k-twin primes problem](https://www.numdam.org/item/CM_1992__82_3_355_0/), Compositio Mathematica 82 (1992) ; J. R. Chen, *On the representation of a larger even integer as the sum of a prime and the product of at most two primes*, Scientia Sinica 16 (1973) ; J. E. Littlewood, *Sur la distribution des nombres premiers*, Comptes rendus 158 (1914)
 - Les liens entre les écarts : G. U. Yule, *Why do we sometimes get nonsense-correlations between time-series?*, Journal of the Royal Statistical Society 89 (1926) ; P. Ernst, L. Shepp, A. Wyner, [Yule's « nonsense correlation » solved!](https://arxiv.org/abs/1608.04120), arXiv:1608.04120 (l'écart-type de 0,49) ; P. X. Gallagher, *On the distribution of primes in short intervals*, Mathematika 23 (1976) ; H. Montgomery, K. Soundararajan, [Primes in short intervals](https://arxiv.org/abs/math/0409258), arXiv:math/0409258 ; V. Kuperberg, B. Rodgers, E. Roditty-Gershon, [Sums of singular series and primes in short intervals in algebraic number fields](https://arxiv.org/abs/2001.09513), arXiv:2001.09513.
 - La limite de l'unité : H. Montgomery, K. Soundararajan, [Primes in short intervals](https://arxiv.org/abs/math/0409258), arXiv:math/0409258 (la variance H · ln(N/H) et les sommes de séries singulières, pour k = 1) ; V. Kuperberg, [Odd moments in the distribution of primes](https://arxiv.org/abs/2109.03767) (2021), qui rappelle ce résultat.
+- Le barreau des nombres premiers seuls : H. Cramér, Ein Mittelwertsatz in der Primzahltheorie, Mathematische Zeitschrift 12 (1922) ; L. Schoenfeld, Sharper bounds for the Chebyshev functions θ(x) and ψ(x), II, Mathematics of Computation 30 (1976).
+- La démonstration, état au 17 décembre 2026 (pages lues ce jour-là, par des résumés) : les pages de vérification d'A. Sutherland (MIT, mises à jour du 27 novembre), pour [la démonstration d'origine](https://math.mit.edu/~drew/grh/) et pour [la version courte](https://math.mit.edu/~drew/shortgrh/) ; W. Banks, [The Alpöge–Claude proof of the Riemann hypothesis](https://arxiv.org/abs/2612.09198) (exposé daté du 5 décembre, dont nous n'avons lu que le début) ; O. Holtz, [The Riemann Hypothesis for Humans](https://arxiv.org/abs/2612.03144) (note datée du 30 novembre ; le critère de la section vient de là) ; [L'hypothèse de Riemann expliquée simplement](https://progresser-en-maths.com/hypothese-de-riemann/) (état au 12 décembre) ; [Questions in the Form of Answers](https://www.theringer.com/2026/12/14/tech/ai-riemann-hypothesis-math-anthropic-openai), The Ringer (14 décembre).
 
 Réalisé avec l'aide de Claude (Anthropic).
