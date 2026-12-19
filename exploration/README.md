@@ -8,7 +8,7 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 >
 > **Mise à jour du 17 décembre 2026.** Les vérifications par ordinateur tiennent toujours ; des exposés lisibles paraissent, mais personne ne dit encore avoir lu la démonstration en entier, et le prix Clay n'est pas attribué. Ce dossier s'en sert maintenant comme d'un théorème en un endroit (le barreau des nombres premiers seuls), en le disant, et il regarde par le calcul la grandeur que majore son premier chaînon lisible : voir, plus bas, « Le terme suivant, calculé à la main », « Le barreau du bas » et « Sers-toi de la démonstration, et démontrons-la ». Il ne démontre toujours rien lui-même.
 >
-> **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ».
+> **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ». Le même jour, les définitions de Mathlib sur lesquelles reposent les énoncés ont été lues (« Ce que disent les mots des énoncés »), et une section fait le point sur deux questions : pourquoi personne n'y est arrivé seul, et peut-on faire plus court.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -46,6 +46,7 @@ Poser ces vingt questions, et voir chacune déboucher sur une idée de ce niveau
 - **Août, Claude (Anthropic).** Une version de recherche de Claude a trouvé et rédigé une preuve que plus des deux tiers des zéros (67,25 %) sont simples et sur la droite critique. Le record précédent était 5/12, soit 41,7 %. Levent Alpöge et Ralph Furman ont vérifié la preuve, puis Youness Lamzouri (Université de Lorraine) l'a redémontrée autrement, plus simplement.
 - **Octobre, OpenAI.** OpenAI a annoncé une preuve de l'« hypothèse de quasi-Riemann » : tous les zéros auraient une partie réelle comprise entre 1/12 et 11/12, au lieu de 0 et 1. Une version plus forte, entre 1/8 et 7/8, a été vérifiée par ordinateur avec le logiciel Lean. Selon *Quanta Magazine*, les spécialistes pensent que c'est juste, mais ils n'ont pas fini de vérifier.
 - **Novembre, Levent Alpöge et Claude (Anthropic).** Le 20 novembre, une démonstration de l'hypothèse de Riemann elle-même, et de l'hypothèse généralisée pour les fonctions L de Dirichlet, est publiée sous la forme d'une bibliothèque Lean de 17 millions de lignes. Le 21, les organisations qui maintiennent Lean et Mathlib déclarent avoir pleine confiance dans la démonstration ; Andrew Sutherland (MIT) et Michael Rubinstein (Waterloo) refont les vérifications chacun de leur côté. Le 25, une version de 113 000 lignes est publiée et revérifiée. Personne ne dit encore l'avoir comprise en entier ; des exposés sont en cours d'écriture, avec l'aide d'IA ; elle n'est publiée dans aucune revue. Voir la section « Gödel ».
+- **Novembre, Alessandro Masullo (Stanford).** Le même 20 novembre, un manuscrit de 940 pages, écrit sans IA après douze ans de travail, revendique lui aussi l'hypothèse généralisée. Des problèmes y ont été trouvés ; début décembre, il était en révision profonde.
 - **Décembre.** Des exposés de la démonstration paraissent (W. Banks, M. Rubinstein, O. Holtz) ; l'institut Clay répète qu'il attendra deux ans et une publication ; une seconde démonstration, plus courte, est annoncée le 8 par Alpöge, et OpenAI en revendique une le 12 pour d'autres fonctions (les fonctions zêta de Dedekind), sans vérification indépendante connue ce jour-là. Personne ne dit encore avoir lu en entier celle de novembre.
 
 Les deux premières avancées ne sont pas l'hypothèse. Même 100 % des zéros « en proportion » laisserait la place à une infinité de zéros hors de la droite, s'ils sont assez rares. Et la bande doit encore se réduire à la seule droite ½. La troisième, si elle tient, est l'hypothèse elle-même.
@@ -2416,7 +2417,7 @@ Quatre remarques de lecture :
 
 - **Ce n'est pas une lecture.** Nous savons que ces programmes acceptent la preuve. Nous ne savons pas pourquoi elle est vraie : nous n'en avons lu que les cinq énoncés et les cinq lignes qui les démontrent à partir du reste.
 - **Ce n'est pas un contrôle d'une autre nature.** Même version, mêmes vérificateurs que sur la page du MIT : c'est une machine de plus. Une erreur commune à ces programmes, ou dans la façon dont les énoncés sont écrits, passerait ici comme là-bas.
-- **Les définitions ne sont pas relues.** Les cinq phrases s'appuient sur les définitions de Mathlib : ζ, les caractères, les fonctions L. Qu'elles disent bien ce que disent les mathématiciens, nous ne l'avons pas vérifié. La page du MIT note aussi que cette version s'appuie sur une Mathlib plus récente que celle de la démonstration d'origine, sans que l'équivalence des deux ait été contrôlée.
+- **Les définitions ne sont pas relues.** Les cinq phrases s'appuient sur les définitions de Mathlib : ζ, les caractères, les fonctions L. Qu'elles disent bien ce que disent les mathématiciens, nous ne l'avions pas vérifié ce jour-là ; nous les avons lues depuis, en amateurs (section suivante). La page du MIT note aussi que cette version s'appuie sur une Mathlib plus récente que celle de la démonstration d'origine, sans que l'équivalence des deux ait été contrôlée.
 - **Mathlib n'a pas été reconstruite ici** : elle vient du cache officiel, comme sur la page du MIT.
 - **Deux comparaisons manquent** : les empreintes des exports, et le compte des lignes de code.
 - **Une seule version est contrôlée** : la version courte du 25 novembre, pas la démonstration d'origine et ses 17 millions de lignes.
@@ -2424,6 +2425,124 @@ Quatre remarques de lecture :
 Ce dossier ne démontre toujours pas l'hypothèse de Riemann : il a fait tourner chez lui la vérification d'un travail qui n'est pas le sien.
 
 Fichiers : [`verification/rapport_verification_grh.md`](verification/rapport_verification_grh.md) (le rapport complet : machine, commandes, sorties, écarts) ; [`verification/verifier_grh_pour_claude_code.md`](verification/verifier_grh_pour_claude_code.md) (la marche à suivre, avec ce que l'essai y corrige).
+
+## Ce que disent les mots des énoncés : les définitions de Mathlib
+
+**La question.** La machine a accepté cinq énoncés. Mais ils parlent de ζ, de caractères et de fonctions L, et ces mots sont définis ailleurs : dans Mathlib, la bibliothèque mathématique de Lean. Tant qu'on n'a pas lu ces définitions, on sait que Lean accepte les énoncés, pas ce qu'ils disent. Le 19 décembre 2026, Claude Code les a extraites sur notre machine, réseau coupé, depuis le volume de la vérification, sans rien télécharger.
+
+**Les pièges, un par un.** Lean a des habitudes qui trompent. Sept ont été contrôlés, chacun avec la réponse de Lean pour preuve :
+
+| Le piège | Ce que Lean répond |
+|---|---|
+| Le « 1/2 » pourrait être une division d'entiers, qui vaut 0 en Lean | C'est un nombre réel : un demi |
+| Les zéros triviaux pourraient être mal écrits | Pour n = 0, 1, 2, la formule donne bien −2, −4, −6 |
+| En s = 1, ζ n'existe pas, mais en Lean toute fonction a une valeur partout | Mathlib lui donne la valeur (γ − ln 4π) / 2, et l'énoncé écarte ce point |
+| Le module N pourrait valoir 0 | L'énoncé demande N différent de 0 |
+| Le caractère noté « 1 » | Il vaut 1 sur les éléments inversibles et 0 ailleurs : c'est le caractère trivial |
+| La partie réelle | C'est bien celle des nombres complexes |
+| La bande critique | Les deux inégalités sont strictes : 0 < Re s < 1 |
+
+Une curiosité : la constante du barreau du bas, 2 + γ − ln 4π, vaut exactement 2 plus deux fois la valeur que Mathlib donne à ζ en s = 1.
+
+**Les définitions, à la source.**
+
+- **L'hypothèse de Riemann.** La définition de Mathlib est, mot pour mot, la phrase écrite dans le dépôt de la démonstration. Lean accepte que les deux sont égales, sans calcul. Le commentaire de Mathlib dit, en substance, que fabriquer un objet de ce type vaut un million de dollars.
+- **ζ.** Elle n'est pas définie par sa série. C'est une construction longue : une fonction zêta de Hurwitz, complétée, puis divisée par un facteur gamma, avec une valeur fixée à la main en s = 0. On ne la reconnaît pas à sa formule.
+- **Un caractère de Dirichlet de module N.** Une fonction multiplicative sur les entiers modulo N, nulle sur les éléments non inversibles.
+- **La fonction L.** Une combinaison de fonctions zêta de Hurwitz. Ce n'est pas la série : en Lean, la série vaut 0 par convention là où elle ne converge pas, et un énoncé écrit avec elle serait faux d'office. Les cinq énoncés emploient bien la fonction prolongée.
+- **Primitif.** Le conducteur d'un caractère est le plus petit module par lequel il passe ; le caractère est primitif quand ce conducteur est son module.
+
+**La carte d'identité.** Une définition longue se reconnaît à ce qu'on démontre sur elle. Mathlib démontre treize théorèmes sur ces objets. Lean les vérifie à partir des trois mêmes axiomes, et aucun ne vient du dépôt de la démonstration.
+
+| Ce que Mathlib démontre | Pour ζ | Pour les fonctions L |
+|---|---|---|
+| Pour Re s > 1, c'est la série | la somme des 1/n^s | la somme des χ(n)/n^s |
+| Elle est dérivable (au sens complexe) partout, sauf au pôle | sauf en s = 1 | sauf en s = 1 pour le caractère trivial |
+| Pas de zéro pour Re s ≥ 1 | oui | oui |
+| L'équation fonctionnelle | oui | oui, pour un caractère primitif |
+| Le reste | résidu 1 en s = 1 ; zéros triviaux ; ζ(0) = −1/2 ; ζ(2) = π²/6 | pour le module 1, la fonction L est ζ |
+
+Les deux premières lignes suffisent. Une seule fonction vaut la série pour Re s > 1 et reste dérivable partout sauf en 1 : c'est le prolongement analytique. Le ζ de Mathlib est donc le ζ des mathématiciens, et de même pour les fonctions L.
+
+**La taille du socle.** Combien de déclarations faut-il croire pour croire que l'énoncé dit ce qu'on pense ? On part de l'énoncé et on ramasse tout ce qu'il atteint : le corps des définitions, mais seulement l'énoncé des théorèmes, puisque leurs preuves sont vérifiées par le noyau.
+
+| Point de départ | Déclarations atteintes | Dont définitions | Dont théorèmes (énoncé seul) |
+|---|---|---|---|
+| Un nombre complexe | 874 | 427 | 182 |
+| L'hypothèse de Riemann | 5 024 | 2 128 | 2 088 |
+| L'énoncé pour les fonctions L | 5 260 | 2 201 | 2 243 |
+
+- **Parler d'un nombre complexe demande déjà 874 déclarations. Parler de ζ en demande 5 024.** C'est le prix de la construction longue : de l'analyse, de la topologie, de la théorie de la mesure (424, 318 et 380 déclarations).
+- **La théorie des nombres n'en fournit que 31.** Presque tout le socle est fait de mathématiques générales, relues et employées par beaucoup de monde.
+- **L'énoncé n'atteint que deux des trois axiomes.** Le troisième ne sert que dans des preuves.
+- **Personne ne relit 5 024 déclarations.** La carte d'identité est le raccourci : croire deux théorèmes vérifiés, au lieu de relire la construction. Il reste à croire les mots de ces deux théorèmes (somme infinie, dérivable, puissance complexe), bien plus courants.
+
+**Ce que ça ne montre pas.**
+
+- **C'est une lecture d'amateur.** Aucun mathématicien n'a relu ces définitions pour nous. Les communautés de Lean et de Mathlib, elles, ont certifié l'énoncé dès le 21 novembre.
+- **La carte d'identité est une liste que nous avons choisie.** Un spécialiste en demanderait peut-être une autre.
+- **Le compte du socle dépend de la règle.** Une autre règle donnerait un autre nombre.
+- **Tout cela porte sur l'énoncé.** Sur la preuve, rien de neuf.
+
+Fichiers : [`verification/definitions_mathlib.md`](verification/definitions_mathlib.md) (le rapport complet : sorties de Lean, extraits de Mathlib, programme du socle) ; [`verification/lire_les_definitions_pour_claude_code.md`](verification/lire_les_definitions_pour_claude_code.md) (la marche à suivre).
+
+## Pourquoi personne n'y est arrivé seul, et peut-on faire plus court ?
+
+**Les questions** (19 décembre 2026). Pourquoi aucun humain seul n'a-t-il démontré l'hypothèse ? Pourrait-on la démontrer plus simplement, en moins de pages ? Et ce dossier peut-il y servir ? Ce qui suit résume des pages lues les 17 et 19 décembre, à travers un outil qui les résume. La démonstration elle-même, nous ne l'avons pas lue.
+
+**Pourquoi personne seul.** Personne ne voyait de chemin, et le chemin trouvé traverse quatre spécialités que presque personne ne possède ensemble.
+
+- **Pas de piste.** En octobre 2026, Terence Tao estimait encore que des méthodes aidées par l'IA pourraient mettre jusqu'à 2050. Le cas voisin, celui des courbes sur les corps finis, était démontré depuis les années 1940 (Weil), puis de façon élémentaire (Stepanov, 1969). Mais la méthode de Stepanov a besoin d'une « multiplicité », difficile à trouver pour les entiers ordinaires.
+- **L'idée qui débloque** est celle de l'étape 6 du plan de la section « Gödel » : une chaîne d'environ √x relèvements thêta tient lieu de multiplicité. D'après Alpöge, c'est Claude qui a proposé cette longueur.
+- **Les pièces existaient.** Une étude de 58 étapes de la preuve trouve, pour chacune, une technique publiée avant ; pour 48, un argument antérieur fait tout le travail. Ce qui est neuf, c'est l'assemblage. La même étude précise qu'elle ne reconstitue pas la preuve entière à partir de l'histoire.
+- **Elles viennent de quatre spécialités.** La théorie analytique des nombres (formule explicite, critère de Landau), l'approximation diophantienne (méthode de Stepanov, lemme de Siegel), les formes automorphes (relèvements thêta sur des groupes unitaires), la géométrie arithmétique (représentations galoisiennes, groupes de Selmer). Le rangement en quatre est le nôtre. Alpöge dit lui-même ne pas maîtriser la troisième. Le journal de notre propre vérification montre la même dispersion : des modules nommés Weil, Shimura, GaloisRep, Selmer, ClassField.
+- **Tout doit tenir ensemble.** Chaque estimation doit valoir pour le même objet auxiliaire, le même corps, la même échelle ; sinon l'assemblage échoue.
+- **La machine a servi de filet.** Six semaines séparent le premier ingrédient (6 octobre) du résultat (16 novembre). Lean vérifiait chaque pas, ce qui permet d'avancer dans une théorie qu'on ne maîtrise pas : cette phrase est notre lecture, pas un fait établi.
+
+Trois réserves. Ce n'est pas la machine seule non plus : Alpöge a choisi la direction, et visait ce but depuis ses études. Un humain dit y être arrivé seul : Alessandro Masullo (Stanford) a mis en ligne le même 20 novembre un manuscrit de 940 pages, écrit sans IA après douze ans de travail ; des problèmes y ont été trouvés, et il est en révision profonde. Enfin, qu'aucun humain n'ait réussi ne prouve pas qu'aucun ne le pouvait.
+
+**Peut-on faire plus court ?** Plus court, c'est acquis. Plus simple, personne ne le sait.
+
+- **La version pour machine** est passée de 17,4 millions de lignes à 112 827 en cinq jours : environ 150 fois moins. Le chiffre de « 250 000 pages », repris partout, était une plaisanterie, d'après Alpöge lui-même.
+- **Deux tiers de cette version sont du fond.** Sur 71 000 lignes de code, 48 000 redémontrent des résultats déjà publiés, et 23 000 portent l'argument neuf. Un article écrit par un humain citerait ce fond au lieu de le refaire.
+- **Des textes pour humains existent déjà.** Aucun n'est à la fois complet et relu par un expert :
+
+| Texte | Longueur | État |
+|---|---|---|
+| Le livre « rh-lean-roadmap » | 482 pages, plus 655 d'annexe | écrit par des IA ; aucun expert ne l'a relu ; des lemmes profonds en esquisse |
+| Le guide de M. Rubinstein pour ζ | 265 pages | brouillon ; ramène l'inégalité centrale à treize hypothèses, non démontrées |
+| Le texte de Zhou, Terzopoulos et Wu | 164 pages | compression par IA, chaque théorème reconstruit en Lean ; le fond est cité |
+| Le plan de M. Rubinstein pour la version courte | 61 pages | guide d'étude ; les trois théorèmes centraux sont énoncés, pas démontrés |
+| L'exposé de W. Banks | une quarantaine de pages | ne se présente pas comme complet |
+| La note d'O. Holtz | 6 pages | le premier maillon seulement |
+
+- **Ce qui ne rétrécit pas tout seul.** L'argument repose sur trois théorèmes centraux et sur une chaîne de treize à seize étapes. Raccourcir vraiment, c'est simplifier ces trois théorèmes, pas mieux rédiger.
+- **Les signes.** Alpöge s'attend à ce que l'argument soit simplifié, et prévoit une vraie rédaction. Une seconde preuve, plus courte, est annoncée depuis le 8 décembre ; seuls ses énoncés sont publiés.
+- **L'histoire ne tranche pas.** Le théorème des nombres premiers (1896) a fini par tenir en quelques pages (Newman, 1980). Celui de Fermat (1995) n'a toujours pas de version courte.
+
+Il y a donc trois niveaux de « plus court ». Un texte de 100 à 300 pages, qui cite la littérature : très probable, les brouillons existent. Un article de quelques dizaines de pages : seulement si les trois théorèmes centraux se simplifient, et personne ne l'annonce. Une preuve qui se passe du fond : il faudrait une idée nouvelle ; rien ne l'interdit, rien ne l'indique.
+
+**Ce que ce dossier peut y apporter.** Aucune de ses pièces n'est une étape de la démonstration, ni un raccourci. Cinq servent à la lire ou à la contrôler ; les autres portent sur autre chose.
+
+| Pièce du dossier | Sert à ce but ? | Comment, et jusqu'où |
+|---|---|---|
+| La revérification sur un PC de 16 Go | Oui, pour la confiance | Le contrôle officiel passe sous 10 Go avec 8 fils. Ne raccourcit rien. |
+| Les cinq énoncés et les définitions de Mathlib, lus en clair | Oui, pour savoir ce qui est démontré | Sept pièges, treize théorèmes, 5 024 déclarations. Lecture d'amateur. |
+| Le plan en six étapes de la section « Gödel » | Oui, pour la lecture | Dit d'où vient le ½. Tiré de deux brouillons écrits par des IA. |
+| Le critère à sens unique, calculé jusqu'à 10¹⁵ | Oui, comme cas d'école | C'est le premier maillon de tous les plans. Le calcul montre la grandeur que la preuve majore ; il ne la majore pas. |
+| Les dérivées du sinus lemniscatique | Oui, comme cas d'école | Les nombres premiers 4k + 3 les divisent de plus en plus, ce dont la preuve tire sa borne supérieure. Très loin du cas général. |
+| L'unité de hasard, les jumeaux, le modèle de Hardy et Littlewood | Non | Des conséquences ou des voisins de l'hypothèse, pas des moyens de la démontrer. |
+| L'analogique, le quantique, les sections « Gödel » sur les jumeaux | Non | Des éclairages. Aucun n'entre dans la preuve. |
+
+Le dossier peut viser ceci : rendre un maillon lisible par un non-spécialiste, exemple chiffré à l'appui. Il ne peut pas viser cela : simplifier les trois théorèmes centraux, qui demandent un spécialiste de chaque domaine.
+
+**La suite possible, avec un PC de 16 Go.**
+
+1. **Mesurer le neuf.** Refaire, sur le volume déjà vérifié et sans rien télécharger, le partage publié entre le fond et l'argument neuf. Puis compter ce que le théorème central utilise vraiment.
+2. **Un cas d'école par maillon.** Après le critère et le sinus lemniscatique : le second déterminant du cahier d'exercices, puis une chaîne de deux ou trois maillons.
+3. **Relire une unité de l'Atlas.** Ce projet découpe la version lisible en 803 unités à relire. Il s'adresse d'abord aux spécialistes et aux utilisateurs de Lean, et aucune relecture n'y était encore acceptée début décembre.
+
+**Ce que ça ne montre pas.** Rien de ce qui précède n'est une démonstration, ni un jugement d'expert : c'est un état des lieux, fait de seconde main. L'article de Scientific American, souvent cité, n'a pas pu être ouvert. Les dates de Weil, de Stepanov et de Newman viennent de la culture générale. Et ce dossier ne démontre toujours pas l'hypothèse de Riemann.
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -2592,7 +2711,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; restent, de ce côté, à lire les définitions de Mathlib sur lesquelles reposent les cinq énoncés, et à comparer les empreintes des exports.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Restent, de ce côté : comparer les empreintes des exports, et mesurer sur notre volume la part du fond et celle de l'argument neuf.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.
@@ -2657,5 +2776,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 - Le barreau des nombres premiers seuls : H. Cramér, Ein Mittelwertsatz in der Primzahltheorie, Mathematische Zeitschrift 12 (1922) ; L. Schoenfeld, Sharper bounds for the Chebyshev functions θ(x) and ψ(x), II, Mathematics of Computation 30 (1976).
 - La démonstration, état au 17 décembre 2026 (pages lues ce jour-là, par des résumés) : les pages de vérification d'A. Sutherland (MIT, mises à jour du 27 novembre), pour [la démonstration d'origine](https://math.mit.edu/~drew/grh/) et pour [la version courte](https://math.mit.edu/~drew/shortgrh/) ; W. Banks, [The Alpöge–Claude proof of the Riemann hypothesis](https://arxiv.org/abs/2612.09198) (exposé daté du 5 décembre, dont nous n'avons lu que le début) ; O. Holtz, [The Riemann Hypothesis for Humans](https://arxiv.org/abs/2612.03144) (note datée du 30 novembre ; le critère de la section vient de là) ; [L'hypothèse de Riemann expliquée simplement](https://progresser-en-maths.com/hypothese-de-riemann/) (état au 12 décembre) ; [Questions in the Form of Answers](https://www.theringer.com/2026/12/14/tech/ai-riemann-hypothesis-math-anthropic-openai), The Ringer (14 décembre).
 - La revérification des 18 et 19 décembre 2026 : commandes, empreintes et comptes de la [page du MIT sur la version courte](https://math.mit.edu/~drew/shortgrh/) (relue le 19 décembre) ; le dépôt [lsernau/grh-lean](https://github.com/lsernau/grh-lean) ; Z. G. Molnár, [From Proof Construction to Independent Checking: Reproducing the Lean Verification of RH and Dirichlet GRH on AArch64](https://arxiv.org/pdf/2611.39024) (une reproduction sur machine ARM, sous des plafonds de 48 et 72 Gio).
+- Les définitions de Mathlib (19 décembre 2026) : extraits de [Mathlib](https://github.com/leanprover-community/mathlib4) (licence Apache), recopiés dans notre rapport avec leur version.
+- Pourquoi personne seul, et plus court (pages lues les 17 et 19 décembre 2026, par des résumés) : H. Fukui, [The Referee Was Right, and So Was Lean](https://arxiv.org/pdf/2611.38553) (chronologie, tailles ; non relu par des pairs) ; Zhou, Terzopoulos et Wu, [Compressing Lean Proofs into Faithful and Concise Human Mathematical Language](https://arxiv.org/pdf/2612.13303) (le fond et le neuf, les outils, le texte de 164 pages) ; L. Askianakis, [Recombining earlier mathematics in an AI-assisted proof](https://arxiv.org/pdf/2612.00887) (les 58 étapes) ; la [page de M. Rubinstein](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) (guides de 61 et 265 pages) ; le dépôt [rh-lean-roadmap](https://github.com/rh-lean-roadmap/rh-lean-roadmap) (le livre ; copie du 22 novembre) ; A. Hassanat, [The Riemann Proof Atlas](https://arxiv.org/pdf/2612.08225) (la relecture distribuée) ; le récit d'Alpöge, de seconde main, par [Nacionale](https://www.nacionale.com/en/articles/how-does-alpoge-say-claude-helped-riemann-hypothesis-proof-claim-timeline) ; [The Batch](https://www.deeplearning.ai/the-batch/mathematical-hurdle-falls-to-claude/) (4 décembre) et [next.ink](https://next.ink/269118/hypothese-de-riemann-une-preuve-generee-par-ia-est-elle-utile-aux-mathematiciens/) (23 novembre), pour Masullo, Tao et les « 250 000 pages ».
 
 Réalisé avec l'aide de Claude (Anthropic).
