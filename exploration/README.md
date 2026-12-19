@@ -8,7 +8,7 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 >
 > **Mise à jour du 17 décembre 2026.** Les vérifications par ordinateur tiennent toujours ; des exposés lisibles paraissent, mais personne ne dit encore avoir lu la démonstration en entier, et le prix Clay n'est pas attribué. Ce dossier s'en sert maintenant comme d'un théorème en un endroit (le barreau des nombres premiers seuls), en le disant, et il regarde par le calcul la grandeur que majore son premier chaînon lisible : voir, plus bas, « Le terme suivant, calculé à la main », « Le barreau du bas » et « Sers-toi de la démonstration, et démontrons-la ». Il ne démontre toujours rien lui-même.
 >
-> **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ». Le même jour, les définitions de Mathlib sur lesquelles reposent les énoncés ont été lues (« Ce que disent les mots des énoncés »), et une section fait le point sur deux questions : pourquoi personne n'y est arrivé seul, et peut-on faire plus court. Enfin, le fond et le neuf de la preuve ont été comptés sur notre machine (« Le fond et le neuf, mesurés sur notre machine »), et l'erreur que la preuve majore a été lue dans Lean : c'est la grandeur que ce dossier calculait déjà (« L'erreur que la preuve majore : c'est notre R(y) »).
+> **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ». Le même jour, les définitions de Mathlib sur lesquelles reposent les énoncés ont été lues (« Ce que disent les mots des énoncés »), et une section fait le point sur deux questions : pourquoi personne n'y est arrivé seul, et peut-on faire plus court. Enfin, le fond et le neuf de la preuve ont été comptés sur notre machine (« Le fond et le neuf, mesurés sur notre machine »), et l'erreur que la preuve majore a été lue dans Lean : c'est la grandeur que ce dossier calculait déjà (« L'erreur que la preuve majore : c'est notre R(y) »). Le plan écrit par les auteurs a été lu et comparé à nos six étapes : elles tiennent comme esquisse, mais il leur manquait cinq pièces (« Le plan des auteurs, comparé au nôtre »).
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -1795,6 +1795,8 @@ Que des mots raccourcissent une démonstration, Gödel l'a aussi démontré (193
 
 Trois théorèmes techniques ferment le compte : assez de formes, des formes courtes, et une minoration qui remplace « un entier non nul vaut au moins 1 ».
 
+*Depuis le 19 décembre 2026.* Ce plan a été comparé à celui que les auteurs ont écrit dans la preuve : voir « Le plan des auteurs, comparé au nôtre ». Les six étapes s'y retrouvent. Deux demandent une précision. Le déterminant de l'étape 5 est un covolume, borné des deux côtés. Pour l'étape 6, les auteurs confirment que m vaut à peu près √x et que le gain est 1/m ; ils ne donnent pas le décompte x/m + m, qui vient du cahier. Et il manquait cinq pièces, dont deux font la moitié de l'argument neuf.
+
 **Le premier rouage, refait ici.** Les deux exposés partent du même cas d'école : la courbe lemniscatique, y² = 1 − x⁴ ou, ce qui revient au même, y² = x³ − x. Elle a une symétrie de plus que les autres (x ↦ ix : c'est la multiplication complexe). Sa fonction la plus simple est le sinus lemniscatique, celui de Gauss. Ses dérivées en zéro sont des entiers. On les a calculées exactement jusqu'à l'ordre 4 001, un entier de 11 605 chiffres :
 
 | Ordre | Dérivée en zéro | Factorisation |
@@ -2528,7 +2530,7 @@ Il y a donc trois niveaux de « plus court ». Un texte de 100 à 300 pages, q
 |---|---|---|
 | La revérification sur un PC de 16 Go | Oui, pour la confiance | Le contrôle officiel passe sous 10 Go avec 8 fils. Ne raccourcit rien. |
 | Les cinq énoncés et les définitions de Mathlib, lus en clair | Oui, pour savoir ce qui est démontré | Sept pièges, treize théorèmes, 5 024 déclarations. Lecture d'amateur. |
-| Le plan en six étapes de la section « Gödel » | Oui, pour la lecture | Dit d'où vient le ½. Tiré de deux brouillons écrits par des IA. |
+| Le plan en six étapes de la section « Gödel » | Oui, pour la lecture | Dit d'où vient le ½. Tiré de deux brouillons écrits par des IA. Comparé depuis au plan des auteurs : il tient comme esquisse, mais il lui manquait cinq pièces. |
 | Le critère à sens unique, calculé jusqu'à 10¹⁵ | Oui, comme cas d'école | C'est le premier maillon de tous les plans. Le calcul montre la grandeur que la preuve majore ; il ne la majore pas. |
 | Les dérivées du sinus lemniscatique | Oui, comme cas d'école | Les nombres premiers 4k + 3 les divisent de plus en plus, ce dont la preuve tire sa borne supérieure. Très loin du cas général. |
 | L'unité de hasard, les jumeaux, le modèle de Hardy et Littlewood | Non | Des conséquences ou des voisins de l'hypothèse, pas des moyens de la démontrer. |
@@ -2681,9 +2683,94 @@ Les 22 lignes se lisent ainsi. On suppose un zéro ρ à droite de la droite. On
 - **Cinq d sur une infinité, et un seul module** : celui qui sert à la fonction ζ.
 - **Un calcul fini ne majore rien pour tout x.** Ce dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde la grandeur que la démonstration tient.
 
-**La suite possible.** L'en-tête du fichier principal de la preuve contient, en 115 lignes, le plan écrit par ses auteurs. Il n'est pas encore recopié : le lire, et le comparer au plan en six étapes de la section « Gödel ».
+**La suite possible.** L'en-tête du fichier principal de la preuve contient le plan écrit par ses auteurs : le lire, et le comparer au plan en six étapes de la section « Gödel ». C'est fait depuis : voir « Le plan des auteurs, comparé au nôtre ».
 
 Fichiers : [`verification/definition_de_l_erreur.md`](verification/definition_de_l_erreur.md) (le rapport : définitions, énoncés, extraits de la preuve) ; [`verification/lire_l_erreur_pour_claude_code.md`](verification/lire_l_erreur_pour_claude_code.md) (la marche à suivre). Programmes : [`calculs/critere_premiers.c`](calculs/critere_premiers.c) (le crible, qui prend maintenant le nombre d en second argument) ; [`calculs/critere_autres_d.py`](calculs/critere_autres_d.py) (sortie dans [`calculs/critere_autres_d.txt`](calculs/critere_autres_d.txt)).
+
+## Le plan des auteurs, comparé au nôtre
+
+**La question.** La section « Gödel » raconte la démonstration en six étapes, d'après deux brouillons rédigés par des IA. Les auteurs, eux, ont écrit leur plan dans la preuve même : un commentaire de 89 lignes en tête du fichier principal, intitulé « l'épine dorsale de la preuve » ; un guide de 24 lignes ; et, en tête de la plupart des fichiers, une ligne qui dit à quelle partie il appartient (136 fichiers du neuf sur 219) et une qui dit ce qu'il contient (212 sur 219). Le 19 décembre 2026, Claude Code a recopié ces textes sur le volume de la vérification, réseau coupé, sans rien reconstruire. Nos six étapes tiennent-elles ?
+
+**La réponse courte.** Oui, comme esquisse. Aucune n'est contredite, et les six se retrouvent dans les mots des auteurs. Deux demandent une précision. Surtout, il manquait à notre plan cinq pièces de la preuve, dont deux font à elles seules la moitié du neuf.
+
+**Le plan des auteurs, en français.** Ce qui suit est un résumé traduit ; l'original, en anglais, est dans le rapport.
+
+1. **Le but.** Une inégalité, notée (⋆) : elle majore un compte pondéré de nombres premiers « non décomposés », ceux de notre étape 2, pris dans une classe de congruence. On en tire une majoration de l'erreur, d'un seul côté, en x^(8ε − 1/2). Le lemme de Landau en déduit qu'aucune fonction L de Dirichlet ne s'annule à droite de 1/2. L'équation fonctionnelle ramène alors les zéros sur la droite.
+2. **Les acteurs.** Deux familles de formes automorphes, sur deux groupes unitaires. Les « colonnes » sont des formes algébriques sur un groupe défini, de rang k. Les « lignes » sont des formes paraboliques sur un groupe indéfini, de rang r. On relève ces formes m fois de suite par des relèvements thêta : c'est la chaîne. Une identité dite « de bascule » (seesaw) relie les deux côtés.
+3. **Le geste.** « Un seul covolume est borné des deux côtés. » On prend une famille de lignes, on la relève, et on mesure le volume du réseau que dessinent les formes obtenues. D'un côté (théorèmes A et B), ce volume est petit : au plus le montant principal, moins m fois un « reste ». De l'autre (théorème C), il ne peut pas descendre sous le montant principal. Le montant principal se simplifie, et il reste : m × reste ≤ erreurs. Le « reste » est la somme sur les nombres premiers, moins sa valeur attendue.
+4. **Les trois théorèmes.** A, « des formes courtes » : des séries de Poincaré de formes entières ont de petits relèvements et un petit indice. B, « assez de formes » : peu de translatées suffisent à presque tout engendrer. C, « les formes entières sont longues » : une minoration du covolume. Sa clé est la formule du produit, sous la forme « la hauteur de 1 est positive ou nulle », avec une torsion choisie pour chaque nombre premier.
+5. **Le niveau.** Un nombre premier N, pris dans une fenêtre courte. Son logarithme vaut à peu près l'excès de la taille des m relèvements sur leur divisibilité attendue. Les auteurs écrivent que le niveau « paie » cet excès : c'est ainsi que la somme sur les nombres premiers entre dans la borne de taille.
+6. **Deux échelles.** L'inégalité (⋆) ne porte pas sur l'erreur en x seule : elle la compare à l'erreur en une seconde échelle x₁, bien plus grande. Un lemme trouve, dans une fenêtre, un x₁ où ce second terme est négligeable. Il reste l'erreur en x.
+
+**Les tailles.** Le plan donne aussi la taille de chaque objet. Tout dépend de x, qui tend vers l'infini.
+
+| Lettre | Rôle | Taille |
+|---|---|---|
+| x | l'échelle où l'erreur est majorée | tend vers l'infini |
+| m | nombre de relèvements thêta : la longueur de la chaîne | entre √x et 2√x ; une puissance de 2 |
+| r, k | rangs des deux groupes unitaires | r entre x⁵ et 3x⁵ ; r + 1 = k + m |
+| f | nombre de places infinies du corps E | φ(N₀) fois un nombre voisin de x¹¹ |
+| b | la grande échelle | (log b)¹⁰⁰ ≤ x ; dans le choix des données, log b = x^ε |
+| x₁ | la seconde échelle | x^(10⁶) ≤ x₁ et x₁^(10⁶) ≤ b |
+| a | jusqu'où vont les sommes sur les nombres premiers | le premier multiple de N₁ à partir de x·b |
+| N | le niveau, un nombre premier | log N entre m log b et 30 m log b |
+| g | un produit de deux nombres premiers | entre b²⁰ et b²² |
+
+Rien n'est fixe, sauf le module N₀ et le nombre premier d. Même le corps E grandit avec x : c'est ℚ(√−d) augmenté d'une racine de l'unité d'ordre N₁.
+
+**Où est le poids.** Le guide des auteurs range les dossiers du neuf sous les trois théorèmes : il dit qu'ils « servent surtout » à l'un ou à l'autre. Voici les lignes de code, comptées par dossier.
+
+![Deux séries de barres : à gauche les 24 850 lignes du neuf rangées par théorème, le théorème B en tête ; à droite les 51 280 lignes du fond rangées par théorie, seize dossiers](plan_poids.png)
+
+| Partie | Dossiers (noms des auteurs) | Fichiers | Lignes de code | Part du neuf |
+|---|---|---|---|---|
+| Théorème A : des formes courtes | Curve, Columns, TwistedHecke, Core, Seesaw | 50 | 5 194 | 21 % |
+| Théorème B : assez de formes | Filling, RealPlace, DiscreteSeries | 54 | 7 769 | 31 % |
+| Théorème C : la minoration | Heights, Rows, Exchange, Trace, GaloisRep, Forms, SiegelWeil, Weil | 61 | 6 100 | 25 % |
+| Théorème C : une torsion par nombre premier | Selmer, Patching, Lift | 42 | 4 730 | 19 % |
+| Assemblage, données, critère | le fichier principal, Endgame, Data | 12 | 1 057 | 4 % |
+
+Le critère de Landau et le fichier de l'erreur, les deux pièces que ce dossier a relues et recalculées, tiennent en 131 lignes : 0,5 % du neuf. Le théorème B, que notre plan expédiait en trois mots, en pèse près de soixante fois plus.
+
+**Nos six étapes, une par une.** Les citations sont traduites.
+
+| Notre étape | Chez les auteurs | Verdict |
+|---|---|---|
+| 1. De la droite aux nombres premiers | Une « borne d'un seul côté » pour l'erreur, puis le « lemme de Landau » | Tient |
+| 2. Les bons nombres premiers | Des nombres premiers « non décomposés » dans le corps ℚ(√−d), comptés dans une classe modulo N₀ | Tient |
+| 3. Taille contre divisibilité | Les mêmes mots : des sommes sur les nombres premiers bornées « par la taille contre la divisibilité » sont connues, « à l'ordre de Tchebychev » | Tient |
+| 4. De meilleurs entiers | Des dérivées (« jets ») de fonctions thêta d'une courbe, entières après mise à l'échelle ; un fichier porte le nom de la « divisibilité de Katz ». Dans la version lisible : « des dérivées qui comptent les nombres premiers » | Tient |
+| 5. Un déterminant plutôt qu'un entier | « Un seul covolume est borné des deux côtés » | Tient, à préciser |
+| 6. Une chaîne | m relèvements, m entre √x et 2√x ; « l'économie x^(−1/2), c'est 1/m » | Tient pour m et pour le ½ ; le décompte n'est pas confirmé |
+| Les trois théorèmes techniques | A, des formes courtes ; B, assez de formes ; C, les formes entières sont longues | Tient |
+
+**Deux précisions.**
+
+- **Étape 5.** Notre phrase parlait d'un déterminant « très divisible sans être trop grand ». Chez les auteurs, ce déterminant est le covolume d'un réseau de formes relevées. La divisibilité par les nombres premiers est du côté de la borne supérieure : elle se retranche de la taille, et c'est ce qui rend les formes courtes. Et « un entier non nul vaut au moins 1 » devient la formule du produit, corrigée par un indice et par une torsion pour chaque nombre premier.
+- **Étape 6.** Les auteurs écrivent que m est entre √x et 2√x, et que le gain x^(−1/2) « est 1/m ». L'inégalité finale s'écrit en effet m × reste ≤ erreurs. Le ½ vient donc bien de la longueur de la chaîne. Mais pourquoi la chaîne ne peut-elle pas être plus longue ? Le plan ne le dit pas. Dans Lean, l'encadrement de m est une condition posée sur les données, sans commentaire. Le décompte du cahier (un coût x/m + m par maillon) et notre remarque sur le ⅔ ne sont donc ni confirmés ni contredits. Un seul indice : sur dix énoncés recopiés qui lient m et x, un contient un terme en m².
+
+L'expression « Stepanov sans multiplicité » vient du cahier, pas des auteurs : dans les commentaires du neuf, le nom de Stepanov n'apparaît qu'une fois. Le plan cite en revanche l'exposé de Bombieri de 1973, celui qui présente la méthode de Stepanov (cette précision vient de la littérature, pas du rapport).
+
+**Ce qui manquait à notre plan.**
+
+1. **Deux groupes et une bascule.** Notre plan rangeait « beaucoup de ces objets dans une matrice », sans dire lesquels. Il y a deux familles de formes, sur deux groupes unitaires dont le rang est de l'ordre de x⁵, et une identité qui relie les deux côtés.
+2. **Le niveau N.** C'est lui qui fait entrer la somme sur les nombres premiers dans le compte. Notre plan n'en disait rien.
+3. **Deux échelles.** L'inégalité compare x et x₁ ; un lemme de fenêtre choisit x₁. Notre étape 1 passait directement de l'inégalité au critère.
+4. **Une torsion pour chaque nombre premier.** 4 730 lignes, 19 % du neuf : des congruences, des groupes de Selmer, la méthode de Ribet. Le théorème C en dépend.
+5. **Assez de formes.** Le théorème B : 7 769 lignes, 31 % du neuf. Un second moment de séries de Poincaré, des intégrales de Bessel. C'est le plus gros morceau.
+
+**Un recoupement.** Un fichier du neuf, « LiveSum », additionne les p^(−e) « pour e impair ou p = d ». Ce sont les puissances que garde le facteur 1 − (n/d) dans le poids de notre erreur : les puissances impaires des nombres premiers inertes, et toutes celles de d. C'est un indice de plus, pas une preuve, que la section précédente lit la bonne grandeur.
+
+**Ce que ça ne montre pas.**
+
+- **Un plan n'est pas vérifié.** Lean ne contrôle ni les commentaires ni les guides ; le guide des auteurs le dit lui-même. Ce que Lean a contrôlé, ce sont les énoncés et leurs preuves.
+- **Lire un plan n'est pas comprendre une preuve.** Cette comparaison est une lecture d'amateur, faite avec une IA, sur des extraits. Aucun mathématicien ne l'a relue, et le résumé traduit peut trahir l'original.
+- **Compter des lignes n'est pas peser des idées.** Le rangement par théorème est celui du guide, qui dit « surtout ». Et les auteurs préviennent que la version courte est écrite pour être courte, pas pour être facile à lire.
+- **Rien n'est démontré ici.** Ce dossier ne démontre pas l'hypothèse de Riemann : il lit le plan de ceux qui l'ont démontrée dans Lean.
+
+**La suite possible.** Chercher où la preuve se sert de m ≤ 2√x. D'abord en listant les énoncés qui citent l'encadrement de m. Ensuite, peut-être, en allongeant la chaîne dans une copie de la preuve, pour voir quel lemme cède le premier. Ce serait la façon de confirmer ou de corriger le décompte du cahier.
+
+Fichiers : [`verification/plan_des_auteurs.md`](verification/plan_des_auteurs.md) (le rapport : le plan recopié, la carte des fichiers, les énoncés) ; [`verification/lire_le_plan_pour_claude_code.md`](verification/lire_le_plan_pour_claude_code.md) (la marche à suivre) ; [`verification/LICENCE_DES_EXTRAITS.md`](verification/LICENCE_DES_EXTRAITS.md) (les extraits recopiés dans cinq rapports restent sous leur licence d'origine, la licence Apache). Programme : [`calculs/plan_poids.py`](calculs/plan_poids.py) (les poids par théorème, recomptés depuis le rapport ; sortie dans [`calculs/plan_poids.txt`](calculs/plan_poids.txt)).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -2852,7 +2939,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Restent, de ce côté : comparer les empreintes des exports, calculer à part la constante de cette erreur, et lire le plan que les auteurs ont écrit en tête du fichier principal.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Restent, de ce côté : comparer les empreintes des exports, calculer à part la constante de cette erreur, et chercher où la preuve se sert de m ≤ 2√x.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.

@@ -1,0 +1,34 @@
+Où est le poids de la preuve (version courte, dépôt lsernau/grh-lean, dossier grh-compact)
+Source : verification/plan_des_auteurs.md. Lignes de code = lignes ni vides ni de commentaire, comptées par le rapport.
+
+L'argument neuf (New) : 219 fichiers, 24 850 lignes de code
+  partie                                         fichiers    code   part   dossiers
+  Théorème A : des formes courtes                      50   5 194   21 %   Curve, Columns, TwistedHecke, Core, Seesaw
+  Théorème B : assez de formes                         54   7 769   31 %   Filling, RealPlace, DiscreteSeries
+  Théorème C : la minoration                           61   6 100   25 %   Heights, Rows, Exchange, Trace, GaloisRep, Forms, SiegelWeil, Weil
+  Théorème C : une torsion par nombre premier          42   4 730   19 %   Selmer, Patching, Lift
+  Assemblage, données, critère                         12   1 057    4 %   (racine), Endgame, Data
+  dont le critère de Landau (63 lignes) et la définition de l'erreur (68 lignes) : 131 lignes, soit 0,5 % du neuf
+  le théorème B pèse 59 fois ces 131 lignes
+
+Le fond (Lib) : 573 fichiers, 51 280 lignes de code
+  dossier                                        fichiers    code   part
+  Shimura                                              52   5 972   12 %
+  Weil                                                 67   5 924   12 %
+  General                                              82   5 107   10 %
+  Cohomology                                           45   4 687    9 %
+  ClassField                                           55   4 383    9 %
+  Adelic                                               56   4 336    8 %
+  DiscreteSeries                                       50   3 982    8 %
+  PadicHodge                                           37   3 792    7 %
+  GaloisRep                                            32   3 234    6 %
+  PadicComparison                                      24   2 366    5 %
+  LocalGL                                              23   2 265    4 %
+  SiegelWeil                                           13   1 700    3 %
+  CM                                                   11   1 249    2 %
+  GLn                                                  16   1 102    2 %
+  Cyclotomic                                            5     671    1 %
+  Analytic                                              5     510    1 %
+
+Le rangement des dossiers de New sous A, B et C est celui du guide des auteurs, qui dit « servent surtout à ».
+Compter des lignes n'est pas peser des idées.
