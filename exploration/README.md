@@ -6,7 +6,9 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 >
 > **Mise à jour du 28 novembre 2026.** Une démonstration formelle de l'hypothèse a été publiée le 20 novembre par Levent Alpöge (Anthropic), trouvée avec Claude et écrite pour le vérificateur Lean. Plusieurs équipes indépendantes l'ont revérifiée par ordinateur ; personne ne dit encore l'avoir lue et comprise en entier, et elle n'est publiée dans aucune revue. Elle ne doit rien à ce dossier. Voir « Ce qui a bougé en 2026 » et la section « Gödel ». Le reste du dossier a été écrit avant cette date : c'est le journal d'une exploration, laissé tel quel.
 >
-> **Mise à jour du 17 décembre 2026.** Les vérifications par ordinateur tiennent toujours ; des exposés lisibles paraissent, mais personne ne dit encore avoir lu la démonstration en entier, et le prix Clay n'est pas attribué. Ce dossier s'en sert maintenant comme d'un théorème en un endroit (le barreau des nombres premiers seuls), en le disant, et il regarde par le calcul la grandeur que majore son premier chaînon lisible : voir les trois dernières sections avant « L'analogique et l'à-peu-près ». Il ne démontre toujours rien lui-même.
+> **Mise à jour du 17 décembre 2026.** Les vérifications par ordinateur tiennent toujours ; des exposés lisibles paraissent, mais personne ne dit encore avoir lu la démonstration en entier, et le prix Clay n'est pas attribué. Ce dossier s'en sert maintenant comme d'un théorème en un endroit (le barreau des nombres premiers seuls), en le disant, et il regarde par le calcul la grandeur que majore son premier chaînon lisible : voir, plus bas, « Le terme suivant, calculé à la main », « Le barreau du bas » et « Sers-toi de la démonstration, et démontrons-la ». Il ne démontre toujours rien lui-même.
+>
+> **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ».
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -2322,18 +2324,18 @@ L'unité de hasard des nombres premiers seuls vaut donc à peu près la racine d
 
 | Motif | Limite de l'unité | Ce qui la porte |
 |---|---|---|
-| Nombres premiers seuls | 0 | L'hypothèse de Riemann : démonstration formelle de novembre 2026, vérifiée par ordinateur, pas encore relue |
+| Nombres premiers seuls | 0 | L'hypothèse de Riemann : démonstration formelle de novembre 2026, vérifiée par ordinateur (ici aussi), pas encore relue |
 | Paires | 0,707 | Le modèle de Hardy et Littlewood : une conjecture |
 | Triplets | 0,913 | La même conjecture |
 | Quadruplets | 0,979 | La même conjecture |
 
-**Ce que ça ne montre pas.** Nous n'avons rien vérifié de la démonstration de novembre : si elle tombait, le barreau du bas redeviendrait une conjecture, très bien vérifiée par le calcul. La valeur 0,046 suppose que tous les zéros sont simples, ce qu'on ne sait pas (on le sait pour deux tiers d'entre eux depuis août 2026). Et notre mesure compare des comptes à des formules : elle ne démontre rien, ni pour Riemann, ni pour les jumeaux.
+**Ce que ça ne montre pas.** Nous n'avons pas lu la démonstration de novembre ; nous avons seulement fait revérifier sa version courte par notre machine, les 18 et 19 décembre (plus bas). Si elle tombait, le barreau du bas redeviendrait une conjecture, très bien vérifiée par le calcul. La valeur 0,046 suppose que tous les zéros sont simples, ce qu'on ne sait pas (on le sait pour deux tiers d'entre eux depuis août 2026). Et notre mesure compare des comptes à des formules : elle ne démontre rien, ni pour Riemann, ni pour les jumeaux.
 
 Programme : [`calculs/unite_premiers.py`](calculs/unite_premiers.py) (sortie dans [`calculs/unite_premiers.txt`](calculs/unite_premiers.txt)).
 
 ## « Sers-toi de la démonstration, et démontrons-la » : le critère à sens unique, regardé de près
 
-**La demande** (17 décembre 2026) : utiliser la découverte de novembre pour démontrer l'hypothèse nous-mêmes. La réponse honnête tient en trois phrases. La démonstration existe, et ce dossier n'y est pour rien. Nous ne pouvons pas la refaire : même raccourcie, elle fait 113 000 lignes écrites pour une machine. Mais on peut s'en servir (la section précédente), on peut la faire revérifier chez soi (plus bas), et on peut regarder de près ce qu'un humain sait déjà en lire : c'est ce qui suit.
+**La demande** (17 décembre 2026) : utiliser la découverte de novembre pour démontrer l'hypothèse nous-mêmes. La réponse honnête tient en trois phrases. La démonstration existe, et ce dossier n'y est pour rien. Nous ne pouvons pas la refaire : même raccourcie, elle fait 113 000 lignes écrites pour une machine. Mais on peut s'en servir (la section précédente), on peut la faire revérifier chez soi (c'est fait depuis : la section suivante), et on peut regarder de près ce qu'un humain sait déjà en lire : c'est ce qui suit.
 
 **Où en est la lecture, au 17 décembre.** D'après les pages citées en sources, que nous n'avons lues que par des résumés :
 
@@ -2343,7 +2345,7 @@ Programme : [`calculs/unite_premiers.py`](calculs/unite_premiers.py) (sortie da
 - **La suite.** Une seconde démonstration, plus courte, est annoncée le 8 décembre (seuls ses énoncés sont publiés). OpenAI en revendique une le 12 décembre pour d'autres fonctions, les fonctions zêta de Dedekind ; aucune vérification indépendante n'en était connue ce jour-là.
 - **Les jumeaux.** L'hypothèse de Riemann, même généralisée, n'entraîne pas la conjecture des nombres premiers jumeaux : celle-ci reste ouverte.
 
-**Ce qu'un particulier peut faire : la revérifier.** D'après la page du MIT sur la version courte, celle-ci (794 fichiers, 113 000 lignes, dont 76 000 de code) a été revérifiée en 2 h 30 environ sur un ordinateur de bureau à 16 cœurs et 128 Go de mémoire ; l'un des vérificateurs indépendants, seul, demande 28 minutes et 7 Go. La version d'origine, elle, demande une centaine de gigaoctets. Nous ne l'avons pas fait : la machine où ce dossier est calculé n'a pas Lean. Ce serait une vérification de plus, pas une lecture.
+**Ce qu'un particulier peut faire : la revérifier.** D'après la page du MIT sur la version courte, celle-ci (794 fichiers, 113 000 lignes, dont 76 000 de code) a été revérifiée en 2 h 30 environ sur un ordinateur de bureau à 16 cœurs et 128 Go de mémoire ; l'un des vérificateurs indépendants, seul, demande 28 minutes et 7 Go. La version d'origine, elle, demande une centaine de gigaoctets. Le 17 décembre, nous ne l'avions pas fait. C'est fait depuis, sur un PC de 16 Go : voir la section suivante. C'est une vérification de plus, pas une lecture.
 
 **Le chaînon lisible.** C'est l'étape 1 du plan de la section « Gödel » : « de la droite aux nombres premiers ». La note de six pages lui donne une forme précise. On fixe Q = 18 480, et un nombre premier d qui laisse le reste 9 239 quand on le divise par Q. On ne garde que les nombres premiers p qui laissent le reste 1 modulo Q et qui ne sont pas des carrés modulo d, chacun avec le poids 2 ln p (et quelques puissances de nombres premiers). Leur somme, pesée par 1/p − 1/y, vaut à peu près ln y / 3 840, plus une constante. On appelle R(y) ce qui reste.
 
@@ -2359,9 +2361,69 @@ Un seul côté suffit, et c'est un théorème de Landau (1905) qui le permet. Av
 - **Sans aucun réglage**, la différence entre la somme en y et la somme deux décades plus haut, multipliée par √y, reste entre −0,02 et +0,24 sur le même trajet.
 - **Les sommes du critère**, divisées par T², restent entre +0,03 et +0,44 pour T jusqu'à 1 778. Le critère demande seulement qu'elles ne grandissent pas plus vite qu'une puissance de T à peine supérieure à 2 : la marge est large.
 
-**Ce que ça ne montre pas.** Rien, au sens d'une démonstration : un calcul fini ne majore pas une somme pour tous les y, et c'est exactement ce que la machine a vérifié et que nous n'avons pas refait. La constante de R(y) n'est pas calculée à part : seule la forme de R est testée, et le réglage laisse une incertitude de quelques centièmes en 10¹³. Un seul d est regardé, quand le critère les demande tous. Le critère est recopié d'une note que nous n'avons lue que par un résumé ; si nous l'avons mal transcrit, le calcul reste un test de l'hypothèse généralisée pour cette famille de nombres premiers, pas un test de la démonstration. Notre dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde, avec ses propres cribles, la grandeur que la démonstration tient.
+**Ce que ça ne montre pas.** Rien, au sens d'une démonstration : un calcul fini ne majore pas une somme pour tous les y, et c'est exactement ce que Lean a vérifié et que notre calcul ne refait pas. La constante de R(y) n'est pas calculée à part : seule la forme de R est testée, et le réglage laisse une incertitude de quelques centièmes en 10¹³. Un seul d est regardé, quand le critère les demande tous. Le critère est recopié d'une note que nous n'avons lue que par un résumé ; si nous l'avons mal transcrit, le calcul reste un test de l'hypothèse généralisée pour cette famille de nombres premiers, pas un test de la démonstration. Notre dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde, avec ses propres cribles, la grandeur que la démonstration tient.
 
 Programmes : [`calculs/critere_premiers.c`](calculs/critere_premiers.c) (le crible ; sortie dans [`calculs/critere_premiers.txt`](calculs/critere_premiers.txt)) ; [`calculs/critere.py`](calculs/critere.py) (sortie dans [`calculs/critere.txt`](calculs/critere.txt)).
+
+## La démonstration, revérifiée sur notre machine
+
+**La question.** La section précédente disait qu'un particulier peut faire revérifier la démonstration chez lui. Est-ce vrai sur un ordinateur ordinaire ? Nous l'avons fait les 18 et 19 décembre 2026, sur le PC où ce dossier est tenu : 8 cœurs, 16 fils, 15,5 Gio de mémoire.
+
+**Ce qui a été fait.** Claude Code a suivi une marche à suivre écrite pour cela. Tout a tourné dans un conteneur : réseau coupé pendant les calculs, aucun dossier personnel visible, mémoire plafonnée. Quatre temps :
+
+1. Récupérer la version courte, et comparer ses empreintes à celles que publie la page du MIT.
+2. Lire les cinq énoncés.
+3. Faire reconstruire la démonstration par Lean, puis lister les axiomes dont elle dépend.
+4. Lancer le contrôle officiel : il reconstruit tout dans son propre bac à sable, compare les énoncés à un fichier témoin, contrôle les axiomes, exporte la preuve, et la fait relire par le noyau de Lean et par quatre autres vérificateurs (nanoda, lean4lean, con-leche, con-ron).
+
+**Le résultat : tout ce qui a été comparé concorde.**
+
+| Quoi | Attendu (page du MIT) | Obtenu ici |
+|---|---|---|
+| Version du dépôt, et empreinte de son archive | publiées | identiques |
+| Versions de Lean et de Mathlib | fixées par le dépôt | identiques |
+| Taille de la version courte | 794 fichiers, 112 827 lignes | 794 fichiers, 112 827 lignes |
+| Construction | 9 843 tâches, sans erreur | 9 843 tâches, sans erreur |
+| Axiomes des cinq théorèmes | les trois axiomes ordinaires de Lean | les mêmes trois, et rien d'autre |
+| Contrôle officiel | solution acceptée | solution acceptée |
+| Déclarations relues par lean4lean | 204 580 | 204 580 |
+| Déclarations relues par con-leche et par con-ron | 204 583 | 204 583 |
+| Empreintes des deux exports | publiées | non comparées : le contrôle efface ces fichiers |
+
+**Les cinq énoncés, en clair.** Voici ce que la machine a accepté, phrase par phrase. Le texte exact, en langage Lean, est recopié dans le rapport.
+
+1. **L'hypothèse de Riemann**, telle que la définit Mathlib, la bibliothèque mathématique de Lean.
+2. **La même, écrite en toutes lettres dans le dépôt.** Pour tout nombre complexe s : si ζ(s) = 0, si s n'est pas l'un des zéros triviaux −2, −4, −6… et si s ≠ 1, alors la partie réelle de s vaut 1/2.
+3. **Rien à droite de la droite.** Pour tout module N, tout caractère de Dirichlet χ de ce module et tout s de partie réelle supérieure à 1/2 : L(χ, s) n'est pas nul. Un seul cas est écarté : le caractère trivial en s = 1.
+4. **Les zéros sont sur la droite.** Pour les mêmes N et χ : si L(χ, s) = 0 et si la partie réelle de s est strictement entre 0 et 1, alors elle vaut 1/2.
+5. **La même chose pour les caractères primitifs.**
+
+Quatre remarques de lecture :
+
+- **Pourquoi écarter s = 1.** En Lean, une fonction a une valeur partout, même là où les mathématiciens disent qu'elle n'existe pas. En s = 1, ζ a un pôle : l'énoncé met ce point de côté.
+- **Les énoncés 1 et 2 sont le même.** Le deuxième théorème est démontré en donnant simplement le premier. Lean a donc accepté que la définition de Mathlib et la phrase écrite dans le dépôt disent la même chose.
+- **Tout repose sur un seul théorème.** L'énoncé 3 est un théorème du dépôt, nommé « New.grh ». Les quatre autres s'en déduisent, chacun par une ligne qui appelle un autre résultat du dépôt. C'est donc l'hypothèse généralisée qui est démontrée, pour les fonctions L de Dirichlet ; celle de Riemann en est le cas du module 1.
+- **Ce que les énoncés ne couvrent pas.** Ils ne parlent que de ζ et des fonctions L de Dirichlet : pas des autres familles, comme les fonctions zêta de Dedekind.
+
+**Ce que l'essai apprend.**
+
+- **Un PC de 16 Go a suffi.** Les pages que nous avions lues ne donnaient pas la mémoire nécessaire : leurs machines avaient 128 Go ou davantage, ou des plafonds de 48 et 72 Gio. Ici, la construction s'est terminée sous un plafond de 9 Go, et le contrôle officiel complet sous un plafond de 10 Go, en 2 h 12.
+- **À condition de ne pas lancer tous les fils.** Avec les 16 fils, la construction a fait manquer de mémoire toute la machine : le système l'a arrêtée au bout de près de sept heures, à la tâche 9 690 sur 9 843. Avec 8 fils, elle a fini le reste en 39 minutes.
+- **Le bac à sable du contrôle officiel n'a pas démarré dans notre conteneur.** Il a fallu assouplir trois réglages du conteneur, dont le filtre des appels au noyau : c'est l'auteur du dossier qui l'a décidé. Le réseau est resté coupé, les dossiers personnels invisibles, la mémoire plafonnée.
+- **La place sur le disque** : 18 Go.
+
+**Ce que ça ne montre pas.**
+
+- **Ce n'est pas une lecture.** Nous savons que ces programmes acceptent la preuve. Nous ne savons pas pourquoi elle est vraie : nous n'en avons lu que les cinq énoncés et les cinq lignes qui les démontrent à partir du reste.
+- **Ce n'est pas un contrôle d'une autre nature.** Même version, mêmes vérificateurs que sur la page du MIT : c'est une machine de plus. Une erreur commune à ces programmes, ou dans la façon dont les énoncés sont écrits, passerait ici comme là-bas.
+- **Les définitions ne sont pas relues.** Les cinq phrases s'appuient sur les définitions de Mathlib : ζ, les caractères, les fonctions L. Qu'elles disent bien ce que disent les mathématiciens, nous ne l'avons pas vérifié. La page du MIT note aussi que cette version s'appuie sur une Mathlib plus récente que celle de la démonstration d'origine, sans que l'équivalence des deux ait été contrôlée.
+- **Mathlib n'a pas été reconstruite ici** : elle vient du cache officiel, comme sur la page du MIT.
+- **Deux comparaisons manquent** : les empreintes des exports, et le compte des lignes de code.
+- **Une seule version est contrôlée** : la version courte du 25 novembre, pas la démonstration d'origine et ses 17 millions de lignes.
+
+Ce dossier ne démontre toujours pas l'hypothèse de Riemann : il a fait tourner chez lui la vérification d'un travail qui n'est pas le sien.
+
+Fichiers : [`verification/rapport_verification_grh.md`](verification/rapport_verification_grh.md) (le rapport complet : machine, commandes, sorties, écarts) ; [`verification/verifier_grh_pour_claude_code.md`](verification/verifier_grh_pour_claude_code.md) (la marche à suivre, avec ce que l'essai y corrige).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -2530,7 +2592,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, la regarder pour d'autres d, et faire revérifier la version courte sur un ordinateur personnel.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; restent, de ce côté, à lire les définitions de Mathlib sur lesquelles reposent les cinq énoncés, et à comparer les empreintes des exports.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.
@@ -2594,5 +2656,6 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 - La limite de l'unité : H. Montgomery, K. Soundararajan, [Primes in short intervals](https://arxiv.org/abs/math/0409258), arXiv:math/0409258 (la variance H · ln(N/H) et les sommes de séries singulières, pour k = 1) ; V. Kuperberg, [Odd moments in the distribution of primes](https://arxiv.org/abs/2109.03767) (2021), qui rappelle ce résultat.
 - Le barreau des nombres premiers seuls : H. Cramér, Ein Mittelwertsatz in der Primzahltheorie, Mathematische Zeitschrift 12 (1922) ; L. Schoenfeld, Sharper bounds for the Chebyshev functions θ(x) and ψ(x), II, Mathematics of Computation 30 (1976).
 - La démonstration, état au 17 décembre 2026 (pages lues ce jour-là, par des résumés) : les pages de vérification d'A. Sutherland (MIT, mises à jour du 27 novembre), pour [la démonstration d'origine](https://math.mit.edu/~drew/grh/) et pour [la version courte](https://math.mit.edu/~drew/shortgrh/) ; W. Banks, [The Alpöge–Claude proof of the Riemann hypothesis](https://arxiv.org/abs/2612.09198) (exposé daté du 5 décembre, dont nous n'avons lu que le début) ; O. Holtz, [The Riemann Hypothesis for Humans](https://arxiv.org/abs/2612.03144) (note datée du 30 novembre ; le critère de la section vient de là) ; [L'hypothèse de Riemann expliquée simplement](https://progresser-en-maths.com/hypothese-de-riemann/) (état au 12 décembre) ; [Questions in the Form of Answers](https://www.theringer.com/2026/12/14/tech/ai-riemann-hypothesis-math-anthropic-openai), The Ringer (14 décembre).
+- La revérification des 18 et 19 décembre 2026 : commandes, empreintes et comptes de la [page du MIT sur la version courte](https://math.mit.edu/~drew/shortgrh/) (relue le 19 décembre) ; le dépôt [lsernau/grh-lean](https://github.com/lsernau/grh-lean) ; Z. G. Molnár, [From Proof Construction to Independent Checking: Reproducing the Lean Verification of RH and Dirichlet GRH on AArch64](https://arxiv.org/pdf/2611.39024) (une reproduction sur machine ARM, sous des plafonds de 48 et 72 Gio).
 
 Réalisé avec l'aide de Claude (Anthropic).
