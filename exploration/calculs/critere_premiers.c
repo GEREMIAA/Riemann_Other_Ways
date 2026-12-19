@@ -15,7 +15,11 @@
  * Méthode : un crible sur les m tels que 1 + Q m soit premier.
  *
  * usage : gcc -O2 -o critere_premiers critere_premiers.c -lm ; ./critere_premiers 15 > critere_premiers.txt
+ *         ./critere_premiers 14 46199 : la même chose pour un autre d permis (premier, congru à 9239 modulo 18480), jusqu'à 10^14
  *         (jusqu'à 10^13 : quelques secondes ; jusqu'à 10^15, le fichier publié : un quart d'heure)
+ *
+ * Depuis le 19 décembre 2026 : la définition lue dans la preuve en Lean (primeError) est cette même grandeur, à la constante près. La preuve la majore
+ * point par point pour y assez grand, et pour chaque d permis : voir ../verification/definition_de_l_erreur.md et critere_autres_d.py.
  *
  * HONNÊTETÉ : ce calcul ne démontre rien. Il montre, jusqu'à une borne finie, la grandeur que la démonstration majore pour tout y.
  */
@@ -34,7 +38,8 @@ static u64 inverse(u64 a, u64 p) { long long t = 0, nt = 1, r = (long long)p, nr
 
 int main(int argc, char **argv) {
     int e = argc > 1 ? atoi(argv[1]) : 13; u64 ymax = 1; for (int i = 0; i < e; i++) ymax *= 10;
-    u64 d = 9239; while (!premier(d)) d += Q;
+    u64 d = argc > 2 ? strtoull(argv[2], NULL, 10) : 9239;                                  /* par défaut, le plus petit d permis */
+    if (!premier(d) || d % Q != 9239) { fprintf(stderr, "d doit être un nombre premier congru à 9239 modulo %llu\n", (unsigned long long)Q); return 1; }
     char *residu = calloc(d, 1); for (u64 i = 1; i < d; i++) residu[i * i % d] = 1;          /* chi_d(a) = 1 si a est un carré modulo d */
     /* les jalons : les quatrièmes puissances, et 100 par décade */
     int nj = 0; u64 *J = malloc(sizeof(u64) * 200000);

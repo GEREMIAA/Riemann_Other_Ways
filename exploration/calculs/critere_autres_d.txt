@@ -1,0 +1,27 @@
+L'ERREUR QUE MAJORE LA DÉMONSTRATION, POUR 5 NOMBRES d PERMIS : M = 18480 (phi = 3840), jusqu'à 10^14
+==============================================================================================================
+D'après la définition lue dans la preuve en Lean (dépôt lsernau/grh-lean, voir verification/definition_de_l_erreur.md) :
+    primeError d M x = somme des l(n)/n pour n <= x  -  (somme des l(n) pour n <= x) / x  -  ln x / phi(M)  -  constante
+    l(n) = Lambda(n) (1 - (n/d)) si n est congru à 1 modulo M, 0 sinon ; (n/d) est le symbole de Legendre.
+Pour la fonction zêta, M = 18480 et d parcourt les nombres premiers congrus à 9239 modulo 18480 : 9239, 46199, 64679, 138599, 230999...
+La preuve majore cette erreur, d'un seul côté, par x^(-1/2 + 8 eps) pour x assez grand, et pour CHACUN de ces d.
+
+La constante n'est pas calculée ici : elle est réglée sur la dernière décade (moyenne pesée par y), comme dans critere.py.
+Une erreur e sur elle ajoute e racine(y) : on ne lit donc le résultat que jusqu'à 10^(n - 2).
+
+Lecture de 10^3 à 10^12 ; les deux dernières décades servent au réglage de la constante.
+r(y) = racine(y) fois l'erreur. D(y) = racine(y) (U(y) - U(y')), y' deux décades plus haut : le même contrôle sans aucun réglage.
+
+       d       termes   constante réglée   r : min      max   D : min      max   moyenne de r par tranche de deux décades
+    9239    417295749     -0.00372177164    -0.017   +0.251    -0.017   +0.237   +0.137 +0.214 +0.086 +0.022 +0.005
+   46199    417304598     -0.00350802149    -0.109   +0.196    -0.106   +0.189   +0.111 +0.172 +0.029 -0.071 -0.005
+   64679    417301120     -0.00345456308    -0.182   +0.204    -0.174   +0.210   +0.104 +0.159 -0.057 -0.126 -0.053
+  138599    417290482     -0.00343197402    -0.015   +0.172    -0.024   +0.160   +0.101 +0.124 +0.044 +0.092 +0.116
+  230999    417309866     -0.00283419318    -0.059   +0.186    -0.060   +0.186   +0.031 +0.059 +0.120 -0.010 -0.033
+
+Ce que vaut le réglage : pour d = 9239, la constante réglée jusqu'à 10^15 vaut -0.00372178725.
+   L'écart avec le réglage jusqu'à 10^14 déplace r de +0.016 en 10^12, et dix fois moins en 10^10.
+
+En tout : pour ces 5 valeurs de d, r(y) reste entre -0.182 et +0.251 de 10^3 à 10^12.
+La preuve demande r(y) <= y^(8 eps) pour y assez grand, avec 0 < eps < 1/100 : une quantité qui dépasse 1.
+Ce que cela ne dit pas : rien pour les autres d, rien pour les autres modules, rien au-delà de la borne.

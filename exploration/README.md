@@ -8,7 +8,7 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 >
 > **Mise à jour du 17 décembre 2026.** Les vérifications par ordinateur tiennent toujours ; des exposés lisibles paraissent, mais personne ne dit encore avoir lu la démonstration en entier, et le prix Clay n'est pas attribué. Ce dossier s'en sert maintenant comme d'un théorème en un endroit (le barreau des nombres premiers seuls), en le disant, et il regarde par le calcul la grandeur que majore son premier chaînon lisible : voir, plus bas, « Le terme suivant, calculé à la main », « Le barreau du bas » et « Sers-toi de la démonstration, et démontrons-la ». Il ne démontre toujours rien lui-même.
 >
-> **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ». Le même jour, les définitions de Mathlib sur lesquelles reposent les énoncés ont été lues (« Ce que disent les mots des énoncés »), et une section fait le point sur deux questions : pourquoi personne n'y est arrivé seul, et peut-on faire plus court. Enfin, le fond et le neuf de la preuve ont été comptés sur notre machine (« Le fond et le neuf, mesurés sur notre machine »).
+> **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ». Le même jour, les définitions de Mathlib sur lesquelles reposent les énoncés ont été lues (« Ce que disent les mots des énoncés »), et une section fait le point sur deux questions : pourquoi personne n'y est arrivé seul, et peut-on faire plus court. Enfin, le fond et le neuf de la preuve ont été comptés sur notre machine (« Le fond et le neuf, mesurés sur notre machine »), et l'erreur que la preuve majore a été lue dans Lean : c'est la grandeur que ce dossier calculait déjà (« L'erreur que la preuve majore : c'est notre R(y) »).
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -2362,7 +2362,7 @@ Un seul côté suffit, et c'est un théorème de Landau (1905) qui le permet. Av
 - **Sans aucun réglage**, la différence entre la somme en y et la somme deux décades plus haut, multipliée par √y, reste entre −0,02 et +0,24 sur le même trajet.
 - **Les sommes du critère**, divisées par T², restent entre +0,03 et +0,44 pour T jusqu'à 1 778. Le critère demande seulement qu'elles ne grandissent pas plus vite qu'une puissance de T à peine supérieure à 2 : la marge est large.
 
-**Ce que ça ne montre pas.** Rien, au sens d'une démonstration : un calcul fini ne majore pas une somme pour tous les y, et c'est exactement ce que Lean a vérifié et que notre calcul ne refait pas. La constante de R(y) n'est pas calculée à part : seule la forme de R est testée, et le réglage laisse une incertitude de quelques centièmes en 10¹³. Un seul d est regardé, quand le critère les demande tous. Le critère est recopié d'une note que nous n'avons lue que par un résumé ; si nous l'avons mal transcrit, le calcul reste un test de l'hypothèse généralisée pour cette famille de nombres premiers, pas un test de la démonstration. Depuis, ses paramètres (18 480, et d ≡ 9 239) ont été retrouvés dans l'énoncé de Lean ; la définition de la somme elle-même reste à comparer (section « Le fond et le neuf »). Notre dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde, avec ses propres cribles, la grandeur que la démonstration tient.
+**Ce que ça ne montre pas.** Rien, au sens d'une démonstration : un calcul fini ne majore pas une somme pour tous les y, et c'est exactement ce que Lean a vérifié et que notre calcul ne refait pas. La constante de R(y) n'est pas calculée à part : seule la forme de R est testée, et le réglage laisse une incertitude de quelques centièmes en 10¹³. Un seul d est regardé, quand le critère les demande tous ; quatre autres l'ont été depuis (section « L'erreur que la preuve majore »). Le critère est recopié d'une note que nous n'avons lue que par un résumé ; si nous l'avons mal transcrit, le calcul reste un test de l'hypothèse généralisée pour cette famille de nombres premiers, pas un test de la démonstration. Depuis, ses paramètres (18 480, et d ≡ 9 239) ont été retrouvés dans l'énoncé de Lean (section « Le fond et le neuf »), puis la définition de la somme elle-même : c'est bien notre R(y), et Lean la majore point par point, pas en moyenne (section « L'erreur que la preuve majore »). Notre dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde, avec ses propres cribles, la grandeur que la démonstration tient.
 
 Programmes : [`calculs/critere_premiers.c`](calculs/critere_premiers.c) (le crible ; sortie dans [`calculs/critere_premiers.txt`](calculs/critere_premiers.txt)) ; [`calculs/critere.py`](calculs/critere.py) (sortie dans [`calculs/critere.txt`](calculs/critere.txt)).
 
@@ -2538,7 +2538,7 @@ Le dossier peut viser ceci : rendre un maillon lisible par un non-spécialiste,
 
 **La suite possible, avec un PC de 16 Go.**
 
-1. **Mesurer le neuf.** Refaire, sur le volume déjà vérifié et sans rien télécharger, le partage publié entre le fond et l'argument neuf. Puis compter ce que le théorème central utilise vraiment. C'est fait depuis : voir la section suivante. Reste à lire, dans Lean, la définition de l'erreur que la preuve majore, pour la comparer à notre R(y).
+1. **Mesurer le neuf.** Refaire, sur le volume déjà vérifié et sans rien télécharger, le partage publié entre le fond et l'argument neuf. Puis compter ce que le théorème central utilise vraiment. C'est fait depuis : voir la section suivante. Reste à lire, dans Lean, la définition de l'erreur que la preuve majore, pour la comparer à notre R(y) : lue elle aussi, voir « L'erreur que la preuve majore ».
 2. **Un cas d'école par maillon.** Après le critère et le sinus lemniscatique : le second déterminant du cahier d'exercices, puis une chaîne de deux ou trois maillons.
 3. **Relire une unité de l'Atlas.** Ce projet découpe la version lisible en 803 unités à relire. Il s'adresse d'abord aux spécialistes et aux utilisateurs de Lean, et aucune relecture n'y était encore acceptée début décembre.
 
@@ -2600,7 +2600,7 @@ Le total compte aussi les 9 déclarations des énoncés et des théorèmes finau
 
 - **C'est le chaînon de la section sur le critère, tel que Lean l'écrit.** Le critère d'un côté (son fichier s'appelle OneSidedCriterion, « critère à sens unique »), la majoration de l'autre. Tout le reste de la preuve sert à établir la majoration.
 - **Les paramètres sont ceux de notre calcul.** Lean demande un nombre N₀ multiple de 18 480, et un nombre premier d tel que N₀ divise 2(d + 1) sans diviser d + 1. Pour N₀ = 18 480, cela se lit d ≡ 9 239 modulo 18 480 ; Lean en déduit que d ≡ 7 modulo 8. Notre d = 9 239 remplit ces conditions. Nous avions pris ces nombres dans une note lue par un résumé ; les voici dans l'énoncé vérifié.
-- **Il reste à lire l'erreur elle-même.** Le rapport donne son nom (primeError) et son type, pas sa définition. Tant qu'on ne l'a pas lue, on ne sait pas si c'est exactement la grandeur R(y) que nous avons calculée jusqu'à 10¹⁵.
+- **Il reste à lire l'erreur elle-même.** Le rapport donne son nom (primeError) et son type, pas sa définition. Tant qu'on ne l'a pas lue, on ne sait pas si c'est exactement la grandeur R(y) que nous avons calculée jusqu'à 10¹⁵. C'est fait depuis : voir la section suivante.
 
 **La forme : une longue descente.**
 
@@ -2624,6 +2624,66 @@ Le total compte aussi les 9 déclarations des énoncés et des théorèmes finau
 - **Rien de neuf sur la preuve elle-même.** On a compté ; on n'a rien démontré, et ce dossier ne démontre toujours pas l'hypothèse de Riemann.
 
 Fichiers : [`verification/mesure_du_neuf.md`](verification/mesure_du_neuf.md) (le rapport complet : règles, tableaux, programmes) ; [`verification/mesurer_le_neuf_pour_claude_code.md`](verification/mesurer_le_neuf_pour_claude_code.md) (la marche à suivre).
+
+## L'erreur que la preuve majore : c'est notre R(y)
+
+**La question.** Le théorème final tient en deux coups : un critère, et la majoration d'une erreur que Lean nomme « primeError ». La section sur le critère calculait une grandeur R(y), prise dans une note lue par un résumé. Est-ce la même ? Le 19 décembre 2026, Claude Code a recopié la définition de Lean sur le volume de la vérification, réseau coupé.
+
+**La définition, symbole par symbole.** L'erreur est une première somme, moins une seconde, moins un terme principal, moins une constante.
+
+| Dans Lean | En clair | Dans notre calcul |
+|---|---|---|
+| Le poids λ(n) | Λ(n) · (1 − (n/d)) si n ≡ 1 modulo M, et 0 sinon | le poids de chaque nombre premier |
+| La première somme | la somme des λ(n)/n pour n ≤ x | A(y) |
+| La seconde somme | la somme des λ(n) pour n ≤ x, divisée par x | Psi(y)/y |
+| Le terme principal | ln x / φ(M) | ln y / 3 840 |
+| La constante | une moyenne de dérivées logarithmiques de fonctions L, prise en s = 1 | une constante réglée à la main |
+
+Λ est la fonction de von Mangoldt, et (n/d) le symbole de Legendre.
+
+- **Les quatre premières lignes sont les mêmes, symbole pour symbole.** C'est une lecture, faite morceau par morceau dans le rapport. Un programme indépendant redonne par ailleurs nos sommes de référence à quinze chiffres : notre définition est bien celle que nous croyions calculer.
+- **La constante, Lean la définit ; nous, nous la réglons.** Chez Lean, elle sort des fonctions L des 3 840 caractères du module et de leurs 3 840 tordues : 7 680 fonctions. Elle ne se calcule pas en quelques lignes. Le commentaire de la version lisible dit que c'est la constante pour laquelle l'erreur tend vers zéro. C'est ainsi que la nôtre est réglée : les deux désignent donc le même nombre, que nous ne connaissons qu'à quelques milliardièmes près.
+
+**Le verdict.** À cette erreur de réglage près, notre R(y) est l'erreur de Lean pour M = 18 480 et d = 9 239 : la grandeur même que le théorème majore. C'est une lecture : deux formules comparées à l'œil et par un calcul, pas une égalité vérifiée par Lean.
+
+**Ce que la preuve demande vraiment.** L'assemblage final tient en 22 lignes de Lean, et la majoration en 21. On y lit trois choses que la note ne disait pas ainsi.
+
+- **Point par point, pas en moyenne.** Lean majore l'erreur elle-même : pour tout x assez grand, elle doit rester sous x^(−1/2 + 8ε). La note parlait de sommes sur les quatrièmes puissances ; c'était une variante.
+- **D'un seul côté.** Rien n'est demandé vers le bas.
+- **Pour tous les d, et pour tous les modules.** Pour un caractère de module q, Lean passe au module 18 480 q et prend tous les nombres premiers d ≡ 9 240 q − 1. Pour la fonction ζ, q = 1 : ce sont les d ≡ 9 239 modulo 18 480, soit 9 239, 46 199, 64 679, 138 599, 230 999, et ainsi de suite. Le nôtre était le premier.
+
+Les 22 lignes se lisent ainsi. On suppose un zéro ρ à droite de la droite. On pose ε = (Re ρ − 1/2) / 51, en plafonnant Re ρ à 1. On passe au module 18 480 q. Le critère, pris avec β = 1/2 + 8ε, qui est plus petit que Re ρ, dit qu'il n'y a pas de zéro au-delà de β dès que l'erreur finit sous x^(β − 1) pour chaque d. La majoration le donne. Il n'y a donc pas de zéro en ρ.
+
+**Quatre autres d.** Puisque la preuve les demande tous, nous avons refait le calcul pour les quatre d suivants, jusqu'à 10¹⁴. Les deux dernières décades servent à régler chaque constante : on lit le résultat de 10³ à 10¹².
+
+![√y fois l'erreur que la preuve majore, de 10³ à 10¹², pour les cinq premiers nombres d permis : les cinq courbes restent dans une bande](critere_autres_d.png)
+
+| d | Termes de la somme | Constante réglée | √y fois l'erreur, de 10³ à 10¹² |
+|---|---|---|---|
+| 9 239 | 417 295 749 | −0,003722 | de −0,02 à +0,25 |
+| 46 199 | 417 304 598 | −0,003508 | de −0,11 à +0,20 |
+| 64 679 | 417 301 120 | −0,003455 | de −0,18 à +0,20 |
+| 138 599 | 417 290 482 | −0,003432 | de −0,02 à +0,17 |
+| 230 999 | 417 309 866 | −0,002834 | de −0,06 à +0,19 |
+
+- **Les cinq restent dans une bande**, entre −0,18 et +0,25, pendant que √y est multiplié par 31 623.
+- **La preuve demande bien moins** : que cette grandeur reste sous y^(8ε), une quantité qui dépasse 1.
+- **Ce que vaut le réglage.** Pour d = 9 239, régler la constante jusqu'à 10¹⁴ ou jusqu'à 10¹⁵ déplace la courbe de 0,016 en 10¹², et dix fois moins en 10¹⁰.
+
+**Ce que cela change pour la section sur le critère.** Le panneau A de sa figure montre, pour le premier d, exactement ce que le théorème majore. Son panneau B, les sommes sur les quatrièmes puissances, illustre la variante de la note, pas l'énoncé de Lean.
+
+**D'où vient le critère.** L'en-tête du fichier de Lean cite Landau (1905), le traité de Montgomery et Vaughan, et un article de M. Suzuki (2024) sur des variantes d'une conjecture de Tchebychev.
+
+**Ce que ça ne montre pas.**
+
+- **C'est une lecture.** Dire que deux formules écrites différemment sont la même n'est pas une vérification par Lean.
+- **La constante n'est pas calculée.** Chaque courbe dépend d'un réglage ; seule sa forme est testée.
+- **Cinq d sur une infinité, et un seul module** : celui qui sert à la fonction ζ.
+- **Un calcul fini ne majore rien pour tout x.** Ce dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde la grandeur que la démonstration tient.
+
+**La suite possible.** L'en-tête du fichier principal de la preuve contient, en 115 lignes, le plan écrit par ses auteurs. Il n'est pas encore recopié : le lire, et le comparer au plan en six étapes de la section « Gödel ».
+
+Fichiers : [`verification/definition_de_l_erreur.md`](verification/definition_de_l_erreur.md) (le rapport : définitions, énoncés, extraits de la preuve) ; [`verification/lire_l_erreur_pour_claude_code.md`](verification/lire_l_erreur_pour_claude_code.md) (la marche à suivre). Programmes : [`calculs/critere_premiers.c`](calculs/critere_premiers.c) (le crible, qui prend maintenant le nombre d en second argument) ; [`calculs/critere_autres_d.py`](calculs/critere_autres_d.py) (sortie dans [`calculs/critere_autres_d.txt`](calculs/critere_autres_d.txt)).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -2792,7 +2852,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. Restent, de ce côté : comparer les empreintes des exports, et lire dans Lean la définition de l'erreur que la preuve majore, pour la comparer à notre R(y).
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Restent, de ce côté : comparer les empreintes des exports, calculer à part la constante de cette erreur, et lire le plan que les auteurs ont écrit en tête du fichier principal.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.
