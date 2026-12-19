@@ -8,7 +8,7 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 >
 > **Mise à jour du 17 décembre 2026.** Les vérifications par ordinateur tiennent toujours ; des exposés lisibles paraissent, mais personne ne dit encore avoir lu la démonstration en entier, et le prix Clay n'est pas attribué. Ce dossier s'en sert maintenant comme d'un théorème en un endroit (le barreau des nombres premiers seuls), en le disant, et il regarde par le calcul la grandeur que majore son premier chaînon lisible : voir, plus bas, « Le terme suivant, calculé à la main », « Le barreau du bas » et « Sers-toi de la démonstration, et démontrons-la ». Il ne démontre toujours rien lui-même.
 >
-> **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ». Le même jour, les définitions de Mathlib sur lesquelles reposent les énoncés ont été lues (« Ce que disent les mots des énoncés »), et une section fait le point sur deux questions : pourquoi personne n'y est arrivé seul, et peut-on faire plus court.
+> **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ». Le même jour, les définitions de Mathlib sur lesquelles reposent les énoncés ont été lues (« Ce que disent les mots des énoncés »), et une section fait le point sur deux questions : pourquoi personne n'y est arrivé seul, et peut-on faire plus court. Enfin, le fond et le neuf de la preuve ont été comptés sur notre machine (« Le fond et le neuf, mesurés sur notre machine »).
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -2362,7 +2362,7 @@ Un seul côté suffit, et c'est un théorème de Landau (1905) qui le permet. Av
 - **Sans aucun réglage**, la différence entre la somme en y et la somme deux décades plus haut, multipliée par √y, reste entre −0,02 et +0,24 sur le même trajet.
 - **Les sommes du critère**, divisées par T², restent entre +0,03 et +0,44 pour T jusqu'à 1 778. Le critère demande seulement qu'elles ne grandissent pas plus vite qu'une puissance de T à peine supérieure à 2 : la marge est large.
 
-**Ce que ça ne montre pas.** Rien, au sens d'une démonstration : un calcul fini ne majore pas une somme pour tous les y, et c'est exactement ce que Lean a vérifié et que notre calcul ne refait pas. La constante de R(y) n'est pas calculée à part : seule la forme de R est testée, et le réglage laisse une incertitude de quelques centièmes en 10¹³. Un seul d est regardé, quand le critère les demande tous. Le critère est recopié d'une note que nous n'avons lue que par un résumé ; si nous l'avons mal transcrit, le calcul reste un test de l'hypothèse généralisée pour cette famille de nombres premiers, pas un test de la démonstration. Notre dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde, avec ses propres cribles, la grandeur que la démonstration tient.
+**Ce que ça ne montre pas.** Rien, au sens d'une démonstration : un calcul fini ne majore pas une somme pour tous les y, et c'est exactement ce que Lean a vérifié et que notre calcul ne refait pas. La constante de R(y) n'est pas calculée à part : seule la forme de R est testée, et le réglage laisse une incertitude de quelques centièmes en 10¹³. Un seul d est regardé, quand le critère les demande tous. Le critère est recopié d'une note que nous n'avons lue que par un résumé ; si nous l'avons mal transcrit, le calcul reste un test de l'hypothèse généralisée pour cette famille de nombres premiers, pas un test de la démonstration. Depuis, ses paramètres (18 480, et d ≡ 9 239) ont été retrouvés dans l'énoncé de Lean ; la définition de la somme elle-même reste à comparer (section « Le fond et le neuf »). Notre dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde, avec ses propres cribles, la grandeur que la démonstration tient.
 
 Programmes : [`calculs/critere_premiers.c`](calculs/critere_premiers.c) (le crible ; sortie dans [`calculs/critere_premiers.txt`](calculs/critere_premiers.txt)) ; [`calculs/critere.py`](calculs/critere.py) (sortie dans [`calculs/critere.txt`](calculs/critere.txt)).
 
@@ -2419,7 +2419,7 @@ Quatre remarques de lecture :
 - **Ce n'est pas un contrôle d'une autre nature.** Même version, mêmes vérificateurs que sur la page du MIT : c'est une machine de plus. Une erreur commune à ces programmes, ou dans la façon dont les énoncés sont écrits, passerait ici comme là-bas.
 - **Les définitions ne sont pas relues.** Les cinq phrases s'appuient sur les définitions de Mathlib : ζ, les caractères, les fonctions L. Qu'elles disent bien ce que disent les mathématiciens, nous ne l'avions pas vérifié ce jour-là ; nous les avons lues depuis, en amateurs (section suivante). La page du MIT note aussi que cette version s'appuie sur une Mathlib plus récente que celle de la démonstration d'origine, sans que l'équivalence des deux ait été contrôlée.
 - **Mathlib n'a pas été reconstruite ici** : elle vient du cache officiel, comme sur la page du MIT.
-- **Deux comparaisons manquent** : les empreintes des exports, et le compte des lignes de code.
+- **Deux comparaisons manquent** : les empreintes des exports, et le compte des lignes de code. Depuis, les lignes de code ont été recomptées : 76 149, exactement le chiffre publié (section « Le fond et le neuf »). Il manque toujours les empreintes des exports.
 - **Une seule version est contrôlée** : la version courte du 25 novembre, pas la démonstration d'origine et ses 17 millions de lignes.
 
 Ce dossier ne démontre toujours pas l'hypothèse de Riemann : il a fait tourner chez lui la vérification d'un travail qui n'est pas le sien.
@@ -2504,7 +2504,7 @@ Trois réserves. Ce n'est pas la machine seule non plus : Alpöge a choisi la d
 **Peut-on faire plus court ?** Plus court, c'est acquis. Plus simple, personne ne le sait.
 
 - **La version pour machine** est passée de 17,4 millions de lignes à 112 827 en cinq jours : environ 150 fois moins. Le chiffre de « 250 000 pages », repris partout, était une plaisanterie, d'après Alpöge lui-même.
-- **Deux tiers de cette version sont du fond.** Sur 71 000 lignes de code, 48 000 redémontrent des résultats déjà publiés, et 23 000 portent l'argument neuf. Un article écrit par un humain citerait ce fond au lieu de le refaire.
+- **Deux tiers de cette version sont du fond.** Un article y compte environ 48 000 lignes de code, sur 71 000, qui redémontrent des résultats déjà publiés. Notre propre compte, fait depuis, donne 51 280 sur 76 149, et 24 850 pour l'argument neuf (section suivante). Un article écrit par un humain citerait ce fond au lieu de le refaire.
 - **Des textes pour humains existent déjà.** Aucun n'est à la fois complet et relu par un expert :
 
 | Texte | Longueur | État |
@@ -2538,11 +2538,92 @@ Le dossier peut viser ceci : rendre un maillon lisible par un non-spécialiste,
 
 **La suite possible, avec un PC de 16 Go.**
 
-1. **Mesurer le neuf.** Refaire, sur le volume déjà vérifié et sans rien télécharger, le partage publié entre le fond et l'argument neuf. Puis compter ce que le théorème central utilise vraiment.
+1. **Mesurer le neuf.** Refaire, sur le volume déjà vérifié et sans rien télécharger, le partage publié entre le fond et l'argument neuf. Puis compter ce que le théorème central utilise vraiment. C'est fait depuis : voir la section suivante. Reste à lire, dans Lean, la définition de l'erreur que la preuve majore, pour la comparer à notre R(y).
 2. **Un cas d'école par maillon.** Après le critère et le sinus lemniscatique : le second déterminant du cahier d'exercices, puis une chaîne de deux ou trois maillons.
 3. **Relire une unité de l'Atlas.** Ce projet découpe la version lisible en 803 unités à relire. Il s'adresse d'abord aux spécialistes et aux utilisateurs de Lean, et aucune relecture n'y était encore acceptée début décembre.
 
 **Ce que ça ne montre pas.** Rien de ce qui précède n'est une démonstration, ni un jugement d'expert : c'est un état des lieux, fait de seconde main. L'article de Scientific American, souvent cité, n'a pas pu être ouvert. Les dates de Weil, de Stepanov et de Newman viennent de la culture générale. Et ce dossier ne démontre toujours pas l'hypothèse de Riemann.
+
+## Le fond et le neuf, mesurés sur notre machine
+
+**La question.** La section précédente reprenait des chiffres d'articles : deux tiers de la preuve seraient du fond, un tiers du neuf. Les retrouve-t-on chez nous ? Reste-t-il de quoi couper ? Et sur quoi le théorème final s'appuie-t-il, exactement ? Le 19 décembre 2026, Claude Code a compté tout cela sur le volume de la vérification, réseau coupé, sans rien télécharger.
+
+Deux mots d'abord. La version courte range ses fichiers en deux dossiers : le fond (des résultats que ses auteurs tiennent pour connus) et le neuf (l'argument propre à cette preuve). Ce sont des noms de dossiers : compter leurs lignes, ce n'est pas juger de ce qui est nouveau.
+
+![Les déclarations écrites à la main, à chaque distance du théorème final : le neuf domine jusqu'à la distance 3, le fond à partir de 4 ; et les trois couches : le neuf, le fond, Mathlib](fond_et_neuf.png)
+
+**Les lignes.**
+
+| | Fichiers | Lignes | Dont lignes de code |
+|---|---|---|---|
+| Le fond | 573 | 77 850 | 51 280 |
+| Le neuf | 219 | 34 948 | 24 850 |
+| Les énoncés et les cinq théorèmes finaux | 2 | 29 | 19 |
+| En tout | 794 | 112 827 | 76 149 |
+
+- **Le neuf fait un tiers du code** (33 %), le fond deux tiers. Le partage annoncé se retrouve.
+- **76 149 lignes de code : exactement le chiffre de la page du MIT**, que nous n'avions pas recompté. Pour la version lisible, nous trouvons 477 124 lignes, dont 299 902 de code : exactement ceux de l'Atlas. Trois comptes faits séparément tombent d'accord.
+
+**Les déclarations.** Une déclaration est une définition ou un théorème. Lean en fabrique beaucoup tout seul, des morceaux de preuve qu'il nomme lui-même : on les compte à part.
+
+| | Écrites à la main | Dont théorèmes | Dont définitions | Fabriquées par Lean |
+|---|---|---|---|---|
+| Le fond | 9 607 | 6 695 | 2 542 | 24 719 |
+| Le neuf | 3 111 | 2 017 | 961 | 14 357 |
+| En tout | 12 727 | 8 717 | 3 507 | 39 077 |
+
+Le total compte aussi les 9 déclarations des énoncés et des théorèmes finaux.
+
+- **L'argument neuf, ce sont 2 017 théorèmes et 961 définitions.**
+- **Ces comptes dépendent de la règle.** Un article annonce 41 089 déclarations pour la même version, sans dire comment il compte. L'Atlas en trouve 28 161 sur la version lisible, en rattachant chaque auxiliaire à son propriétaire. Aucun de nos nombres ne coïncide avec les leurs. Un seul recoupement : l'Atlas trouve 31 935 constantes extérieures citées, et nous 31 932, sur deux versions différentes.
+
+**Il n'y a rien à couper.** Le théorème central dit qu'aucune fonction L de Dirichlet ne s'annule à droite de la droite critique. Il se sert de 12 547 des 12 727 déclarations écrites à la main : 98,6 %. Tous les fichiers du fond et du neuf lui servent. Il ne reste que 146 déclarations inutilisées dans le fond, et 26 dans le neuf. La version courte est déjà resserrée : on ne la raccourcira pas en élaguant.
+
+**Trois couches, pas deux.** Sous le fond, il y a Mathlib (figure, B).
+
+| Couche | Ce que c'est | Taille |
+|---|---|---|
+| Le neuf | l'argument propre à cette preuve | 3 111 déclarations écrites à la main |
+| Le fond | la littérature spécialisée, formalisée pour l'occasion | 9 607 déclarations écrites à la main |
+| Mathlib | les mathématiques générales, déjà formalisées | 29 302 déclarations citées directement |
+
+- **Mathlib fournit surtout de l'algèbre** (8 138 déclarations), puis la théorie des anneaux (3 189), l'analyse (2 554) et la topologie (2 508). La théorie des nombres n'en donne que 866.
+- **La frontière entre le neuf et le fond est large.** Le neuf cite directement 4 242 déclarations du fond : 2 732 théorèmes, 1 364 définitions, 146 types et constructeurs. Les plus citées sont des définitions, nommées CMType, Shape ou FinPlace. Le fond n'est donc pas une poignée de grands théorèmes qu'on citerait en une ligne : c'est aussi tout un vocabulaire.
+- **Ce n'est pas le compte d'un article.** Le texte pour humains de 164 pages compte 867 résultats cités. Beaucoup de nos 4 242 citations sont de petits faits de rangement, qu'un auteur ne citerait pas.
+
+**La forme : deux coups.** Le théorème final s'appuie directement sur 14 déclarations écrites à la main. Deux portent l'argument ; les autres sont des définitions, des paramètres et de petits faits.
+
+| Le coup | Son nom dans Lean | Ce qu'il dit |
+|---|---|---|
+| La majoration | `eventually_primeError_le_rpow` | une certaine erreur sur les nombres premiers finit par rester sous x^(−1/2 + 8ε), pour tout ε assez petit |
+| Le critère | `entireL_ne_zero_of_primeError_le` | si cette erreur finit par rester sous x^(β − 1) pour tous les d permis, aucune fonction L du module ne s'annule au-delà de β |
+
+- **C'est le chaînon de la section sur le critère, tel que Lean l'écrit.** Le critère d'un côté (son fichier s'appelle OneSidedCriterion, « critère à sens unique »), la majoration de l'autre. Tout le reste de la preuve sert à établir la majoration.
+- **Les paramètres sont ceux de notre calcul.** Lean demande un nombre N₀ multiple de 18 480, et un nombre premier d tel que N₀ divise 2(d + 1) sans diviser d + 1. Pour N₀ = 18 480, cela se lit d ≡ 9 239 modulo 18 480 ; Lean en déduit que d ≡ 7 modulo 8. Notre d = 9 239 remplit ces conditions. Nous avions pris ces nombres dans une note lue par un résumé ; les voici dans l'énoncé vérifié.
+- **Il reste à lire l'erreur elle-même.** Le rapport donne son nom (primeError) et son type, pas sa définition. Tant qu'on ne l'a pas lue, on ne sait pas si c'est exactement la grandeur R(y) que nous avons calculée jusqu'à 10¹⁵.
+
+**La forme : une longue descente.**
+
+- **La plus longue chaîne compte 97 déclarations écrites à la main**, chacune citant la suivante : 49 dans le neuf, puis 48 dans le fond. Elle part du théorème final et finit dans les adèles. À en juger par les noms des fichiers, elle traverse les formes longues, le remplissage, la trace, l'échange, la bascule et la courbe, puis la représentation de Weil.
+- **Les étages** (figure, A). À une, deux ou trois citations du théorème final, le neuf domine ; à partir de quatre, c'est le fond. L'étage le plus large est le huitième : 2 171 déclarations. Le plus profond est le dix-huitième.
+- **Les preuves les plus lourdes.** Sur les vingt qui citent le plus de choses, 11 sont dans le neuf et 9 dans le fond. À en juger par leurs noms, celles du fond touchent à la formule de Siegel et Weil, aux représentations galoisiennes et aux périodes.
+
+**Ce que cela change pour « plus court ».**
+
+- **Couper ne donnera rien** : presque tout sert.
+- **Un article écrit par un humain garderait le neuf**, soit un tiers, et renverrait au fond. Mais les renvois seraient nombreux, et la plus longue chaîne compte déjà 49 maillons dans le neuf seul.
+- **Le poids est dans la majoration.** Le critère n'est que l'un des deux coups. Tout le reste de la preuve sert à la majoration : c'est elle qu'il faudrait simplifier.
+
+**Une chose montrée, pas expliquée.** On attendait que le fond ne cite jamais le neuf. Le compte trouve 77 citations dans ce sens. Toutes visent des auxiliaires fabriquées par Lean, aucune une déclaration écrite à la main, et aucun fichier du fond n'importe le neuf. C'est sans doute une affaire de rangement des auxiliaires ; nous ne savons pas l'expliquer.
+
+**Ce que ça ne montre pas.**
+
+- **Compter n'est pas juger.** « Fond » et « neuf » sont des noms de dossiers. Seul un lecteur peut dire quelles idées sont neuves.
+- **Une citation de Lean n'est pas une citation d'article.** Les 4 242 renvois du neuf vers le fond ne sont pas autant de références à écrire.
+- **Une correction.** La section précédente prêtait à un article le chiffre de 23 000 lignes pour le neuf. C'était une soustraction faite par l'outil de lecture, pas un chiffre de l'article. Le texte est corrigé, avec notre compte : 24 850.
+- **Rien de neuf sur la preuve elle-même.** On a compté ; on n'a rien démontré, et ce dossier ne démontre toujours pas l'hypothèse de Riemann.
+
+Fichiers : [`verification/mesure_du_neuf.md`](verification/mesure_du_neuf.md) (le rapport complet : règles, tableaux, programmes) ; [`verification/mesurer_le_neuf_pour_claude_code.md`](verification/mesurer_le_neuf_pour_claude_code.md) (la marche à suivre).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -2711,7 +2792,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Restent, de ce côté : comparer les empreintes des exports, et mesurer sur notre volume la part du fond et celle de l'argument neuf.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. Restent, de ce côté : comparer les empreintes des exports, et lire dans Lean la définition de l'erreur que la preuve majore, pour la comparer à notre R(y).
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.
