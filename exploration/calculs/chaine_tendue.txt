@@ -1,0 +1,113 @@
+Les comparaisons que l'essai « chaîne plus longue » a fait céder, relues et classées
+Source : verification/longueur_de_la_chaine.md. Notations et modèle : en tête de chaine_tendue.py.
+Points d'essai : 192, tous conformes aux conditions d'échelle. Exposant critique : le plus grand θ tel que
+la comparaison passe quand m = x^θ des deux côtés ; « favorable » : X = 100·L ; « lointain » : X un million de fois plus grand.
+
+  vraie contrainte              5
+  taille dérivée de m           4
+  m comparé à m                 4
+  chemin changé par la sonde    1
+  non relevé                    1
+  TOTAL                        15
+
+======== vraie contrainte ========
+
+New/Columns/LocalStatement.lean:226  Data.weylNormSq_Bmu_le  [le_of_hasLogBound]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : 2·M↑ + 11·X + B + 0,2·L + c + 9
+  grand côté : 12·X + B + 3·L
+  exposant critique : 0,514 (favorable), 0,5000 (lointain) ; marge à l'origine : 2,80 × L ; degré en m : 2
+
+New/Selmer/FitTwistsExist.lean:53  exists_isFitFamily  [le_of_hasLogBound]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : M↑ + 6·X + B + 1,2·L + c + 172
+  grand côté : −M↑ + 7·X + B + 3·L − 5
+  exposant critique : 0,509 (favorable), 0,5000 (lointain) ; marge à l'origine : 1,80 × L ; degré en m : 2
+
+New/Rows/HeckeValueHeight.lean:174  heightLe_inv_ratio  [le_of_hasLogBound]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : M↑ + 6·X + B + 0,2·L + c + 5
+  grand côté : −M↑ + 7·X + B + 3·L − 3
+  exposant critique : 0,514 (favorable), 0,5000 (lointain) ; marge à l'origine : 2,80 × L ; degré en m : 2
+
+New/Rows/ComparisonForms.lean:158  normSqAt_comparisonForm_le  [le_of_hasLogBound]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : M↑ + 11·X + B + 1,2·L + c + 111
+  grand côté : −M↑ + 12·X + B + 3·L − 3
+  exposant critique : 0,509 (favorable), 0,5000 (lointain) ; marge à l'origine : 1,80 × L ; degré en m : 2
+
+New/Columns/SizeEstimates.lean:103  Data.sum_allowedLoss_mul_log_le  [preuve explicite]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : M↑ + 11,5·X + B + 1,2·L + c + 36
+  grand côté : 12·X + B + 2·L + l1 − 1
+  exposant critique : 0,510 (favorable), 0,5000 (lointain) ; marge à l'origine : 0,97 × L ; degré en m : 1
+  variante où log N suit m (log N ≈ m·log b) : petit côté M↑ + M↓ + 11·X + B + 1,2·L + c + 36 ; degré en m : 2 ; exposant critique 0,505
+
+======== taille dérivée de m ========
+
+New/Data/Magnitudes.lean:154  instance (anonyme)  [of_mem_Icc]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : 22·M↑ + l1 + 16
+  grand côté : 11·X + 0,2·L
+  exposant critique : 0,500 (favorable), 0,5000 (lointain) ; marge à l'origine : 0,03 × L ; degré en m : 22
+
+New/Data/Magnitudes.lean:163  instance (anonyme)  [of_mem_Icc]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : M↑ + 5·X + 10
+  grand côté : 5,5·X + 12
+  exposant critique : 0,500 (favorable), 0,5000 (lointain) ; marge à l'origine : 0,00 × L ; degré en m : 1
+
+New/Seesaw/IndexTypes.lean:165  instance (anonyme)  [of_mem_Icc]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : M↑ + L + 30
+  grand côté : 0,5·X + L + 32
+  exposant critique : 0,500 (favorable), 0,5000 (lointain) ; marge à l'origine : 0,00 × L ; degré en m : 1
+
+New/Trace/GoodIdempotent.lean:29  instance (anonyme)  [of_mem_Icc]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : M↑
+  grand côté : 0,5·X + 2
+  exposant critique : 0,500 (favorable), 0,5000 (lointain) ; marge à l'origine : 0,00 × L ; degré en m : 1
+
+======== m comparé à m ========
+
+New/Columns/JetExponentBound.lean:214  Data.IsMarked.sum_lowColumns_le  [le_of_hasLogBound]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : passe
+  petit côté : −M↓ + 12·X + B + 0,2·L + c + 2
+  grand côté : −M↑ + 12·X + B + 2·L
+  exposant critique : aucun jusqu'à 3 (favorable), aucun jusqu'à 3 (lointain) ; marge à l'origine : 1,80 × L ; degré en m : 0
+
+New/Columns/MarkedPrimeType.lean:67  IsMarked.hasType_markOperator  [le_of_hasLogBound]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : passe
+  petit côté : −M↓ + 1
+  grand côté : −M↑ + L
+  exposant critique : aucun jusqu'à 3 (favorable), aucun jusqu'à 3 (lointain) ; marge à l'origine : 1,00 × L ; degré en m : 0
+
+New/Columns/LocalStatement.lean:240  Data.IsMarked.hasType_prod_markOperator_pow  [le_of_hasLogBound]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : passe
+  petit côté : M↑ − M↓ + 26·X + B + 1,2·L + c + 131
+  grand côté : 26·X + B + 2·L
+  exposant critique : 1,508 (favorable), 1,5000 (lointain) ; marge à l'origine : 0,80 × L ; degré en m : 0
+
+New/Rows/LiftVolumeHeight.lean:122  heightLe_liftVolume_ratio  [le_of_hasLogBound]
+  borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : passe
+  petit côté : −M↓ + 12·X + B + 3,2·L + c + 14
+  grand côté : −M↑ + 12·X + B + 4·L − 5
+  exposant critique : aucun jusqu'à 3 (favorable), aucun jusqu'à 3 (lointain) ; marge à l'origine : 0,80 × L ; degré en m : 0
+
+======== chemin changé par la sonde ========
+
+New/Exchange/RowsReached.lean:159  Data.eq_zero_of_orthogonal_gridLevelForms  [le_of_hasLogBound]
+  6 buts affichés, dont 5 sans exposants (« ?m < ?m ») ; le seul but formé :
+  borne d'origine : cède ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+  petit côté : (non linéaire)
+  grand côté : 30·B
+
+======== non relevé ========
+
+New/Rows/LineArithmetic.lean:73  Data.lineMultiplier_integral_and_small  [le_of_hasLogBound]
+  but vide dans le rapport : rien à relire
+
+Contrôle : les 13 comparaisons relues passent avec la borne d'origine et cèdent avec la borne affaiblie, comme dans Lean.
+Le but formé du chemin changé par la sonde est faux même à l'origine : c'était une alternative que la preuve d'origine écartait.
+Ce classement est une lecture, pas une démonstration : il ne dit pas pourquoi le ½ est le bon exposant.
