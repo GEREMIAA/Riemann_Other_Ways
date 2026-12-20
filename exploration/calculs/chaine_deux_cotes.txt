@@ -1,0 +1,169 @@
+Les deux essais sur la longueur de la chaîne, recoupés
+Sources : verification/longueur_de_la_chaine.md et verification/les_cinq_comparaisons.md. Notations : en tête de chaine_tendue.py.
+
+1. L'ESSAI « BORNE HAUTE » (m ≤ e²·x^0,6 au lieu de m ≤ e²·√x), avec le but qui manquait
+  vraie contrainte              6
+  taille dérivée de m           4
+  m comparé à m                 4
+  chemin changé par la sonde    1
+  TOTAL                        15
+
+  le but retrouvé : New/Rows/LineArithmetic.lean:73  Data.lineMultiplier_integral_and_small
+    borne d'origine : passe ; borne haute affaiblie : cède ; m = x^0,6 des deux côtés : cède
+    petit côté : M↑ + 11·X + B + 1,2·L + c + 153
+    grand côté : −M↑ + 12·X + B + 3·L − 3
+    exposant critique : 0,509 (favorable), 0,5000 (lointain) ; marge à l'origine : 1,80 × L ; degré en m : 2
+    classe : vraie contrainte
+
+2. CE QUE LEAN COMPARE, pour chaque vraie contrainte de la borne haute
+   (l'application retrouvée dans le dossier vérifié a les mêmes exposants que le but de la copie, à la borne d'origine)
+
+  New/Columns/LocalStatement.lean:226  Data.weylNormSq_Bmu_le  [le_of_hasLogBound ; 6 applications dans la preuve, dont 2 avec l'instance de m]
+    exposant critique : 0,514 (favorable) ; degré en m : 2
+    F = Real.exp (D.logX * 70) + ↑D.a * ↑(Fintype.card D.Φ) * ↑D.m * √D.b * (1 + ↑D.a)⁻¹ * 2 +
+                          ↑(Fintype.card D.Φ) * D.b * Real.log ↑D.N * 2 +
+                        ↑(Fintype.card D.Φ) * ↑D.m ^ 2 * √D.b * ↑D.h₂ ^ 2 +
+                      ↑(Fintype.card D.Φ) * ↑D.m ^ 2 * ↑D.b₁ +
+                    ↑(Fintype.card D.Φ) * ↑D.m ^ 2 * ↑D.b₂ +
+                  D.b * ↑D.m * 2 +
+                ↑D.m * Real.exp (D.logX * 30) * 2 -
+              ↑D.m * ∑ x, Real.log ↑(D.w 0 x).factorial +
+            ↑D.m * ∑ x, Real.log (P.bigOmega D.s * (↑D.gProd)⁻¹) * ↑(D.w 0 x) +
+          Real.exp (D.logX * 60) * 2
+    G = ↑D.a * ↑(Fintype.card D.Φ) * D.logB ^ 3
+    dans la même preuve, Lean compare aussi :  F = Real.log (↑(2 * D.a) + 1) - Real.log (P.bigOmega D.s / ↑D.gProd)   G = ↑D.m
+      exposant que Lean connaît à ce F : L + 101 ; les trois termes en m² de la comparaison ci-dessus sont m fois ce F, majoré par m
+      si ce F gardait son exposant au lieu d'être majoré par m : exposant critique 1,018 (favorable), 1,0000 (lointain)
+
+  New/Selmer/FitTwistsExist.lean:53  exists_isFitFamily  [le_of_hasLogBound ; 7 applications dans la preuve, dont 3 avec l'instance de m]
+    exposant critique : 0,509 (favorable) ; degré en m : 2
+    F = 4 *
+          (↑D.f *
+            (10 ^ 6 *
+              (↑D.m / ↑D.k *
+                (↑D.b₁ * Real.log ↑D.gProd +
+                  Real.log (↑(2 * D.b₁).factorial * ((↑D.b₁ + 30 * ↑D.h₂ ^ 3) ^ (30 * D.h₂ ^ 3 + 30 * D.h₂ ^ 3)) ^ D.h₂ ^ 3)))))
+    G = D.B₀ / 2
+
+  New/Rows/HeckeValueHeight.lean:174  Data.heightLe_inv_ratio  [lt_of_hasLogBound ; 5 applications dans la preuve, dont 2 avec l'instance de m]
+    exposant critique : 0,514 (favorable) ; degré en m : 2
+    F = D.x ^ 34 + (D.x ^ 34 + (↑D.f * ↑D.m / ↑D.k * D.b + D.x ^ 34))
+    G = D.B₀
+
+  New/Rows/ComparisonForms.lean:158  normSqAt_comparisonForm_le  [le_of_hasLogBound ; 2 applications dans la preuve, dont 1 avec l'instance de m]
+    exposant critique : 0,509 (favorable) ; degré en m : 2
+    F = 3 * (↑(Fintype.card (NumberField.InfinitePlace D.E)) * ((↑D.r + 5 * ↑D.r) * ((↑D.r + 5 * ↑D.r) * ↑D.h))) ^ 2 +
+          (2 *
+              (↑(Fintype.card (NumberField.InfinitePlace D.E)) *
+                  ((2 * ↑D.m + ↑D.m) * (↑D.b₁ + (↑D.b₂ + (↑D.h + ↑D.m * ↑D.h))) +
+                    (↑D.r + 5 * ↑D.r) * ((↑D.r + 5 * ↑D.r) * ↑D.h)) *
+                Real.log ↑D.gProd) +
+            (D.b +
+              (2 * ((2 * ↑D.m + ↑D.m) * ((↑D.r + (9 * ↑D.m + 1)) * (2 * ↑(numInfPlaces (P.E D.s)) * (2 * Real.log ↑D.gProd)))) +
+                (2 * D.b +
+                  (2 * (↑(Fintype.card D.Φ) * (↑D.h₂ * (2 * ↑D.m * (6 * ↑D.m + 1)))) +
+                    (2 * D.b + (2 * D.b + 2 * Real.log ↑Data.chosenGroupOrder)))))))
+    G = ↑D.r * D.B₀
+
+  New/Columns/SizeEstimates.lean:103  Data.sum_allowedLoss_mul_log_le  [le_of_hasLogBound ; 3 applications dans la preuve, dont 1 avec l'instance de m]
+    exposant critique : 0,510 (favorable) ; degré en m : 1
+    F = 4 * ↑D.m * ↑D.f * D.b * Real.log ↑D.N
+    G = 3 * ↑D.f * ↑D.a * D.logB ^ 2 * D.logX₁ * 2 / ↑(1, 0).1
+
+  New/Rows/LineArithmetic.lean:73  Data.lineMultiplier_integral_and_small  [le_of_hasLogBound ; 8 applications dans la preuve, dont 7 avec l'instance de m]
+    exposant critique : 0,509 (favorable) ; degré en m : 2
+    F = 2 * (Real.log ↑Data.chosenGroupOrder + Real.log ↑Data.chosenGroupOrder) +
+          2 *
+            (D.x ^ 30 +
+              (D.x ^ 30 +
+                (D.x₁ + D.x₁ +
+                  (D.x₁ + 2 * (2 * ↑(numInfPlaces (P.E D.s)) * (2 * ↑D.m + ↑D.m) ^ 2) * Real.log ↑D.gProd +
+                    (↑(31 * D.m * (Finset.univ.card * (D.b₁ + D.b₂ + D.h + D.m * D.h))) * 3 * 2 * Real.log ↑D.gProd / 2 +
+                      9 *
+                            (31 * ↑D.m *
+                              (↑(Fintype.card (NumberField.InfinitePlace D.E)) * (↑D.b₁ + ↑D.b₂ + ↑D.h + ↑D.m * ↑D.h))) *
+                          Real.log ↑D.gProd /
+                        2)))))
+    G = ↑D.r * D.B₀
+
+3. L'ESSAI « BORNE BASSE » (m ≥ x^0,4 au lieu de m ≥ √x)
+  vraie contrainte              3
+  taille dérivée de m           4
+  m comparé à m                 4
+  chemin changé par la sonde    1
+  TOTAL                        12   (plus une erreur, à un appel à preuve explicite : New/Main.lean, ligne 167, dont le but n'est pas affiché)
+
+  --- vraie contrainte ---
+  New/Curve/DepthPairs.lean:90  Data.exists_isFrobPacking  [le_of_hasLogBound]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : cède
+    petit côté : 5·X + B + 7
+    grand côté : 22·M↓ − 5·X + B − 3
+    plus petit exposant qui tient : 0,455 (favorable), 0,4545 (lointain)
+  New/Selmer/ThickSpacing.lean:57  not_thick_of_short_arc  [le_of_hasLogBound]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : cède
+    petit côté : 10·X + l1 + 41
+    grand côté : 22·M↓
+    plus petit exposant qui tient : 0,455 (favorable), 0,4545 (lointain)
+  New/Selmer/OnePlaceDefect.lean:75  block_defect_le_at_place  [le_of_hasLogBound]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : cède
+    petit côté : 120·X + 75
+    grand côté : 264·M↓
+    plus petit exposant qui tient : 0,455 (favorable), 0,4545 (lointain)
+
+  --- taille dérivée de m ---
+  New/Data/Magnitudes.lean:159  instance (anonyme)  [of_mem_Icc]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : cède
+    petit côté : 11·X
+    grand côté : 22·M↓
+    plus petit exposant qui tient : 0,500 (favorable), 0,5000 (lointain)
+  New/Data/Magnitudes.lean:168  instance (anonyme)  [of_mem_Icc]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : cède
+    petit côté : 5,5·X
+    grand côté : M↓ + 5·X
+    plus petit exposant qui tient : 0,500 (favorable), 0,5000 (lointain)
+  New/Seesaw/IndexTypes.lean:165  instance (anonyme)  [of_mem_Icc]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : cède
+    petit côté : 0,5·X + L
+    grand côté : M↓ + L
+    plus petit exposant qui tient : 0,500 (favorable), 0,5000 (lointain)
+  New/Trace/GoodIdempotent.lean:29  instance (anonyme)  [of_mem_Icc]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : cède
+    petit côté : 0,5·X − 4
+    grand côté : M↓ − 4
+    plus petit exposant qui tient : 0,500 (favorable), 0,5000 (lointain)
+
+  --- m comparé à m ---
+  New/Columns/JetExponentBound.lean:214  Data.IsMarked.sum_lowColumns_le  [le_of_hasLogBound]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : passe
+    petit côté : −M↓ + 12·X + B + 0,2·L + c + 2
+    grand côté : −M↑ + 12·X + B + 2·L
+    plus petit exposant qui tient : aucun (favorable), aucun (lointain)
+  New/Columns/MarkedPrimeType.lean:67  IsMarked.hasType_markOperator  [le_of_hasLogBound]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : passe
+    petit côté : −M↓ + 1
+    grand côté : −M↑ + L
+    plus petit exposant qui tient : aucun (favorable), aucun (lointain)
+  New/Columns/LocalStatement.lean:240  Data.IsMarked.hasType_prod_markOperator_pow  [le_of_hasLogBound]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : passe
+    petit côté : M↑ − M↓ + 26·X + B + 1,2·L + c + 131
+    grand côté : 26·X + B + 2·L
+    plus petit exposant qui tient : aucun (favorable), aucun (lointain)
+  New/Rows/LiftVolumeHeight.lean:122  heightLe_liftVolume_ratio  [le_of_hasLogBound]
+    borne d'origine : passe ; borne basse affaiblie : cède ; m = x^0,4 des deux côtés : passe
+    petit côté : −M↓ + 12·X + B + 3,2·L + c + 14
+    grand côté : −M↑ + 12·X + B + 4·L − 5
+    plus petit exposant qui tient : aucun (favorable), aucun (lointain)
+
+  --- chemin changé par la sonde ---
+  New/Exchange/RowsReached.lean:159  Data.eq_zero_of_orthogonal_gridLevelForms  [le_of_hasLogBound]
+    ce but est faux même à la borne d'origine : c'est une alternative que la preuve d'origine écartait
+
+4. LE RECOUPEMENT
+  taille dérivée de m : les mêmes 4 endroits dans les deux essais
+  m comparé à m : les mêmes 4 endroits dans les deux essais
+  chemin changé par la sonde : le même endroit dans les deux essais
+  vraie contrainte : 6 endroits dans l'essai « borne haute », 3 dans l'essai « borne basse », aucun en commun
+
+Contrôle : les 11 comparaisons relues du second essai passent avec la borne d'origine et cèdent avec la borne affaiblie, comme dans Lean.
+Le classement par le calcul et le recoupement par Lean disent la même chose : ce qui cède dans les deux essais compare m à lui-même.
+Ce classement est une lecture, pas une démonstration : il ne dit pas pourquoi le ½ est le bon exposant.

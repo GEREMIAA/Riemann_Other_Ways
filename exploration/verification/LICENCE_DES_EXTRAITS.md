@@ -1,8 +1,8 @@
 # Licence des extraits recopiés dans ce dossier
 
-Rédigé le 19 décembre 2026, complété le 20 décembre pour un sixième rapport.
+Rédigé le 19 décembre 2026, complété le 20 décembre pour un sixième, puis un septième rapport.
 
-Les textes, les figures et les programmes de ce dépôt sont sous la licence MIT du dépôt (fichier `LICENSE` à sa racine). **Font exception les extraits recopiés depuis deux autres projets**, dans six rapports de ce dossier. Ces extraits ne sont pas de nous : ils restent sous la licence de leur projet d'origine, la licence Apache 2.0.
+Les textes, les figures et les programmes de ce dépôt sont sous la licence MIT du dépôt (fichier `LICENSE` à sa racine). **Font exception les extraits recopiés depuis deux autres projets**, dans sept rapports de ce dossier. Ces extraits ne sont pas de nous : ils restent sous la licence de leur projet d'origine, la licence Apache 2.0.
 
 Cette note n'est pas un avis juridique. Elle dit d'où viennent les extraits, sous quelle licence, et ce qui a été changé.
 
@@ -15,7 +15,7 @@ Cette note n'est pas un avis juridique. Elle dit d'où viennent les extraits, so
 
 Le texte de la licence Apache 2.0 : <https://www.apache.org/licenses/LICENSE-2.0>. Il est aussi dans le fichier `LICENSE` de chacun des deux projets.
 
-## Les six rapports
+## Les sept rapports
 
 | Rapport | Ce qu'il recopie |
 |---|---|
@@ -25,6 +25,7 @@ Le texte de la licence Apache 2.0 : <https://www.apache.org/licenses/LICENSE-2.0
 | `definition_de_l_erreur.md` | des définitions, des énoncés, deux preuves courtes et des en-têtes de fichiers de la preuve |
 | `plan_des_auteurs.md` | l'en-tête du fichier principal, deux guides, des extraits de `README.md`, les lignes « Part of » et « This file » des fichiers, des énoncés |
 | `longueur_de_la_chaine.md` | trois fichiers de la preuve en entier (`Magnitudes.lean`, `Weights.lean`, `DataExist.lean`), des énoncés, des extraits de preuves, des sorties de Lean, et deux `diff` |
+| `les_cinq_comparaisons.md` | six preuves en entier, des définitions, des énoncés, des sorties de Lean, et deux `diff` |
 
 ## Ce qui a été changé
 
@@ -36,7 +37,7 @@ Rien dans le texte des extraits. Les programmes qui ont écrit les rapports ont 
 
 Les phrases en français autour des extraits sont de ce dossier.
 
-Un cas à part : `longueur_de_la_chaine.md` rend compte d'un essai fait dans une **copie modifiée** de la preuve. Les deux `diff` qu'il montre (dans `Magnitudes.lean` et `SizeEstimates.lean`) sont des changements faits par nous, pour cet essai, et non par les auteurs. Les fichiers modifiés eux-mêmes ne sont pas publiés ici. Tous les autres extraits de ce rapport viennent du dossier d'origine, non modifié.
+Un cas à part : `longueur_de_la_chaine.md` et `les_cinq_comparaisons.md` rendent compte de deux essais faits dans une **copie modifiée** de la preuve. Les `diff` qu'ils montrent (dans `Magnitudes.lean`, `SizeEstimates.lean` et `Main.lean`) sont des changements faits par nous, pour ces essais, et non par les auteurs. Les fichiers modifiés eux-mêmes ne sont pas publiés ici. Tous les autres extraits de ces deux rapports viennent du dossier d'origine, non modifié.
 
 ## Les fichiers NOTICE et ATTRIBUTION
 
