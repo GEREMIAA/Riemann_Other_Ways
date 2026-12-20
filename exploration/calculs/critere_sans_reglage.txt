@@ -1,0 +1,50 @@
+L'ERREUR QUE MAJORE LA DÉMONSTRATION, SANS RÉGLAGE : M = 18480 (phi = 3840), cinq nombres d, jusqu'à 10^15
+================================================================================================================
+D'après la définition lue dans la preuve en Lean (dépôt lsernau/grh-lean, voir verification/definition_de_l_erreur.md) :
+    primeError d M x = somme des l(n)/n pour n <= x  -  (somme des l(n) pour n <= x) / x  -  ln x / phi(M)  -  C(d, M)
+    l(n) = Lambda(n) (1 - (n/d)) si n est congru à 1 modulo M, 0 sinon ; (n/d) est le symbole de Legendre.
+La preuve majore cette erreur, d'un seul côté, par x^(-1/2 + 8 eps) pour x assez grand, et pour chaque d permis.
+
+Jusqu'ici la constante C(d, M) était réglée sur la dernière décade du calcul : les deux dernières décades ne testaient rien.
+Elle est maintenant calculée à part, par constante_erreur.c, à partir des 7 680 fonctions L qui la définissent dans Lean.
+On relit donc toute la route, de 10^3 à 10^15, sans aucun réglage : r(y) = racine(y) fois l'erreur.
+
+1. LES CONSTANTES, calculées à part (constante_erreur.c) et comparées au réglage
+   Contrôle du calcul : pour chaque d, L(1, (·/d)) racine(d)/pi doit être un entier, le nombre de classes h de Q(racine(-d)).
+   Le réglage : la moyenne de U sur la dernière décade, chaque jalon pesé par y (comme dans critere.py).
+
+         d          h calculé     constante calculée   réglée jusqu'à 10^14      écart   réglée jusqu'à 10^15      écart
+      9239   139,000000000000     -0,003721789078746         -0,00372177164   +1,7e-08         -0,00372178725   +1,8e-09
+     46199   337,000000000000     -0,003508039665125         -0,00350802149   +1,8e-08         -0,00350803540   +4,3e-09
+     64679   405,000000000000     -0,003454567492014         -0,00345456308   +4,4e-09         -0,00345456999   -2,5e-09
+    138599   567,000000000000     -0,003431998584303         -0,00343197402   +2,5e-08         -0,00343199083   +7,8e-09
+    230999   651,000000000000     -0,002834184379059         -0,00283419318   -8,8e-09         -0,00283419261   -8,2e-09
+
+   Les cinq nombres de classes sont entiers à douze décimales : 139, 337, 405, 567, 651.
+   Le réglage tombait à quelques cent-millionièmes de la vraie constante : assez pour la forme de la courbe, pas pour sa fin.
+
+2. r(y) = racine(y) fois l'erreur, de 10^3 à 10^15, SANS RÉGLAGE
+
+         d       termes   r : min      max | moyenne de r :   10^3–10^6   10^6–10^9  10^9–10^12 10^12–10^13 10^13–10^14 10^14–10^15 |  r(10^15)
+      9239   3885980403    -0,014   +0,251 |                     +0,171      +0,121      +0,020      +0,041      +0,121      +0,045 |    +0,003
+     46199   3885958833    -0,108   +0,196 |                     +0,136      +0,072      -0,056      +0,064      +0,124      +0,094 |    +0,021
+     64679   3886000987    -0,182   +0,204 |                     +0,132      +0,006      -0,106      -0,028      +0,035      -0,045 |    -0,114
+    138599   3885962715    -0,015   +0,203 |                     +0,113      +0,067      +0,112      +0,147      +0,172      +0,153 |    +0,168
+    230999   3886047182    -0,204   +0,185 |                     +0,036      +0,104      -0,023      -0,040      -0,052      -0,162 |    -0,204
+
+   En tout : pour ces 5 valeurs de d, r(y) reste entre -0,204 et +0,251 de 10^3 à 10^15,
+   pendant que racine(y) est multiplié par un million. Les deux dernières décades, que le réglage rendait illisibles, sont lues.
+   De 10^13 à 10^15 : r reste entre -0,204 et +0,203.
+
+3. CE QUE DEMANDE LA PREUVE, ET CE QU'UN ZÉRO FAUTIF FERAIT
+   La preuve demande r(y) <= y^(8 eps) pour y assez grand, avec 0 < eps < 1/100 : une quantité qui dépasse 1.
+   Ici r ne dépasse jamais 0,251 : la marge est large, et elle ne dépend plus d'aucun réglage.
+   Un zéro s = b + i g d'une des 7 680 fonctions L, avec b > 1/2, ajouterait à r une onde d'amplitude
+   2 y^(b - 1/2) / (3840 |s| |s - 1|). Pour qu'elle atteigne 1 en y = 10^15 :
+      b = 0,60 : aucune hauteur ne convient ; même en g = 0, l'onde ne dépasse pas 0,07
+      b = 0,75 : il faudrait une hauteur g d'au plus 1,6
+      b = 0,90 : il faudrait une hauteur g d'au plus 22,8
+   Ce contrôle ne verrait donc qu'un zéro fautif très bas et très loin de la droite. Il teste autre chose : que la grandeur
+   lue dans Lean, sa constante comprise, est bien celle que nous calculons, et qu'elle se tient où le théorème le dit.
+
+Ce que cela ne dit pas : rien pour les autres d, rien pour les autres modules, rien au-delà de 10^15.

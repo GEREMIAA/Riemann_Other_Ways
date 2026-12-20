@@ -10,7 +10,7 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 >
 > **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ». Le même jour, les définitions de Mathlib sur lesquelles reposent les énoncés ont été lues (« Ce que disent les mots des énoncés »), et une section fait le point sur deux questions : pourquoi personne n'y est arrivé seul, et peut-on faire plus court. Enfin, le fond et le neuf de la preuve ont été comptés sur notre machine (« Le fond et le neuf, mesurés sur notre machine »), et l'erreur que la preuve majore a été lue dans Lean : c'est la grandeur que ce dossier calculait déjà (« L'erreur que la preuve majore : c'est notre R(y) »). Le plan écrit par les auteurs a été lu et comparé à nos six étapes : elles tiennent comme esquisse, mais il leur manquait cinq pièces (« Le plan des auteurs, comparé au nôtre »). Enfin, un essai dans une copie de la preuve a montré où elle a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x, classées le lendemain (« Une chaîne plus longue : où la preuve cède »).
 >
-> **Mise à jour du 20 décembre 2026.** Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait de l'autre côté. Il y a six comparaisons et non cinq ; l'une doit son m² à un arrondi de la preuve. Du côté bas, seule la dernière ligne de la preuve demande que la chaîne atteigne √x (« Ce que Lean compare, et l'autre côté de l'étau »). Le même jour, on a cherché d'où viennent ces m² : d'un budget partagé entre les m relèvements, et d'un compte voisin de m pour chacun. Et la dernière ligne, recalculée, a de la marge elle aussi : la chaîne est tenue dans une fenêtre étroite autour de √x (« D'où vient le m² : un budget partagé, et un compte »). Enfin les trois pièces qui manquaient ont été lues : une seconde comparaison doit son m² à un arrondi, il reste quatre vraies contraintes, et Lean a accepté cinq de nos comptes (« Les trois pièces lues : quatre vraies contraintes, deux arrondis »). Puis Lean a affiché ce second arrondi, ce qui le confirme ; mais il a aussi montré qu'une de nos lectures était fausse. Le compte est donc : trois vraies contraintes établies, deux arrondis, une comparaison indécise (« Le second arrondi, affiché par Lean ; et une correction »). Rien de cela ne démontre l'hypothèse.
+> **Mise à jour du 20 décembre 2026.** Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait de l'autre côté. Il y a six comparaisons et non cinq ; l'une doit son m² à un arrondi de la preuve. Du côté bas, seule la dernière ligne de la preuve demande que la chaîne atteigne √x (« Ce que Lean compare, et l'autre côté de l'étau »). Le même jour, on a cherché d'où viennent ces m² : d'un budget partagé entre les m relèvements, et d'un compte voisin de m pour chacun. Et la dernière ligne, recalculée, a de la marge elle aussi : la chaîne est tenue dans une fenêtre étroite autour de √x (« D'où vient le m² : un budget partagé, et un compte »). Enfin les trois pièces qui manquaient ont été lues : une seconde comparaison doit son m² à un arrondi, il reste quatre vraies contraintes, et Lean a accepté cinq de nos comptes (« Les trois pièces lues : quatre vraies contraintes, deux arrondis »). Puis Lean a affiché ce second arrondi, ce qui le confirme ; mais il a aussi montré qu'une de nos lectures était fausse. Le compte est donc : trois vraies contraintes établies, deux arrondis, une comparaison indécise (« Le second arrondi, affiché par Lean ; et une correction »). Le même jour, à la demande de démontrer l'hypothèse ou de la réfuter, deux calculs : la méthode de Stepanov, dont la preuve dit descendre, démontrée en sept pas et exécutée sur des courbes, où l'on voit d'où vient le ½ (« Démontre-la, ou réfute-la ») ; et la constante de l'erreur que la preuve majore, calculée à part (« La constante de l'erreur, calculée à part »). Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -360,7 +360,7 @@ Là où une « hypothèse de Riemann » a été démontrée, on peut suivre la
 | Démonstration | Son idée | La copie pour ζ | Où elle casse |
 |---|---|---|---|
 | Weil, courbes (1948) | Sur la surface C × C, une inégalité de géométrie (Castelnuovo), appliquée à la diagonale et au graphe du Frobenius, donne \|N − q − 1\| ≤ 2g√q | Nos matrices de Weil jouent le rôle de C × C, la formule explicite celui du comptage des points (section suivante, refaite sur de vraies courbes) | Le « genre » de ζ est infini : la borne 2g√q ne dit plus rien. Il faudrait la positivité exacte d'une surface « entiers × entiers » |
-| Stepanov, Bombieri (1969, 1973) | Un polynôme auxiliaire s'annule très fort en tous les points de la courbe, grâce au Frobenius x ↦ x^q | Une fonction qui s'annulerait très fort en tous les nombres premiers | Les entiers n'ont pas de Frobenius |
+| Stepanov, Bombieri (1969, 1973) | Un polynôme auxiliaire s'annule très fort en tous les points de la courbe, grâce au Frobenius x ↦ x^q | Une fonction qui s'annulerait très fort en tous les nombres premiers | Les entiers n'ont pas de Frobenius. *Depuis :* la preuve de novembre dit descendre de cette méthode, une chaîne de relèvements y tenant lieu de multiplicité ; et la méthode elle-même est exécutée dans la section « Démontre-la, ou réfute-la » |
 | Deligne (1974) | Une borne grossière, valable pour toutes les puissances tensorielles, donne à la limite la borne exacte | Les inégalités de positivité de Mertens, 3 + 4 cos θ + cos 2θ ≥ 0 | Pour ζ, elles n'écartent les zéros que d'une bande collée à Re s = 1, jamais jusqu'à la droite ½ |
 | Lee et Yang (1952) | On ajoute les spins un par un sans créer de zéro dans le disque ; la symétrie z ↔ 1/z met les zéros sur le cercle | Avec z_p = p^(−s), le « cercle » \|z_p\| = p^(−½) est exactement la droite critique, et s ↔ 1 − s devient z_p ↦ 1/(p·z_p) | Dans la bande, ζ n'est pas un polynôme en les z_p. Les copies partielles existent : Gonek (2007) construit des approximations par produits d'Euler finis qui vérifient l'hypothèse, sauf peut-être un nombre fini de zéros ; Gonek et Montgomery (2013) montrent que les approximations symétriques Σ_{n≤N} n^(−s) + χ(s) Σ_{n≤N} n^(s−1) ont 100 % de leurs zéros sur la droite. Il manque, là encore, le passage à la limite |
 | Polynômes de Jensen (Pólya 1927 ; Griffin, Ono, Rolen, Zagier 2019) | Des polynômes à racines réelles qui approchent ξ | L'hypothèse équivaut à « tous les polynômes de Jensen de ξ ont des racines réelles » | C'est démontré pour chaque degré à partir d'un certain rang ; il faudrait tous les degrés, dès le début |
@@ -2358,7 +2358,7 @@ Programme : [`calculs/unite_premiers.py`](calculs/unite_premiers.py) (sortie da
 
 Un seul côté suffit, et c'est un théorème de Landau (1905) qui le permet. Avec une majoration d'un seul côté, on fabrique une fonction qui ne change pas de signe. L'intégrale d'une telle fonction ne peut cesser d'exister qu'en un point de l'axe réel. Or un zéro hors de la droite critique la ferait cesser d'exister ailleurs, plus à droite, hors de l'axe réel : c'est impossible. Tout le reste de la démonstration, les 113 000 lignes, sert à établir la majoration.
 
-**Ce que nous avons calculé.** La grandeur R(y), pour le plus petit d permis (9 239 lui-même), jusqu'à 10¹⁵ : 3 885 980 403 termes. La constante de R n'est pas calculée à part : elle est réglée sur la dernière décade. Une erreur sur elle est multipliée par √y : les deux dernières décades ne testent donc rien, et on lit le résultat de 10³ à 10¹³.
+**Ce que nous avons calculé.** La grandeur R(y), pour le plus petit d permis (9 239 lui-même), jusqu'à 10¹⁵ : 3 885 980 403 termes. La constante de R n'est pas calculée à part : elle est réglée sur la dernière décade. Une erreur sur elle est multipliée par √y : les deux dernières décades ne testent donc rien, et on lit le résultat de 10³ à 10¹³. *Depuis :* elle est calculée, et toute la route se lit (« La constante de l'erreur, calculée à part »).
 
 ![La somme sur les nombres premiers que majore la démonstration : √y · R(y) reste dans une bande de 10³ à 10¹³, et les sommes du critère divisées par T² restent bornées](critere.png)
 
@@ -2366,7 +2366,7 @@ Un seul côté suffit, et c'est un théorème de Landau (1905) qui le permet. Av
 - **Sans aucun réglage**, la différence entre la somme en y et la somme deux décades plus haut, multipliée par √y, reste entre −0,02 et +0,24 sur le même trajet.
 - **Les sommes du critère**, divisées par T², restent entre +0,03 et +0,44 pour T jusqu'à 1 778. Le critère demande seulement qu'elles ne grandissent pas plus vite qu'une puissance de T à peine supérieure à 2 : la marge est large.
 
-**Ce que ça ne montre pas.** Rien, au sens d'une démonstration : un calcul fini ne majore pas une somme pour tous les y, et c'est exactement ce que Lean a vérifié et que notre calcul ne refait pas. La constante de R(y) n'est pas calculée à part : seule la forme de R est testée, et le réglage laisse une incertitude de quelques centièmes en 10¹³. Un seul d est regardé, quand le critère les demande tous ; quatre autres l'ont été depuis (section « L'erreur que la preuve majore »). Le critère est recopié d'une note que nous n'avons lue que par un résumé ; si nous l'avons mal transcrit, le calcul reste un test de l'hypothèse généralisée pour cette famille de nombres premiers, pas un test de la démonstration. Depuis, ses paramètres (18 480, et d ≡ 9 239) ont été retrouvés dans l'énoncé de Lean (section « Le fond et le neuf »), puis la définition de la somme elle-même : c'est bien notre R(y), et Lean la majore point par point, pas en moyenne (section « L'erreur que la preuve majore »). Notre dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde, avec ses propres cribles, la grandeur que la démonstration tient.
+**Ce que ça ne montre pas.** Rien, au sens d'une démonstration : un calcul fini ne majore pas une somme pour tous les y, et c'est exactement ce que Lean a vérifié et que notre calcul ne refait pas. La constante de R(y) n'est pas calculée à part : seule la forme de R est testée, et le réglage laisse une incertitude de quelques centièmes en 10¹³. *Depuis :* elle l'est. Un seul d est regardé, quand le critère les demande tous ; quatre autres l'ont été depuis (section « L'erreur que la preuve majore »). Le critère est recopié d'une note que nous n'avons lue que par un résumé ; si nous l'avons mal transcrit, le calcul reste un test de l'hypothèse généralisée pour cette famille de nombres premiers, pas un test de la démonstration. Depuis, ses paramètres (18 480, et d ≡ 9 239) ont été retrouvés dans l'énoncé de Lean (section « Le fond et le neuf »), puis la définition de la somme elle-même : c'est bien notre R(y), et Lean la majore point par point, pas en moyenne (section « L'erreur que la preuve majore »). Notre dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde, avec ses propres cribles, la grandeur que la démonstration tient.
 
 Programmes : [`calculs/critere_premiers.c`](calculs/critere_premiers.c) (le crible ; sortie dans [`calculs/critere_premiers.txt`](calculs/critere_premiers.txt)) ; [`calculs/critere.py`](calculs/critere.py) (sortie dans [`calculs/critere.txt`](calculs/critere.txt)).
 
@@ -2646,7 +2646,7 @@ Fichiers : [`verification/mesure_du_neuf.md`](verification/mesure_du_neuf.md) (
 Λ est la fonction de von Mangoldt, et (n/d) le symbole de Legendre.
 
 - **Les quatre premières lignes sont les mêmes, symbole pour symbole.** C'est une lecture, faite morceau par morceau dans le rapport. Un programme indépendant redonne par ailleurs nos sommes de référence à quinze chiffres : notre définition est bien celle que nous croyions calculer.
-- **La constante, Lean la définit ; nous, nous la réglons.** Chez Lean, elle sort des fonctions L des 3 840 caractères du module et de leurs 3 840 tordues : 7 680 fonctions. Elle ne se calcule pas en quelques lignes. Le commentaire de la version lisible dit que c'est la constante pour laquelle l'erreur tend vers zéro. C'est ainsi que la nôtre est réglée : les deux désignent donc le même nombre, que nous ne connaissons qu'à quelques milliardièmes près.
+- **La constante, Lean la définit ; nous, nous la réglons.** Chez Lean, elle sort des fonctions L des 3 840 caractères du module et de leurs 3 840 tordues : 7 680 fonctions. Elle ne se calcule pas en quelques lignes. Le commentaire de la version lisible dit que c'est la constante pour laquelle l'erreur tend vers zéro. C'est ainsi que la nôtre est réglée : les deux désignent donc le même nombre, que nous ne connaissons qu'à quelques milliardièmes près. *Depuis :* nous l'avons calculée à partir de ces 7 680 fonctions, et le réglage en était à 2 milliardièmes (« La constante de l'erreur, calculée à part »).
 
 **Le verdict.** À cette erreur de réglage près, notre R(y) est l'erreur de Lean pour M = 18 480 et d = 9 239 : la grandeur même que le théorème majore. C'est une lecture : deux formules comparées à l'œil et par un calcul, pas une égalité vérifiée par Lean.
 
@@ -2681,7 +2681,7 @@ Les 22 lignes se lisent ainsi. On suppose un zéro ρ à droite de la droite. On
 **Ce que ça ne montre pas.**
 
 - **C'est une lecture.** Dire que deux formules écrites différemment sont la même n'est pas une vérification par Lean.
-- **La constante n'est pas calculée.** Chaque courbe dépend d'un réglage ; seule sa forme est testée.
+- **La constante n'est pas calculée.** Chaque courbe dépend d'un réglage ; seule sa forme est testée. *Depuis :* les cinq constantes sont calculées, et les cinq courbes relues sans réglage jusqu'à 10¹⁵.
 - **Cinq d sur une infinité, et un seul module** : celui qui sert à la fonction ζ.
 - **Un calcul fini ne majore rien pour tout x.** Ce dossier ne démontre toujours pas l'hypothèse de Riemann : il regarde la grandeur que la démonstration tient.
 
@@ -3182,6 +3182,172 @@ Les trois premières forment le bord de la fenêtre laissée à la chaîne, à �
 
 Fichiers : [`verification/le_second_arrondi.md`](verification/le_second_arrondi.md) (le rapport : les comparaisons de six lemmes, des énoncés, des citeurs, le fichier de la taille et les réponses de Lean) ; [`verification/afficher_le_second_arrondi_pour_claude_code.md`](verification/afficher_le_second_arrondi_pour_claude_code.md) (la marche à suivre) ; [`verification/LICENCE_DES_EXTRAITS.md`](verification/LICENCE_DES_EXTRAITS.md) (la licence des extraits, mise à jour pour ce dixième rapport). Programme : [`calculs/second_arrondi.py`](calculs/second_arrondi.py) (les lignes citées, les comparaisons relues, les seuils, la correction ; sortie dans [`calculs/second_arrondi.txt`](calculs/second_arrondi.txt)).
 
+## « Démontre-la, ou réfute-la » : la méthode de Stepanov, exécutée, et d'où vient le ½
+
+![Quatre panneaux. A : pour p = 401, la borne garantie par la démonstration et la borne certifiée par le meilleur polynôme, en fonction de la multiplicité ; toutes deux ont un minimum près de √p, au-dessus de la borne de Weil et de la vérité. B : les bornes certifiées pour plusieurs p, ramenées à √p, se superposent en une seule courbe en forme de cuvette. C : le nombre d'équations comptées par la démonstration grandit comme le carré de la multiplicité, le rang réel beaucoup moins, et presque pas pour le degré 3. D : la fenêtre des multiplicités acceptables, en exposant de p, se referme sur ½ quand p grandit](stepanov.png)
+
+**La demande** (20 décembre 2026) : démontrer l'hypothèse de Riemann, ou démontrer qu'elle est fausse, en prenant le temps qu'il faut et en s'appuyant sur tout le dossier.
+
+**La réponse courte.**
+
+- **La réfuter : non.** Une réfutation serait un zéro hors de la droite. Lean a accepté la preuve qu'il n'y en a pas, et notre machine l'a revérifiée. Les deux ne peuvent pas tenir ensemble, sauf erreur commune aux cinq vérificateurs, ou contradiction dans les mathématiques elles-mêmes. Notre propre recherche d'un zéro fautif s'était arrêtée à 248 008 025 zéros, tous sur la droite (« Et si elle était fausse ? »).
+- **La démontrer une seconde fois : non plus.** La preuve fait 113 000 lignes, dans quatre spécialités. Ce dossier en a lu les énoncés et des comparaisons de tailles, rien de plus.
+- **Ce qu'on démontre ici en entier : le premier cas d'une hypothèse voisine, celle des courbes.** C'est la méthode de Stepanov (1969). D'après l'auteur de la preuve de novembre, celle-ci en descend : chaque relèvement de sa chaîne imite ce que Stepanov appelle une multiplicité. La démonstration tient en sept pas. Un programme l'exécute, et vérifie chaque cas point par point.
+- **Dans ce cas, on sait d'où vient le ½.** La borne a la forme p/ℓ + ℓ, où ℓ est la multiplicité : un gain contre un prix. Ils s'équilibrent pour ℓ voisin de √p. Pour la preuve de novembre, ce dossier laisse cette question ouverte depuis cinq sections ; ici, elle a une réponse complète.
+- **On y retrouve nos « arrondis ».** Une part du prix en ℓ² que la démonstration compte n'existe pas : le rang mesuré est plus petit. Il reste pourtant une vraie contrainte de la même forme.
+- **Rien de cela ne touche à ζ.** C'est un théorème connu, sur des courbes.
+
+**Le théorème.** Soit p un nombre premier impair, f un polynôme de degré impair d modulo p, et N le nombre de couples (x, y) modulo p tels que y² = f(x). Pour tout entier ℓ avec 1 ≤ ℓ < p − d :
+
+> |N − p| ≤ 2d + (d + 1)·p/ℓ + d·ℓ·p/(p − d − ℓ).
+
+Le hasard donnerait N = p : pour chaque x, f(x) est un carré une fois sur deux, et un carré a deux racines. Le théorème dit que N ne s'en écarte que d'un multiple de √p : avec ℓ voisin de √p, le second membre vaut à peu près (2d + 1)·√p.
+
+**La démonstration, en sept pas.** Tous les calculs se font modulo p.
+
+1. **Un test pour les carrés.** On pose g = f^((p−1)/2). En chaque x, g vaut 1 si f(x) est un carré non nul, −1 si f(x) n'est pas un carré, 0 si f(x) = 0 : c'est le critère d'Euler. Soient A₊, A₋ et A₀ les nombres de x de chaque sorte : A₊ + A₋ + A₀ = p, et N = 2·A₊ + A₀. Il suffit de majorer A₊ + A₀ et A₋ + A₀ par p/2 + E, avec E = d + (d + 1)·p/(2ℓ) + d·ℓ·p/(2(p − d − ℓ)). Alors N ≤ 2(A₊ + A₀) ≤ p + 2E, et N = 2p − A₀ − 2·A₋ ≥ 2p − 2(A₋ + A₀) ≥ p − 2E.
+2. **Le polynôme auxiliaire.** On fixe un signe e, +1 ou −1, et on pose K = (p − d)/2. On cherche F = f^ℓ · Σ (r_j + s_j·g)·x^(pj), la somme portant sur j = 0, …, J − 1, où les r_j et les s_j sont des polynômes de degré inférieur à K. Cela fait 2JK coefficients inconnus.
+3. **Dériver ne touche pas aux puissances x^(pj).** Modulo p, la dérivée de x^(pj) est nulle, et f·g′ = −½·f′·g. La dérivée k-ième de F est donc f^(ℓ−k) · Σ (R_jk + S_jk·g)·x^(pj), où R_jk et S_jk sont des polynômes de degré inférieur à K + k(d − 1), dont les coefficients sont des combinaisons linéaires des inconnues. La règle, d'un ordre au suivant : R devient (ℓ − k)·f′·R + f·R′, et S devient (ℓ − k − ½)·f′·S + f·S′.
+4. **Aux points.** En un x où g(x) = e, on a x^p = x : c'est le petit théorème de Fermat. La dérivée k-ième de F y vaut donc f(x)^(ℓ−k)·Q_k(x), où Q_k = Σ (R_jk + e·S_jk)·x^j est un polynôme de degré inférieur à K + J − 1 + k(d − 1). Si Q_0, …, Q_(ℓ−1) sont tous le polynôme nul, F et ses ℓ − 1 premières dérivées s'annulent en ces points ; et aussi là où f(x) = 0, grâce au facteur f^(ℓ−k). Comme ℓ ne dépasse pas p, chacun de ces A₊ + A₀ points (ou A₋ + A₀, selon e) est une racine de F de multiplicité ℓ au moins.
+5. **Compter.** « Q_k est nul » fait au plus K + J − 1 + k(d − 1) équations linéaires ; en tout, ℓ(K + J − 1) + (d − 1)·ℓ(ℓ − 1)/2. Dès que 2JK dépasse ce nombre, il y a une solution non nulle. Le plus petit J qui convient vérifie J − 1 ≤ ℓ/2 + ℓ·(dℓ − d − 1)/(2(p − d − ℓ)).
+6. **F n'est pas nul.** Posons A = Σ r_j·x^(pj) et B = Σ s_j·x^(pj). Tout polynôme s'écrit d'une seule façon Σ h_n(x)·x^(pn), avec des blocs h_n de degré inférieur à p : A et B ne sont donc pas nuls tous les deux. Si F était nul, on aurait A = −g·B, d'où f·A² = f^p·B² = f(x^p)·B², car élever à la puissance p, modulo p, revient à remplacer x par x^p. Ni A ni B ne serait nul. Comme 2(K − 1) + d est inférieur à p, les deux membres sont déjà écrits en blocs. Le premier bloc non nul est f·r² à gauche, où r est le premier r_j non nul : son degré est impair. À droite, c'est une constante fois s², où s est le premier s_j non nul : son degré est pair. C'est impossible.
+7. **Conclure.** Un polynôme non nul n'a pas plus de racines que son degré, multiplicités comprises : ℓ·(A₊ + A₀) ≤ ℓd + (K − 1) + (p − 1)·d/2 + p(J − 1), et de même avec A₋. On divise par ℓ et on remplace J par sa borne : il vient p/2 + E. ∎
+
+Le degré impair sert au pas 6 : il empêche f d'être un carré, auquel cas le théorème serait faux. La limite K < p/2 y sert aussi : les blocs ne doivent pas déborder l'un sur l'autre.
+
+**Sur les corps à pⁿ éléments.** La même page vaut sur le corps à q = pⁿ éléments, en lisant q à la place de p, à un changement près. Quand ℓ dépasse p, la dérivée k-ième ne détecte plus les racines multiples ; on la remplace par la dérivée « divisée » de Hasse, qui envoie x^n sur C(n, k)·x^(n−k). Un second programme le fait sur les corps à 25, 27, 49, 81 et 125 éléments : 36 polynômes construits, tous vérifiés, y compris quand ℓ dépasse p. C'est le théorème de Stepanov et de Schmidt ; ici, ce ne sont que des exemples.
+
+**Pourquoi c'est une hypothèse de Riemann.** Chaque courbe a sa fonction zêta, fabriquée avec les nombres N_n de solutions sur les corps à pⁿ éléments (section « Copier les démonstrations »). Quand f n'a pas de facteur carré, ses zéros sont tous sur la droite ½ exactement quand |N_n − pⁿ| ≤ (d − 1)·p^(n/2) pour tout n : c'est le théorème de Weil (1948). Le théorème ci-dessus en est le cas n = 1, avec le bon exposant et une moins bonne constante : 2d + 1 au lieu de d − 1. De la borne pour tous les n, même avec une mauvaise constante, la théorie de la fonction zêta des courbes tire l'énoncé exact : cette partie-là n'est pas refaite ici.
+
+**Ce que fait le programme.** Pour p donné, il exécute la démonstration. Pour ℓ = 1, 2, 3…, il écrit les équations du pas 4, les résout modulo p, garde la solution de plus petit degré, construit F, puis divise F par (x − a), ℓ fois de suite, pour chaque point a : la vérification ne s'appuie pas sur la démonstration.
+
+| p | f | N − p | Borne garantie | Borne certifiée | Borne de Weil | Degré de F | Inconnues |
+|---|---|---|---|---|---|---|---|
+| 101 | x³ + x + 1 | +3 | 55, soit 5,5·√p | 25, soit 2,5·√p, pour ℓ = 8 | 20,1 | 510 | 9 506 |
+| 199 | x³ + x + 1 | +18 | 79, soit 5,6·√p | 33, soit 2,3·√p, pour ℓ = 12 | 28,2 | 1 401 | 8 036 |
+| 401 | x³ + x + 1 | +30 | 105, soit 5,2·√p | 45, soit 2,2·√p, pour ℓ = 17 | 40,0 | 3 804 | 15 522 |
+| 1 009 | x³ + x + 1 | +24 | 159, soit 5,0·√p | 69, soit 2,2·√p, pour ℓ = 26 | 63,5 | 14 037 | 21 126 |
+| 199 | x⁵ + 3x³ + x + 2 | +7 | 135, soit 9,6·√p | 67, soit 4,7·√p, pour ℓ = 12 | 56,4 | 1 605 | 12 222 |
+
+- **Garantie** : ce que la démonstration assure avant tout calcul, avec ses entiers exacts. Elle vaut entre 5,0 et 5,6 fois √p pour le degré 3.
+- **Certifiée** : tirée du polynôme de plus petit degré que le programme trouve, pour e = +1 et pour e = −1. Elle ne vaut que pour ce cas, mais elle est vérifiée. Elle vaut entre 2,2 et 2,5 fois √p : tout près de la borne de Weil, 2·√p.
+- **En tout, 490 polynômes construits**, et autant de vérifications réussies. Pour p = 1 009, le calcul s'arrête à ℓ = 31, juste avant √p : c'est le plus gros système, 21 126 inconnues.
+- **L'inégalité elle-même a été essayée à part**, en comptant les points : 4 488 courbes tirées au hasard, de degré 1 à 9, pour tous les nombres premiers p de 7 à 2 000. Elle tient partout ; le plus grand écart atteint 31 % du second membre.
+
+**D'où vient le ½.** Dans le second membre, deux termes dépendent de ℓ.
+
+- **Le gain, (d + 1)·p/ℓ.** Chaque point compte ℓ fois dans le degré de F : plus la multiplicité est grande, mieux le degré borne le nombre de points.
+- **Le prix, d·ℓ.** Chaque ordre de dérivation ajoute ses équations, et le k-ième en coûte k(d − 1) de plus que le premier. Il faut donc plus de blocs, et le degré de F grandit.
+
+Trop petite, la multiplicité ne gagne pas assez ; trop grande, elle coûte trop. Le minimum est en ℓ voisin de √((d + 1)·p/d) : c'est √p, à une constante près. Les bornes certifiées font de même (figure, A). Leur meilleure multiplicité vaut 0,80, 0,85, 0,85 et 0,82 fois √p pour p = 101, 199, 401 et 1 009. Ramenées à √p, leurs courbes se superposent (figure, B) : tout se compte en √p.
+
+**La fenêtre.** Si l'on tolère une borne double de la meilleure, la multiplicité peut s'écarter de l'optimum d'un facteur 3,7 de chaque côté. Mesurée sur les bornes certifiées, la fenêtre va de 3 à 28 pour p = 101 ; de 4 à 43 pour p = 199 ; de 6 à 60 au moins pour p = 401. En exposant de p, elle se referme sur ½ comme 1/ln p (figure, D) :
+
+| p | Exposant de la meilleure multiplicité | Fenêtre du théorème, en exposant de p |
+|---|---|---|
+| 10² | 0,499 | de 0,24 à 0,74 |
+| 10³ | 0,515 | de 0,33 à 0,70 |
+| 10⁶ | 0,510 | de 0,42 à 0,61 |
+| 10⁹ | 0,507 | de 0,44 à 0,57 |
+| 10¹² | 0,505 | de 0,46 à 0,55 |
+
+**Vraie contrainte, ou arrondi ?** Le compte du pas 5 est généreux. Dans les 490 systèmes résolus, exactement (d + 1)/2 · ⌊(ℓ − 1)²/2⌋ équations sont liées aux autres. Pour p = 401 et ℓ = 60 : 17 760 équations comptées, 14 280 indépendantes.
+
+- **Le prix que la démonstration compte vaut (d − 1)/2 fois ℓ². Le prix réel vaut (d − 3)/4 fois ℓ².** Pour le degré 3, il est nul : ce terme du décompte est tout entier un arrondi (figure, C).
+- **Il reste pourtant un prix.** Chaque ordre de dérivation coûte aussi J équations, et J vaut à peu près ℓ/2. La borne certifiée garde donc un minimum près de √p.
+- **L'arrondi coûte une constante, pas l'exposant.** La garantie vaut environ 5·√p, la borne certifiée environ 2,3·√p, et la vérité est sous 2·√p.
+
+La règle des équations liées est une mesure. Nous ne l'avons pas démontrée.
+
+**Le parallèle avec la preuve de novembre.**
+
+| | Dans la méthode de Stepanov | Dans la preuve de novembre, telle que ce dossier l'a lue |
+|---|---|---|
+| Ce qui se répète | la multiplicité ℓ | la longueur m de la chaîne de relèvements |
+| Le gain | le degré de F, divisé par ℓ | la dernière ligne : un gain en 1/m |
+| Le budget | 2JK inconnues, avec K < p/2 | un budget partagé entre les m relèvements |
+| Le prix | l'ordre k coûte k(d − 1) équations de plus | un compte voisin de m pour chacun : 3m coordonnées, un degré d'au plus 10m + 1, des sauts bas |
+| L'équilibre | ℓ voisin de √p | m entre √x et 2√x |
+| La fenêtre | ½ ± 1,32/ln p, pour une borne double | de ½ − 1,8·ε à ½ + 0,9·ε, où ε = ln ln b/ln x |
+| Les arrondis | au moins la moitié du prix en ℓ² ; tout ce prix pour le degré 3 | deux comparaisons sur six |
+
+- **À gauche, tout est démontré ou mesuré. À droite, ce sont nos lectures** de comparaisons de tailles (sections « D'où vient le m² » et suivantes).
+- **Ce tableau est un parallèle, pas une explication.** Un relèvement thêta n'est pas une dérivée. Nous n'avons pas montré que le m² de la preuve naît comme le ℓ² de Stepanov.
+- **Mais la forme est la même** : un gain en 1/m, un prix en m, un budget fixé. Et dans les deux cas une partie du prix écrit par la démonstration est un arrondi, sans que l'exposant en dépende.
+
+**Ce que ça ne montre pas.**
+
+- **Rien sur ζ.** Les entiers n'ont pas de Frobenius : c'est tout le travail de la preuve de novembre d'en imiter l'effet.
+- **Rien de neuf.** Le théorème est celui de Stepanov ; Schmidt et Bombieri l'ont étendu et simplifié. Notre rédaction du pas 5 est la plus simple, pas la meilleure.
+- **Le cas n = 1 seulement est démontré ici.** Pour les autres corps, nous n'avons que des exemples, et la dernière marche vers l'énoncé exact n'est pas refaite.
+- **La page n'est pas vérifiée par une machine.** Le programme vérifie des cas, 526 en tout. Les sept pas, aucun mathématicien ne les a relus pour nous, et Lean non plus.
+- **Le parallèle est de nous.** L'auteur de la preuve dit qu'elle descend de la méthode de Stepanov ; il ne dit pas que ses comparaisons de tailles s'y lisent ainsi.
+- **Rien ici ne démontre l'hypothèse de Riemann**, et rien ne la réfute.
+
+**La suite possible.** Écrire les sept pas en Lean : ce serait le geste de la preuve de novembre, en très petit, et la page serait alors vérifiée. Plusieurs jours de travail, sans garantie. Du côté de la preuve elle-même, la suite reste celle de la section précédente : lire deux énoncés.
+
+Programmes : [`calculs/stepanov.c`](calculs/stepanov.c) (la construction et la vérification, sur le corps à p éléments ; sorties brutes dans [`calculs/stepanov_essais.txt`](calculs/stepanov_essais.txt)) ; [`calculs/stepanov.py`](calculs/stepanov.py) (les trois bornes, la fenêtre, le décompte ; sortie dans [`calculs/stepanov.txt`](calculs/stepanov.txt)) ; [`calculs/stepanov_corps.py`](calculs/stepanov_corps.py) (la même construction sur les corps à pⁿ éléments, avec les dérivées de Hasse ; sortie dans [`calculs/stepanov_corps.txt`](calculs/stepanov_corps.txt)).
+
+## La constante de l'erreur, calculée à part : cinq courbes sans réglage
+
+![√y fois l'erreur que la preuve majore, de 10³ à 10¹⁵, pour les cinq premiers nombres d permis, avec des constantes calculées et non réglées : les cinq courbes restent dans une bande ; les deux dernières décades, grisées, étaient illisibles avec le réglage ; en pointillé, la fin de l'ancienne courbe réglée, ramenée vers zéro](critere_sans_reglage.png)
+
+**La question.** L'erreur que la preuve majore contient une constante, que Lean définit par 7 680 fonctions L (section « L'erreur que la preuve majore »). Nous la réglions à la main sur la dernière décade du calcul, et les deux dernières décades ne testaient donc rien. Peut-on la calculer ?
+
+**La réponse courte.**
+
+- **Oui.** Pour d = 9 239, elle vaut −0,003721789078746. Le réglage en était à 2 milliardièmes.
+- **Le calcul se contrôle lui-même.** Il redonne au passage le nombre de classes de cinq corps quadratiques : cinq entiers, exacts à douze décimales.
+- **Sans aucun réglage, les cinq courbes restent dans une bande**, entre −0,20 et +0,25, de 10³ à 10¹⁵. La preuve demande seulement qu'elles restent sous une quantité qui dépasse 1.
+- **C'est un contrôle qui pouvait échouer.** Une erreur d'un cent-millionième sur la constante, ou sur notre lecture de sa définition, ferait dériver la courbe de 0,3 en 10¹⁵.
+- **Il ne démontre rien** : cinq d sur une infinité, un seul module, une borne finie.
+
+**La formule.** Dans Lean, la constante est une moyenne sur les 3 840 caractères ξ du module 18 480. Chaque caractère y apporte une différence : la dérivée logarithmique en s = 1 de la fonction L du caractère tordu par le symbole de Legendre de d, dont le module vaut 18 480·d, moins celle de sa propre fonction L. Pour le caractère principal, dont la fonction L a un pôle en 1, on prend à la place γ plus la somme des ln p/(p − 1) pour p = 2, 3, 5, 7 et 11, soit 2,786136. On retranche 1 au total, et on divise par 3 840.
+
+**Le calcul.** Pour un caractère χ de module q, L(1, χ) et L′(1, χ) sont des sommes de q termes, où figurent la fonction digamma et la première constante de Stieltjes généralisée. Pour d = 230 999, q dépasse quatre milliards : 887 millions de termes non nuls. On les range par classe modulo 18 480, puis une transformée de Fourier sur les 3 840 classes donne tous les caractères d'un coup. Quatre minutes pour les cinq d.
+
+**Les contrôles.**
+
+- **Les deux fonctions** : la digamma et la constante de Stieltjes retrouvent leurs valeurs connues en 1, à dix-huit chiffres.
+- **Un caractère connu** : pour le caractère modulo 4, L(1) et L′/L(1) ont des formules closes, avec π et Γ(¼). Le calcul les retrouve à seize chiffres.
+- **Cinq entiers** : pour le symbole de Legendre de d, L(1)·√d/π est le nombre de classes du corps ℚ(√−d). Le calcul donne 139, 337, 405, 567 et 651, suivis de douze zéros.
+
+| d | Nombre de classes | Constante calculée | Réglage jusqu'à 10¹⁴ : écart, en milliardièmes | Réglage jusqu'à 10¹⁵ : écart, en milliardièmes |
+|---|---|---|---|---|
+| 9 239 | 139 | −0,003721789078746 | +17,4 | +1,8 |
+| 46 199 | 337 | −0,003508039665125 | +18,2 | +4,3 |
+| 64 679 | 405 | −0,003454567492014 | +4,4 | −2,5 |
+| 138 599 | 567 | −0,003431998584303 | +24,6 | +7,8 |
+| 230 999 | 651 | −0,002834184379059 | −8,8 | −8,2 |
+
+Le réglage tombait donc à moins de 25 milliardièmes avec des sommes jusqu'à 10¹⁴, et à moins de 9 avec des sommes jusqu'à 10¹⁵. C'était assez pour la forme de la courbe, pas pour sa fin : en 10¹⁵, un milliardième déplace la courbe de 0,03.
+
+**Les cinq courbes, sans réglage.** Le crible a été poussé jusqu'à 10¹⁵ pour les quatre autres d ; avec le premier, cela fait 19 429 950 120 termes. On pose r(y) = √y fois l'erreur.
+
+| d | Termes | r, de 10³ à 10¹⁵ | r, de 10¹³ à 10¹⁵ | r en 10¹⁵ |
+|---|---|---|---|---|
+| 9 239 | 3 885 980 403 | de −0,01 à +0,25 | de +0,003 à +0,146 | +0,003 |
+| 46 199 | 3 885 958 833 | de −0,11 à +0,20 | de +0,021 à +0,146 | +0,021 |
+| 64 679 | 3 886 000 987 | de −0,18 à +0,20 | de −0,114 à +0,074 | −0,114 |
+| 138 599 | 3 885 962 715 | de −0,01 à +0,20 | de +0,101 à +0,203 | +0,168 |
+| 230 999 | 3 886 047 182 | de −0,20 à +0,19 | de −0,204 à −0,034 | −0,204 |
+
+- **Les deux dernières décades sont lues.** Elles étaient hors d'atteinte du réglage, qui ramenait chaque courbe vers zéro à la fin (figure, en pointillé). De 10¹³ à 10¹⁵, r reste entre −0,20 et +0,20.
+- **La bande ne s'élargit pas**, pendant que √y est multiplié par un million.
+- **La preuve demande bien moins** : r(y) ≤ y^(8ε) pour y assez grand, une quantité qui dépasse 1.
+
+**Ce que ce contrôle verrait, et ce qu'il ne verrait pas.** Un zéro s d'une des 7 680 fonctions L, à droite de la droite, ajouterait à r une onde d'amplitude 2·y^(Re s − ½)/(3 840·|s|·|s − 1|). Pour qu'elle atteigne 1 en 10¹⁵, il faudrait un zéro de partie réelle 0,75 à une hauteur inférieure à 1,6 ; avec une partie réelle de 0,6, aucune hauteur ne suffit. Ce contrôle ne verrait donc qu'un zéro très bas et très loin de la droite. Il teste autre chose : que la grandeur lue dans Lean, constante comprise, est bien celle que nous calculons, et qu'elle se tient où le théorème le dit.
+
+**Ce que ça ne montre pas.**
+
+- **Un calcul fini ne majore rien pour tout y.** C'est ce que Lean a vérifié, et que ce calcul ne refait pas.
+- **Cinq d sur une infinité, et un seul module** : celui qui sert à la fonction ζ.
+- **La formule de la constante est notre lecture** de la définition de Lean. Elle est contrôlée par l'accord avec le réglage, pas par Lean.
+- **Les constantes sont calculées en virgule flottante**, sans encadrement démontré. Les nombres de classes donnent douze chiffres ; nous n'en garantissons pas plus.
+- **Rien ici ne démontre l'hypothèse de Riemann.**
+
+Programmes : [`calculs/constante_erreur.c`](calculs/constante_erreur.c) (les constantes et leurs contrôles ; sortie dans [`calculs/constante_erreur.txt`](calculs/constante_erreur.txt)) ; [`calculs/critere_sans_reglage.py`](calculs/critere_sans_reglage.py) (les cinq courbes ; sortie dans [`calculs/critere_sans_reglage.txt`](calculs/critere_sans_reglage.txt)). Données : les sommes du crible pour les quatre autres d, réduites à cent jalons par décade ([`calculs/critere_d46199.txt`](calculs/critere_d46199.txt), [`calculs/critere_d64679.txt`](calculs/critere_d64679.txt), [`calculs/critere_d138599.txt`](calculs/critere_d138599.txt), [`calculs/critere_d230999.txt`](calculs/critere_d230999.txt)).
+
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
 ![En haut, la courbe de zêta vue par un disque de trente dents, presque confondue avec la vraie ; au milieu, la moyenne des écarts sur tous les écarts, dont les points tombent sur la courbe de l'écart des nombres premiers ; en bas, le nuage des écarts, deux fois plus étroit que le hasard, avec les jumeaux, les cousins et l'écart 6](analogique_et_a_peu_pres.png)
@@ -3273,7 +3439,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 
 **Ce dossier ne démontre ni ne contredit l'hypothèse.** Tous nos calculs sont compatibles avec elle, et aucun ne la démontre. Depuis le 20 novembre 2026, une démonstration formelle existe, vérifiée par ordinateur et pas encore relue par les mathématiciens (section « Gödel ») ; elle ne doit rien à ce dossier. Quelques petits résultats, eux, sont démontrés (section précédente). La plupart refont, avec nos propres programmes, des calculs connus ; nous l'avons signalé à chaque fois.
 
-**Ce qu'on a appris, en seize points.**
+**Ce qu'on a appris, en dix-sept points.**
 
 1. **Le signe ne compte pas, la taille si.** Pólya demandait que L(x) reste négatif : c'est faux dès 906 150 257. L'hypothèse demande seulement que L(x) reste de l'ordre de √x : c'est ce qu'on observe (au plus 1,36·√x jusqu'au milliard).
 2. **Les zéros savent où les courbes repassent.** Leurs ondes retrouvent 906 millions, les régions de la course modulo 4 et le renversement de la course modulo 3 à 608 981 813 029. Deux prédictions restent à vérifier par un calcul exact : vers 2,3·10¹⁹ pour Pólya, vers 6,15·10¹² pour la course modulo 3.
@@ -3291,6 +3457,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 14. **Fausse, elle aurait une fin.** Un seul zéro hors de la droite suffirait, et il se verrait sur la droite : un creux de |Z| qui ne descend pas jusqu'à zéro, comme celui de la fonction de Davenport–Heilbronn. Pour ζ, 248 008 025 zéros contrôlés jusqu'à la hauteur 10⁸, aucun creux de ce genre. Et le film qui déforme ζ, repassé à l'envers depuis l'instant où tout est démontré, donne à chaque paire de zéros un instant de collision : toujours après ζ, mais à 1,4·10⁻⁷ près pour la plus serrée, et sans aucune marge de sécurité (Rodgers et Tao).
 15. **Pour chercher une pièce mauvaise, on cherche du bon côté.** On sait à quoi elle ressemblerait de chaque côté : un creux qui s'arrête, un zéro de la dérivée passé à gauche de la droite (Speiser), une collision trop tôt dans le film, un écart trop grand dans le compte des nombres premiers, un nombre qui a trop de diviseurs. Mais un zéro fautif juste au-dessus de la zone vérifiée se verrait sur la droite à son rang, vers le 12 000 milliardième zéro, et partout ailleurs bien plus tard : vers x ≈ 10⁶⁰ dans les nombres premiers, pour un nombre de 10⁹⁸ chiffres chez Robin. De l'autre côté de la droite, chaque paire de zéros a sa sentinelle, un zéro de la dérivée : à droite pour ζ (aucune à gauche jusqu'à la hauteur 10 000, la plus proche à 2,5·10⁻⁷ de la droite), passée à gauche pour chacune des 84 paires fautives de Davenport–Heilbronn. Ce côté voit les mêmes pièces mauvaises que les zéros (Levinson et Montgomery) : ce n'est pas un raccourci.
 16. **La démonstration est un nombre.** Gödel a montré en 1931 que chaque phrase et chaque démonstration est un nombre, et que vérifier est un calcul ; trouver, non (113 037 178 807 textes essayés ici dans un système minuscule : 5 démonstrations). Le 20 novembre 2026, Levent Alpöge a publié, avec Claude, une démonstration formelle de l'hypothèse : 17 millions de lignes, vérifiées par plusieurs programmes indépendants, raccourcies à 113 000 lignes en cinq jours, et que les mathématiciens n'ont pas fini de lire. Son plan tient en une page : un objet très divisible par les nombres premiers ne peut pas être petit (Tchebychev), et une chaîne d'environ √x maillons, d'où sort le ½. Son premier rouage, refait ici sur le sinus lemniscatique : seuls 2 et les nombres premiers 4k + 3 divisent, et dans un déterminant ils font près de 95 % de la taille. Rien dans ce dossier ne la démontre, et elle ne lui doit rien.
+17. **Dans le cas d'école, le ½ est un équilibre.** Pour les courbes, la méthode de Stepanov borne le nombre de points avec un polynôme qui s'annule ℓ fois en chacun : le gain vaut p/ℓ, le prix ℓ, et les deux s'équilibrent pour ℓ voisin de √p. La démonstration tient en sept pas, et un programme l'exécute : 526 polynômes construits, tous vérifiés point par point. La preuve de novembre dit descendre de cette méthode ; dans ses comparaisons de tailles, lues une à une, la longueur de sa chaîne est tenue de la même façon, entre x^(½ − 1,8·ε) et x^(½ + 0,9·ε). C'est un parallèle, pas une explication de cette preuve.
 
 **Ce que cela dit de la preuve à trouver.** Pour l'onde la plus fragile, la positivité de Weil est une égalité presque parfaite entre la partie archimédienne et les nombres premiers, de plus en plus serrée à mesure que la fenêtre s'élargit. Une démonstration devra donc très probablement venir d'une structure exacte, qui rende la positivité automatique : une géométrie pour les courbes (Weil, Deligne), un opérateur autoadjoint pour les surfaces (Selberg), une récurrence algébrique exacte pour les aimants (Lee et Yang). Nos calculs ne disent pas laquelle ; ils expliquent pourquoi il en faut sans doute une. (Novembre 2026 : d'après les premiers exposés, le point d'appui exact de la démonstration formelle n'est pas une positivité, mais le fait le plus simple de tous : un entier non nul vaut au moins 1.)
 
@@ -3349,7 +3516,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. Restent, de ce côté : comparer les empreintes des exports, calculer à part la constante de cette erreur, et lire deux énoncés pour la comparaison indécise.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. La constante de cette erreur a été calculée à part, et la méthode de Stepanov, dont la preuve dit descendre, exécutée sur des courbes. Restent, de ce côté : comparer les empreintes des exports, lire deux énoncés pour la comparaison indécise, et écrire en Lean les sept pas de Stepanov.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.
@@ -3416,5 +3583,6 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 - La revérification des 18 et 19 décembre 2026 : commandes, empreintes et comptes de la [page du MIT sur la version courte](https://math.mit.edu/~drew/shortgrh/) (relue le 19 décembre) ; le dépôt [lsernau/grh-lean](https://github.com/lsernau/grh-lean) ; Z. G. Molnár, [From Proof Construction to Independent Checking: Reproducing the Lean Verification of RH and Dirichlet GRH on AArch64](https://arxiv.org/pdf/2611.39024) (une reproduction sur machine ARM, sous des plafonds de 48 et 72 Gio).
 - Les définitions de Mathlib (19 décembre 2026) : extraits de [Mathlib](https://github.com/leanprover-community/mathlib4) (licence Apache), recopiés dans notre rapport avec leur version.
 - Pourquoi personne seul, et plus court (pages lues les 17 et 19 décembre 2026, par des résumés) : H. Fukui, [The Referee Was Right, and So Was Lean](https://arxiv.org/pdf/2611.38553) (chronologie, tailles ; non relu par des pairs) ; Zhou, Terzopoulos et Wu, [Compressing Lean Proofs into Faithful and Concise Human Mathematical Language](https://arxiv.org/pdf/2612.13303) (le fond et le neuf, les outils, le texte de 164 pages) ; L. Askianakis, [Recombining earlier mathematics in an AI-assisted proof](https://arxiv.org/pdf/2612.00887) (les 58 étapes) ; la [page de M. Rubinstein](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/) (guides de 61 et 265 pages) ; le dépôt [rh-lean-roadmap](https://github.com/rh-lean-roadmap/rh-lean-roadmap) (le livre ; copie du 22 novembre) ; A. Hassanat, [The Riemann Proof Atlas](https://arxiv.org/pdf/2612.08225) (la relecture distribuée) ; le récit d'Alpöge, de seconde main, par [Nacionale](https://www.nacionale.com/en/articles/how-does-alpoge-say-claude-helped-riemann-hypothesis-proof-claim-timeline) ; [The Batch](https://www.deeplearning.ai/the-batch/mathematical-hurdle-falls-to-claude/) (4 décembre) et [next.ink](https://next.ink/269118/hypothese-de-riemann-une-preuve-generee-par-ia-est-elle-utile-aux-mathematiciens/) (23 novembre), pour Masullo, Tao et les « 250 000 pages ».
+- La méthode de Stepanov (pages trouvées le 20 décembre 2026, lues par des résumés) : S. A. Stepanov, *Sur le nombre de points d'une courbe hyperelliptique sur un corps premier fini*, Izvestia de l'Académie des sciences de l'URSS 33 (1969) ; E. Bombieri, *Counting points on curves over finite fields (d'après S. A. Stepanov)*, Séminaire Bourbaki, exposé 430 (1973) ; W. M. Schmidt, *Equations over Finite Fields: An Elementary Approach* (1976) ; J. S. Milne, [The Riemann Hypothesis over Finite Fields: From Weil to the Present Day](https://arxiv.org/pdf/1509.00797) ; M. van Frankenhuijsen, [The Riemann Hypothesis for Function Fields over a Finite Field](https://arxiv.org/abs/0806.0044). Pour le lien avec la preuve de novembre : la note de L. Alpöge, telle que la citent Zhou, Terzopoulos et Wu dans [Compressing Lean Proofs into Faithful and Concise Human Mathematical Language](https://arxiv.org/pdf/2612.13303).
 
 Réalisé avec l'aide de Claude (Anthropic).

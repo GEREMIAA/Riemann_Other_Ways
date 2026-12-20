@@ -1,0 +1,75 @@
+LA MÉTHODE DE STEPANOV, EXÉCUTÉE : y² = f(x) sur le corps à p éléments
+====================================================================================================
+Le théorème démontré dans le dossier (section « Démontre-la, ou réfute-la ») : p premier impair, f de degré impair d,
+N le nombre de solutions de y² = f(x) modulo p. Pour tout entier l avec 1 <= l < p - d :
+
+        | N - p |  <=  2d  +  (d + 1) p / l  +  d l p / (p - d - l).
+
+Le premier terme en p/l est un gain : chaque point absorbe l fois le degré du polynôme auxiliaire. Le terme en l est un
+prix : la dérivée d'ordre k coûte K + J - 1 + k(d - 1) équations, et il y en a l. Les deux s'équilibrent pour l voisin
+de racine(p) : c'est de là que vient l'exposant 1/2.
+
+1. LES ESSAIS : chaque ligne des sorties de stepanov.c est un polynôme construit, puis vérifié point par point
+   10 essais, 490 polynômes auxiliaires construits ; chacun s'annule au moins l fois en chaque point voulu,
+   et la borne tirée de son degré est vraie dans les 490 cas.
+   f = x³ + x + 1 (degré 3) et f = x⁵ + 3x³ + x + 2 (degré 5), les deux polynômes de la section « Recopier Weil ».
+
+2. TROIS BORNES sur | N − p |, pour la meilleure multiplicité de chaque cas
+   garantie : celle de la démonstration, connue avant tout calcul ; certifiée : tirée du polynôme de plus petit degré
+   trouvé par le programme (pour e = +1 et e = −1) ; Weil : (d − 1)·√p, la vraie borne (Weil, 1948).
+
+        p  d      √p |  N − p |  garantie en l =   ÷ √p | certifiée en l =   ÷ √p |    Weil | degré de F inconnues
+      101  3   10,05 |     +3 |        55      8   5,47 |        25      8   2,49 |    20,1 |        510      9506
+      199  3   14,11 |    +18 |        79     16   5,60 |        33     12   2,34 |    28,2 |       1401      8036
+      199  5   14,11 |     +7 |       135     11   9,57 |        67     12   4,75 |    56,4 |       1605     12222
+      401  3   20,02 |    +30 |       105     16   5,24 |        45     17   2,25 |    40,0 |       3804     15522
+     1009  3   31,76 |    +24 |       159     26   5,01 |        69     26   2,17 |    63,5 |      14037     21126
+
+   Lecture : la borne certifiée vaut entre 2,17 et 4,75 fois √p ; la garantie, entre 5,01 et 9,57 fois √p.
+   Le bon exposant, 1/2, sort de la méthode ; la bonne constante, d − 1, non.
+
+3. LA MULTIPLICITÉ : la meilleure, et la fenêtre où la borne reste au plus le double de la meilleure
+        p  d      √p | certifiée : l optimal   ÷ √p      fenêtre     en exposant de p | garantie : l optimal      fenêtre
+      101  3   10,05 |                     8   0,80       3 à 28          0,24 à 0,72 |                    8       3 à 23
+      199  3   14,11 |                    12   0,85       4 à 43          0,26 à 0,71 |                   16       5 à 37
+      199  5   14,11 |                    12   0,85       4 à 44          0,26 à 0,71 |                   11       5 à 37
+      401  3   20,02 |                    17   0,85      6 à 60+         0,30 à 0,68+ |                   16       7 à 53
+     1009  3   31,76 |                    26   0,82      9 à 31+         0,32 à 0,50+ |                   26      11 à 86
+   (+ : la fenêtre certifiée touche la dernière multiplicité essayée ; elle va donc au moins jusque-là.)
+   Trop courte, la multiplicité ne gagne pas assez (terme en p/l) ; trop longue, elle coûte trop (terme en l).
+
+4. LE PRIX EN l² : équations comptées par la démonstration, et rang mesuré
+   La démonstration compte l(K + J − 1) + (d − 1)·l(l − 1)/2 équations. Le rang mesuré est plus petit :
+   dans 490 cas sur 490, il y a exactement (d + 1)/2 · ⌊(l − 1)²/2⌋ équations liées aux autres.
+   Le prix en l² compté vaut donc (d − 1)/2 ; le prix réel, (d − 1)/2 − (d + 1)/4 = (d − 3)/4. Pour d = 3, il est nul :
+   ce terme du décompte est tout entier un arrondi. Il reste pourtant un prix en l, celui du terme l·J : la borne
+   certifiée a encore un minimum (point 3).
+      p = 101, d = 3, l = 49 : 9457 équations comptées, rang 7153, 2304 liées (la règle en donne 2304)
+      p = 199, d = 3, l = 56 : 10808 équations comptées, rang 7784, 3024 liées (la règle en donne 3024)
+      p = 401, d = 3, l = 60 : 17760 équations comptées, rang 14280, 3480 liées (la règle en donne 3480)
+      p = 1009, d = 3, l = 31 : 17143 équations comptées, rang 16243, 900 liées (la règle en donne 900)
+      p = 199, d = 5, l = 48 : 12144 équations comptées, rang 8832, 3312 liées (la règle en donne 3312)
+
+5. LA FENÊTRE DU THÉORÈME QUAND p GRANDIT (d = 3) : les multiplicités l où le second membre reste au plus le double de son minimum
+          p |    l optimal  exposant |   fenêtre : exposants de p |  largeur
+   10^2    |           10     0,499 |              0,238 à 0,744 |    0,506
+   10^3    |           35     0,515 |              0,333 à 0,695 |    0,362
+   10^4    |          114     0,514 |              0,373 à 0,655 |    0,282
+   10^5    |          363     0,512 |              0,398 à 0,625 |    0,227
+   10^6    |         1156     0,510 |              0,415 à 0,605 |    0,190
+   10^7    |         3656     0,509 |              0,428 à 0,591 |    0,163
+   10^8    |        11588     0,508 |              0,437 à 0,579 |    0,142
+   10^9    |        36559     0,507 |              0,443 à 0,570 |    0,127
+   10^10   |       114815     0,506 |              0,450 à 0,563 |    0,113
+   10^11   |       363496     0,505 |              0,454 à 0,558 |    0,103
+   10^12   |      1148154     0,505 |              0,458 à 0,552 |    0,094
+   La fenêtre se referme sur 1/2 comme 1/ln p : sa largeur vaut 2·ln(2 + √3)/ln p, soit 2,63 / ln p.
+   Dans la preuve de novembre, lue dans ce dossier, la longueur m de la chaîne est tenue de la même façon :
+   entre les exposants 1/2 − 1,8·ε et 1/2 + 0,9·ε, avec ε = ln ln b / ln x (section « D'où vient le m² »).
+
+6. L'INÉGALITÉ DU THÉORÈME, ESSAYÉE DIRECTEMENT : on compte les points, sans polynôme auxiliaire
+   4488 courbes y² = f(x), f tiré au hasard de degré 1, 3, 5, 7 ou 9, pour tous les nombres premiers p de 7 à 2000 :
+   l'inégalité tient dans tous les cas. Le plus grand écart atteint 31 % du second membre
+   (p = 431, degré 5 : N − p = −77, second membre 244,9).
+
+Ce relevé refait une démonstration connue, sur des courbes. Il ne dit rien de la fonction zêta de Riemann.

@@ -1,0 +1,34 @@
+Contrôles
+  psi(1) = -0.577215664901532860   (attendu -0,577215664901532861)   ; par Tchebychev : -0.5772156649015329
+  g1(1)  = -0.072815845483676726   (attendu -0,072815845483676725)   ; par Tchebychev : -0.0728158454836767
+  écart maximal de l'approximation de Tchebychev sur [0, 1] : 2.2e-16
+  caractère modulo 4, vu modulo M : L(1) = 1.0444775575571261 (attendu 1.0444775575571261) ; L'/L(1) = -0.0697473839796332 (attendu -0.0697473839796332)
+
+Caractères modulo M = 18480
+  somme des L'/L(1, xi) sur les 3839 caractères non principaux : 5.530298611233026   (partie imaginaire : 2.4e-18)
+  caractère principal : gamma + somme des ln p/(p - 1) = 2.786136353359781
+
+d = 9239   (caractères modulo M·d = 170736720 ; 35473920 termes)
+  somme des L'/L(1, xi·(·/d)) sur les 3840 caractères : -4.975235097790700   (partie imaginaire : 2.5e-17 ; plus petit |L(1)| : 0.7156)
+  contrôle : L(1, (·/d)) racine(d)/pi = 139.000000000000   (un entier : le nombre de classes de Q(racine(-9239)))
+  CONSTANTE C(9239, 18480) = -0.003721789078746
+
+d = 46199   (caractères modulo M·d = 853757520 ; 177400320 termes)
+  somme des L'/L(1, xi·(·/d)) sur les 3840 caractères : -4.154437349488580   (partie imaginaire : 1.9e-17 ; plus petit |L(1)| : 0.6979)
+  contrôle : L(1, (·/d)) racine(d)/pi = 337.000000000000   (un entier : le nombre de classes de Q(racine(-46199)))
+  CONSTANTE C(46199, 18480) = -0.003508039665125
+
+d = 64679   (caractères modulo M·d = 1195267920 ; 248363520 termes)
+  somme des L'/L(1, xi·(·/d)) sur les 3840 caractères : -3.949104204740132   (partie imaginaire : 4.3e-17 ; plus petit |L(1)| : 0.7277)
+  contrôle : L(1, (·/d)) racine(d)/pi = 405.000000000000   (un entier : le nombre de classes de Q(racine(-64679)))
+  CONSTANTE C(64679, 18480) = -0.003454567492014
+
+d = 138599   (caractères modulo M·d = 2561309520 ; 532216320 termes)
+  somme des L'/L(1, xi·(·/d)) sur les 3840 caractères : -3.862439599131220   (partie imaginaire : 2.8e-17 ; plus petit |L(1)| : 0.7401)
+  contrôle : L(1, (·/d)) racine(d)/pi = 567.000000000000   (un entier : le nombre de classes de Q(racine(-138599)))
+  CONSTANTE C(138599, 18480) = -0.003431998584303
+
+d = 230999   (caractères modulo M·d = 4268861520 ; 887032320 termes)
+  somme des L'/L(1, xi·(·/d)) sur les 3840 caractères : -1.566833050995122   (partie imaginaire : 4.4e-18 ; plus petit |L(1)| : 0.6517)
+  contrôle : L(1, (·/d)) racine(d)/pi = 651.000000000000   (un entier : le nombre de classes de Q(racine(-230999)))
+  CONSTANTE C(230999, 18480) = -0.002834184379059
