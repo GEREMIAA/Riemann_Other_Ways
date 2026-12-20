@@ -10,7 +10,7 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 >
 > **Mise à jour du 19 décembre 2026.** La version courte de la démonstration a été revérifiée sur la machine de ce dossier, un PC de 16 Go : mêmes empreintes, mêmes axiomes, même verdict que sur la page du MIT. C'est une vérification de plus, pas une lecture : voir « La démonstration, revérifiée sur notre machine ». Le même jour, les définitions de Mathlib sur lesquelles reposent les énoncés ont été lues (« Ce que disent les mots des énoncés »), et une section fait le point sur deux questions : pourquoi personne n'y est arrivé seul, et peut-on faire plus court. Enfin, le fond et le neuf de la preuve ont été comptés sur notre machine (« Le fond et le neuf, mesurés sur notre machine »), et l'erreur que la preuve majore a été lue dans Lean : c'est la grandeur que ce dossier calculait déjà (« L'erreur que la preuve majore : c'est notre R(y) »). Le plan écrit par les auteurs a été lu et comparé à nos six étapes : elles tiennent comme esquisse, mais il leur manquait cinq pièces (« Le plan des auteurs, comparé au nôtre »). Enfin, un essai dans une copie de la preuve a montré où elle a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x, classées le lendemain (« Une chaîne plus longue : où la preuve cède »).
 >
-> **Mise à jour du 20 décembre 2026.** Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait de l'autre côté. Il y a six comparaisons et non cinq ; l'une doit son m² à un arrondi de la preuve. Du côté bas, seule la dernière ligne de la preuve demande que la chaîne atteigne √x (« Ce que Lean compare, et l'autre côté de l'étau »). Le même jour, on a cherché d'où viennent ces m² : d'un budget partagé entre les m relèvements, et d'un compte voisin de m pour chacun. Et la dernière ligne, recalculée, a de la marge elle aussi : la chaîne est tenue dans une fenêtre étroite autour de √x (« D'où vient le m² : un budget partagé, et un compte »). Rien de cela ne démontre l'hypothèse.
+> **Mise à jour du 20 décembre 2026.** Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait de l'autre côté. Il y a six comparaisons et non cinq ; l'une doit son m² à un arrondi de la preuve. Du côté bas, seule la dernière ligne de la preuve demande que la chaîne atteigne √x (« Ce que Lean compare, et l'autre côté de l'étau »). Le même jour, on a cherché d'où viennent ces m² : d'un budget partagé entre les m relèvements, et d'un compte voisin de m pour chacun. Et la dernière ligne, recalculée, a de la marge elle aussi : la chaîne est tenue dans une fenêtre étroite autour de √x (« D'où vient le m² : un budget partagé, et un compte »). Enfin les trois pièces qui manquaient ont été lues : une seconde comparaison doit son m² à un arrondi, il reste quatre vraies contraintes, et Lean a accepté cinq de nos comptes (« Les trois pièces lues : quatre vraies contraintes, deux arrondis »). Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -2778,7 +2778,7 @@ Fichiers : [`verification/plan_des_auteurs.md`](verification/plan_des_auteurs.m
 
 **La question.** Le plan des auteurs dit que la chaîne compte m relèvements, avec m entre √x et 2√x, et que le gain est 1/m. Une chaîne plus longue donnerait donc mieux que l'exposant ½. C'est impossible : le critère de Landau exclurait alors les zéros de la droite critique elle-même, et il y en a. Quelque part, la preuve a besoin que m ne dépasse pas √x. Où ? La section précédente laissait la question ouverte, avec le décompte d'un brouillon : chaque maillon coûterait « x/m + m ».
 
-**La réponse courte.** Dans une copie de la preuve, on a laissé croire au calcul des grandeurs que la chaîne pouvait atteindre x^0,6. Quinze preuves ne se ferment plus. Cinq sont de vraies contraintes, et toutes disent la même chose : m² ≤ x, à une puissance de log b près. Le décompte du cahier a donc un répondant dans Lean. *Depuis :* la section suivante en compte six, dont une qui doit son m² à un arrondi de la preuve.
+**La réponse courte.** Dans une copie de la preuve, on a laissé croire au calcul des grandeurs que la chaîne pouvait atteindre x^0,6. Quinze preuves ne se ferment plus. Cinq sont de vraies contraintes, et toutes disent la même chose : m² ≤ x, à une puissance de log b près. Le décompte du cahier a donc un répondant dans Lean. *Depuis :* la section suivante en compte six, dont une qui doit son m² à un arrondi de la preuve ; une seconde a été trouvée ensuite.
 
 **L'essai.** Le 19 décembre 2026, Claude Code a copié la preuve sur le volume de la vérification (15 Go) et y a retouché un seul fichier, celui qui compare les grandeurs.
 
@@ -2848,7 +2848,7 @@ Fichiers : [`verification/longueur_de_la_chaine.md`](verification/longueur_de_l
 **La réponse courte.**
 
 - **Six comparaisons, et non cinq.** Le but qui manquait au premier rapport a été retrouvé : c'est une sixième vraie contrainte.
-- **Dans cinq des six, rien ne montre un arrondi.** Lean y compare un terme en m·f·b à une part du budget qui porte un 1/m, ou à un budget où le niveau N pèse comme m. Comme a vaut x·b, il reste m² ≤ x, à une puissance de log b près.
+- **Dans cinq des six, rien ne montre un arrondi.** Lean y compare un terme en m·f·b à une part du budget qui porte un 1/m, ou à un budget où le niveau N pèse comme m. Comme a vaut x·b, il reste m² ≤ x, à une puissance de log b près. *Depuis :* l'une des cinq cachait un arrondi, qu'une définition lue plus tard a fait voir (« Les trois pièces lues : quatre vraies contraintes, deux arrondis »).
 - **Dans la sixième, le m² vient d'un arrondi.** La preuve y majore un logarithme par m, pour faire court. Sans cet arrondi, la comparaison tiendrait jusqu'à une chaîne de longueur x.
 - **De l'autre côté, une seule comparaison tient la chaîne à √x** : la dernière ligne de la preuve, celle qui change le gain 1/m en x^(−1/2). Trois autres demandent seulement m ≥ x^(5/11).
 - **Lean confirme le classement fait par le calcul.** Ce qui cède dans les deux essais est exactement ce que le programme avait classé hors des vraies contraintes.
@@ -2914,7 +2914,7 @@ Dans les trois cas, la simplification donne m² ≤ x, à une puissance de log b
 **Ce que ça ne montre pas.**
 
 - **Toujours pas pourquoi ½.** On sait ce que Lean compare, pas pourquoi ces grandeurs ont cette taille. Pour cinq contraintes sur six, nous ne savons pas d'où vient le facteur m. *Depuis :* la section suivante le dit pour deux d'entre elles, et en partie pour les trois autres.
-- **D'autres arrondis peuvent se cacher.** Les grandeurs affichées sont celles que Lean compare après les simplifications de chaque preuve. Un arrondi a été vu dans une preuve ; rien ne dit qu'il n'y en a pas dans les autres.
+- **D'autres arrondis peuvent se cacher.** Les grandeurs affichées sont celles que Lean compare après les simplifications de chaque preuve. Un arrondi a été vu dans une preuve ; rien ne dit qu'il n'y en a pas dans les autres. *Depuis :* un second a été trouvé, dans la comparaison des rapports de valeurs de Hecke.
 - **Un tri étroit.** Seules les applications qui citent directement la taille de m ont été recopiées : 16 sur 31. Celles où m n'entre que par une taille dérivée ne l'ont pas été.
 - **Une lecture.** La réduction de chaque grandeur à son terme principal, et les mots « par direction » ou « par relèvement », sont de nous. Aucun mathématicien ne les a relus.
 - **La copie ne démontre rien.** Elle contient treize « sorry ». Et ce dossier ne démontre toujours pas l'hypothèse de Riemann.
@@ -2931,8 +2931,8 @@ Fichiers : [`verification/les_cinq_comparaisons.md`](verification/les_cinq_comp
 
 - **Deux m, de deux origines.** Dans chacune des cinq comparaisons, un m vient de ce que le budget est commun aux m relèvements de la chaîne. L'autre est un compte qui vaut à peu près m pour chaque relèvement.
 - **Le budget est partagé.** Quatre fois sur cinq, le coût est comparé à B₀, le budget divisé par m·k : la part d'un relèvement et d'une unité de rang. La cinquième fois, c'est la perte permise au niveau N qui est définie avec un facteur m.
-- **Le compte change à chaque fois.** Les 3m coordonnées d'un espace, le degré d'un déterminant, une part m/k de « poids bas », le logarithme du niveau. Pour une comparaison sur cinq, le rapport ne montre pas ce qui est compté.
-- **Aucun nouvel arrondi n'apparaît**, sauf sur une constante. Mais les preuves longues ne sont recopiées que sur quarante lignes.
+- **Le compte change à chaque fois.** Les 3m coordonnées d'un espace, le degré d'un déterminant, une part m/k de « poids bas », le logarithme du niveau. Pour une comparaison sur cinq, le rapport ne montre pas ce qui est compté. *Depuis :* pour celle-là, ce n'est pas un compte mais un arrondi (section suivante).
+- **Aucun nouvel arrondi n'apparaît**, sauf sur une constante. Mais les preuves longues ne sont recopiées que sur quarante lignes. *Depuis :* il y en avait un, dans les lignes déjà recopiées ; il fallait une définition pour le voir.
 - **La dernière ligne a de la marge, comme les autres.** Elle tient dès que m ≥ √x/(log b)^1,8. La chaîne est donc tenue dans une fenêtre autour de √x. Cette fenêtre se referme sur ½ quand ε, l'exposant de log b = x^ε, tend vers 0.
 - **Le signalement douteux vient bien de la sonde.** Sans rien affaiblir, elle le produit seule, au même endroit.
 
@@ -2949,9 +2949,9 @@ Le dossier vérifié est dans l'état du début : statut git vide, cinq théor�
 
 | Comparaison | Le m du partage | L'autre m | Ce qu'il compte |
 |---|---|---|---|
-| Pertes permises (`Data.sum_allowedLoss_mul_log_le`) | la perte permise au niveau N est définie comme 4·m·f·b | log N, que Lean borne par e³²·√x·log b | le niveau : son logarithme vaut à peu près m·log b |
-| Budgets de ligne (`exists_isFitFamily`) | B₀, pour chaque relèvement | la « perte locale » est définie avec un facteur m/k | sans doute les « poids bas » : une ligne de rang r en a au plus r·m/k, dit un champ de `IsRowType` ; le lien n'est pas montré |
-| Rapports de valeurs de Hecke (`Data.heightLe_inv_ratio`) | B₀ | un lemme donne un nombre dont les conjugués valent au plus exp(f·m·b/k) | non montré : la définition qui porte le m/k n'est pas recopiée |
+| Pertes permises (`Data.sum_allowedLoss_mul_log_le`) | la perte permise au niveau N est définie comme 4·m·f·b ; *depuis :* ce m compte les applications d'un opérateur | log N, que Lean borne par e³²·√x·log b | le niveau : son logarithme vaut à peu près m·log b |
+| Budgets de ligne (`exists_isFitFamily`) | B₀, pour chaque relèvement | la « perte locale » est définie avec un facteur m/k | sans doute les « poids bas » : une ligne de rang r en a au plus r·m/k, dit un champ de `IsRowType` ; le lien n'est pas montré. *Depuis :* il est établi |
+| Rapports de valeurs de Hecke (`Data.heightLe_inv_ratio`) | B₀ | un lemme donne un nombre dont les conjugués valent au plus exp(f·m·b/k) | non montré : la définition qui porte le m/k n'est pas recopiée. *Depuis :* elle ne contient pas m ; c'est un arrondi |
 | Formes de comparaison (`normSqAt_comparisonForm_le`) | r·B₀ | la forme est multipliée par une puissance de g ; l'exposant contient 3m fois le nombre de colonnes | les 3m coordonnées d'un espace « porteur », de signature (2m, m) |
 | Multiplicateurs de ligne (`Data.lineMultiplier_integral_and_small`) | r·B₀ | un produit de déterminants, de degré au plus 31·m fois leur nombre | le degré de chaque déterminant : au plus 10m + 1, d'après les tailles ci-dessous |
 
@@ -2983,11 +2983,11 @@ La ligne tient donc dès que m ≥ √x/(log b)^1,8, à une constante près. Le 
 
 **La fenêtre.** Si la chaîne avait la longueur m = x^θ, entre quelles valeurs de θ la preuve tiendrait-elle ? Toutes les marges sont des puissances de log b = x^ε. Les bornes sont donc des droites en ε.
 
-![Un coin dont la pointe est en ½ : en abscisse ε de 0 à 0,01, en ordonnée l'exposant θ ; trois traits orange pleins montent depuis ½ jusqu'à 0,514, 0,510 et 0,509, un quatrième en tirets jusqu'à 0,505 ; un trait bleu descend jusqu'à 0,482 ; la zone grise entre le trait bleu et le trait orange le plus bas des trois est la fenêtre ; un trait horizontal en ½ marque la preuve](facteur_m.png)
+![Un coin dont la pointe est en ½ : en abscisse ε de 0 à 0,01, en ordonnée l'exposant θ ; deux traits orange pleins montent depuis ½ jusqu'à 0,510 et 0,509, un trait en pointillé jusqu'à 0,514, un autre en tirets jusqu'à 0,505 ; un trait bleu descend jusqu'à 0,482 ; la zone grise entre le trait bleu et le trait orange plein le plus bas est la fenêtre ; un trait horizontal en ½ marque la preuve](facteur_m.png)
 
 | Comparaison | La chaîne peut aller | Pour ε = 0,01 |
 |---|---|---|
-| Rapports de valeurs de Hecke ; taille des colonnes (celle de l'arrondi) | jusqu'à θ = ½ + 1,4·ε | 0,514 |
+| Rapports de valeurs de Hecke ; taille des colonnes (deux arrondis, d'après la section suivante ; en pointillé sur la figure) | jusqu'à θ = ½ + 1,4·ε | 0,514 |
 | Pertes permises au niveau N | jusqu'à θ = ½ + 0,97·ε | 0,510 |
 | Budgets de ligne ; formes de comparaison ; multiplicateurs de ligne | jusqu'à θ = ½ + 0,9·ε | 0,509 |
 | Dernière ligne de la preuve | à partir de θ = ½ − 1,8·ε | 0,482 |
@@ -3002,8 +3002,8 @@ Aucune comparaison ne fixe donc le ½ à elle seule. Il est pris entre des marge
 **Ce que ça ne montre pas.**
 
 - **Toujours pas pourquoi ½.** On voit par quelles lignes m entre dans les comparaisons, et que leurs marges se referment sur ½. On ne voit pas pourquoi ces coûts sont inévitables, ni comment une autre preuve s'y prendrait.
-- **Trois pièces manquent.** Elles sont dans le tableau ci-dessous. Tant qu'elles ne sont pas lues, deux des cinq origines restent des suppositions, et une troisième repose sur une définition dont on n'a pas vu la justification.
-- **Des preuves coupées.** Les sources longues ne sont recopiées que sur quarante lignes. Un arrondi comme celui de la sixième comparaison pourrait se cacher dans la suite.
+- **Trois pièces manquent.** Elles sont dans le tableau ci-dessous. Tant qu'elles ne sont pas lues, deux des cinq origines restent des suppositions, et une troisième repose sur une définition dont on n'a pas vu la justification. *Depuis :* les trois ont été lues.
+- **Des preuves coupées.** Les sources longues ne sont recopiées que sur quarante lignes. Un arrondi comme celui de la sixième comparaison pourrait se cacher dans la suite. *Depuis :* la suite de cinq preuves a été lue ; m n'y est nommé nulle part.
 - **Un tri.** La commande ne lit que les termes de preuve, et ne garde que les appuis dont l'énoncé cite l'un de huit noms. Les déclarations de Mathlib ne sont pas comptées.
 - **Une lecture.** Les mots « partage », « compte » et « taillés pour toute la chaîne » sont de nous. Aucun mathématicien ne les a relus.
 - **La copie ne démontre rien.** Elle contient un « sorry », celui de la passe témoin. Et ce dossier ne démontre toujours pas l'hypothèse de Riemann.
@@ -3014,9 +3014,90 @@ Aucune comparaison ne fixe donc le ½ à elle seule. Il est pris entre des marge
 | la définition de `Data.depthLossInt` | les rapports de valeurs de Hecke : d'où vient le m/k |
 | la suite de la preuve de `denominatorLe_rowBudget` | les budgets de ligne : le lien entre la perte locale et les poids bas |
 
-**La suite possible.** Lire ces trois pièces : quelques minutes, en lecture seule. Après quoi cette piste, la longueur de la chaîne, serait au bout de ce qu'une lecture d'amateur peut en tirer.
+**La suite possible.** Lire ces trois pièces : quelques minutes, en lecture seule. Après quoi cette piste, la longueur de la chaîne, serait au bout de ce qu'une lecture d'amateur peut en tirer. C'est fait : voir « Les trois pièces lues : quatre vraies contraintes, deux arrondis ».
 
 Fichiers : [`verification/d_ou_vient_le_facteur_m.md`](verification/d_ou_vient_le_facteur_m.md) (le rapport : les appuis des cinq déclarations, les énoncés et les définitions, les ensembles d'indices, l'état de la dernière ligne, la passe témoin ; un nom de dossier du PC y est masqué, sans autre changement) ; [`verification/chercher_le_facteur_m_pour_claude_code.md`](verification/chercher_le_facteur_m_pour_claude_code.md) (la marche à suivre) ; [`verification/LICENCE_DES_EXTRAITS.md`](verification/LICENCE_DES_EXTRAITS.md) (la licence des extraits, mise à jour pour ce huitième rapport). Programme : [`calculs/facteur_m.py`](calculs/facteur_m.py) (les lignes citées, les comptes d'indices, la dernière ligne, la fenêtre ; sortie dans [`calculs/facteur_m.txt`](calculs/facteur_m.txt)).
+
+## Les trois pièces lues : quatre vraies contraintes, deux arrondis
+
+**La question.** La section précédente laissait trois pièces à lire, une pour chacune de trois comparaisons : l'énoncé d'un lemme, une définition, la fin d'une preuve. Elle laissait aussi deux réserves : des preuves recopiées sur quarante lignes seulement, et des comptes d'indices faits par nous, hors de Lean.
+
+**La réponse courte.**
+
+- **Une surprise : un second arrondi.** La définition qui manquait ne contient pas m. Dans la comparaison des rapports de valeurs de Hecke, le facteur m remplace 120·log(2b), un nombre bien plus petit. Sans cet arrondi, la comparaison tiendrait jusqu'à θ = 1,018 environ, et non 0,514.
+- **Il reste quatre vraies contraintes en m² ≤ x, sur six.** Pour les quatre, on sait maintenant ce que compte chaque m.
+- **Pertes permises au niveau N.** Le facteur m compte les applications d'un opérateur : la preuve l'applique ϱ + 1 fois, et m = 2ϱ + 2.
+- **Budgets de ligne.** Le lien supposé est établi. Le compte des « sauts bas » d'une ligne ne sert qu'à un endroit de toute la preuve : dans le lemme qui borne la perte portant le facteur m/k.
+- **Cinq comptes acceptés par Lean.** Les tailles 3m, 3m, 6m + 1 et 12m + 1 − j, et le degré 10m + 1 : ce ne sont plus seulement nos calculs.
+- **Les cinq preuves coupées ont été lues jusqu'au bout.** Dans leurs 207 dernières lignes, m n'est nommé nulle part.
+- **La fenêtre ne change pas.** Ses bords sont de vraies contraintes.
+
+**Ce qui a été fait.** Le 20 décembre 2026, Claude Code a suivi une quatrième marche à suivre, tout entière dans le dossier vérifié, monté en lecture seule. Lean a affiché l'énoncé, le commentaire et la source de 21 déclarations. La fin de cinq preuves a été recopiée : 207 lignes. Enfin Lean a lu un petit fichier d'appoint, hors du dépôt : cinq énoncés, sans « sorry » ni axiome ajouté. Rien n'a été reconstruit, et la copie n'a pas été touchée. Le dossier vérifié est dans l'état du début : statut git vide, cinq théorèmes, mêmes trois axiomes.
+
+**Pertes permises : un opérateur appliqué ϱ + 1 fois.** Le lemme qui manquait parle d'un opérateur, que la preuve appelle opérateur de Fourier, et qu'elle applique ϱ + 1 fois. Il dit qu'on y perd au plus N^e, où e vaut au plus 4·m·f·b fois la dimension de l'espace des colonnes. Sa preuve est une récurrence sur le nombre d'applications : elle prend e = t·(ϱ + 2), où t est une somme de poids, le prix d'une application. Or m = 2ϱ + 2 : ϱ + 2 vaut m/2 + 1. Le m de 4·m·f·b compte donc des applications, et 4·f·b majore le prix de chacune, à un facteur 2 près. Le lemme qui borne ce prix n'est que nommé dans le rapport.
+
+**Rapports de valeurs de Hecke : un arrondi.** La définition qui manquait tient en une ligne : le carré d'un produit de c entiers consécutifs, dont le dernier est n, avec c voisin de 60·b/k. Elle cite b et k, pas m. Son logarithme vaut à peu près 2·c·log n : le programme le vérifie sur cinq exemples exacts, où le rapport des deux va de 0,95 à 1,00. Le lemme prend n au plus égal à 2b : cela fait au plus 120·(b/k)·log(2b), à peu près. Il multiplie f nombres de cette taille, et annonce pourtant une borne en exp(f·m·b/k). Le facteur m y remplace donc 120·log(2b). La marge est énorme : m dépasse ce qu'il remplace d'un facteur x^0,49 au moins.
+
+Ce que ça change pour la comparaison qui s'en sert :
+
+| | La comparaison tient jusqu'à θ = |
+|---|---|
+| telle que Lean la vérifie, avec l'arrondi | 0,514 |
+| si le lemme annonçait la taille que sa définition permet | 1,018, soit 1 + 1,8·ε |
+| pour mémoire : la comparaison sur la taille des colonnes, sans son arrondi | 1,018 |
+
+Les deux comparaisons se ressemblent. Dans chacune, la preuve a majoré un logarithme par m, sans doute pour faire court : elle peut se le permettre, puisque m vaut √x et que le budget suffit. Elles ne tiennent donc pas la chaîne à √x par nécessité. C'est notre calcul, fait à partir de la définition : Lean n'a pas affiché la comparaison de ce lemme.
+
+**Budgets de ligne : le chemin.** La section précédente supposait que le m/k de la « perte locale » comptait les « poids bas » d'une ligne ; la preuve les appelle des sauts. Le rapport donne de quoi suivre le chemin, par les énoncés et par leurs citeurs.
+
+| Déclaration | Ce qu'elle dit |
+|---|---|
+| `IsRowType.card_low_le` | une ligne de rang r a au plus r·m/k sauts bas par plongement |
+| `block_defect_le_at_place` | la perte en une place vaut au plus le rang fois la perte locale |
+| `sum_blockLoss_le` | les pertes des blocs font au plus 4·r·f fois la perte locale |
+| `ribet_columns` | la valuation d'un déterminant vaut au plus r fois le budget de ligne |
+| `denominatorLe_rowBudget` | le dénominateur vaut au plus r·β·log ℓ, où β est le budget de ligne |
+| `exists_isFitFamily` | la somme des budgets de ligne, pondérés par log ℓ, doit tenir dans B₀ |
+
+Le premier maillon ne sert qu'au deuxième : dans tout le dépôt, ce champ n'a qu'un citeur. Et le deuxième conclut par une longueur exprimée avec la perte locale, celle qui est définie avec m/k. Le m/k des budgets de ligne est donc bien la part des sauts bas. Des cinq liens de ce chemin, trois sont attestés par un citeur ou par une ligne de preuve ; les deux du milieu sont lus dans les énoncés, où passent les mêmes grandeurs. La définition du dénominateur confirme aussi le « par unité de rang » de la section précédente : sa borne est l'exponentielle d'une dimension, fois le rang, fois β.
+
+**Cinq comptes acceptés par Lean.** Un fichier d'appoint, hors du dépôt, énonce cinq de nos comptes et les démontre à partir des définitions de la preuve.
+
+| Énoncé soumis à Lean | En clair | Verdict |
+|---|---|---|
+| `Fintype.card D.CarrierIndex = 3 * D.m` | l'ensemble porteur a 3m éléments | accepté |
+| `Fintype.card (Data.PadIndex j) = 3 * D.m` | le remplissage a 3m éléments, quel que soit j | accepté, preuve changée |
+| `Fintype.card D.FlatIndex = 6 * D.m + 1` | il y a 6m + 1 indices plats | accepté |
+| `Fintype.card (Data.LPlusIndex j) + ↑j = 12 * D.m + 1` | l'espace L⁺ a 12m + 1 − j éléments | accepté, preuve changée |
+| `Fintype.card (Data.BigIndex j) - h ≤ 10 * D.m + 1` | le degré d'un déterminant vaut au plus 10m + 1 | accepté |
+
+Les énoncés sont ceux que nous avions proposés ; aucun n'a été touché. Deux des preuves proposées étaient fausses : Lean les a refusées, et Claude Code les a corrigées au second essai. Les cinq ne dépendent que des trois axiomes habituels. Le cinquième vaut sous une hypothèse, lue dans une preuve et non vérifiée à part : la colonne a une longueur d'au moins k − 1.
+
+**Le bilan des six comparaisons.**
+
+| Comparaison | Un m | L'autre m | Nature | Ce qui l'appuie |
+|---|---|---|---|---|
+| Pertes permises au niveau N | les applications d'un opérateur : ϱ + 2, soit m/2 + 1 | le logarithme du niveau, voisin de m·log b | deux comptes | énoncé et preuve lus |
+| Budgets de ligne | le partage du budget | au plus r·m/k sauts bas par ligne | partage et compte | le chemin ci-dessus |
+| Formes de comparaison | le partage du budget | 3m coordonnées | partage et compte | compte accepté par Lean |
+| Multiplicateurs de ligne | le partage du budget | le degré d'un déterminant, au plus 10m + 1 | partage et compte | compte accepté par Lean |
+| Rapports de valeurs de Hecke | le partage du budget | 120·log(2b), arrondi à m | partage et **arrondi** | définition lue, calcul de nous |
+| Taille des colonnes | une somme de m termes | un logarithme, arrondi à m | compte et **arrondi** | comparaison affichée par Lean |
+
+Les quatre premières sont celles que la figure de la section précédente trace en traits pleins : trois forment le bord de la fenêtre, à ½ + 0,9·ε, et la quatrième est juste au-dessus. La fenêtre laissée à la chaîne ne change donc pas. La figure a été retracée : les deux comparaisons arrondies y sont maintenant en pointillé.
+
+**Ce que ça ne montre pas.**
+
+- **Toujours pas pourquoi ½.** On sait ce que compte chaque m dans quatre comparaisons. On ne sait pas pourquoi ces comptes valent m, ni si une autre preuve s'en passerait.
+- **Le second arrondi est notre calcul.** Lean n'a pas affiché la comparaison du lemme sur les jets. Nous avons mesuré la définition ; l'autre facteur du nombre en jeu, que la preuve borne par une exponentielle de la constante c, n'est pas mesuré ici.
+- **« Vraie contrainte » veut dire : aucun arrondi vu.** Deux preuves du chemin des budgets de ligne ne sont pas recopiées, ni le lemme qui borne le prix d'une application. Et dans les lignes lues, trois comparaisons de tailles figurent sans que Lean en affiche le contenu.
+- **Les cinq comptes sont des tailles d'ensembles.** Ils ne disent rien de ce que ces ensembles font dans la preuve.
+- **Une lecture.** Les mots « partage », « compte », « arrondi » et « vraie contrainte » sont de nous. Aucun mathématicien ne les a relus.
+- **Rien ici ne démontre l'hypothèse de Riemann.** C'est la preuve des autres, lue par morceaux.
+
+**La suite possible.** Faire afficher par Lean la comparaison du lemme sur les jets, avec la commande déjà écrite pour la section « Ce que Lean compare, et l'autre côté de l'étau » : on y lirait la grandeur que m remplace, et le second arrondi ne reposerait plus sur notre seul calcul. Quelques minutes, en lecture seule.
+
+Fichiers : [`verification/les_trois_pieces.md`](verification/les_trois_pieces.md) (le rapport : les trois pièces, la fin de cinq preuves, le fichier des cinq comptes et les réponses de Lean) ; [`verification/lire_les_trois_pieces_pour_claude_code.md`](verification/lire_les_trois_pieces_pour_claude_code.md) (la marche à suivre) ; [`verification/LICENCE_DES_EXTRAITS.md`](verification/LICENCE_DES_EXTRAITS.md) (la licence des extraits, mise à jour pour ce neuvième rapport). Programme : [`calculs/trois_pieces.py`](calculs/trois_pieces.py) (les lignes citées, la mesure de la définition, la comparaison sans son arrondi, le chemin, les cinq comptes ; sortie dans [`calculs/trois_pieces.txt`](calculs/trois_pieces.txt)).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -3185,7 +3266,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Restent, de ce côté : comparer les empreintes des exports, calculer à part la constante de cette erreur, et lire les trois pièces qui manquent à ce relevé.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : il reste quatre vraies contraintes en m² ≤ x, et deux comparaisons qui doivent leur m² à un arrondi. Restent, de ce côté : comparer les empreintes des exports, calculer à part la constante de cette erreur, et faire afficher par Lean la comparaison qui porte le second arrondi.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.

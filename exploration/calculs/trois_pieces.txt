@@ -1,0 +1,113 @@
+Les trois pièces qui manquaient au relevé du facteur m
+Source : verification/les_trois_pieces.md, et les trois rapports précédents. Notations : en tête de chaine_tendue.py.
+
+1. CONTRÔLE : les 24 lignes de Lean citées ci-dessous figurent mot pour mot dans le rapport.
+
+2. LA PERTE PERMISE AU NIVEAU N : d'où vient son facteur m
+    l'énoncé : l'opérateur F élevé à la puissance ϱ + 1 :
+        ((fourierOp (D.nonInducedRep 0) ^ (D.ϱ + 1)).restrictScalars _)) (D.N ^ e) := by
+    l'énoncé : la borne de l'exposant :
+        D.isSplitLevel_nonInducedPlaces) : ∃ e : ℕ, e ≤ 4 * D.m * D.f * D.b * Module.finrank ℂ D.Column ∧
+    la preuve : l'exposant choisi :
+        use t (.inr ()) * (D.ϱ + 1 + 1), ?_
+    la preuve : une récurrence sur le nombre d'applications :
+        induction _ + 1; simpa [d] using! h D.piPlaces
+    la preuve : t est une somme de poids de tableaux :
+        let t a := ∑ i : StdClasses (D.columnLevel 0) × WeylIndex (D.X 0) D.κ, ∑ τ, tableauWeight i.2 τ a
+    le lemme qui s'en sert :
+        D.le_of_hasLogBound; peel D.exists_indexDvd_fourierOp_pow
+  lecture : l'opérateur F est appliqué ϱ + 1 fois. Chaque application fait perdre N^t, où t est une somme de poids,
+  et la preuve prend l'exposant e = t·(ϱ + 2). Or m = 2ϱ + 2 (relevé précédent) : ϱ + 2 = m/2 + 1.
+  Le facteur m de 4·m·f·b compte donc les applications de F ; le reste, 4·f·b·dim, majore le poids t d'une application,
+  à un facteur 2 près. Le lemme qui borne t, Data.sum_height_mul_kappa_le, est seulement nommé dans le rapport.
+
+3. LES RAPPORTS DE VALEURS DE HECKE : la définition qui manquait ne contient pas m
+    la définition qui manquait :
+        noncomputable def Data.depthLossInt n := let c := ⌈60 * D.b / D.k⌉₊; (n - c + 1).ascFactorial c ^ 2
+    son commentaire :
+        The square of ∏_{i=1}^{c} (l + i), where c = ⌈60b/k⌉ and l = max(n_s − c, 0).
+    le lemme sur les jets : le nombre Q :
+        let Q := D.gProd ^ (2 * (D.f * 12)) * ∏ σ, D.depthLossInt (m σ)
+    le lemme sur les jets : la majoration de Q :
+        simp [Q, depthLossInt]; grw [ascFactorial_le_pow_add, tsub_le_self, le_floor (hm _).2,
+    le lemme sur les jets : la comparaison finale :
+        simpa using D.le_of_hasLogBound, fun 𝔪 hS p o _ ↦ ?_⟩
+    le lemme sur les jets : ce qu'il annonce :
+        (∀ (σ : ℂ ≃+* ℂ), ‖σ t‖ ≤ Real.exp (↑D.f * ↑D.m / ↑D.k * D.b)) ∧
+    le poids nominal vaut au plus 2b :
+        Data.nominalWeight_add_le {P : Parameters} (D : Data P) (σ : D.Φ) : D.nominalWeight σ + D.x ^ 42 ≤ 2 * D.b
+  constantes écrites à la main que cite la définition : Data, Parameters, Data.b, Data.k ; m n'y est pas.
+  3a. Sa taille, sur de petits exemples (calcul exact du logarithme, comparé à 2·c·log(n + 1), avec c = ⌈60·b/k⌉) :
+                       b         k                 n             c   log depthLossInt(n)    2·c·log(n + 1)   rapport
+                   1 000        50             2 000         1 200          1,730915e+04      1,824337e+04     0,949
+               1 000 000     1 000         1 000 000        60 000          1,654187e+06      1,657861e+06     0,998
+               1 000 000     1 000         2 000 000        60 000          1,739221e+06      1,741039e+06     0,999
+           1 000 000 000    10 000     2 000 000 000     6 000 000          2,569789e+08      2,569970e+08     1,000
+       1 000 000 000 000   100 000 1 000 000 000 000   600 000 000          3,315687e+10      3,315723e+10     1,000
+      Le logarithme de depthLossInt(n) vaut donc à peu près 2·c·log n : pour n ≤ 2b, au plus 120·(b/k)·log(2b), à peu près.
+      Sur les f places, Q pèse au plus exp(120·f·(b/k)·log(2b)) environ. Le lemme annonce exp(f·m·b/k) :
+      il remplace 120·log(2b) par m. C'est un arrondi, comme dans la comparaison sur la taille des colonnes.
+  3b. En exposants : 120·log(2b) a pour exposant L + 5 au plus ; m a pour exposant X/2 au moins. Aux 192 points,
+      l'écart vaut au moins 0,49·X : m dépasse ce qu'il remplace d'un facteur x^0,49 au moins.
+  3c. La comparaison qui s'en sert (Data.heightLe_inv_ratio) :  f·(m/k)·b + 3·x³⁴  <  B₀
+      avec l'arrondi (ce que Lean vérifie) : elle tient jusqu'à θ = 0,514 (favorable), 0,5000 (lointain)
+      si le lemme annonçait exp(120·f·(b/k)·log(2b)) : jusqu'à θ = 1,018 (favorable), 1,0000 (lointain) ; soit 1 + 1,80·ε
+      pour mémoire, la comparaison sur la taille des colonnes, sans son arrondi : jusqu'à θ = 1,018 (favorable), 1,0000 (lointain)
+      Ces deux comparaisons ne tiennent donc pas la chaîne à √x par nécessité : elles le font parce que la preuve a arrondi.
+      C'est notre calcul, à partir de la définition ; Lean n'a pas affiché la comparaison de ce lemme.
+
+4. LES BUDGETS DE LIGNE : des « sauts bas » d'une ligne à la comparaison
+    le compte des sauts bas :
+        card_low_le σ : (J σ).countP (·.natAbs ≤ 2 * D.h₂ ^ 2) * D.k ≤ r * D.m
+    le commentaire de la structure :
+        j ≤ m; at most rm/k per embedding with |u| ≤ 2h₂²; at most r negative at σ, σ̄ together. -/
+    le seul endroit où ce compte sert :
+        exact fun g ↦ ⟨by grind [Int.units_natAbs], (hJ.card_low_le _).trans' (by
+    ce que ce lemme conclut : une longueur en « loss » :
+        ↑toGp.range.index * ↑(↑(Module.finrank (↥↑O) (L c).Carrier) * (loss D ℓ / ↑x))
+    la somme des pertes des blocs :
+        ∑ i, CoeffRing.normLength (blockLoss (blockRep T i) u (M i)) ≤ 4 * ↑(Fintype.card r) * ↑D.f * ↑(loss D ℓ)
+    la méthode de Ribet : au plus rang × budget de ligne :
+        ellVal (↑Data.chosenGroupOrder ^ 3 * d) ≤ ↑(Fintype.card r) * ↑(rowBudget D ℓ)
+    le dénominateur : une exponentielle de dim × rang × β :
+        (of fun a b ↦ inner ℂ (y a) (Z.starProjection (y' b))).det‖ ≤ .exp (d * (Fintype.card r * β))
+  le chemin, lu dans les énoncés, les citeurs et les preuves recopiées :
+    IsRowType.card_low_le        une ligne de rang r a au plus r·m/k sauts bas par plongement
+    block_defect_le_at_place     la perte en une place vaut au plus rang × loss
+    sum_blockLoss_le             les pertes des blocs font au plus 4·r·f·loss
+    ribet_columns                la valuation d'un déterminant vaut au plus r × rowBudget
+    denominatorLe_rowBudget      le dénominateur vaut au plus r·β·log ℓ, avec β = rowBudget
+    exists_isFitFamily           la somme des rowBudget·log ℓ doit tenir dans B₀
+  citeurs de IsRowType.card_low_le : 1 ; de loss : 5 ; de rowBudget : 3.
+  Le compte des sauts bas ne sert qu'en un endroit de toute la preuve : dans le lemme qui borne une perte par « loss »,
+  la grandeur qui porte le facteur m/k. Le m/k des budgets de ligne est donc bien la part des sauts bas d'une ligne.
+  Des cinq liens, trois sont attestés : le premier (un seul citeur, et la ligne de preuve), le quatrième (une ligne de la preuve
+  de denominatorLe_rowBudget cite ribet_columns) et le cinquième (la preuve d'exists_isFitFamily cite denominatorLe_rowBudget).
+  Les deux du milieu sont lus dans les énoncés, où passent les mêmes grandeurs : les preuves de sum_blockLoss_le et de
+  ribet_columns ne sont pas recopiées.
+
+   LA FIN DES CINQ PREUVES coupées la dernière fois : 207 lignes (85, 77, 32, 12, 1).
+  m, ϱ, LiftIndex et B₀ n'y sont nommés nulle part. Trois comparaisons de tailles y figurent ; Lean n'en a pas affiché le contenu.
+
+5. CINQ COMPTES SOUMIS À LEAN (fichier d'appoint, hors du dépôt ; ni sorry, ni axiome ajouté)
+    card_porteur       Fintype.card D.CarrierIndex = 3 * D.m                                                accepté (essai 1)
+    card_remplissage   Fintype.card (Data.PadIndex j) = 3 * D.m                                             accepté à l'essai 2, preuve changée, énoncé inchangé
+    card_plat          Fintype.card D.FlatIndex = 6 * D.m + 1                                               accepté (essai 1)
+    card_lplus         Fintype.card (Data.LPlusIndex j) + ↑j = 12 * D.m + 1                                 accepté à l'essai 2, preuve changée, énoncé inchangé
+    degre_le           D.posRank ↑j - h ≤ ↑j → Fintype.card (Data.BigIndex j) - h ≤ 10 * D.m + 1            accepté (essai 1)
+  Lean accepte les cinq énoncés tels qu'ils étaient proposés ; pour 2, la preuve proposée a dû être changée, pas l'énoncé.
+  Ce sont les comptes que facteur_m.py faisait à la main (revérifiés ici sur 762 cas) : ils sont maintenant vérifiés par Lean.
+  Le cinquième vaut sous une hypothèse : la longueur h de la colonne est au moins k − 1. Elle est lue dans une preuve, pas vérifiée à part.
+
+6. LE BILAN DES SIX COMPARAISONS qui cèdent quand la chaîne s'allonge
+    comparaison                   un m                                                    l autre m                                   nature               appui
+    pertes permises au niveau N   les applications d'un opérateur (ϱ + 2, soit m/2 + 1)   log N, voisin de m·log b                    deux comptes         énoncé et preuve lus
+    budgets de ligne              le budget partagé (B₀)                                  au plus r·m/k sauts bas par ligne           partage et compte    le chemin des citeurs
+    formes de comparaison         le budget partagé (r·B₀)                                3m coordonnées                              partage et compte    compte accepté par Lean
+    multiplicateurs de ligne      le budget partagé (r·B₀)                                le degré d'un déterminant, au plus 10m + 1  partage et compte    compte accepté par Lean
+    rapports de valeurs de Hecke  le budget partagé (B₀)                                  120·log(2b), arrondi à m                    partage et ARRONDI   définition lue, calcul de nous
+    taille des colonnes           une somme de m termes                                   un logarithme, arrondi à m                  compte et ARRONDI    comparaison affichée par Lean
+  Vraies contraintes en m² ≤ x : 4. Comparaisons dont le m² vient d'un arrondi : 2 ; sans lui, elles tiendraient jusqu'à θ = 1,018 environ.
+  La fenêtre laissée à la chaîne ne change pas : ses bords sont de vraies contraintes (voir facteur_m.txt).
+
+Ce relevé est une lecture, pas une démonstration : il dit ce que compte chaque m, pas pourquoi le ½ est le bon exposant.
