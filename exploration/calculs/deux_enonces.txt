@@ -1,0 +1,235 @@
+Les deux énoncés qui manquaient, le compte des sauts bas, et trois phrases sur les zéros de ζ
+Source : verification/les_deux_enonces.md, et quatre relevés précédents. Notations : en tête de chaine_tendue.py.
+
+1. CONTRÔLE : les 63 lignes citées ci-dessous figurent mot pour mot dans le rapport nommé.
+  Comparaisons de tailles (les quatre règles de la preuve) dans cinq déclarations :
+      Data.gaugeLe_Bmu_at_N 0, crystalline_defect_le 0, exists_isFitFamily 7, isRowType_auxPair 3, IsLabelledColumn.isRow 2.
+  Celles où m ou ϱ figure : 4, toutes recopiées. Relues ici : l < l' aux 193 points, comme dans Lean.
+  Citeurs, d'après le rapport :
+      Data.gaugeLe_Bmu_at_N        cité par : Data.exists_indexDvd_Bmu_divisible
+      crystalline_defect_le        cité par : block_defect_le_at_place
+      IsRowType.mk                 cité par : IsRowType, exists_isFitFamily, isRowType_auxPair
+      IsRow.mk                     cité par : IsLabelledColumn.isRow, IsRow
+      IsRow.toIsRowType            cité par : IsRow.eventually_isBalanced, ribet_columns, sum_blockLoss_le
+  État du dossier vérifié, au début et à la fin : même commit, statut vide, cinq théorèmes, mêmes trois axiomes.
+
+2. LA VALUATION AU NIVEAU N (Data.gaugeLe_Bmu_at_N)
+    l'énoncé de Data.gaugeLe_Bmu_at_N : sa conclusion :
+        GaugeLe 1 (↑D.N ^ (3 * ↑D.m * ↑D.f * D.b)) ((Data.Bμ ϑ.toTameChar Ψ) φ)
+    son hypothèse :
+        (hφ : (IsSplitLevel.fourierOp (D.nonInducedRep 0) ^ (D.ϱ + 1)) ↑φ ∈ integralFormsAt D.Column (D.diagPointN 0)) :
+    ce que dit GaugeLe :
+        ∀ (g : Gf E n), weylGauge κ e (g * d) (↑φ g) ≤ c
+    ce qu'est B_μ, d'après son commentaire :
+        The map B_μ from columns to algebraic forms on Y_m: the combination ∑_x Ψ(x)·(chain of m
+    l'appui Data.chain₂_pairTranslates_eq_smul_chain : sa borne :
+        ‖ιₚ t‖ ≤ ↑D.N ^ (2 * ↑D.m * ↑D.f * D.b) ∧
+    son commentaire :
+        Some t with ‖ι t‖ ≤ N^{4fb(ϱ+1)} serves all data v_j and ramified columns φ: the chain of ϱ+1
+    la preuve, ligne 118 : un lemme dont l'énoncé n'est pas recopié :
+        118    have b := H.gaugeLe_chain ϑ.1.7.coprime_mul_left (fun j ↦ (D.liftKernel ϑ j).ω (_,
+    la preuve, ligne 122 : m = 2·(ϱ + 1) :
+        122      simp [weylGauge_smul, @id (_ = 2 * (_ + 1)) D.m_eq_two_mul_varrho_add_two ▸ this] at *
+    la preuve, ligne 123 : les deux bornes réunies :
+        123      grw [b, h.1]; simp [← rpow_add, NeZero.pos]; grind
+    la perte permise (relevé « les cinq comparaisons ») :
+        84    ite (p ∈ D.nonsplitPrimes) (3 * D.loss p) (ite (p = D.N) (4 * D.m * D.f * D.b) 0)
+    le citeur : la condition sur β :
+        {β : ℤ} (hc : ↑β < (if p ∈ D.nonsplitPrimes then D.gain p else 0) - D.allowedLoss p + 1) :
+    le citeur, ligne 289 : ce qu'il faut à la valuation :
+        289    have k {ϑ Ψ φ} {c : ℝ} (h : GaugeLe 1 (p ^ c) (D.Bμ ϑ Ψ φ)) (e : c ≤ -β := by linarith) :
+    le citeur, lignes 293 et 294 : la seule comparaison de tailles :
+        293    · subst hN; have : 1 ≤ D.m * D.f * D.b :=
+        294        D.le_of_hasLogBound; peel D.exists_indexDvd_fourierOp_pow
+    le citeur, ligne 296 :
+        296        k (D.gaugeLe_Bmu_at_N _ G r c)⟩
+  lecture :
+    Lean énonce : la jauge de B_μφ au niveau N vaut au plus N^(3·m·f·b). La perte permise au niveau N est 4·m·f·b.
+    Dans le lemme qui cite celui-ci, β est un entier plus petit que 1 − 4·m·f·b, et il faut 3·m·f·b ≤ −β. La seule comparaison
+    de tailles de cette branche est 1 ≤ m·f·b : elle suffit (refait ici sur 20 000 cas tirés au hasard), et il la faut
+    (pour m·f·b = 1/10, β = 0 serait permis, et 3/10 ≤ 0 est faux).
+    Entre ce que Lean démontre et ce qui est permis, la marge est donc de 4/3. Dans l'autre emploi de cette perte (l'indice,
+    par le lemme de l'opérateur de Fourier), elle était de x^4,00 d'après les exposants de Lean.
+    D'où vient l'exposant 3·m·f·b ? Deux tiers d'un facteur t dont la norme vaut au plus N^(2·m·f·b) : son commentaire l'écrit
+    N^(4·f·b·(ϱ + 1)), pour « la chaîne de ϱ + 1 paires » ; c'est le même nombre, puisque m = 2·(ϱ + 1). Le dernier tiers vient,
+    d'après les lignes 118 à 123, d'un lemme sur la jauge de la chaîne, dont l'énoncé n'est pas recopié. Dans ce lemme-ci, aucune
+    des quatre règles de comparaison n'est appliquée (0 sur 57 déclarations parcourues) : le m de l'énoncé n'y majore aucun
+    logarithme par ces règles.
+    Ce m est donc un compte : celui des relèvements de la chaîne, deux par paire. Ce que coûte une paire, N^(4·f·b), n'est pas expliqué.
+
+3. LE DÉFAUT CRISTALLIN (crystalline_defect_le)
+    l'énoncé de crystalline_defect_le : ses quatre nombres :
+        {L : Lift.GalLattice (↥↑O) GroupOverGp.G} (Q m h μ : ℕ) {G b δ η W : ℕ} {th : (↥↑O →ₐ[ℤ_[ℓ]] ℂ_[ℓ]) → Prop}
+    ses conditions de taille :
+        (hQ : 99 * (Q * Q + (W + 1) * Q + Q + W + m) ≤ h) (hG : 99 * h ^ 3 ≤ G) (hb : 99 * (G * h ^ 3 + G) ≤ b)
+    la condition sur le logarithme :
+        (hm : 2 * Real.log (4 * ↑b) < ↑m)
+    la borne :
+        (hy : ↑(10 ^ 5 * (Module.finrank (↥↑O) L.Carrier * (2 * lambdaLoss h b ℓ / Q * m) + μ * lambdaLoss h b ℓ)) ≤ y)
+    la borne, dans le commentaire :
+        j(Γ)]·y if y ≥ 10⁵(rk L·⌊2λ/Q⌋·m + μλ), λ = `lambdaLoss`.
+    le nombre de sauts, dans l'énoncé :
+        (∀ u < 0, u ∈ U g ∨ u ∈ U' g → 2 * u ≤ -↑h) ∧ ∑ u ∈ Finset.Icc (-↑η) ↑η, jump L.ρ g u ≤ μ) ∨
+    la preuve, lignes 31 et 32 : le seul emploi de la condition :
+        31    have M {H} (h : H ≤ 4 * b := by omega) : ℓ.log H < m := by grw [← @cast_lt ℝ, ← hm, h,
+        32      natLog_le_logb, logb, ← hp.out.two_le, ← one_sub_inv_le_log_of_pos] <;> norm_num; linarith
+    la preuve, ligne 45 : un nombre x d'au plus m :
+        45    have ex {x} (e : x ≤ m) := normLength_defect_le hL.isPotCrys (k := 10 ^ 4 * (K * x))
+    ligne 52 : premier cas (ℓ ≤ Q) :
+        52      refine ex M fun _ _ _ _ P _ ↦ P.scaledCupBounds_sparse_thick (by omega : _ ≤ 9 * G) hv (by
+    ligne 57 : trois valuations majorées par m :
+        57      grw [KummerChart.differentExp, ite_le_sup, padicValNat_le_nat_log, M, M, M,
+    lignes 60 à 62 : le commentaire des auteurs, et le deuxième cas :
+        60    -- If `h³ ≤ v`, then `v` pays for the general bound. If not, `ℓ` is at least `9 G` and divides no
+        62    by_cases Z : h ^ 3 ≤ v
+    ligne 63 :
+        63    · refine ex M fun _ _ _ _ P _ ↦ P.scaledCupBounds_two_sizes le_rfl hv ?_ rfl hu.1 hu.2 ?_ ?_ (by
+    lignes 65 à 74 : le troisième cas, le seul où figure μ :
+        65    obtain ⟨F, B⟩ := k.few_low_jumps ζ hj hu.1 (by omega) (a := 2 * (v + 1)) (by
+        70    exact if n : h / 5 ≤ v ∧ _ then by
+        71      grw [B μ n.2, O.normLength_natCast_mul, ← hy, ← hf, (by omega : _ + 1 ≤ 6 * v),
+        72        ← (M bot_le).succ_le, @Nat.le_of_mul_le_mul_right (W + 1) K _ (by omega) Q₀]
+        74    else by simp [relLength_eq_zero.2 (F (by clear * - n c; grind))]
+    l'emploi du lemme, ligne 57 de OnePlaceDefect.lean :
+        57    refine crystalline_defect_le (Γ := ⟨Γ⟩) _ D.m D.h₂ (finrank O (L c) * D.m / (D.k * x))
+    ce que conclut le lemme qui l'emploie :
+        ↑toGp.range.index * ↑(↑(Module.finrank (↥↑O) (L c).Carrier) * (loss D ℓ / ↑x))
+        have x := if c = none then 1 else D.t;
+    la condition de taille telle que Lean l'affichait (relevé « le second arrondi ») :
+        F  = (88 car.) 99 * (D.k * D.t * (D.k * D.t) + (4 * D.t + 1) * (D.k * D.t) + D.k * D.t + 4 * D.t + D.m)
+    la condition sur le logarithme telle que Lean l'affichait :
+        F  = (24 car.) 2 * Real.log (4 * ↑D.b₁)
+    la perte locale (relevé « d'où vient le facteur m ») :
+        79    NNReal := 10 ^ 6 * (D.m / D.k * (D.b₁ * padicValNat l D.gProd + lambdaLoss D.h₂ D.b₁ l))
+    λ = lambdaLoss :
+        75      ((2 * b).factorial * (∏ k ∈ .Ioc (b - 30 * h ^ 3) (b + 30 * h ^ 3), k) ^ h ^ 3)
+  lecture :
+    3a. L'emploi. Avec Q = k·t, W = 4·t, m = D.m et h = D.h₂, la première condition de taille de l'énoncé devient, terme à terme,
+        la comparaison que Lean affichait dans le relevé précédent (égalité de deux polynômes, vérifiée ici). Avec b = D.b₁, la condition
+        sur le logarithme devient 2·log(4·b₁) < m, celle du relevé précédent. Le rapport le dit aussi, en comptant les arguments.
+    3b. À quoi sert la condition. Elle figure sur deux lignes : l'énoncé, et la ligne 31. Là, elle donne le fait M : pour tout H d'au
+        plus 4·b, le logarithme entier de H en base ℓ est plus petit que m. C'est juste, car ce logarithme vaut au plus log(4b)/log 2,
+        soit 1,443·log(4b) : vérifié ici sur 20 000 cas, où ce logarithme atteint au plus 0,721 fois 2·log(4b).
+        M sert ensuite quatre fois : lignes 52 et 63, pour un nombre x d'au plus m (la preuve écrit « ex M » : notre lecture est que
+        x vaut un logarithme en base ℓ, plus un) ; ligne 57, pour majorer trois valuations par m ; ligne 72, pour dire 1 ≤ m.
+        L'énoncé suffit à conclure. Le lemme vaut pour tout entier m, et m n'y figure qu'à quatre endroits : sa déclaration, deux
+        conditions (99·(… + m) ≤ h, et 2·log(4·b) < m) et la borne, qui grandit avec lui. Le lemme qui l'emploie lui donne la longueur
+        de la chaîne. Il pourrait lui donner ⌊2·log(4·b₁)⌋ + 1 : les deux conditions tiendraient encore, et le premier terme de la
+        borne serait plus petit. C'est un arrondi, du même genre que les deux premiers : m y majore un logarithme.
+        En exposants, d'après Lean : 2·log(4·b₁) a pour exposant 1,00·L environ, et m a pour exposant X/2 ; l'écart vaut
+        au moins 0,49·X. Si m valait x^θ, la condition tiendrait dès θ = 0,010 à l'échelle favorable.
+    3c. Le poids des deux termes. La borne est 10⁵·(rang·⌊2λ/Q⌋·m + μ·λ). Le premier terme porte l'arrondi ; le second, le nombre μ
+        de sauts bas permis. Dans la preuve, μ ne figure que ligne 71, dans le troisième cas.
+        Sur 4 000 jeux de tailles tirés au hasard (r + 1 = k + m, 100·m ≤ k, t ≥ r + 6, λ quelconque) :
+          pour la ligne (rang r, μ = ⌊r·m/k⌋) : le premier terme vaut au plus 2/t fois (r·m/k)·λ, donc 2/t fois le second à très peu près
+          (au pire 2,0001/t) ;
+          pour les réseaux à un seul saut, de rang un (μ = ⌊m/(k·t)⌋ = 0) : il ne reste que le premier terme ;
+          dans les deux cas la perte locale, 10⁶·(m/k)·λ par unité de rang (divisée par t au rang un), paie la borne : celle-ci en
+          vaut au plus 10,0 % pour la ligne, et 20,0 % au rang un.
+        D'après Lean, t vaut au moins x⁵. Pour la ligne, l'arrondi pèse donc au plus 2/x⁵ du terme du compte : le m/k de la perte
+        locale y est bien celui des sauts bas. Pour les réseaux de rang un, c'est l'arrondi qui le porte ; ils sont au plus t, chacun
+        reçoit la perte divisée par t, et la ligne la reçoit r fois : ils pèsent au plus 1/(r + 1) du total.
+
+4. LE COMPTE DES SAUTS BAS
+    le champ de IsRowType :
+        (σ : D.E →+* ℂ) : Multiset.countP (fun x => x.natAbs ≤ 2 * D.h₂ ^ 2) (J σ) * D.k ≤ r * D.m
+    le commentaire de IsRowType :
+        j ≤ m; at most rm/k per embedding with |u| ≤ 2h₂²; at most r negative at σ, σ̄ together.
+    le lemme isRowType_auxPair : son énoncé :
+        isRowType_auxPair {P : Parameters} {D : Data P} {j : ℕ} (hj : j ∈ D.LiftIndex) :
+        IsRowType D D.r D.t fun σ =>
+    sa preuve, lignes 39 et 40 : le compte :
+        39      (D.nat_le_of_hasLogBound (B := D.h₂ ^ 2))]⟩, fun σ ↦ (mul_le_mul' (?_ : _ ≤ D.r + 1 - D.k)
+        40      D.k_le_r).trans (by grind), fun σ ↦ ?_ <;> induction D.r <;> simp_all [countP_cons] <;> grind
+    r + 1 = k + m (relevé « longueur de la chaîne ») :
+        139  @[grind! .] lemma r_add : D.r + 1 = D.k + D.m := (Nat.sub_add_cancel D.nat_le_of_hasLogBound).symm
+    100·m ≤ k :
+        195  lemma hundred_mul_m_le_k : 100 * D.m ≤ D.k := D.nat_le_of_hasLogBound
+    t vaut au moins x⁵ :
+        146  instance : HasLogBound D u D.t (5 * D.logX + ite u 8 0) := t.eq_1 D ▸ .of_mem_Icc
+    où le compte sert : ligne 81 de OnePlaceDefect.lean :
+        src/New/Selmer/OnePlaceDefect.lean:81:  exact fun g ↦ ⟨by grind [Int.units_natAbs], (hJ.card_low_le _).trans' (by
+    l'autre fabricant, exists_isFitFamily, lignes 30 à 32 : les paires de rang un :
+        32      Int.units_natAbs, !(D.nat_lt_of_hasLogBound : 2 * D.h₂ ^ 2 + D.t < D.w _ _)])
+    exists_isFitFamily, lignes 38 et 39 : les budgets, sommés sur les nombres premiers :
+        38    choose s s' using fun T (hT : ∀ l ∈ T, Nat.Prime l) ↦ show ∑ l ∈ T, rowBudget D l * log l ≤ D.B₀ ∧
+  lecture :
+    Le champ dit : par plongement, (nombre de sauts d'au plus 2·h₂² en valeur absolue) × k ≤ r × m. Deux déclarations fabriquent
+    un « type de ligne » : isRowType_auxPair, pour les lignes des m relèvements, et exists_isFitFamily, pour des paires de rang un.
+    Dans le premier, la preuve établit : au plus r + 1 − k sauts bas par plongement ; comme k ≤ r, leur nombre fois k vaut au
+    plus (r + 1 − k)·r ; et ce produit vaut r·m, puisque r + 1 = k + m. Il y a donc au plus m sauts bas par plongement : exactement
+    la longueur de la chaîne. Refait ici sur 30 couples (m, k) ;
+    le champ en permet r·m/k, soit au plus 1,0100 fois plus (k vaut au moins 100·m). Au rang un, le champ n'en permet aucun.
+    Les comparaisons de tailles de ces déclarations où m figure :
+        exists_isFitFamily      ≤  G = D.m        tient à partir de θ = 0,000
+           F = 1
+        exists_isFitFamily      ≤  G = D.B₀ / 2   tient pour tout θ de 0 à 100
+           F = ↑D.h₂ ^ 27 * (Real.log ↑Data.chosenGroupOrder + 1 / 2 / (1 / 2) ^ 2 + Real.log (2 ^ (4 …
+        exists_isFitFamily      ≤  G = D.B₀ / 2   tient jusqu'à θ = 0,509
+           F = 4 * (↑D.f * (10 ^ 6 * (↑D.m / ↑D.k * (↑D.b₁ * Real.log ↑D.gProd + Real.log (↑(2 * D.b₁ …
+        IsLabelledColumn.isRow  <  G = 2 ^ D.s    tient à partir de θ = 0,238
+           F = D.m * (4 * D.r + 2)
+    La troisième est la comparaison des budgets de ligne elle-même : d'après ses exposants, 2·(exposant de m) < X + 1,8·L − c − 177.
+    Elle tient jusqu'à θ = 0,509 à l'échelle favorable (0,500000009 à l'échelle lointaine) : c'est le bord de la fenêtre,
+    comme dans les relevés précédents.
+
+5. LA PERTE LOCALE EST-ELLE AU PLUS JUSTE ?
+    aux nombres premiers qui divisent g : le besoin (relevé « le second arrondi ») :
+        F  = (92 car.) 2 * (3 * (↑D.r ^ 2 * ((↑D.r + ↑D.t) * ↑D.r + 1) ^ 2) + 150 * (↑D.h₂ ^ 2 + 1 + 4 * ↑D.t + 1))
+    et la part de perte permise qui le paie :
+        G  = (43 car.) 10 ^ 6 * (↑D.m / ↑D.k * (↑D.b₁ * 1)) / ↑D.t
+    la ligne de preuve qui les oppose (ligne 44 de OnePlaceDefect.lean) :
+        44      grw [finrank_linearMap_self, loss, ← one_le_padicValNat_of_dvd out, ← le_self_add, X]
+  5a. Ce que Lean affiche (relevé précédent). Aux nombres premiers ℓ qui divisent g, la preuve oppose un besoin, 2·(3·r²·((r + t)·r + 1)²
+      + 150·(h₂² + 4·t + 2)), à la perte 10⁶·(m/k)·b₁/t. Le besoin a pour exposant 80·X + 206 : une puissance de x, sans b ni m.
+      La perte porte b₁ : l'écart d'exposants vaut au moins 1,000·B. En ces nombres premiers, la perte locale dépasse donc le
+      besoin d'un facteur voisin de b lui-même. Dans la somme des pertes sur tous les nombres premiers (le petit côté de la comparaison
+      des budgets de ligne), ce terme vaut b₁·log g, avec g entre b²⁰ et b²², contre log((2b₁)!) ≈ 2·b₁·log b pour l'autre : entre
+      0,909 et 0,917 du total. Mais l'autre terme reste : la somme ne change que d'un facteur constant, et aucun exposant ne bouge.
+  5b. Notre lecture des lignes 62 à 74 (elle n'est pas affichée par Lean) : le terme du compte, μ·λ, ne sert que si ℓ > Q et
+      h/5 ≤ λ < h³. Pour ces ℓ, λ = ⌊2b/ℓ⌋ : ce sont les nombres premiers de 2b/h³ à 10b/h qui ne divisent aucun entier voisin de b.
+      Que pèsent-ils dans la somme des λ·log ℓ, qui vaut log((2b)!) + h³·(somme des log k pour k voisin de b) ?
+      De petits exemples, calculés exactement, avec la plus petite taille que le lemme permette à peu près (b ≥ 9 801·h⁶) :
+                     b    h   nombres premiers   leur part    log(5h²) / (log(2b) − 1)
+             7 200 000    3            890 021      0,1859                      0,2459
+            41 000 000    4          4 679 769      0,2165                      0,2544
+           160 000 000    5         17 085 999      0,2364                      0,2598
+      La part reste sous l'estimation, et s'en approche quand h grandit (les parties entières comptent moins).
+      Aux tailles de la preuve (h = h₂, au plus e²⁵·x⁴⁰ ; b = b₁, au moins b/e²), l'estimation donne au plus 8,0·10^−11 aux 193 points :
+      de l'ordre de 80·log x / log b. Si cette lecture est juste, la perte locale, définie de la même façon pour tous les nombres
+      premiers, serait plus large que ce que le compte des sauts bas demande, d'un facteur de l'ordre de log b / log x ; et la
+      comparaison des budgets de ligne laisserait à la chaîne une demi-puissance de log b de plus. Ce n'est PAS établi : Lean n'affiche
+      aucune de ces grandeurs, et l'énoncé des lemmes des trois cas n'est pas recopié. Le bord de la fenêtre n'en dépend pas : deux
+      autres comparaisons le tiennent au même endroit.
+
+6. TROIS PHRASES SUR LES ZÉROS DE ζ, ACCEPTÉES PAR LEAN
+    premier énoncé :
+        theorem zeta_sans_zero_a_droite (s : ℂ) (hs : 1 / 2 < s.re) : riemannZeta s ≠ 0 := by
+    deuxième énoncé :
+        theorem zeros_de_zeta_sur_la_droite (s : ℂ) (h0 : riemannZeta s = 0) (hs : 0 < s.re) : s.re = 1 / 2 := by
+    troisième énoncé :
+        theorem zeros_de_zeta (s : ℂ) (h0 : riemannZeta s = 0) :
+        (∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) ∨ s.re = 1 / 2 := by
+    la réponse de Lean :
+        'Dossier.zeta_sans_zero_a_droite' depends on axioms: [propext, Classical.choice, Quot.sound]
+        'Dossier.zeros_de_zeta_sur_la_droite' depends on axioms: [propext, Classical.choice, Quot.sound]
+        'Dossier.zeros_de_zeta' depends on axioms: [propext, Classical.choice, Quot.sound]
+  Le texte accepté est, caractère pour caractère, celui que proposait la marche à suivre (43 lignes, quatre énoncés dont un lemme d'appui).
+  Lean l'a accepté au premier essai, en 6 secondes, sans erreur ni avertissement ; mêmes trois axiomes que la preuve.
+  Ces preuves ne citent que deux théorèmes sur ζ : riemannZeta_eq_zero_re, l'un des cinq théorèmes de la preuve de novembre, et
+  riemannZeta_ne_zero_of_one_le_re, de Mathlib (pas de zéro de partie réelle ≥ 1). Le reste est de la logique : écarter le point 1
+  et les zéros triviaux. Ce sont des reformulations du théorème des autres, pas une démonstration nouvelle.
+
+7. LE BILAN DES SIX COMPARAISONS qui cèdent quand la chaîne s'allonge
+    comparaison                   origine de son m²                                   statut                      appui
+    formes de comparaison         partage du budget, et un compte (3m coordonnées)    vraie contrainte            compte accepté par Lean
+    multiplicateurs de ligne      partage du budget, et un compte (degré ≤ 10m + 1)   vraie contrainte            compte accepté par Lean
+    budgets de ligne              partage du budget, et un compte (m sauts bas)       vraie contrainte, réserve   compte établi par un lemme lu ; la perte est peut-être large (5b)
+    pertes permises au niveau N   log N, et un compte (m relèvements)                 vraie contrainte, réserve   énoncé affiché : N^(3·m·f·b) pour 4·m·f·b permis ; prix d'une paire non expliqué
+    rapports de valeurs de Hecke  partage du budget, et un ARRONDI                    arrondi                     comparaison affichée par Lean
+    taille des colonnes           un compte, et un ARRONDI                            arrondi                     comparaison affichée par Lean
+  Vraies contraintes : 4, dont 2 avec une réserve. Arrondis : 2, affichés par Lean. Indécise : 0.
+  Un troisième arrondi (2·log(4·b₁) majoré par m) est établi par un énoncé ; il est dans un terme qui ne porte aucune des six comparaisons.
+  Les trois comparaisons qui forment le bord de la fenêtre laissée à la chaîne (½ + 0,9·ε) sont inchangées : la fenêtre ne change pas.
+
+Ce relevé est une lecture, pas une démonstration : il dit ce que Lean énonce et compare, pas pourquoi le ½ est le bon exposant.
