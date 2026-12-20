@@ -1,0 +1,132 @@
+D'où vient le facteur m, et la dernière ligne de la preuve
+Sources : verification/d_ou_vient_le_facteur_m.md, et les deux rapports précédents pour les comparaisons. Notations : en tête de chaine_tendue.py.
+
+1. LES APPUIS : ce que cite la preuve de chaque déclaration (elle et ses auxiliaires), parmi les déclarations écrites à la main
+  déclaration                                appuis  gardés   dont l'énoncé cite…
+  Data.sum_allowedLoss_mul_log_le                48       3   m : 2, N : 1
+  exists_isFitFamily                            338      17   m : 9, ϱ : 1, LiftIndex : 10, B₀ : 1, N : 2
+  Data.heightLe_inv_ratio                       293      15   m : 13, ϱ : 1, n : 2, LiftIndex : 5, B₀ : 2
+  normSqAt_comparisonForm_le                    286      24   m : 12, ϱ : 1, n : 3, LiftIndex : 18, B₀ : 2, N : 1
+  Data.lineMultiplier_integral_and_small        270      26   m : 13, ϱ : 1, n : 3, LiftIndex : 18
+  appuis gardés distincts, recopiés : 60 ; cités par les cinq preuves : 1 (Data.instHasLogBoundCastRealMHAddHDivLogXOfNatIteEqBoolTrue)
+  (gardé = l'énoncé cite m, ϱ, n, LiftIndex, B₀, N, allowedLoss ou loss ; un appui gardé de la cinquième déclaration est seulement nommé :
+   Data.weylNormSq_linePolyCoords_le, dont la fiche est donnée à l'étape 2)
+
+2. LES DEUX m DE CHAQUE COMPARAISON, d'après les lignes recopiées de Lean
+   « partage » : par où le budget est divisé entre les m relèvements ; « compte » : par où un nombre voisin de m entre dans le coût.
+
+  Data.sum_allowedLoss_mul_log_le :  4·m·f·b·log N  ≤  6·f·a·(log b)²·log x₁
+    partage  la perte permise, par définition :
+             ite (p ∈ D.nonsplitPrimes) (3 * D.loss p) (ite (p = D.N) (4 * D.m * D.f * D.b) 0)
+    partage  au niveau N, la preuve qui s'en sert :
+             D.le_of_hasLogBound; peel D.exists_indexDvd_fourierOp_pow
+    compte   le logarithme du niveau :
+             D.HasLogBound u (Real.log ↑D.N) (D.logX / 2 + Real.log D.logB + if u = true then 32 else 0)
+    ce que ça dit : la perte permise au niveau N vaut m fois 4·f·b, et log N vaut à peu près m·log b
+    ce qu'on en voit : la définition ; le lemme `exists_indexDvd_fourierOp_pow` qui la justifie n'est pas recopié
+
+  exists_isFitFamily :  4·10⁶·f·(m/k)·(b₁·log g + …)  ≤  B₀/2
+    partage  une somme d'au plus B₀ pour chaque relèvement j :
+             (∀ (T : Finset ℕ), (∀ l ∈ T, Nat.Prime l) → T.sum γ ≤ D.B₀) ∧
+    compte   la perte locale, par définition :
+             NNReal := 10 ^ 6 * (D.m / D.k * (D.b₁ * padicValNat l D.gProd + lambdaLoss D.h₂ D.b₁ l))
+    compte   le budget de ligne, par unité de rang :
+             (exists_length_shaOdd_le _ D.t _ D.algebraMap_mem_cycloField).choose) + 4 * D.f * loss D ℓ
+    compte   les poids bas d'une ligne de rang r :
+             (card_low_le : ∀ (σ : D.E →+* ℂ), Multiset.countP (fun x => x.natAbs ≤ 2 * D.h₂ ^ 2) (J σ) * D.k ≤ r * D.m)
+    ce que ça dit : une ligne de rang r a au plus r·m/k poids bas : à peu près m
+    ce qu'on en voit : la définition et le champ de la structure ; le pas qui relie les deux n'est pas dans les quarante lignes recopiées
+
+  Data.heightLe_inv_ratio :  f·(m/k)·b + 3·x³⁴  ≤  B₀
+    partage  la hauteur de la norme d'un relèvement de rang un :
+             HeightLe (D.B₀ - ∑ τ, D.jetSize (D.w 0 τ)) fun x => ↑‖Data.Pair.trivialLift ⋯ Data.TameChar.one‖ ^ 2
+    compte   le lemme sur les jets, énoncé :
+             (∀ (σ : ℂ ≃+* ℂ), ‖σ t‖ ≤ Real.exp (↑D.f * ↑D.m / ↑D.k * D.b)) ∧
+    compte   le même lemme, preuve :
+             let Q := D.gProd ^ (2 * (D.f * 12)) * ∏ σ, D.depthLossInt (m σ)
+    ce que ça dit : un nombre t dont les conjugués valent au plus exp(f·m·b/k)
+    ce qu'on en voit : l'énoncé ; la définition de `depthLossInt`, d'où vient le m/k, n'est pas recopiée
+
+  normSqAt_comparisonForm_le :  6·f·m·W·log g + …  ≤  r·B₀
+    partage  l'échelle d'une ligne :
+             (ϑ.Q = ∅ → ∀ (φ : ℂ ≃+* ℂ), weylNormSq (⇑φ ∘ y) ≤ Real.exp (↑D.r * D.B₀)) }
+    compte   l'exposant de g dans la forme de comparaison :
+             noncomputable def loss := ∑ τ, (#(univ.map V.dividedEmb) * (range (card N)).sum (O.colsPlus τ) +
+    compte   la décomposition choisie pour le relèvement j :
+             DividedSplitting (Data.BigIndex j) D.SmallIndex D.CarrierIndex (D.auxPair ϑ.toTameChar ↑j) Function.Embedding.inl
+    compte   l'ensemble porteur :
+             fun {P} D => Fin (2 * D.m) ⊕ Fin D.m
+    compte   le nombre de déterminants en une place :
+             Fintype.card (Data.DetIndex j τ) ≤ D.b₁ + D.b₂ + D.h + D.m * D.h
+    ce que ça dit : 3m coordonnées choisies (un espace de signature (2m, m)), fois le nombre de colonnes du poids
+    ce qu'on en voit : les définitions : c'est un compte de coordonnées
+
+  Data.lineMultiplier_integral_and_small :  465·m·f·W·log g + …  ≤  r·B₀
+    partage  l'échelle d'une ligne :
+             (ϑ.Q = ∅ → ∀ (φ : ℂ ≃+* ℂ), weylNormSq (⇑φ ∘ y) ≤ Real.exp (↑D.r * D.B₀)) }
+    compte   le degré des coordonnées de ligne :
+             ∃ d ≤ 31 * D.m * ∑ τ, Fintype.card (Data.DetIndex j τ),
+    compte   leur norme :
+             weylNormSq y ≤ ↑(D.gProd ^ 9) ^ (31 * D.m * ∑ τ, Fintype.card (Data.DetIndex j τ)))
+    compte   le degré, dans la preuve :
+             refine ⟨∑ τ, ∑ h ∈ range (card (BigIndex j)), (card (BigIndex j) - h) *
+    compte   les longueurs de colonne en jeu :
+             have ⟨H, A, B⟩ : h ≤ D.posRank j ∧ D.posRank j - h ≤ j ∧
+    compte   les matrices dont on prend le déterminant :
+             Data.DetIndex j τ → Matrix (Fin (2 * D.m)) (Fin (D.posRank ↑j) ⊕ Data.LPlusIndex j) ℂ
+    ce que ça dit : un produit de déterminants, chacun de degré au plus 31·m
+    ce qu'on en voit : les énoncés et le début des preuves : c'est un compte de lignes et de colonnes
+
+  Contrôle : les 33 lignes citées ici et au point 3 figurent mot pour mot dans le rapport.
+  B₀ est défini dans le rapport précédent : Data.B₀ := D.budget / (D.m * D.k), avec budget = f·a·(log b)³.
+
+3. LES COMPTES D'INDICES du relèvement j (1 ≤ j ≤ m), d'après les définitions
+  ensemble porteur                      2m + m           = 3m
+  remplissage de W_j                    j + (3m − j)     = 3m
+  indices plats                         6m + 1           (lu dans le commentaire de L⁺, et confirmé par la taille ci-dessous)
+  grand ensemble (lignes + rempl. + plats)   r + 3m + 6m + 1  = r + 9m + 1   (Lean : card (BigIndex j) = r + 9m + 1)
+  espace défini L⁺                      (3m − j) + (6m + 1) + 3m = 12m + 1 − j
+  bijection posée par Lean              2m + (r + 9m + 1) = (k + j − 1) + (12m + 1 − j)   ⟺   r + 1 = k + m
+  degré d'un déterminant                card (BigIndex j) − h, pour une colonne de longueur h entre k − 1 et k + j − 1 :
+                                        entre 10m + 1 − j et 10m + 1 ; la preuve le majore par 31·m
+  Contrôle : ces identités, vérifiées sur 1016 cas (m = 2, 4, …, 128 ; quatre valeurs de k ; tous les j). Degré maximal / m : au plus 10,50.
+  Exemple (m = 16, k = 1610, j = 5) : r = 1625, grand ensemble 1770, L⁺ 188, rang positif 1614 ; 32 + 1770 = 1614 + 188.
+  Ces tailles ne dépendent presque pas de j : pour chacun des m relèvements, les espaces ont 3m, 6m + 1 et 9m + 1 indices de plus
+  que le rang r, et chaque déterminant ajoute environ 10m au degré.
+
+4. LA DERNIÈRE LIGNE DE LA PREUVE (New/Main.lean, ligne 167), dont Lean affiche maintenant l'inégalité
+  ce qu'elle majore, d'après son commentaire : f·(log b)⁵ / (m · #thick), par φ(N₀)·(log b)⁶ / √x ; et log b = x^ε
+  petit côté (exposants) : −M↓ + 6,2·L + c + 2
+  grand côté (exposants) : 8·L − 0,5·X      (Lean écrit X·(8ε + ½ − 1) ; l'hypothèse e du but dit L = ε·X)
+  borne d'origine : passe sur les 192 points ; borne basse affaiblie (m ≥ x^0,4) : cède sur les 192 points, comme dans Lean
+  marge à l'origine : 1,80 × L, c'est-à-dire (log b)^1,8 à peu près
+  plus petit exposant qui tient : 0,482 (favorable), 0,5000 (lointain)
+  lecture : f / #thick vaut au plus (log b)^1,2 fois une constante ; il reste (log b)^6,2 / m, à loger sous (log b)^8 / √x.
+  La ligne tient donc dès que m ≥ √x / (log b)^1,8, à une constante près : elle a de la marge, comme les autres.
+
+5. LA FENÊTRE LAISSÉE À θ (m = x^θ), en fonction de ε = log log b / log x   (la preuve demande ε ≤ 0,01)
+                                                       ε = 0,01  ε = 0,005  ε = 0,002  ε = 0,001 ε = 0,0001   pente
+  θ ≤  sum_allowedLoss_mul_log_le, si log N suit m      0,50483    0,50242    0,50097    0,50048    0,50005   ½ + 0,48·ε   (½ + 0,40·ε si log log x₁ est négligeable)
+  θ ≤  exists_isFitFamily                               0,50900    0,50450    0,50180    0,50090    0,50009   ½ + 0,90·ε
+  θ ≤  normSqAt_comparisonForm_le                       0,50900    0,50450    0,50180    0,50090    0,50009   ½ + 0,90·ε
+  θ ≤  lineMultiplier_integral_and_small                0,50900    0,50450    0,50180    0,50090    0,50009   ½ + 0,90·ε
+  θ ≤  sum_allowedLoss_mul_log_le                       0,50967    0,50483    0,50193    0,50097    0,50010   ½ + 0,97·ε   (½ + 0,80·ε si log log x₁ est négligeable)
+  θ ≤  weylNormSq_Bmu_le                                0,51400    0,50700    0,50280    0,50140    0,50014   ½ + 1,40·ε
+  θ ≤  heightLe_inv_ratio                               0,51400    0,50700    0,50280    0,50140    0,50014   ½ + 1,40·ε
+  θ ≥  la dernière ligne                                0,48200    0,49100    0,49640    0,49820    0,49982   ½ − 1,80·ε
+  θ ≥  trois autres comparaisons (m²² ≥ x¹⁰)            0,45455    0,45455    0,45455    0,45455    0,45455   5/11, sans ε
+  Aux tailles que les essais ont laissées telles quelles, la fenêtre va de ½ − 1,80·ε à ½ + 0,90·ε
+  (à ½ + 0,80·ε si log log x₁ est négligeable devant log log b ; c'est le cas de la donnée finale de la preuve, où log x₁ ≤ (10⁶·log x)²).
+  À l'échelle la plus favorable (ε = 0,01) : de 0,482 à 0,509. Elle se referme sur ½ quand ε tend vers 0.
+  Si le niveau N suit la longueur de la chaîne (log N ≈ m·log b), le bord haut descend à ½ + 0,48·ε (½ + 0,40·ε).
+  Points d'essai : log log b = 64·10¹², x₁ et b au plus près de x, log log x₁ = (log log b)/6 sauf mention ; les constantes y sont négligeables.
+
+6. LA PASSE TÉMOIN : la sonde seule, sans rien affaiblir
+  marques : 1, à New/Exchange/RowsReached.lean:159 (Data.eq_zero_of_orthogonal_gridLevelForms) ; aucune erreur ; une seule déclaration avec « sorry »
+  le but affiché est le même, mot pour mot, que dans l'essai « borne basse », au même endroit
+  il est faux aux 192 points pour ϱ = 4 999, la plus petite valeur permise (m ≥ 10 000 et m = 2ϱ + 2), et pour ϱ plus grand ;
+  il ne serait vrai que pour ϱ ≤ 2. La preuve par défaut ne peut donc pas le fermer : dans l'original, cette alternative échoue,
+  et la ligne passe à la suivante. C'est une déduction du calcul ; Lean ne l'a pas vérifiée.
+  Ce signalement vient donc de la sonde, pas des bornes de m : il ne compte dans aucun des deux essais.
+
+Ce relevé est une lecture, pas une démonstration : il dit par quelles lignes m entre dans les comparaisons, pas pourquoi le ½ est le bon exposant.
