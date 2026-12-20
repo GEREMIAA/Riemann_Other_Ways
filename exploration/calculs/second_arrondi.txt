@@ -1,0 +1,113 @@
+Le second arrondi tel que Lean l'affiche, et ce qui reste à voir des autres comparaisons
+Source : verification/le_second_arrondi.md, et deux rapports précédents. Notations : en tête de chaine_tendue.py.
+
+1. CONTRÔLE : les 18 lignes citées ci-dessous figurent mot pour mot dans le rapport.
+  Comparaisons de tailles dans six lemmes : 23 ; où m ou ϱ figure : 9 ; recopiées : 16.
+  Les 16 recopiées, relues ici : l < l' aux 193 points, comme dans Lean.
+
+2. LE LEMME SUR LES JETS (Data.depth_indicator_jet) : la comparaison de la ligne 48, telle que Lean l'affiche
+    ce que Lean compare, ligne 48 : le grand côté :
+        G  = (24 car.) ↑D.f * ↑D.m / ↑D.k * D.b
+    le petit côté, première ligne :
+        (↑D.gProd ^ (2 * (D.f * 12)) *
+    le petit côté, deuxième ligne :
+        (((↑⌈2 * D.b⌉₊ + ↑⌈60 * D.b / ↑D.k⌉₊) ^ ⌈60 * D.b / ↑D.k⌉₊) ^ 2) ^ Fintype.card D.Φ) +
+    le petit côté, troisième ligne :
+        12 * (P.c * (↑P.N₀ * ↑(towerDeg D.s)) ^ 2)
+    la ligne de la preuve :
+        48      simpa using D.le_of_hasLogBound, fun 𝔪 hS p o _ ↦ ?_⟩
+    le lemme de Mathlib :
+        Nat.ascFactorial_le_pow_add (n k : ℕ) : (n + 1).ascFactorial k ≤ (n + k) ^ k
+  lecture : le petit côté est le logarithme de g^(24f) fois ((⌈2b⌉ + c)^c)², ce dernier élevé à la puissance du nombre de places,
+  avec c = ⌈60·b/k⌉, plus un terme qui ne dépend ni de b ni de m. Son terme principal vaut 2·c·f·log(2b + c), soit 120·f·(b/k)·log(2b)
+  à peu près. Le grand côté est f·m·b/k. Lean compare donc bien 120·log(2b), à peu près, à m.
+  En exposants, d'après Lean lui-même : ce que m remplace a pour exposant 1,20·L environ (une puissance de log b, à une constante près) ;
+  m a pour exposant X/2. L'écart vaut au moins 0,49·X : m dépasse ce qu'il remplace d'un facteur x^0,49 au moins.
+  Si m valait x^θ, cette comparaison tiendrait dès θ = 0,012 à l'échelle favorable, et plus tôt encore ailleurs.
+  La comparaison qui se sert de ce lemme (Data.heightLe_inv_ratio) :  f·(m/k)·b + 3·x³⁴  <  B₀
+      telle que Lean la vérifie : elle tient jusqu'à θ = 0,514 (favorable), 0,5000 (lointain)
+      si le lemme annonçait le petit côté de sa propre comparaison : jusqu'à θ = 1,018 (favorable), 1,0000 (lointain)
+  Le second arrondi ne repose donc plus sur notre calcul : Lean affiche la grandeur que m majore.
+
+3. UNE TAILLE ACCEPTÉE PAR LEAN, ET L'AUTRE FACTEUR
+    l'énoncé accepté par Lean :
+        D.depthLossInt n ≤ (n + ⌈60 * D.b / (D.k : ℝ)⌉₊) ^ (2 * ⌈60 * D.b / (D.k : ℝ)⌉₊) := by
+    ses axiomes :
+        'Taille.taille_depthLossInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+  Lean accepte l'énoncé tel qu'il était proposé, au troisième essai : la preuve a changé deux fois, l'énoncé jamais.
+  Les mêmes petits exemples que dans trois_pieces.py, pour voir de combien cette borne dépasse la définition :
+                       b         k                 n   log depthLossInt(n)    2·c·log(n + c)   rapport
+                   1 000        50             2 000          1,730915e+04      1,937017e+04     0,894
+               1 000 000     1 000         1 000 000          1,654187e+06      1,664854e+06     0,994
+               1 000 000     1 000         2 000 000          1,739221e+06      1,744586e+06     0,997
+           1 000 000 000    10 000     2 000 000 000          2,569789e+08      2,570329e+08     1,000
+       1 000 000 000 000   100 000 1 000 000 000 000          3,315687e+10      3,315795e+10     1,000
+    l'énoncé qui le borne :
+        ‖σ ((Parameters.intVacuum V) (finVec x))‖ ≤ Real.exp (↑⋯.choose * ↑(P.N₁ s) ^ 2) ^ Fintype.card n
+    sa définition :
+        noncomputable def Parameters.intVacuum := P.vacuumScale s ^ card n • V.vacElem
+  lecture : le nombre que construit le lemme sur les jets est un produit. Le premier facteur est celui du point 2. Le second est borné
+  par exp(12·c·(N₀·towerDeg s)²) : une puissance de x, sans b ni m. Son exposant, d'après Lean, vaut moins d'un milliardième de celui du premier.
+
+4. LE LEMME DE L'OPÉRATEUR DE FOURIER (Data.exists_indexDvd_fourierOp_pow) : sa seule comparaison
+    ce que Lean compare : le petit côté :
+        F  = (21 car.) ↑D.a * (↑D.ϱ + 1 + 1)
+    le grand côté :
+        G  = (21 car.) ↑D.k * 4 * ↑D.m * D.b
+    le poids d'une place vaut au plus a :
+        ∑ h ∈ Finset.range (Fintype.card (D.X 0)), h * D.κ τ h ≤ D.a
+    la somme des poids des lignes :
+        ∑ a, tableauWeight i τ a = ∑ h ∈ Finset.range (rankAt n τ), h * κ τ h
+  lecture : la somme des poids d'une place vaut au plus a, et les lignes ont toutes le même poids ; la preuve ramène donc
+  « e ≤ 4·m·f·b·dim » à la comparaison  a·(ϱ + 2)  ≤  4·k·m·b.
+  En exposants, d'après Lean : l' − l vaut 4,000·X. La comparaison tient avec une marge de x⁴, à une constante près.
+  Les deux côtés portent un facteur voisin de m (ϱ + 2 = m/2 + 1) : la longueur de la chaîne n'y joue pas.
+  CORRECTION du relevé précédent. Il disait : « 4·f·b majore le prix de chaque application, à un facteur 2 près ». C'est faux :
+  le prix d'une application vaut au plus f·a/k par unité de dimension, soit 4·f·b divisé par x⁴ environ. Ce lemme n'explique donc pas
+  pourquoi la perte permise au niveau N vaut 4·m·f·b. Elle sert aussi à borner une valuation, par un lemme que le rapport ne recopie pas
+  (Data.gaugeLe_Bmu_at_N, cité à la ligne 296 de LocalStatement.lean) : c'est peut-être là qu'elle est nécessaire. On ne le sait pas.
+
+5. LE CHEMIN DES BUDGETS DE LIGNE
+    le troisième maillon cite le deuxième :
+        88    filter_upwards [Eventually.all (block_defect_le_at_place hT.2 <| he ·)] with O h T _ u M hπ Z Y H
+    le deuxième maillon : le nombre de sauts bas passé au lemme suivant :
+        57    refine crystalline_defect_le (Γ := ⟨Γ⟩) _ D.m D.h₂ (finrank O (L c) * D.m / (D.k * x))
+    le deuxième maillon : un logarithme comparé à m :
+        F  = (24 car.) 2 * Real.log (4 * ↑D.b₁)
+    le deuxième maillon : la perte locale, en m/k :
+        G  = (43 car.) 10 ^ 6 * (↑D.m / ↑D.k * (↑D.b₁ * 1)) / ↑D.t
+  5a. Les citeurs : block_defect_le_at_place n'est cité que par sum_blockLoss_le, et sum_blockLoss_le que par ribet_columns.
+      Avec le relevé précédent, les cinq liens du chemin sont maintenant attestés par un citeur ou par une ligne de preuve.
+  5b. Les comparaisons de tailles des quatre lemmes du chemin : block_defect_le_at_place 14 (dont 7 avec m), sum_blockLoss_le 0 (dont 0 avec m), ribet_columns 3 (dont 0 avec m), denominatorLe_rowBudget 2 (dont 0 avec m).
+      Les sept du premier, avec ce que deviendrait chacune si m valait x^θ (échelle favorable) :
+        ≤  G = 10 ^ 6 * (↑D.m / ↑D.k * (↑D.b₁ * 1)) / ↑D.t    tient pour tout θ de 0 à 100
+           F = 2 * (3 * (↑D.r ^ 2 * ((↑D.r + ↑D.t) * ↑D.r + 1) ^ 2) + 150 * (↑D.h₂ ^ 2 + 1 + 4 * ↑D.t + 1))
+        <  G = D.g n                                          tient pour tout θ de 0 à 100
+           F = D.b₁ + (D.m * D.h + D.h₂) + 6 * (4 * D.t + (D.h₂ ^ 2 + 1)) + D.r ^ 2 * ((D.r + D.t) * D.r + 1) ^ 2 + 2
+        <  G = D.g n                                          tient pour tout θ de 0 à 100
+           F = D.b₂ + (D.m * D.h + D.h₂) + 6 * (4 * D.t + (D.h₂ ^ 2 + 1)) + D.r ^ 2 * ((D.r + D.t) * D.r + 1) ^ 2 + 2
+        ≤  G = D.h₂                                           tient jusqu'à θ = 40,0
+           F = 99 * (D.k * D.t * (D.k * D.t) + (4 * D.t + 1) * (D.k * D.t) + D.k * D.t + 4 * D.t + D.m)
+        <  G = ↑D.m                                           tient à partir de θ = 0,010
+           F = 2 * Real.log (4 * ↑D.b₁)
+        <  G = D.h₂ ^ 2 + 1                                   tient jusqu'à θ = 40,0
+           F = D.m * D.h + D.h₂
+        ≤  G = (2 ^ D.s) ^ 12                                 tient à partir de θ = 0,455
+           F = D.h₂ ^ 3
+      Aucune ne limite la chaîne près de √x : les seules bornes par le haut sont au-delà de x³⁰. Une borne par le bas est la
+      contrainte déjà connue (θ ≥ 5/11). L'autre est nouvelle : Lean y vérifie 2·log(4·b₁) < m. C'est une condition du lemme
+      crystalline_defect_le, auquel la preuve passe m, h₂ et le nombre de sauts bas permis ; son énoncé n'est pas recopié.
+      On ne sait donc pas si m n'y sert qu'à compter, ou s'il y majore encore un logarithme.
+
+6. LE BILAN DES SIX COMPARAISONS qui cèdent quand la chaîne s'allonge
+    comparaison                   origine de son m²                                   statut                    appui
+    formes de comparaison         partage du budget, et un compte (3m coordonnées)    établi                    compte accepté par Lean
+    multiplicateurs de ligne      partage du budget, et un compte (degré ≤ 10m + 1)   établi                    compte accepté par Lean
+    budgets de ligne              partage du budget, et un compte (sauts bas)         établi, avec une réserve  chemin attesté ; un logarithme comparé à m, rôle inconnu
+    pertes permises au niveau N   inconnue                                            INDÉCIS                   le lemme lu laisse une marge de x⁴ ; l'autre n'est pas lu
+    rapports de valeurs de Hecke  partage du budget, et un ARRONDI                    établi                    comparaison affichée par Lean
+    taille des colonnes           un compte, et un ARRONDI                            établi                    comparaison affichée par Lean
+  Vraies contraintes établies : 3. Arrondis : 2, tous deux affichés par Lean. Indécise : 1.
+  Les trois établies sont celles qui forment le bord de la fenêtre laissée à la chaîne (½ + 0,9·ε) : la fenêtre ne change pas.
+
+Ce relevé est une lecture, pas une démonstration : il dit ce que Lean compare, pas pourquoi le ½ est le bon exposant.
