@@ -12,7 +12,7 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 >
 > **Mise à jour du 20 décembre 2026.** Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait de l'autre côté. Il y a six comparaisons et non cinq ; l'une doit son m² à un arrondi de la preuve. Du côté bas, seule la dernière ligne de la preuve demande que la chaîne atteigne √x (« Ce que Lean compare, et l'autre côté de l'étau »). Le même jour, on a cherché d'où viennent ces m² : d'un budget partagé entre les m relèvements, et d'un compte voisin de m pour chacun. Et la dernière ligne, recalculée, a de la marge elle aussi : la chaîne est tenue dans une fenêtre étroite autour de √x (« D'où vient le m² : un budget partagé, et un compte »). Enfin les trois pièces qui manquaient ont été lues : une seconde comparaison doit son m² à un arrondi, il reste quatre vraies contraintes, et Lean a accepté cinq de nos comptes (« Les trois pièces lues : quatre vraies contraintes, deux arrondis »). Puis Lean a affiché ce second arrondi, ce qui le confirme ; mais il a aussi montré qu'une de nos lectures était fausse. Le compte est donc : trois vraies contraintes établies, deux arrondis, une comparaison indécise (« Le second arrondi, affiché par Lean ; et une correction »). Le même jour, à la demande de démontrer l'hypothèse ou de la réfuter, deux calculs : la méthode de Stepanov, dont la preuve dit descendre, démontrée en sept pas et exécutée sur des courbes, où l'on voit d'où vient le ½ (« Démontre-la, ou réfute-la ») ; et la constante de l'erreur que la preuve majore, calculée à part (« La constante de l'erreur, calculée à part »). Enfin les deux énoncés qui manquaient au relevé ont été lus : la comparaison indécise est une vraie contrainte, un troisième arrondi apparaît sans changer le compte, et Lean a accepté trois phrases du dossier sur les zéros de ζ, qui redisent le théorème des autres (« Les deux énoncés lus : un compte, un troisième arrondi, et trois phrases que Lean accepte »). Le soir, cinq pièces de plus ont été lues, et sept premières briques de la méthode de Stepanov, écrites par le dossier, ont été démontrées dans Lean : des énoncés faciles sur des polynômes, loin encore du théorème, et qui ne touchent pas à ζ (« Cinq pièces lues, et sept briques de Stepanov démontrées dans Lean »). Rien de cela ne démontre l'hypothèse.
 >
-> **Mise à jour du 21 décembre 2026.** Lean a accepté les treize énoncés qui restaient, puis le théorème : la borne de Stepanov pour la courbe y² = f(x) modulo p, écrite par le dossier, est démontrée dans Lean. C'est un théorème de 1969 sur des courbes, pour le corps à p éléments seulement, avec une constante trop grande ; il ne touche pas à ζ (« La borne de Stepanov, démontrée dans Lean : treize énoncés, un théorème de 1969 »). Rien de cela ne démontre l'hypothèse.
+> **Mise à jour du 21 décembre 2026.** Lean a accepté les treize énoncés qui restaient, puis le théorème : la borne de Stepanov pour la courbe y² = f(x) modulo p, écrite par le dossier, est démontrée dans Lean. C'est un théorème de 1969 sur des courbes, pour le corps à p éléments seulement, avec une constante trop grande ; il ne touche pas à ζ (« La borne de Stepanov, démontrée dans Lean : treize énoncés, un théorème de 1969 »). L'après-midi, Lean a accepté la même borne sur tout corps fini de caractéristique impaire : l'écart entre le nombre de points et q vaut au plus 5·d·√q. C'est la borne dont on sait qu'elle entraîne l'hypothèse de Riemann de ces courbes, par une théorie qui n'est pas écrite ici (« Tous les corps finis : la borne en √q, démontrée dans Lean »). Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -3636,7 +3636,7 @@ L'écart compté atteint au plus 0,28 fois la borne démontrée ; pour p grand,
 **Il faut dire ce que c'est.**
 
 - **Un théorème connu.** Stepanov l'a démontré en 1969. Nous ne savons pas si quelqu'un l'avait déjà écrit en Lean : deux recherches rapides n'ont rien trouvé, ce qui ne prouve rien.
-- **Le corps à p éléments seulement.** L'hypothèse de Riemann d'une courbe demande la même borne sur tous les corps à pⁿ éléments, puis la théorie de sa fonction zêta.
+- **Le corps à p éléments seulement.** L'hypothèse de Riemann d'une courbe demande la même borne sur tous les corps à pⁿ éléments, puis la théorie de sa fonction zêta. *Depuis :* la borne est démontrée sur tous ces corps (« Tous les corps finis : la borne en √q, démontrée dans Lean »).
 - **Des preuves écrites par une machine, en douze minutes.** Ce n'est pas un gage. Le gage est le vérificateur : Lean n'accepte une preuve que si chaque pas se ramène à ses règles.
 - **Lean ne garantit qu'une chose** : ces preuves établissent ces énoncés. Que les énoncés disent bien ce qu'on veut dire reste notre affaire. C'est pourquoi ils ont été essayés par le calcul avant, et l'énoncé final comparé à des comptes directs après.
 - **Rien sur ζ.**
@@ -3658,7 +3658,7 @@ Le compte tombe juste. Il y a ϱ + 1 paires, deux emplois du premier lemme par p
 
 Mais le prix d'un relèvement est un arrondi, d'un autre genre que les précédents. La preuve du second lemme n'a besoin que du petit côté de la comparaison ; son énoncé écrit f·b, qui le dépasse d'un facteur au moins b^0,99999999999. Le dernier tiers de la perte est donc presque tout entier de la marge. Ce que ces deux lemmes établissent est au plus N^(2·m·f·b), à très peu près, pour 4·m·f·b permis : une marge de 2, et non de 4/3.
 
-C'est une constante. Elle ne change aucun exposant, et la fenêtre laissée à la chaîne n'en dépend pas. Cet arrondi ne met pas non plus m à la place d'un nombre plus petit : il ne change pas le classement. Il reste un nom à lire, le fait sur les poids qui donne le 2·b.
+C'est une constante. Elle ne change aucun exposant, et la fenêtre laissée à la chaîne n'en dépend pas. Cet arrondi ne met pas non plus m à la place d'un nombre plus petit : il ne change pas le classement. Il reste un nom à lire, le fait sur les poids qui donne le 2·b. *Depuis :* son énoncé est lu ; sa preuve renvoie à deux autres lemmes.
 
 **Le bilan des six comparaisons.**
 
@@ -3682,24 +3682,147 @@ C'est une constante. Elle ne change aucun exposant, et la fenêtre laissée à l
 | le théorème | sur tout corps fini de caractéristique impaire : la même borne, avec q à la place de p | celui de cette section |
 | sa forme nette | l'écart entre N et q vaut au plus 5·d·√q | le théorème, avec ℓ = la partie entière de √q |
 
-Un programme les essaie sur des corps à 3, 5, 7, 9, 11, 13, 25, 27, 49, 81, 121 et 125 éléments : 161 758 essais en tout, de 142 à 21 419 par énoncé, sans contre-exemple. La construction entière y est faite 142 fois, et chaque point voulu est bien racine à l'ordre ℓ, vérifié par divisions successives ; dont 30 fois avec ℓ plus grand que p, jusqu'à ℓ = 11 sur le corps à 125 éléments. La forme nette est essayée à part, en entiers exacts, pour 150 900 couples (d, q). Ce n'est pas une démonstration, et aucun de ces énoncés n'a été soumis à Lean.
+Un programme les essaie sur des corps à 3, 5, 7, 9, 11, 13, 25, 27, 49, 81, 121 et 125 éléments : 161 758 essais en tout, de 142 à 21 419 par énoncé, sans contre-exemple. La construction entière y est faite 142 fois, et chaque point voulu est bien racine à l'ordre ℓ, vérifié par divisions successives ; dont 30 fois avec ℓ plus grand que p, jusqu'à ℓ = 11 sur le corps à 125 éléments. La forme nette est essayée à part, en entiers exacts, pour 150 900 couples (d, q). Ce n'est pas une démonstration, et aucun de ces énoncés n'a été soumis à Lean. *Depuis :* Lean les a tous acceptés, sans qu'aucun soit retouché.
 
 Si Lean les accepte, le dossier aura démontré ceci : pour tout corps fini de caractéristique impaire, à q éléments, et tout polynôme f de degré impair d, le nombre de points de y² = f(x) s'écarte de q d'au plus 5·d·√q. C'est l'hypothèse de Riemann de ces courbes, sous sa forme de comptage. L'énoncé sur les zéros de leur fonction zêta s'en déduit par une théorie qui n'est pas écrite ici.
 
 **Ce que ça ne montre pas.**
 
 - **Rien sur ζ.** Les entiers n'ont pas de Frobenius.
-- **Pas l'hypothèse de Riemann des courbes.** Seulement son premier cas, le corps à p éléments, avec une constante trop grande.
-- **Pas une vérification indépendante.** Une machine, une séance, un rapport. Ce dépôt contrôle le fichier, pas les preuves.
+- **Pas l'hypothèse de Riemann des courbes.** Seulement son premier cas, le corps à p éléments, avec une constante trop grande. *Depuis :* tous les corps finis ; il manque encore la théorie de la fonction zêta.
+- **Pas une vérification indépendante.** Une machine, une séance, un rapport. Ce dépôt contrôle le fichier, pas les preuves. *Depuis :* l'empreinte du fichier publié est celle du fichier que Lean a accepté.
 - **Rien de neuf en mathématiques.** Et peut-être rien de neuf en Lean : nous ne le savons pas.
-- **Le plan pour les corps finis n'est pas vérifié.** Ses énoncés sont essayés sur de petits corps. Lean peut en refuser la forme.
+- **Le plan pour les corps finis n'est pas vérifié.** Ses énoncés sont essayés sur de petits corps. Lean peut en refuser la forme. *Depuis :* il n'en a refusé aucune.
 - **Dans la preuve de novembre** : le fait sur les poids n'est pas lu ; la question de la perte locale reste ouverte ; et nous ne savons toujours pas pourquoi ½.
 - **Une lecture.** Aucun mathématicien ne l'a relue.
 - **Rien ici ne démontre l'hypothèse de Riemann.**
 
-**La suite possible.** Proposer à Lean les quatorze énoncés et le théorème sur tout corps fini. En passant : lire le fait sur les poids, et comparer l'empreinte du fichier publié à celle du fichier que Lean a accepté.
+**La suite possible.** Proposer à Lean les quatorze énoncés et le théorème sur tout corps fini. En passant : lire le fait sur les poids, et comparer l'empreinte du fichier publié à celle du fichier que Lean a accepté. *Depuis :* c'est fait, le jour même (« Tous les corps finis : la borne en √q, démontrée dans Lean »).
 
 Fichiers : [`verification/stepanov_en_lean_2.md`](verification/stepanov_en_lean_2.md) (le rapport : les deux énoncés de la preuve de novembre, le tableau des treize énoncés, les corrections, le fichier final en entier et la réponse de Lean) ; [`verification/stepanov_en_lean_2_pour_claude_code.md`](verification/stepanov_en_lean_2_pour_claude_code.md) (la marche à suivre) ; [`verification/LICENCE_DES_EXTRAITS.md`](verification/LICENCE_DES_EXTRAITS.md) (la licence des extraits, mise à jour pour ce treizième rapport). Fichiers Lean : [`lean/Stepanov2.lean`](lean/Stepanov2.lean) (le fichier accepté : les sept briques, les treize énoncés, le théorème) et [`lean/LISEZ_MOI.md`](lean/LISEZ_MOI.md) (ce qu'il démontre, et comment il a été vérifié). Programmes : [`calculs/stepanov_demontre.py`](calculs/stepanov_demontre.py) (le fichier comparé au rapport et à la marche à suivre, les appuis, le prix d'un relèvement, les courbes comptées ; sortie dans [`calculs/stepanov_demontre.txt`](calculs/stepanov_demontre.txt)) ; [`calculs/stepanov_corps_plan.py`](calculs/stepanov_corps_plan.py) (les quatorze énoncés du plan sur les corps finis, essayés un par un ; sortie dans [`calculs/stepanov_corps_plan.txt`](calculs/stepanov_corps_plan.txt)).
+
+## Tous les corps finis : la borne en √q, démontrée dans Lean
+
+**La question.** La section précédente démontrait dans Lean la borne de Stepanov sur le corps à p éléments, et donnait un plan pour tous les corps finis : quatorze énoncés, avec un autre genre de dérivée. Lean les accepte-t-il ? Et que dit le fait sur les poids, dans la preuve de novembre ?
+
+**La réponse courte.**
+
+- **Oui, tous.** D'après le rapport, Lean a accepté les quatorze énoncés, le théorème et ses trois suites, tels que le dossier les avait écrits. Aucun n'a été retouché.
+- **Ce que le fichier démontre maintenant.** Sur tout corps fini de caractéristique impaire, à q éléments, la courbe y² = f(x), f de degré impair d, a un nombre de points N qui s'écarte de q d'au plus 5·d·√q.
+- **C'est la borne en √q, sur tous les corps à la fois.** On sait depuis longtemps qu'elle entraîne l'hypothèse de Riemann de ces courbes. Ce passage demande la théorie de leur fonction zêta, qui n'est pas écrite ici.
+- **C'est un théorème connu**, des années 1970. Sa constante est trop grande, et il ne dit rien de ζ.
+- **L'empreinte concorde.** Le fichier publié la fois d'avant est, octet pour octet, celui que Lean avait accepté sur notre machine.
+- **Le fait sur les poids est lu**, et il renvoie à deux autres lemmes. Le bilan des six comparaisons ne change pas.
+
+**Ce qui a été fait.** L'après-midi du 21 décembre 2026, Claude Code a suivi une neuvième marche à suivre, dans le dossier vérifié, monté en lecture seule, réseau coupé. Dix secondes de Lean pour l'énoncé sur les poids. Puis le fichier de la fois d'avant, prolongé par trois objets et dix-huit énoncés : Lean les a acceptés comme phrases du premier coup. Les preuves ont été écrites en quatre lots, en treize minutes, lectures comprises. Deux lots sont passés à la première lecture ; les deux autres ont demandé une correction chacun, sur un nom ou un argument de Mathlib. Lean lit le fichier final, 1 680 lignes, en quatorze secondes. Rien n'a été reconstruit, et la copie n'a pas été touchée.
+
+**Le théorème, et sa forme nette.** Soit L un corps fini de caractéristique impaire, à q éléments, f un polynôme de degré impair d à coefficients dans L, et N le nombre de couples (x, y) de L tels que y² = f(x). Pour tout entier ℓ avec 1 ≤ ℓ et ℓ + d < q :
+
+> |N − q| ≤ 2d + (d + 1)·q/ℓ + d·ℓ·q/(q − d − ℓ).
+
+En prenant pour ℓ la partie entière de √q, et sans plus aucune condition :
+
+> |N − q| ≤ 5·d·√q.
+
+Le premier énoncé est celui de la section précédente, avec q à la place de p. Le second ne laisse plus rien à choisir. Lean a aussi accepté que le premier, appliqué au corps à p éléments, redonne le théorème de la section précédente.
+
+**Pourquoi il fallait une autre dérivée.** Sur un corps à q = pⁿ éléments, il faut une multiplicité ℓ voisine de √q, qui dépasse p dès que n ≥ 3. Or la dérivée p-ième de tout polynôme est nulle modulo p : au-delà de l'ordre p, les dérivées ordinaires ne voient plus rien. La dérivée de Hasse d'ordre k envoie x^n sur C(n, k)·x^(n−k), sans le facteur k! qui s'annule. Avec elle, « F et ses dérivées d'ordre plus petit que ℓ s'annulent en a » veut dire « a est racine d'ordre ℓ », pour tout ℓ.
+
+**Les dix-huit énoncés.**
+
+| Énoncé | Ce qu'il dit | Lignes de la preuve | Lot |
+|---|---|---|---|
+| H1 `RegleDeHasse` | la dérivée de Hasse d'ordre k de f^n·r est f^(n−k) fois un polynôme | 5 | 1 |
+| H2 `DegreDeT` | le degré de ce polynôme | 14 | 1 |
+| H3 `LineariteDeT` | il dépend linéairement de r | 12 | 1 |
+| H4 `PuissancesDeX` | dériver à un ordre plus petit que q ne touche pas à x^(q·j) | 13 | 2 |
+| H5 `AuxPointsHasse` | la valeur des dérivées de Hasse de F en un point | 13 | 2 |
+| H6 `MultipliciteHasse` | dérivées de Hasse nulles jusqu'à l'ordre ℓ : racine d'ordre ℓ, sans condition sur ℓ | 5 | 2 |
+| H7 `RacinesHasse` | si les Q_k sont nuls, ces dérivées s'annulent aux points voulus | 6 | 2 |
+| H8 `DegreDeQq` | le degré de Q_k : le nombre d'équations | 23 | 3 |
+| H9 `ExistenceHasse` | plus d'inconnues que d'équations : une solution non nulle | 35 | 3 |
+| H10 `BlocDominantq` | le degré d'une somme de blocs r_j·x^(q·j) | 47 | 1 |
+| H11 `NonNulq` | F n'est pas nul | 66 | 1 |
+| H12 `DegreDeFq` | le degré de F | 21 | 1 |
+| H13 `UnSigneq` | ℓ fois le nombre de points d'un signe ne dépasse pas le degré de F | 11 | 3 |
+| H14 `Comptageq` | le décompte des points de la courbe | 34 | 2 |
+| le théorème, `BorneDeStepanovCorps` | la première borne ci-dessus | 42 | 3 |
+| la forme nette, `ExposantUnDemi` | la seconde | 47 | 4 |
+| `SurLesExtensions` | la forme nette sur les corps à pⁿ éléments que Mathlib construit | 10 | 4 |
+| `RedonneLeCasPremier` | le théorème, appliqué au corps à p éléments, est celui de la section précédente | 6 | 4 |
+
+Les dix-huit preuves font 410 lignes, et seize appoints 217 de plus. Les deux erreurs rencontrées venaient de Mathlib : la forme d'une somme, et un argument à rendre explicite. H4 demandait de savoir que p divise C(pⁿ·j, i) pour 0 < i < pⁿ ; la récurrence proposée est passée du premier coup. Pour la forme nette, Claude Code a pris d'autres bornes intermédiaires que celles de la marche à suivre : c'est un choix de preuve, l'énoncé est le même.
+
+Un programme a relevé quelle preuve cite quelle autre. La forme nette s'appuie sur le théorème et sur les quatorze énoncés ; du fichier de la section précédente, elle ne se sert que de deux théorèmes, l'arithmétique et le compte des racines. C'est donc une seconde démonstration, complète, et non un ajout à la première.
+
+**Ce que ce dépôt contrôle, et ce qu'il ne contrôle pas.** Il n'y a toujours pas de Lean ici. Le programme contrôle ceci.
+
+- **Le fichier publié est le texte du rapport**, au caractère près, et son empreinte, recalculée ici, est celle que le rapport a relevée sur la machine.
+- **Le fichier de la section précédente** a la même empreinte ici et sur la machine : ce qui est publié est bien ce que Lean avait lu.
+- **Les dix-huit énoncés y figurent tels qu'ils avaient été donnés**, au caractère près.
+- **Aucun raccourci** : ni preuve laissée en blanc, ni axiome ajouté, ni calcul admis sans preuve.
+- **Les appuis sont ceux du plan**, et la réponse de Lean nomme, pour chacun des dix-huit, les trois mêmes axiomes.
+
+**Ce que le théorème dit, en chiffres.** D'abord une même courbe, y² = x³ + x + 1, comptée sur les corps à p, p², p³… éléments.
+
+| p | n | q = pⁿ | N compté | Écart | 2·√q | 5·d·√q |
+|---|---|---|---|---|---|---|
+| 3 | 1 | 3 | 3 | 0 | 3,5 | 26,0 |
+| 3 | 2 | 9 | 15 | 6 | 6,0 | 45,0 |
+| 3 | 3 | 27 | 27 | 0 | 10,4 | 77,9 |
+| 3 | 4 | 81 | 63 | 18 | 18,0 | 135,0 |
+| 3 | 5 | 243 | 243 | 0 | 31,2 | 233,8 |
+| 5 | 1 | 5 | 8 | 3 | 4,5 | 33,5 |
+| 5 | 2 | 25 | 26 | 1 | 10,0 | 75,0 |
+| 5 | 3 | 125 | 107 | 18 | 22,4 | 167,7 |
+| 7 | 1 | 7 | 4 | 3 | 5,3 | 39,7 |
+| 7 | 2 | 49 | 54 | 5 | 14,0 | 105,0 |
+| 7 | 3 | 343 | 379 | 36 | 37,0 | 277,8 |
+
+Chacun de ces comptes est aussi celui qu'on prédit à partir du seul compte sur le corps à p éléments, par une récurrence à deux termes. Cette récurrence vient de la fonction zêta de la courbe : c'est la théorie qui n'est pas écrite dans le fichier Lean. Le fichier borne chaque ligne ; il ne sait pas qu'elles sont liées.
+
+Puis tous les polynômes x³ + a·x² + b·x + c, sur sept corps qui ne sont pas des corps à p éléments : 4 409 813 courbes, comptées une à une.
+
+| q | Courbes | Le plus grand écart compté | 2·√q | La borne démontrée | Pour ℓ | 5·d·√q |
+|---|---|---|---|---|---|---|
+| 9 | 729 | 6 | 6,0 | 37,5 | 2 | 45,0 |
+| 25 | 15 625 | 10 | 10,0 | 47,7 | 4 | 75,0 |
+| 27 | 19 683 | 10 | 10,4 | 48,9 | 5 | 77,9 |
+| 49 | 117 649 | 14 | 14,0 | 60,4 | 7 | 105,0 |
+| 81 | 531 441 | 18 | 18,0 | 73,7 | 9 | 135,0 |
+| 121 | 1 771 561 | 22 | 22,0 | 87,3 | 11 | 165,0 |
+| 125 | 1 953 125 | 22 | 22,4 | 88,6 | 12 | 167,7 |
+
+Le plus grand écart vaut chaque fois la partie entière de 2·√q : la vraie borne est atteinte. La borne démontrée, avec la meilleure multiplicité, vaut de 4,0 à 6,2 fois cet écart ; sa forme nette, de 7,5 à 7,8 fois. Le bon exposant, une constante trop grande.
+
+**Il faut dire ce que c'est.**
+
+- **Un théorème connu.** Stepanov pour le corps à p éléments (1969) ; il a été étendu dans les années suivantes, par Stepanov lui-même, Schmidt et Bombieri. Nous ne savons toujours pas si d'autres l'avaient écrit en Lean.
+- **Une borne sur un nombre de points.** L'hypothèse de Riemann d'une courbe est un énoncé sur les zéros de sa fonction zêta. On sait qu'une borne en √q sur tous les corps l'entraîne ; ce passage n'est pas dans le fichier.
+- **Des courbes particulières.** y² = f(x) avec f de degré impair, en caractéristique impaire. Ni le degré pair, ni la caractéristique 2, ni les autres courbes.
+- **Une constante trop grande** : 5·d, quand la vraie est d − 1.
+- **Des preuves écrites par une machine, en treize minutes.** Le gage est Lean, sur notre machine. Personne d'autre ne l'a encore relancé.
+- **Rien sur ζ.** Les entiers n'ont pas de Frobenius.
+
+**Le fait sur les poids, dans la preuve de novembre.** Lean affiche son énoncé : pour tout rang j ≤ 2·m dans la chaîne, et toute place infinie du corps E, le poids w_j vaut au plus 2·b. C'est ce que nous lisions dans son nom. Sa preuve tient en une ligne et renvoie à deux lemmes écrits à la main : le poids vaut au plus un « poids nominal » plus un terme, et cette somme au plus 2·b. Ces deux lemmes ne sont pas lus. Nous ne savons donc pas si le poids approche 2·b, ni si la condition j ≤ 2·m y joue.
+
+Une correction de méthode, que le rapport signale. La commande qui relève les comparaisons de tailles ne suit pas les lemmes écrits à la main qu'une preuve cite. Son « aucune comparaison », ici et pour le premier lemme de la section précédente, ne dit donc rien de ces lemmes-là.
+
+Le bilan ne change pas : quatre vraies contraintes, dont une avec une réserve, et deux arrondis. Pour les pertes permises, il reste deux lemmes à lire.
+
+**Ce que ça ne montre pas.**
+
+- **Rien sur ζ.**
+- **Pas l'énoncé sur les zéros** des fonctions zêta de ces courbes : seulement la borne qui l'entraîne.
+- **Pas une vérification indépendante.** Une machine, une séance, un rapport. Les empreintes disent que le fichier publié est le bon, pas qu'un autre l'a relu.
+- **Rien de neuf en mathématiques.**
+- **Dans la preuve de novembre** : deux lemmes sur les poids ne sont pas lus ; la question de la perte locale reste ouverte ; et nous ne savons toujours pas pourquoi ½.
+- **Une lecture.** Aucun mathématicien ne l'a relue.
+- **Rien ici ne démontre l'hypothèse de Riemann.**
+
+**La suite possible.** Trois directions, de la plus courte à la plus longue. Lire les deux lemmes sur les poids, et dire la borne avec le caractère quadratique de Mathlib : une séance courte. Publier un fichier de projet, pour que d'autres puissent relancer Lean sur ces fichiers. Écrire la fonction zêta de ces courbes, pour passer de la borne aux zéros : c'est une théorie entière, plusieurs séances, sans garantie.
+
+Fichiers : [`verification/stepanov_en_lean_3.md`](verification/stepanov_en_lean_3.md) (le rapport : l'énoncé sur les poids, l'empreinte, le tableau des dix-huit énoncés, les corrections, le fichier final en entier et la réponse de Lean) ; [`verification/stepanov_en_lean_3_pour_claude_code.md`](verification/stepanov_en_lean_3_pour_claude_code.md) (la marche à suivre) ; [`verification/LICENCE_DES_EXTRAITS.md`](verification/LICENCE_DES_EXTRAITS.md) (la licence des extraits, mise à jour pour ce quatorzième rapport). Fichiers Lean : [`lean/Stepanov3.lean`](lean/Stepanov3.lean) (le fichier accepté) et [`lean/LISEZ_MOI.md`](lean/LISEZ_MOI.md) (ce qu'il démontre, ses empreintes, comment il a été vérifié). Programme : [`calculs/stepanov_corps_demontre.py`](calculs/stepanov_corps_demontre.py) (le fichier comparé au rapport et à la marche à suivre, les empreintes, les appuis, les courbes comptées ; sortie dans [`calculs/stepanov_corps_demontre.txt`](calculs/stepanov_corps_demontre.txt)).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -3810,7 +3933,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 14. **Fausse, elle aurait une fin.** Un seul zéro hors de la droite suffirait, et il se verrait sur la droite : un creux de |Z| qui ne descend pas jusqu'à zéro, comme celui de la fonction de Davenport–Heilbronn. Pour ζ, 248 008 025 zéros contrôlés jusqu'à la hauteur 10⁸, aucun creux de ce genre. Et le film qui déforme ζ, repassé à l'envers depuis l'instant où tout est démontré, donne à chaque paire de zéros un instant de collision : toujours après ζ, mais à 1,4·10⁻⁷ près pour la plus serrée, et sans aucune marge de sécurité (Rodgers et Tao).
 15. **Pour chercher une pièce mauvaise, on cherche du bon côté.** On sait à quoi elle ressemblerait de chaque côté : un creux qui s'arrête, un zéro de la dérivée passé à gauche de la droite (Speiser), une collision trop tôt dans le film, un écart trop grand dans le compte des nombres premiers, un nombre qui a trop de diviseurs. Mais un zéro fautif juste au-dessus de la zone vérifiée se verrait sur la droite à son rang, vers le 12 000 milliardième zéro, et partout ailleurs bien plus tard : vers x ≈ 10⁶⁰ dans les nombres premiers, pour un nombre de 10⁹⁸ chiffres chez Robin. De l'autre côté de la droite, chaque paire de zéros a sa sentinelle, un zéro de la dérivée : à droite pour ζ (aucune à gauche jusqu'à la hauteur 10 000, la plus proche à 2,5·10⁻⁷ de la droite), passée à gauche pour chacune des 84 paires fautives de Davenport–Heilbronn. Ce côté voit les mêmes pièces mauvaises que les zéros (Levinson et Montgomery) : ce n'est pas un raccourci.
 16. **La démonstration est un nombre.** Gödel a montré en 1931 que chaque phrase et chaque démonstration est un nombre, et que vérifier est un calcul ; trouver, non (113 037 178 807 textes essayés ici dans un système minuscule : 5 démonstrations). Le 20 novembre 2026, Levent Alpöge a publié, avec Claude, une démonstration formelle de l'hypothèse : 17 millions de lignes, vérifiées par plusieurs programmes indépendants, raccourcies à 113 000 lignes en cinq jours, et que les mathématiciens n'ont pas fini de lire. Son plan tient en une page : un objet très divisible par les nombres premiers ne peut pas être petit (Tchebychev), et une chaîne d'environ √x maillons, d'où sort le ½. Son premier rouage, refait ici sur le sinus lemniscatique : seuls 2 et les nombres premiers 4k + 3 divisent, et dans un déterminant ils font près de 95 % de la taille. Rien dans ce dossier ne la démontre, et elle ne lui doit rien.
-17. **Dans le cas d'école, le ½ est un équilibre.** Pour les courbes, la méthode de Stepanov borne le nombre de points avec un polynôme qui s'annule ℓ fois en chacun : le gain vaut p/ℓ, le prix ℓ, et les deux s'équilibrent pour ℓ voisin de √p. La démonstration tient en sept pas, et un programme l'exécute : 526 polynômes construits, tous vérifiés point par point. La preuve de novembre dit descendre de cette méthode ; dans ses comparaisons de tailles, lues une à une, la longueur de sa chaîne est tenue de la même façon, entre x^(½ − 1,8·ε) et x^(½ + 0,9·ε). C'est un parallèle, pas une explication de cette preuve. Depuis, la borne de ce cas d'école est démontrée dans Lean pour le corps à p éléments : treize énoncés écrits par le dossier, un théorème connu depuis 1969.
+17. **Dans le cas d'école, le ½ est un équilibre.** Pour les courbes, la méthode de Stepanov borne le nombre de points avec un polynôme qui s'annule ℓ fois en chacun : le gain vaut p/ℓ, le prix ℓ, et les deux s'équilibrent pour ℓ voisin de √p. La démonstration tient en sept pas, et un programme l'exécute : 526 polynômes construits, tous vérifiés point par point. La preuve de novembre dit descendre de cette méthode ; dans ses comparaisons de tailles, lues une à une, la longueur de sa chaîne est tenue de la même façon, entre x^(½ − 1,8·ε) et x^(½ + 0,9·ε). C'est un parallèle, pas une explication de cette preuve. Depuis, la borne de ce cas d'école est démontrée dans Lean, d'abord pour le corps à p éléments, puis pour tout corps fini de caractéristique impaire : des énoncés écrits par le dossier, un théorème connu depuis les années 1970.
 
 **Ce que cela dit de la preuve à trouver.** Pour l'onde la plus fragile, la positivité de Weil est une égalité presque parfaite entre la partie archimédienne et les nombres premiers, de plus en plus serrée à mesure que la fenêtre s'élargit. Une démonstration devra donc très probablement venir d'une structure exacte, qui rende la positivité automatique : une géométrie pour les courbes (Weil, Deligne), un opérateur autoadjoint pour les surfaces (Selberg), une récurrence algébrique exacte pour les aimants (Lee et Yang). Nos calculs ne disent pas laquelle ; ils expliquent pourquoi il en faut sans doute une. (Novembre 2026 : d'après les premiers exposés, le point d'appui exact de la démonstration formelle n'est pas une positivité, mais le fait le plus simple de tous : un entier non nul vaut au moins 1.)
 
@@ -3869,7 +3992,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. La constante de cette erreur a été calculée à part, et la méthode de Stepanov, dont la preuve dit descendre, exécutée sur des courbes. Les deux énoncés qui manquaient ont été lus : la comparaison indécise est une vraie contrainte, avec une réserve, et Lean a accepté trois phrases du dossier sur les zéros de ζ. Les cinq pièces ont été lues, et sept briques de Stepanov sont démontrées dans Lean. Puis les treize énoncés et le théorème : la borne de Stepanov sur le corps à p éléments est démontrée dans Lean. Restent, de ce côté : comparer les empreintes des exports, lire un fait sur des poids, et proposer à Lean la même borne sur tous les corps finis.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. La constante de cette erreur a été calculée à part, et la méthode de Stepanov, dont la preuve dit descendre, exécutée sur des courbes. Les deux énoncés qui manquaient ont été lus : la comparaison indécise est une vraie contrainte, avec une réserve, et Lean a accepté trois phrases du dossier sur les zéros de ζ. Les cinq pièces ont été lues, et sept briques de Stepanov sont démontrées dans Lean. Puis les treize énoncés et le théorème : la borne de Stepanov sur le corps à p éléments est démontrée dans Lean. Puis la même borne sur tout corps fini de caractéristique impaire. Restent, de ce côté : comparer les empreintes des exports, lire deux lemmes sur des poids, permettre à d'autres de relancer Lean sur nos fichiers, et, bien plus loin, écrire la fonction zêta de ces courbes.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.

@@ -1,0 +1,116 @@
+La borne de Stepanov sur tout corps fini, acceptée par Lean : le rapport, le fichier, les appuis, et des chiffres
+Source : verification/stepanov_en_lean_3.md, sa marche à suivre, et les fichiers du dossier lean/.
+(Ce programme ne revérifie pas les preuves : il n'y a pas de Lean ici.)
+
+1. Les 11 lignes citées figurent mot pour mot dans le rapport.
+   ce que le rapport dit en bref :
+      **En bref.** Lean a accepté les quatorze énoncés H1 à H14, le théorème `borne_de_stepanov_corps : BorneDeStepanovCorps` et les trois phrases de plus ( …
+   la dernière réponse de Lean sur le fichier final :
+      'Dossier.redonne_le_cas_premier' depends on axioms: [propext, Classical.choice, Quot.sound]
+   sa durée :
+      duree 13.85 s
+   les énoncés adaptés :
+      **Aucun.** Les trois définitions, les quatorze énoncés, le théorème et les trois phrases sont recopiés de la marche à suivre caractère pour caractère.
+   les énoncés non démontrés :
+      **Aucun.** Le théorème est donc `borne_de_stepanov_corps : BorneDeStepanovCorps`, sans hypothèse. `borne_de_stepanov_corps_si` n'a pas lieu d'être.
+   l'empreinte du fichier de la fois d'avant, sur la machine :
+      Elle est égale à celle du fichier publié par le dossier : 830 lignes, 40 971 octets, `55ae8794dd4a33dcd80c04595c1ed1f39203800ce89c9ee351c1a900a17db1ff …
+   l'énoncé affiché par Lean :
+      Data.w_le_two_mul_b {P : Parameters} (D : Data P) {j : ℕ} (hj : j ≤ 2 * D.m) (σ : D.Φ) : ↑(D.w j σ) ≤ 2 * D.b
+   son commentaire :
+      For j ≤ 2m and every infinite place σ of E, the weight w_j(σ) is at most 2b.
+   sa preuve, une ligne :
+      D.w j σ ≤ 2 * D.b := by grw [w_le_nominalWeight_add _ hj, nominalWeight_add_le]
+   ses comparaisons de tailles :
+      @@CMP Data.w_le_two_mul_b : 0 applications, dont 0 retenues ; déclarations parcourues : 1
+   ce que le rapport signale :
+      `#comparaisons`, tel qu'il est écrit (section 2 de `Enonces.lean`), ne suit que les auxiliaires d'une déclaration, pas les lemmes écrits à la main qu' …
+
+2. Le fichier Lean.
+   lean/Stepanov3.lean est, au caractère près, le texte que le rapport donne comme accepté : 1 680 lignes, 82 394 octets.
+   Son empreinte sha256, calculée ici, est celle que le rapport a relevée sur la machine : d837256d8fb11ef7…
+   Et celle de lean/Stepanov2.lean, publié la fois d'avant, est celle du fichier que Lean avait accepté : 55ae8794dd4a33dc…
+   Le bloc de la marche à suivre (3 objets, 18 énoncés) y figure tel quel, aux lignes 815 à 963 : aucun énoncé n'a été retouché.
+   Son début (813 lignes) est le fichier accepté la fois d'avant, sans ses dernières commandes.
+   Hors commentaires, aucun de ces mots : sorry, admit, native_decide, unsafe, implemented_by, opaque, set_option, macro, elab, syntax, notation, instance, attribute, extern ; et aucune ligne ne déclare un axiome.
+   Les 18 théorèmes attendus y sont, chacun du type de sa phrase ; Lean a répondu pour chacun : [propext, Classical.choice, Quot.sound].
+   Dans cette réponse : aucune erreur, douze avertissements (des noms de Mathlib dépréciés), « code 0 ».
+   Les lignes que le rapport donne pour les 18 preuves et les 16 appoints sont celles du fichier.
+   Les 18 preuves font 410 lignes, de 5 à 66 ; les 16 appoints, 217 lignes.
+   Le fichier a 108 déclarations ; la partie neuve va de la ligne 815 à la fin : 866 lignes.
+
+3. Les appuis : quelle preuve cite quelle autre.
+                   preuve                     lignes  lot   s'appuie, directement ou par un appoint, sur
+   H1              regle_de_hasse                  5    1   aucun énoncé
+   H2              degre_de_T                     14    1   H1
+   H3              linearite_de_T                 12    1   H1
+   H4              puissances_de_X                13    2   aucun énoncé
+   H5              aux_points_hasse               13    2   H1, H4
+   H6              multiplicite_hasse              5    2   aucun énoncé
+   H7              racines_hasse                   6    2   H5
+   H8              degre_de_Qq                    23    3   H2
+   H9              existence_hasse                35    3   H1, H3, H8
+   H10             bloc_dominant_q                47    1   aucun énoncé
+   H11             non_nul_q                      66    1   H10
+   H12             degre_de_Fq                    21    1   aucun énoncé
+   H13             un_signe_q                     11    3   H6, H7, H9, H11, H12, pas_sept_compte
+   H14             comptage_q                     34    2   aucun énoncé
+   le théorème     borne_de_stepanov_corps        42    3   H13, H14, arithmetique
+   la forme nette  exposant_un_demi               47    4   H14, le théorème
+   extensions      sur_les_extensions             10    4   la forme nette
+   cas premier     redonne_le_cas_premier          6    4   aucun énoncé
+   Chaque appui prévu par le plan est bien cité. La forme nette s'appuie, directement ou non, sur le théorème et sur
+   les quatorze énoncés. Du fichier de la fois d'avant, elle ne se sert que de deux théorèmes : arithmetique, pas_sept_compte.
+   Les dérivées ordinaires, la règle du pas 3 et les treize énoncés modulo p n'y servent plus : la démonstration sur
+   tout corps fini est une seconde démonstration, pas un ajout à la première. « redonne_le_cas_premier » dit que
+   l'ancien théorème en découle ; sa preuve ne cite aucun autre énoncé du fichier.
+
+4. La preuve de novembre : le fait sur les poids.
+   Lean affiche l'énoncé : pour tout rang j ≤ 2·m et toute place infinie σ de E, le poids w_j(σ) vaut au plus 2·b.
+   C'est ce qu'on avait lu dans le nom. Sa preuve tient en une ligne et cite deux lemmes écrits à la main :
+   « w_le_nominalWeight_add » et « nominalWeight_add_le ». Nous y lisons : le poids vaut au plus un poids nominal plus
+   un terme, et cette somme au plus 2·b. Ces deux lemmes ne sont pas lus : nous ne savons pas si le poids approche 2·b.
+   La commande qui relève les comparaisons de tailles n'a parcouru que l'énoncé lui-même : son zéro ne dit rien d'eux.
+
+5. Ce que le théorème dit en chiffres, hors des corps à p éléments.
+   La forme nette acceptée : sur un corps fini de caractéristique impaire, à q éléments, pour f de degré impair d,
+   et N = le nombre de couples (x, y) avec y² = f(x) :   |N − q| ≤ 5·d·√q.   La borne de Weil : (d − 1)·√q.
+
+   a) Une même courbe, y² = x³ + x + 1, sur les corps à p, p², p³… éléments. « prédit » : ce que donne, à partir du
+      seul compte sur le corps à p éléments, la récurrence t_n = t_1·t_(n−1) − p·t_(n−2), avec N = q − t_n.
+      Cette récurrence vient de la fonction zêta de la courbe : une théorie qui n'est pas écrite dans le fichier Lean.
+        p  n     q  N compté  N prédit  |N − q|    2·√q    15·√q
+        3  1     3         3         3        0     3,5     26,0
+        3  2     9        15        15        6     6,0     45,0
+        3  3    27        27        27        0    10,4     77,9
+        3  4    81        63        63       18    18,0    135,0
+        3  5   243       243       243        0    31,2    233,8
+        5  1     5         8         8        3     4,5     33,5
+        5  2    25        26        26        1    10,0     75,0
+        5  3   125       107       107       18    22,4    167,7
+        7  1     7         4         4        3     5,3     39,7
+        7  2    49        54        54        5    14,0    105,0
+        7  3   343       379       379       36    37,0    277,8
+       11  1    11        13        13        2     6,6     49,7
+       11  2   121       139       139       18    22,0    165,0
+       13  1    13        17        17        4     7,2     54,1
+       13  2   169       179       179       10    26,0    195,0
+      Les 15 comptes sont ceux que la récurrence prédit, et tous sous 2·√q.
+
+   b) Tous les polynômes x³ + a·x² + b·x + c, sur sept corps qui ne sont pas des corps à p éléments.
+          q    courbes  plus grand |N − q|    2·√q  borne démontrée  pour ℓ   5·d·√q
+          9        729                   6     6,0             37,5       2     45,0
+         25     15 625                  10    10,0             47,7       4     75,0
+         27     19 683                  10    10,4             48,9       5     77,9
+         49    117 649                  14    14,0             60,4       7    105,0
+         81    531 441                  18    18,0             73,7       9    135,0
+        121  1 771 561                  22    22,0             87,3      11    165,0
+        125  1 953 125                  22    22,4             88,6      12    167,7
+      4 409 813 courbes en tout. Le plus grand écart ne dépasse jamais 2·√q ; il vaut sa partie entière sur 7 des 7 corps.
+      La borne démontrée, avec le meilleur ℓ, vaut de 4,0 à 6,2 fois cet écart ; sa forme nette, de 7,5 à 7,8 fois.
+
+Bilan.
+  Lean a accepté, d'après le rapport, les quatorze énoncés du plan, le théorème et ses trois suites, tels qu'écrits.
+  Ce programme a contrôlé le fichier publié, son empreinte et ce que dit son énoncé final ; pas les preuves.
+  Le théorème borne un nombre de points. Il est connu depuis les années 1970, et sa constante est trop grande.
+  Il ne dit rien de la fonction zêta de Riemann, ni de la raison du ½ dans la preuve de novembre.
