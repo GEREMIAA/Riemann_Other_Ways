@@ -1,0 +1,21 @@
+Le plan de la démonstration de Stepanov en Lean : treize énoncés et le théorème, essayés sur de petits nombres premiers
+(Ce n'est pas une démonstration : chaque énoncé est essayé, pas prouvé. Lean dira le reste.)
+
+  E1  RegleIteree           3071 essais, aucun contre-exemple
+  E2  DeriveeDeF             852 essais, aucun contre-exemple
+  E3  AuxPoints             6810 essais, aucun contre-exemple
+  E4  RacinesDeF            2031 essais, aucun contre-exemple
+  E5  DegreDeLaSuite        4520 essais, aucun contre-exemple
+  E6  DegreDeQ              6720 essais, aucun contre-exemple
+  E7  Existence              296 essais, aucun contre-exemple
+  E8  BlocDominant          1223 essais, aucun contre-exemple
+  E9  NonNul                1019 essais, aucun contre-exemple
+  E10 DegreDeF               280 essais, aucun contre-exemple
+  E11 UnSigne                296 essais, aucun contre-exemple
+  E12 Arithmetique         20540 essais, aucun contre-exemple
+  E13 Comptage                38 essais, aucun contre-exemple
+  le théorème                148 essais (courbes de degré 1, 3, 5, 7 modulo 5 à 23), aucun contre-exemple
+
+Premiers essayés : 3, 5, 7, 11, 13 pour les énoncés sur les polynômes ; 5 à 23 pour les courbes ; tous les p impairs
+de 3 à 79 pour l'arithmétique (E12), où le premier membre atteint au plus 0,984 fois le second.
+Pour le théorème, l'écart |N − p| atteint au plus 0,125 fois la borne.

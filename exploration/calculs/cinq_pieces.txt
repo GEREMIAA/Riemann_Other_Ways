@@ -1,0 +1,133 @@
+Cinq pièces de la preuve, et sept énoncés de Stepanov acceptés par Lean
+Source : verification/les_cinq_pieces.md, deux relevés précédents, et les fichiers du dossier lean/.
+
+1. CONTRÔLE : les 36 lignes citées ci-dessous figurent mot pour mot dans le rapport nommé.
+  Les huit noms donnés ont chacun un seul candidat ; six vivent sous un nom plus long.
+  Comparaisons de tailles (les quatre règles de la preuve) : aucune dans les cinq déclarations lues
+      (41 déclarations parcourues, 8, 27, 23, 57).
+  Les listes d'appuis sont cette fois entières : 127 noms pour l'appui lu, dont 20 gardés ; 170 pour le lemme de la valuation, dont 25 gardés.
+  État du dossier vérifié, au début et à la fin : même commit, statut vide, cinq théorèmes, mêmes trois axiomes.
+
+2. LE PRIX D'UNE PAIRE DE RELÈVEMENTS (les pertes permises au niveau N)
+    l'appui lu : sa borne (énoncé affiché par Lean) :
+        ‖ιₚ t‖ ≤ ↑D.N ^ (2 * ↑D.m * ↑D.f * D.b) ∧
+    la fin de sa preuve, lignes 103 à 106 : d'où vient la borne :
+        103    simp; grw [norm_detCharAt_diagN_le, norm_detCharAt_diagN_le,
+        104      IsUltrametricDist.norm_natCast_le_one, mul_inv_le_one_of_le₀] <;>
+        105      (try gcongr) <;> simp [← rpow_mul_natCast, ← sq, m_eq_two_mul_varrho_add_two, prod_nonneg,
+        106      norm_detCharAt_diagN_anti, D.n_mono _] <;> grind
+    le lemme employé deux fois : son nom, et les constantes que son énoncé cite :
+        - `Data.norm_detCharAt_diagN_le` — [Data.m, Data.n, Data.N]
+    le lemme sur la jauge de la chaîne : sa conclusion :
+        GaugeLe (d D.m) (↑p ^ ∑ j ∈ Finset.range D.m, r j)
+    son hypothèse sur chaque relèvement :
+        ∀ j < D.m, (t j) (Data.translateDatum x j) ∈ (Data.liftKernel ϑ.toTameChar j).raises (d j) (d (j + 1)) (↑p ^ r j))
+    son commentaire :
+        data. If each modified datum multiplies gauges by at most p^{r_j} from d_j to d_{j+1}, the
+        modified chain sends columns integral at d_0 to forms of gauge ≤ p^{∑r_j} at d_m.
+    où ses exposants r_j sont fournis (relevé précédent, ligne 120 de la preuve de la valuation) :
+        120      (fun x _ _ h _ _ _ ↦ by simpa [Kernel.ω_ω] using name_lastColDatum_mem_raises _ _ x h ..) hφ.2 g
+    ce lemme-là : son nom, et les constantes que son énoncé cite :
+        - `Data.name_lastColDatum_mem_raises` — [Data.m, Data.n, Data.N]
+    la chaîne de 2·(ϱ + 1) relèvements est une somme de chaînes de ϱ + 1 paires :
+        (Data.chainComb ϑ.toTameChar Ψ Data.translateDatum (2 * (D.ϱ + 1))) φ =
+  lecture :
+    Le dernier tiers. Lean énonce : si chaque relèvement multiplie la jauge par au plus p^(r_j), la chaîne de m relèvements
+    la multiplie par au plus p^(somme des r_j pour j de 0 à m − 1). L'exposant est une somme de m termes : un par relèvement.
+    Pour retrouver le tiers manquant (m·f·b), il suffit que chaque r_j vaille au plus f·b : c'est un autre lemme qui les fournit
+    (name_lastColDatum_mem_raises), et son énoncé n'est pas recopié.
+    Les deux premiers tiers. La borne N^(2·m·f·b) vient, à la ligne 103, de deux emplois d'un même lemme sur la norme d'un
+    caractère au point diag(1, …, 1, N) (norm_detCharAt_diagN_le), puis d'un carré et d'une puissance (ligne 105).
+    L'énoncé de ce lemme n'est pas recopié : on ne peut pas dire ce que vaut chacun des deux facteurs.
+    Dans les deux preuves lues, aucune des quatre règles de comparaison n'est appliquée : rien n'y est arrondi par elles.
+    Ce qui est donc établi : le m de N^(3·m·f·b) compte des relèvements. Pour un tiers, par une somme de m termes ; pour
+    deux tiers, par un facteur dont le commentaire écrit la borne N^(4·f·b·(ϱ + 1)), soit 4·f·b par paire.
+    Ce qui reste : le prix d'un seul relèvement, dans deux énoncés dont on n'a que le nom.
+
+3. LES TROIS CAS DU DÉFAUT CRISTALLIN (les budgets de ligne)
+    premier cas (ℓ ≤ Q) : ce que Lean énonce :
+        Lift.Pairing.ScaledCupBounds h (10 ^ 4 * (X * (J + 1))) c c'
+        Under size inequalities `Lift.Pairing.ScaledCupBounds` holds with exponent 10⁴X(J + 1).
+    le J qu'on lui donne (relevé précédent, ligne 51) :
+        51      have := (lt_pow_succ_log_self hp.out.one_lt (h ^ 3)).le
+    deuxième cas (h³ ≤ λ) : ce que Lean énonce :
+        Lift.Pairing.ScaledCupBounds h (10 ^ 4 * (K * (Nat.log p (2 * b) + 1))) c c'
+    le lemme qui change cet exposant en longueur :
+        (hk : ↑(Module.finrank (↥↑O) L.Carrier) * (2 * ↑k) ≤ y) (h : ∀ c ∈ crysCocycles L.ρ, ↑ℓ ^ k • c ∈ S) :
+        Let L be potentially crystalline, ℓ^k Z_f(L) ⊆ S for a submodule S, and 2k·rank L ≤ y. Then
+    la ligne 45 de la preuve, qui l'emploie avec un nombre x d'au plus m :
+        45    have ex {x} (e : x ≤ m) := normLength_defect_le hL.isPotCrys (k := 10 ^ 4 * (K * x))
+    troisième cas : ce que Lean énonce (ici m est le nombre de sauts bas, pas la longueur de la chaîne) :
+        ∀ (m : ℕ),
+        (∀ (g : O →ₐ[ℤ_[p]] ℂ_[p]), ∑ u ∈ Finset.Icc (-↑η) ↑η, jump L.ρ g u ≤ m) →
+        ↑(11 * (↑k.f * (m * (a + 1) + Module.finrank O L.Carrier * (W + 1)))) * Module.length O (O ⧸ Ideal.span {↑p})
+    et le défaut y est nul si aucun saut n'est dans [−a, 0) :
+        (((∀ (g : O →ₐ[ℤ_[p]] ℂ_[p]) (u : ℤ), u ∈ U g ∨ u ∈ U' g → u ∉ Finset.Ico (-↑a) 0) ∨
+        crysCocycles L.ρ ≤ Lift.cupOrthogonal (InClass ⊤ ⊥ U) L) ∧
+    sa condition sur le nombre premier :
+        (hs : ∀ (n : Lift.KummerChart.Letter), Lift.NoMultipleNear p (6 * (a + η + W)) ↑(b n)) (hL : InClass ⊤ ⊥ U' L)
+    les lignes 65 et 71 de la preuve, qui l'emploient avec a = 2·(λ + 1) et le nombre μ :
+        65    obtain ⟨F, B⟩ := k.few_low_jumps ζ hj hu.1 (by omega) (a := 2 * (v + 1)) (by
+        71      grw [B μ n.2, O.normLength_natCast_mul, ← hy, ← hf, (by omega : _ + 1 ≤ 6 * v),
+    le cas modéré (ℓ est l'un des nombres g) : ce que Lean énonce :
+        a ∈ crysCocycles L.ρ → ↑p ^ (3 * (r ^ 2 * (N + 1) ^ 2) + 150 * (η + W + 1)) • a ∈ Lift.cupOrthogonal (InClass F K U) L
+        Tame types: exponent independent of the ramification index.
+    le r et le N qu'on lui donne (relevé « le second arrondi », ligne 18 de l'énoncé) :
+        18    (∃ n, ℓ = D.g n ∧ ∀ s, IsWeilPair (toGp s) 0 → Lift.IsTameType ℓ D.r ((D.r + D.t) * D.r) (K s)) ∨
+    et le besoin que Lean affichait :
+        F  = (92 car.) 2 * (3 * (↑D.r ^ 2 * ((↑D.r + ↑D.t) * ↑D.r + 1) ^ 2) + 150 * (↑D.h₂ ^ 2 + 1 + 4 * ↑D.t + 1))
+  lecture :
+    3a. Dans les deux premiers cas, Lean énonce une borne qui ne contient ni le nombre de sauts bas, ni le rang : un exposant
+        10⁴·X·(J + 1), puis 10⁴·K·(log_ℓ(2b) + 1), où log_ℓ est le logarithme entier en base ℓ. La ligne 45 de la preuve du
+        défaut cristallin les reçoit sous la forme 10⁴·K·x, avec x ≤ m : en remplaçant x par (log_ℓ(2b) + 1), ou K par X et
+        x par (J + 1), on retrouve mot pour mot les deux exposants. Le relevé précédent lisait que x valait « un logarithme en
+        base ℓ, plus un » : c'est maintenant écrit en toutes lettres dans un énoncé. Dans le premier cas, J est le logarithme
+        entier de h³ en base ℓ (ligne 51).
+    3b. Ce que la longueur de la chaîne remplace, c'est donc le nombre de puissances de ℓ jusqu'à 2b (ou h³), plus un.
+        Sur 20 000 tirages, ce nombre ne dépasse jamais ⌊2·log(4b)⌋ + 1 (il en vaut au plus 0,72 fois autant) : c'est le troisième
+        arrondi, établi au relevé précédent par l'énoncé du lemme, et confirmé ici par ceux des deux cas.
+    3c. Dans le troisième cas, la borne est 11·f·(m·(a + 1) + rang·(W + 1)), où m est le nombre de sauts bas (la preuve lui
+        donne μ) et a = 2·(λ + 1) : c'est le terme du compte, μ·λ à une constante près. Et le défaut y est nul si aucun saut
+        n'est dans [−a, 0). Les trois énoncés confirment donc la lecture du relevé précédent : le nombre de sauts bas ne
+        coûte que dans le troisième cas, pour les nombres premiers ℓ plus grands que Q dont λ est plus petit que h³.
+    3d. Le cas modéré. L'énoncé donne un exposant 3·κ + 150·(η + W + 1), avec κ = r²·(N + 1)², « indépendant de l'indice de
+        ramification ». Doublé par le lemme de longueur, avec r, N = (r + t)·r et η + W = h₂² + 4·t + 1, c'est terme à terme
+        le besoin que Lean affichait au relevé « le second arrondi » (égalité de polynômes, vérifiée ici). Il ne contient
+        ni b ni m : le relevé précédent le disait d'après les exposants, l'énoncé le dit directement.
+    Ce que cela n'établit PAS : que la somme des pertes locales sur tous les nombres premiers pourrait être plus petite.
+    Lean vérifie la preuve telle qu'elle est écrite, avec une perte locale définie de la même façon pour tous les ℓ.
+
+4. SEPT ÉNONCÉS DE STEPANOV, ACCEPTÉS PAR LEAN
+    la seule erreur du premier essai :
+        <volume>/appoint/pieces/Stepanov.lean:11:66: error: Application type mismatch: The argument
+    la seule ligne changée :
+        >   ⟨ZMod.pow_div_two_eq_neg_one_or_one p ha, (ZMod.euler_criterion p ha).symm⟩
+    la réponse de Lean au second essai :
+        BorneDeStepanov : Prop
+        'Dossier.gain_de_stepanov' depends on axioms: [propext, Classical.choice, Quot.sound]
+  lecture :
+    Le fichier accepté a 109 lignes. Il ne diffère du fichier proposé que par la ligne 11 : un argument p de plus, dans la
+    preuve du premier énoncé. Les six autres énoncés, et la phrase du théorème, sont passés au premier essai. Deux essais,
+    de 6 et 5 secondes. Chaque énoncé ne dépend que des trois axiomes ordinaires. Le fichier publié dans lean/ est ce texte.
+    Ce que les sept énoncés couvrent des sept pas de la démonstration du dossier :
+        pas 1       pas_un                    le critère d'Euler : pour a non nul, a^((p−1)/2) vaut 1 ou −1, et 1 exactement pour les carrés
+        pas 3       pas_trois_puissances      modulo p, la dérivée de x^(p·j) est nulle
+        pas 3       pas_trois_regle           avec g = f^((p−1)/2) : 2·f·g′ = −f′·g
+        pas 4       pas_quatre_fermat         le petit théorème de Fermat : x^p = x
+        pas 4       pas_quatre_multiplicite   si F et ses dérivées d'ordre plus petit que ℓ s'annulent en a, avec ℓ ≤ p : a est racine d'ordre ℓ au moins
+        pas 7       pas_sept_compte           ℓ fois le nombre de racines d'ordre ℓ au moins ne dépasse pas le degré
+        pas 4 et 7  gain_de_stepanov          les deux précédents réunis : le « gain » de la méthode
+    Ce qu'ils ne couvrent pas : le polynôme auxiliaire (pas 2), la règle de dérivation appliquée ℓ fois (pas 3), le compte
+    des équations et l'existence d'une solution (pas 5), le fait que F n'est pas nul (pas 6), le degré de F et l'arithmétique
+    finale (pas 7), et le décompte des points (pas 1). La phrase du théorème est acceptée comme phrase ; elle n'est pas démontrée.
+
+5. LE BILAN
+  Les six comparaisons : quatre vraies contraintes, dont deux avec une réserve, et deux arrondis. Le compte ne change pas.
+  Les deux réserves sont plus étroites :
+    pertes permises au niveau N : le compte des relèvements est énoncé par Lean pour le dernier tiers ; il reste le prix d'un
+        relèvement, dans deux énoncés non recopiés ;
+    budgets de ligne : les trois énoncés confirment que le nombre de sauts bas ne coûte que dans un cas sur trois ; ce que
+        cela changerait à la somme des pertes n'est pas vérifié par Lean.
+  Et le dossier a ses premiers énoncés à lui démontrés dans Lean : sept briques faciles d'un théorème connu, sur des courbes.
+
+Ce relevé est une lecture, pas une démonstration. Rien ici ne touche à ζ.
