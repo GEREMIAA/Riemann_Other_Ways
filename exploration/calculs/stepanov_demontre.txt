@@ -1,0 +1,128 @@
+La borne de Stepanov acceptée par Lean : le rapport, le fichier, les appuis, et ce que le théorème dit en chiffres
+Source : verification/stepanov_en_lean_2.md, deux relevés précédents, et les fichiers du dossier lean/.
+(Ce programme ne revérifie pas les preuves : il n'y a pas de Lean ici.)
+
+1. Les 17 lignes citées figurent mot pour mot dans les rapports nommés.
+   [stepanov_en_lean_2.md] la dernière réponse de Lean sur le fichier final :
+      'Dossier.borne_de_stepanov' depends on axioms: [propext, Classical.choice, Quot.sound]
+   [stepanov_en_lean_2.md] sa durée :
+      duree 11.75 s
+   [stepanov_en_lean_2.md] ce que le rapport dit des énoncés :
+      **Aucun.** Les trois définitions et les treize énoncés sont recopiés de la marche à suivre caractère pour caractère. Le programme l'a vérifié : le blo …
+   [stepanov_en_lean_2.md] et des énoncés non démontrés :
+      **Aucun.** Le théorème est donc `borne_de_stepanov : BorneDeStepanov`, sans hypothèse. `borne_de_stepanov_si` n'a pas lieu d'être.
+   [stepanov_en_lean_2.md] premier lemme : sa condition et sa borne (énoncé affiché par Lean) :
+      [l : IsSplitLevel D.nonInducedPlaces D.N] {i : ℕ} (hi : i ≤ 2 * D.m) (k j : ℕ) (S : Finset (FinPlace D.E)) :
+      ↑D.N ^ (2 * ↑D.f * D.b)
+   [stepanov_en_lean_2.md] ses comparaisons de tailles :
+      @@CMP Data.norm_detCharAt_diagN_le : 0 applications, dont 0 retenues ; déclarations parcourues : 14
+   [stepanov_en_lean_2.md] la dernière ligne de sa preuve : un fait sur des poids, sous la même condition :
+      split <;> grw [← D.w_le_two_mul_b hi τ] <;> simp [norm_p_eq_inv, NeZero.one_le, one_le_pow₀]
+   [stepanov_en_lean_2.md] second lemme : sa conclusion (énoncé affiché par Lean) :
+      (Data.liftKernel ϑ j).raises 1 1 (↑D.N ^ (↑D.f * D.b))
+   [stepanov_en_lean_2.md] son commentaire :
+      multiplies ι-gauges by at most N^{fb}.
+   [stepanov_en_lean_2.md] sa seule comparaison de tailles : le petit côté :
+      F  = (57 car.) 2 * ↑(numInfPlaces (P.E D.s)) * (↑(D.n D.m) * ↑(D.n D.m))
+   [stepanov_en_lean_2.md] le grand côté :
+      G  = (10 car.) ↑D.f * D.b
+   [stepanov_en_lean_2.md] la fin de sa preuve : chaque rang est remplacé par le plus grand, puis la comparaison :
+      grw [D.n_mono hj, n_mono _ hj.le]; use D.le_of_hasLogBound))
+   [les_cinq_pieces.md] relevé précédent : le facteur d'une chaîne de paires :
+      ‖ιₚ t‖ ≤ ↑D.N ^ (2 * ↑D.m * ↑D.f * D.b) ∧
+   [les_cinq_pieces.md] relevé précédent : les deux emplois du premier lemme :
+      103    simp; grw [norm_detCharAt_diagN_le, norm_detCharAt_diagN_le,
+   [les_cinq_pieces.md] relevé précédent : la somme sur les m relèvements :
+      GaugeLe (d D.m) (↑p ^ ∑ j ∈ Finset.range D.m, r j)
+   [les_deux_enonces.md] relevé d'avant : la perte que Lean énonce au niveau N :
+      GaugeLe 1 (↑D.N ^ (3 * ↑D.m * ↑D.f * D.b)) ((Data.Bμ ϑ.toTameChar Ψ) φ)
+
+2. Le fichier Lean.
+   lean/Stepanov2.lean est, au caractère près, le texte que le rapport donne comme accepté : 830 lignes, 40 971 octets.
+   Le bloc de la marche à suivre (118 lignes : 3 objets, 13 énoncés) y figure tel quel : aucun énoncé n'a été retouché.
+   Son début (100 lignes) est le fichier des sept briques accepté la fois d'avant, sans ses dernières commandes.
+   Hors commentaires, aucun de ces mots : sorry, admit, native_decide, unsafe, implemented_by, opaque, set_option, macro, elab, syntax, notation, instance, attribute, extern ; et aucune ligne ne déclare un axiome.
+   53 déclarations : 34 théorèmes, 14 phrases (« def … : Prop ») et 5 objets.
+   Les 14 théorèmes attendus y sont, chacun du type de sa phrase ; Lean a répondu pour chacun : [propext, Classical.choice, Quot.sound].
+   Dans cette réponse : aucune erreur, six avertissements (des noms de Mathlib dépréciés), « code 0 ».
+   Les lignes que le rapport donne pour les 14 preuves et les 15 appoints sont celles du fichier.
+   Les 14 preuves font 399 lignes, de 6 à 68 ; les 15 appoints, 139 lignes.
+
+3. Les appuis : quelle preuve cite quelle autre.
+                 preuve                 lignes lectures   cite, parmi les énoncés et les briques
+   E1            regle_iteree               16        1   par un appoint : pas_trois_regle
+   E2            derivee_de_F                6        1   E1 ; par un appoint : pas_trois_puissances
+   E3            aux_points                  8        1   E2, pas_quatre_fermat
+   E4            racines_de_F                6        1   E3
+   E5            degre_de_la_suite          26        1   aucun
+   E6            degre_de_Q                 24        1   E5
+   E7            existence                  33        2   E6
+   E8            bloc_dominant              48        2   aucun
+   E9            non_nul                    68        1   E8
+   E10           degre_de_F                 21        1   aucun
+   E11           un_signe                   10        1   E4, E7, E9, E10, gain_de_stepanov
+   E12           arithmetique               65        2   aucun
+   E13           comptage                   33        2   pas_un
+   le théorème   borne_de_stepanov          35        3   E11, E12, E13
+   Chaque appui prévu par le plan est bien cité. Le théorème s'appuie, directement ou non, sur les treize énoncés,
+   sur les sept briques et sur les 15 appoints : rien, dans le fichier, n'est resté sans emploi.
+
+4. La preuve de novembre : le prix d'un relèvement.
+   Lean énonce (relevés précédents) : au niveau N la chaîne perd au plus N^(3·m·f·b), pour 4·m·f·b permis.
+   Les trois tiers, d'après les énoncés maintenant lus :
+     2·m·f·b = (ϱ + 1) paires × 2 emplois × 2·f·b    (Data.norm_detCharAt_diagN_le : une norme d'au plus N^(2·f·b))
+       m·f·b = m relèvements × f·b                    (Data.name_lastColDatum_mem_raises : un facteur d'au plus N^(f·b))
+   avec m = 2·(ϱ + 1) : (ϱ + 1)·2·2 + m = 3·m. Le compte tombe juste.
+   Premier lemme : aucune comparaison de tailles (14 déclarations parcourues). Sa preuve finit sur un fait nommé
+   « w_le_two_mul_b », pris sous la même condition i ≤ 2·m : nous y lisons un poids d'au plus 2·b. Ce fait n'est pas lu.
+   Second lemme : une comparaison, par la règle Data.le_of_hasLogBound.
+     petit côté  F = 2 * ↑(numInfPlaces (P.E D.s)) * (↑(D.n D.m) * ↑(D.n D.m))
+     grand côté  G = ↑D.f * D.b
+     exposants connus de Lean : F ≤ e^(22·X + L/5 + c + 26), et G ≥ e^(B + 11·X)     (X = log x, B = log b, L = log log b)
+     La comparaison tient aux 192 points d'essai, quelle que soit la longueur donnée à la chaîne : m n'y figure que par n_m,
+     le rang du dernier étage, que Lean borne par e¹²·x^5,5.
+     La marge : f·b vaut au moins b^0,99999999999 fois le petit côté, 2·(places infinies de E)·n_m².
+   Lecture. Les facteurs m et ϱ + 1 sont des comptes : c'est ce que disent les énoncés. Le prix d'un relèvement, lui,
+   est arrondi très largement : la preuve n'a besoin que du petit côté, et l'énoncé écrit f·b. Le dernier tiers,
+   m·f·b, est donc presque tout entier de la marge. Ce que ces deux lemmes établissent est au plus N^(2·m·f·b), à très
+   peu près, pour 4·m·f·b permis : une marge de 2 plutôt que de 4/3. C'est une constante, pas un exposant :
+   la fenêtre laissée à la chaîne n'en dépend pas. Et cet arrondi ne met pas m à la place d'un nombre plus petit.
+
+5. Ce que le théorème dit en chiffres.
+   L'énoncé accepté : pour p premier impair, f de degré impair d modulo p, N = le nombre de couples (x, y) avec
+   y² = f(x), et tout entier ℓ avec 1 ≤ ℓ et ℓ + d < p :   |N − p| ≤ 2d + (d + 1)·p/ℓ + d·ℓ·p/(p − d − ℓ).
+   Sans théorème, on sait déjà |N − p| ≤ p (chaque x donne 0, 1 ou 2 points). La borne de Weil : (d − 1)·√p.
+
+     d   limite de la borne démontrée   Weil  rapport    la borne démontrée passe sous p
+     3      2·√(d·(d+1))·√p = 6,93·√p   2·√p     3,46                 à partir de p = 71
+     5     2·√(d·(d+1))·√p = 10,95·√p   4·√p     2,74                à partir de p = 157
+     7     2·√(d·(d+1))·√p = 14,97·√p   6·√p     2,49                à partir de p = 277
+     9     2·√(d·(d+1))·√p = 18,97·√p   8·√p     2,37                à partir de p = 431
+    21     2·√(d·(d+1))·√p = 42,99·√p  20·√p     2,15              à partir de p = 1 997
+   (limite : quand p grandit, avec le meilleur ℓ, voisin de √((d + 1)·p/d).)
+
+   Degré 3, compté sans théorème : les p² polynômes x³ + a·x + b, pour chacun des 301 nombres premiers de 5 à 1 999,
+   soit 359 712 757 courbes. Pour 301 de ces 301 nombres premiers, le plus grand écart |N − p| vaut exactement la partie
+   entière de 2·√p : la borne de Hasse est atteinte. Il ne la dépasse jamais.
+        p  plus grand |N − p|    2·√p  borne démontrée  pour ℓ  borne/√p  évidence : p
+        5                   4     4,5             41,0       1     18,34             5
+        7                   5     5,3             41,0       1     15,50             7
+       11                   6     6,6             39,0       2     11,76            11
+       23                   9     9,6             46,2       4      9,64            23
+       47                  13    13,7             59,5       7      8,68            47
+       53                  14    14,6             62,2       7      8,54            53
+       59                  15    15,4             65,0       7      8,46            59
+      101                  20    20,1             80,8      10      8,04           101
+      199                  28    28,2            108,5      15      7,69           199
+      499                  44    44,7            165,3      24      7,40           499
+      997                  63    63,2            229,1      35      7,26           997
+    1 999                  89    89,4            320,0      50      7,16         1 999
+   La borne démontrée dit plus que l'évidence à partir de p = 71. Le plus grand écart atteint au plus 0,279 fois
+   la borne démontrée (pour p = 1 987). Pour les grands p, ce rapport tend vers 2/6,93, soit 0,289 : le bon exposant, ½,
+   et une constante trois fois et demie trop grande.
+
+Bilan.
+  Lean a accepté, d'après le rapport, les treize énoncés du plan et le théorème, tels qu'ils avaient été écrits.
+  Ce programme a contrôlé le fichier publié et ce que dit son énoncé final ; il n'a pas revérifié les preuves.
+  Le théorème est connu depuis 1969, il vaut pour le corps à p éléments seulement, et sa constante est trop grande.
+  Il ne dit rien de la fonction zêta de Riemann, ni de la raison du ½ dans la preuve de novembre.

@@ -1,0 +1,32 @@
+Le plan pour tous les corps finis : quatorze énoncés, le théorème et son corollaire, essayés sur de petits corps
+(Ce n'est pas une démonstration : chaque énoncé est essayé, pas prouvé. Aucun n'a encore été soumis à Lean.)
+
+  H1  RegleDeHasse           13657 essais, aucun contre-exemple
+  H2  DegreDeT               13657 essais, aucun contre-exemple
+  H3  LineariteDeT           13657 essais, aucun contre-exemple
+  H4  PuissancesDeX           8576 essais, aucun contre-exemple
+  H5  AuxPointsHasse         21419 essais, aucun contre-exemple
+  H6  MultipliciteHasse       2280 essais, aucun contre-exemple
+  H7  RacinesHasse            1897 essais, aucun contre-exemple
+  H8  DegreDeQq               6050 essais, aucun contre-exemple
+  H9  ExistenceHasse           142 essais, aucun contre-exemple
+  H10 BlocDominantq           3015 essais, aucun contre-exemple
+  H11 NonNulq                 2508 essais, aucun contre-exemple
+  H12 DegreDeFq                574 essais, aucun contre-exemple
+  H13 UnSigneq               47630 essais, aucun contre-exemple
+  H14 Comptageq               1476 essais, aucun contre-exemple
+  le théorème                23744 essais, aucun contre-exemple
+  le corollaire               1476 essais, aucun contre-exemple
+
+Corps essayés : 3, 5, 7, 9, 11, 13, 25, 27, 49, 81, 121, 125 éléments.
+Courbes comptées point par point : 1476, de degré 1, 3, 5 et 7.
+H1 a été essayé 2202 fois avec un ordre de dérivation k au moins égal à p, où la dérivée ordinaire serait nulle.
+H4 : sur chacun des 12 corps, D_q(x^q) = 1 ; la condition k < q est donc nécessaire.
+La construction entière (H9, puis H11, H12, H7, H13) a été faite 142 fois ; chaque point voulu est racine de F
+à l'ordre ℓ au moins, vérifié par divisions successives. Dont 30 fois avec ℓ plus grand que p :
+  q = 9 : ℓ = 4, 5 ; q = 25 : ℓ = 6, 7 ; q = 27 : ℓ = 4, 5, 6 ; q = 81 : ℓ = 4, 9 ; q = 125 : ℓ = 6, 11.
+Pour le théorème, l'écart |N − q| atteint au plus 0,252 fois la borne ; pour le corollaire, 0,133 fois 5·d·√q.
+
+Le corollaire, par l'arithmétique seule. Si q ≤ 25·d², l'écart |N − q| ≤ q ≤ 5·d·√q. Sinon, avec ℓ = la partie entière
+de √q, la borne du théorème ne dépasse pas 5·d·√q : essayé en entiers exacts pour 150 900 couples (d, q), d impair
+de 1 à 199 ; elle atteint au plus 0,745 fois 5·d·√q.
