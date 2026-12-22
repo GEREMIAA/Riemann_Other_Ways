@@ -1,8 +1,8 @@
 # Licence des extraits recopiés dans ce dossier
 
-Rédigé le 19 décembre 2026, complété le 20 décembre pour un sixième, un septième, un huitième, un neuvième, un dixième, un onzième, puis un douzième rapport, et le 21 décembre pour un treizième et un quatorzième.
+Rédigé le 19 décembre 2026, complété le 20 décembre pour un sixième, un septième, un huitième, un neuvième, un dixième, un onzième, puis un douzième rapport, et le 21 décembre pour un treizième, un quatorzième et un quinzième.
 
-Les textes, les figures et les programmes de ce dépôt sont sous la licence MIT du dépôt (fichier `LICENSE` à sa racine). **Font exception les extraits recopiés depuis deux autres projets**, dans quatorze rapports de ce dossier. Ces extraits ne sont pas de nous : ils restent sous la licence de leur projet d'origine, la licence Apache 2.0.
+Les textes, les figures et les programmes de ce dépôt sont sous la licence MIT du dépôt (fichier `LICENSE` à sa racine). **Font exception les extraits recopiés depuis deux autres projets**, dans quinze rapports de ce dossier. Ces extraits ne sont pas de nous : ils restent sous la licence de leur projet d'origine, la licence Apache 2.0.
 
 Cette note n'est pas un avis juridique. Elle dit d'où viennent les extraits, sous quelle licence, et ce qui a été changé.
 
@@ -15,7 +15,7 @@ Cette note n'est pas un avis juridique. Elle dit d'où viennent les extraits, so
 
 Le texte de la licence Apache 2.0 : <https://www.apache.org/licenses/LICENSE-2.0>. Il est aussi dans le fichier `LICENSE` de chacun des deux projets.
 
-## Les quatorze rapports
+## Les quinze rapports
 
 | Rapport | Ce qu'il recopie |
 |---|---|
@@ -33,6 +33,7 @@ Le texte de la licence Apache 2.0 : <https://www.apache.org/licenses/LICENSE-2.0
 | `les_cinq_pieces.md` | des énoncés, des commentaires de documentation, cinq preuves en entier, dix lignes d'une sixième, deux listes de noms, deux lignes de Mathlib, et des sorties de Lean |
 | `stepanov_en_lean_2.md` | deux énoncés, un commentaire de documentation, deux preuves en entier, et des sorties de Lean ; le reste de ce rapport, dont un fichier Lean de 830 lignes, est de nous |
 | `stepanov_en_lean_3.md` | un énoncé, son commentaire de documentation, sa preuve d'une ligne, et des sorties de Lean ; le reste de ce rapport, dont un fichier Lean de 1 680 lignes, est de nous |
+| `poids_et_caracteres.md` | deux lemmes en entier avec leurs commentaires, deux définitions, un commentaire d'en-tête, une entrée de `lake-manifest.json`, la ligne de `lean-toolchain`, et des sorties de Lean ; le reste de ce rapport, dont 190 lignes de Lean, est de nous |
 
 ## Ce qui a été changé
 
@@ -42,7 +43,7 @@ Rien dans le texte des extraits. Les programmes qui ont écrit les rapports ont 
 - coupé certains extraits (c'est alors dit dans le rapport) ;
 - recollé les sauts de ligne dans les tableaux.
 
-Les phrases en français autour des extraits sont de ce dossier. Les commandes Lean d'appoint dont plusieurs rapports donnent le texte (`#socle`, `#graphe`, `#comparaisons`, `#appuis`, `#enonce`, `#valeur` et quelques autres) ont été écrites pour ces relevés : elles sont de ce dossier aussi. De même les fichiers `Comptes.lean`, `Taille.lean`, `Riemann.lean`, `Stepanov.lean`, `Stepanov2.lean` et `Stepanov3.lean`, dont `les_trois_pieces.md`, `le_second_arrondi.md`, `les_deux_enonces.md`, `les_cinq_pieces.md`, `stepanov_en_lean_2.md` et `stepanov_en_lean_3.md` donnent le texte : leurs énoncés et leurs preuves sont de nous ; les définitions et les théorèmes qu'ils citent sont ceux de la preuve et de Mathlib. Les quatre derniers sont aussi publiés à part, dans le dossier `lean/` : ils sont sous la licence MIT du dépôt. Les trois fichiers `Stepanov` ne citent que Mathlib.
+Les phrases en français autour des extraits sont de ce dossier. Les commandes Lean d'appoint dont plusieurs rapports donnent le texte (`#socle`, `#graphe`, `#comparaisons`, `#appuis`, `#enonce`, `#valeur` et quelques autres) ont été écrites pour ces relevés : elles sont de ce dossier aussi. De même les fichiers `Comptes.lean`, `Taille.lean`, `Riemann.lean`, `Stepanov.lean`, `Stepanov2.lean`, `Stepanov3.lean` et `Stepanov4.lean`, dont `les_trois_pieces.md`, `le_second_arrondi.md`, `les_deux_enonces.md`, `les_cinq_pieces.md`, `stepanov_en_lean_2.md`, `stepanov_en_lean_3.md` et `poids_et_caracteres.md` donnent le texte : leurs énoncés et leurs preuves sont de nous ; les définitions et les théorèmes qu'ils citent sont ceux de la preuve et de Mathlib. Les cinq derniers sont aussi publiés à part, dans le dossier `lean/` : ils sont sous la licence MIT du dépôt. Les quatre fichiers `Stepanov` ne citent que Mathlib.
 
 Un cas à part : `longueur_de_la_chaine.md`, `les_cinq_comparaisons.md` et `d_ou_vient_le_facteur_m.md` rendent compte d'essais faits dans une **copie modifiée** de la preuve. Les `diff` qu'ils montrent (dans `Magnitudes.lean`, `SizeEstimates.lean` et `Main.lean`) sont des changements faits par nous, pour ces essais, et non par les auteurs. Les fichiers modifiés eux-mêmes ne sont pas publiés ici. Les lignes de source que ces rapports citent « depuis la copie », hors de ces trois fichiers, viennent de fichiers que les essais n'ont pas modifiés. Tous les autres extraits de ces trois rapports viennent du dossier d'origine, non modifié.
 

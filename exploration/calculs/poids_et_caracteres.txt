@@ -1,0 +1,103 @@
+Les poids lus, quatre énoncés de plus, et le fichier de projet
+Source : verification/poids_et_caracteres.md, sa marche à suivre, et le dossier lean/.
+(Ce programme ne revérifie pas les preuves : il n'y a pas de Lean ici.)
+
+1. Les 16 lignes citées figurent mot pour mot dans le rapport.
+   premier lemme, énoncé affiché par Lean :
+      ↑(D.w j σ) ≤ D.nominalWeight σ + D.x ^ 42
+   sa condition :
+      Data.w_le_nominalWeight_add {P : Parameters} (D : Data P) {j : ℕ} (hj : j ≤ 2 * D.m) (σ : D.Φ) :
+   son commentaire :
+      For j ≤ 2m and every infinite place σ of E, the weight w_j(σ) exceeds the nominal weight
+   sa comparaison de tailles : le petit côté :
+      F  = (51 car.) ↑P.N₀ * ↑(towerDeg D.s) + (2 * ↑D.m * ↑D.h + ↑D.h₂)
+   le grand côté :
+      G  = (8 car.) D.x ^ 42
+   second lemme, énoncé affiché par Lean :
+      Data.nominalWeight_add_le {P : Parameters} (D : Data P) (σ : D.Φ) : D.nominalWeight σ + D.x ^ 42 ≤ 2 * D.b
+   sa comparaison de tailles : le petit côté :
+      F  = (40 car.) ↑P.N₀ * ↑(towerDeg D.s) / D.x + D.x ^ 42
+   le grand côté :
+      G  = (3 car.) D.b
+   la définition du poids :
+      def w (σ : D.Φ) := ite (σ ∈ D.thick) D.b₁ D.b₂ + j * D.h + D.h₂
+   la définition du poids nominal :
+      def nominalWeight (σ : D.Φ) := D.a / ite (σ ∈ D.thick) D.x D.x₁
+   la borne connue de Lean pour la longueur de la chaîne :
+      D.HasLogBound u (↑D.m) (D.logX / 2 + if u = true then 2 else 0)
+   la version de Lean :
+      leanprover/lean4:v4.35.0
+   le commit de Mathlib :
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+   ce que le rapport dit des énoncés :
+      **Aucun.** Le bloc de code de la marche à suivre est recopié caractère pour caractère : les lignes 1 661 à 1 689 du fichier final, vérifiées par `cmp` …
+   la dernière réponse de Lean sur le fichier final :
+      'Dossier.sommes_de_puissances' depends on axioms: [propext, Classical.choice, Quot.sound]
+   sa durée :
+      duree 13.65 s
+
+2. Le fichier Lean.
+   lean/Stepanov4.lean : ses 1 659 premières lignes sont celles de lean/Stepanov3.lean, et la suite est, au caractère
+   près, la partie neuve que donne le rapport. En tout 1 849 lignes, 91 309 octets.
+   Son empreinte sha256, calculée ici, est celle que le rapport a relevée sur la machine : d5355b8eafe4c901…
+   Celle de lean/Stepanov3.lean, publié la fois d'avant, y a été retrouvée aussi : d837256d8fb11ef7…
+   Le bloc de la marche à suivre (4 énoncés) y figure tel quel, aux lignes 1 661 à 1 689 : aucun n'a été retouché.
+   Hors commentaires : ni preuve laissée en blanc, ni axiome déclaré, ni aucun des autres mots interdits.
+   Les 4 théorèmes attendus y sont, chacun du type de sa phrase ; Lean a répondu pour chacun : [propext, Classical.choice, Quot.sound].
+   Dans cette réponse : aucune erreur, douze avertissements, tous dans les lignes héritées, « code 0 ».
+         preuve                       lignes   cite, dans le fichier
+   C1    points_et_caractere               6   compte_points_corps, racines_et_caractere
+   C2    somme_de_caracteres              11   exposant_un_demi, points_et_caractere
+   C3    exposant_un_demi_premier          5   exposant_un_demi
+   C4    sommes_de_puissances             77   norme_carre_somme, norme_somme_geom
+   C4 ne cite que ses deux appoints, qui ne citent rien du fichier : c'est une pièce isolée, comme annoncé.
+
+3. La preuve de novembre : les poids.
+   Les définitions, recopiées par le rapport :
+     le poids au rang j :   w_j(σ) = (b₁ ou b₂, selon la place σ) + j·h + h₂
+     le poids nominal :     a/x si la place est « épaisse », a/x₁ sinon
+   Premier lemme : pour j ≤ 2·m, w_j(σ) ≤ (poids nominal) + x^42. Sa comparaison de tailles, retenue :
+     N₀·t + (2·m·h + h₂) ≤ x^42      (t : le degré d'une tour de corps ; N₀ : une constante de la preuve)
+     exposants connus de Lean : le petit côté ≤ e^(max(N₀ + 11·X + L/5, 40,5·X + 32) + 1), le grand = e^(42·X)
+     La longueur m y entre par la borne que Lean lui connaît, m ≤ e²·√x. C'est une septième comparaison où m figure.
+     Elle tient dès que N₀ < 31·X − L/5 − 1, soit, aux 192 points d'essai, dès que N₀ est plus petit que 2,0·10¹⁷.
+     Nous n'avons pas relevé la valeur de N₀.
+     Avec une chaîne de longueur x^θ, le terme 40,5·X + 32 devient (40 + θ)·X + 32 : elle ne céderait que pour θ
+     voisin de 2. Elle ne tient donc pas la chaîne près de √x : elle est très lâche.
+   Second lemme : (poids nominal) + x^42 ≤ 2·b. Sa comparaison de tailles, non retenue (m n'y figure pas) :
+     N₀·t/x + x^42 ≤ b
+     exposants connus de Lean : le petit côté ≤ e^(max(N₀ + 10·X + L/5, 42·X) + 1), le grand = e^B
+     Nous y lisons : le poids nominal vaut au plus b + N₀·t/x, et l'énoncé remplace N₀·t/x + x^42 par b.
+     Or ce reste est au plus e^(42·X + 1), si N₀ n'est pas énorme : aux points d'essai, au plus b à la puissance 4,2·10⁻¹¹.
+     Devant b, ce n'est rien.
+   Lecture. Les poids montent d'un pas h à chaque rang, sur une hauteur totale d'au plus x^42, négligeable devant b.
+   Ils valent donc au plus b, à très peu près, et non 2·b : le « 2·b » du fait sur les poids est un arrondi, du double.
+   Pour les pertes permises au niveau N, le compte devient, à cette lecture :
+     (ϱ + 1) paires × 2 emplois × f·b  =  m·f·b,   plus m relèvements d'un prix négligeable,
+   soit N^(m·f·b), à très peu près, pour 4·m·f·b permis : une marge de 4. Lean énonce 3·m·f·b ; l'écart tient à deux
+   arrondis qui ne touchent pas à m : le poids (2·b pour b) et le prix d'un relèvement (f·b pour presque rien).
+   C'est une constante, pas un exposant : la fenêtre laissée à la chaîne n'en dépend pas, et m reste un compte.
+
+4. Le fichier de projet.
+   lean/lean-toolchain fixe Lean 4.35.0, et lean/lakefile.toml fixe Mathlib au commit 56a005855ea1… : ce sont la
+   version et le commit que le rapport a relevés dans le dossier vérifié. Les quatre fichiers Stepanov y sont déclarés.
+   Ce fichier de projet n'a été essayé nulle part : ni ici, ni sur notre machine, où le réseau est coupé.
+
+5. Deux contrôles par le calcul.
+   C1 et C2 : sur douze corps de 3 à 125 éléments, 2 400 polynômes de degré 1 à 9 tirés au hasard. Chaque fois
+   N = q + Σ χ(f(x)), et |Σ χ(f(x))| atteint au plus 0,13 fois 5·d·√q.
+   C4, sur la courbe y² = x³ + x + 1 modulo p. Sa fonction zêta donne deux nombres ω et ω̄, racines de T² − t·T + p,
+   avec t = p − N, et le nombre de points sur le corps à pⁿ éléments vaut pⁿ − (ω^n + ω̄^n).
+        p   t     |ω|      √p   n : pⁿ − N compté, à côté de ω^n + ω̄^n
+        5  −3  2,2361  2,2361   1 : −3 et −3,0 ; 2 : −1 et −1,0 ; 3 : 18 et 18,0
+        7   3  2,6458  2,6458   1 : 3 et 3,0 ; 2 : −5 et −5,0 ; 3 : −36 et −36,0
+       11  −2  3,3166  3,3166   1 : −2 et −2,0 ; 2 : −18 et −18,0
+       13  −4  3,6056  3,6056   1 : −4 et −4,0 ; 2 : −10 et −10,0
+   Ici les sommes ω^n + ω̄^n sont bornées par 2·(√p)^n, et |ω| = √p : c'est le cas d'égalité de C4, avec R = √p.
+   Dans les livres, C4 sert dans l'autre sens : d'une borne sur tous les comptes, il tire |ω| ≤ √q. Mais il faut
+   d'abord savoir que les comptes s'écrivent ainsi : c'est la théorie de la fonction zêta, qui n'est pas dans le fichier.
+
+Bilan.
+  Les poids valent au plus b, à très peu près : le compte des pertes permises a une marge de 4, à cette lecture.
+  Lean a accepté, d'après le rapport, quatre énoncés de plus, tels qu'écrits ; le fichier publié a la bonne empreinte.
+  Le fichier de projet n'est pas essayé. Rien ici ne touche à la fonction zêta de Riemann.

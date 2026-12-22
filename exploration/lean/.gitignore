@@ -1,0 +1,3 @@
+# ce que Lake écrit quand on relit les fichiers : rien de cela ne va dans le dépôt
+.lake/
+lake-manifest.json
