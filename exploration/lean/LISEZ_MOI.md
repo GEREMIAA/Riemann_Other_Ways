@@ -1,6 +1,6 @@
 # Les fichiers Lean du dossier
 
-Cinq fichiers écrits pour ce dossier, tels que Lean les a acceptés sur notre machine les 20 et 21 décembre 2026, et un fichier de projet pour les relire ailleurs. Ils sont de nous, sous la licence MIT du dépôt.
+Cinq fichiers écrits pour ce dossier, tels que Lean les a acceptés sur notre machine les 20 et 21 décembre 2026 ; un fichier de projet et un script pour les relire ailleurs ; et un contrôle automatique qui le fait sur une machine de GitHub. Ils sont de nous, sous la licence MIT du dépôt.
 
 | Fichier | Ce qu'il contient | Ce qu'il importe | Le rapport qui en rend compte |
 |---|---|---|---|
@@ -60,14 +60,28 @@ Avec Lean installé (par `elan`) et une connexion, depuis ce dossier :
 | Commande | Ce qu'elle fait |
 |---|---|
 | `lake exe cache get` | télécharge Mathlib à ce commit, déjà compilé : plusieurs gigaoctets |
-| `lake build` | relit les quatre fichiers `Stepanov` ; chacun se termine par des `#print axioms`, qui doivent répondre `propext`, `Classical.choice`, `Quot.sound` |
+| `bash relire.sh` | fait relire chaque fichier `Stepanov` par Lean, comme sur notre machine, et contrôle ses réponses : aucune erreur, aucune preuve laissée en blanc, et 43 réponses sur les axiomes, toutes `propext`, `Classical.choice`, `Quot.sound` |
+| `lake build` | construit le projet tel que `lakefile.toml` le déclare |
 
-**Ce fichier de projet n'a été essayé nulle part.** Il a été écrit sans Lean, et notre machine vérifie réseau coupé. S'il faut le corriger, dites-le-nous. `Riemann.lean` n'y figure pas : il importe la preuve de novembre, qui n'est pas dans ce dépôt.
+`Riemann.lean` n'y figure pas : il importe la preuve de novembre, qui n'est pas dans ce dépôt.
 
-Ces deux commandes créent ici un dossier `.lake` et un fichier `lake-manifest.json`, volumineux pour le premier : le fichier `.gitignore` de ce dossier les écarte du dépôt.
+Ces commandes créent ici un dossier `.lake` et un fichier `lake-manifest.json`, volumineux pour le premier : le fichier `.gitignore` de ce dossier les écarte du dépôt.
+
+## Le contrôle automatique, sur une machine de GitHub
+
+Depuis le 23 décembre 2026, le dépôt contient un contrôle automatique : [`../../.github/workflows/lean.yml`](../../.github/workflows/lean.yml). À chaque changement de ce dossier, une machine de GitHub installe Lean, télécharge Mathlib, lance `relire.sh`, puis `lake build`. On peut aussi le lancer à la main, depuis l'onglet Actions du dépôt.
+
+Son dernier résultat :
+
+[![Relecture des fichiers Lean](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/lean.yml/badge.svg)](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/lean.yml)
+
+- **Si l'image dit « passing »**, une machine qui n'est pas la nôtre a relu les quatre fichiers avec le même Lean et le même Mathlib, et obtenu les mêmes réponses. C'est une seconde vérification des preuves. Ce n'est pas une relecture des énoncés par un mathématicien, et cela ne dit rien de ζ.
+- **Si elle dit « failing », ou rien**, ce contrôle ne dit rien : ni le fichier de projet ni ce contrôle n'avaient été essayés avant d'être publiés, et un échec peut venir d'eux plutôt que des preuves. Le détail est dans le journal de l'exécution.
+
+Ce contrôle n'a que le droit de lire le dépôt. Il n'emploie aucun secret, et ne se lance pas sur les propositions de modification venues d'autres comptes.
 
 ## Ce que ce dépôt ne fait pas
 
 Il ne revérifie pas ces fichiers : il n'y a pas de Lean ici. Quatre programmes contrôlent seulement qu'ils sont, au caractère près, les textes recopiés dans les rapports : [`../calculs/cinq_pieces.py`](../calculs/cinq_pieces.py) pour les deux premiers, [`../calculs/stepanov_demontre.py`](../calculs/stepanov_demontre.py) pour le troisième, [`../calculs/stepanov_corps_demontre.py`](../calculs/stepanov_corps_demontre.py) pour le quatrième, [`../calculs/poids_et_caracteres.py`](../calculs/poids_et_caracteres.py) pour le cinquième. Les trois derniers contrôlent aussi que les énoncés sont ceux des marches à suivre, que le fichier ne contient aucun raccourci, et quelle preuve cite quelle autre.
 
-Personne d'autre que nous n'a encore relancé Lean sur ces fichiers.
+Hors de notre machine, seul le contrôle automatique décrit plus haut relance Lean sur ces fichiers ; voir son résultat.

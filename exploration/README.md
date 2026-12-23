@@ -3892,13 +3892,13 @@ Ce fichier de projet n'a été essayé nulle part : pas ici, où il n'y a pas d
 
 - **Rien sur ζ.**
 - **Pas l'énoncé sur les zéros** des fonctions zêta des courbes. C4 en est le dernier pas, sans ce qui le précède.
-- **Pas une vérification indépendante.** Le fichier de projet n'est pas essayé, et personne d'autre que nous n'a relancé Lean.
+- **Pas une vérification indépendante.** Le fichier de projet n'est pas essayé, et personne d'autre que nous n'a relancé Lean. *Depuis le 23 décembre :* un contrôle automatique le fait sur une machine de GitHub, à chaque changement de ces fichiers. Son résultat se lit dans [la notice des fichiers Lean](lean/LISEZ_MOI.md) ; tant qu'il n'est pas un succès, il ne dit rien.
 - **Sur les poids, une lecture.** « Le poids nominal vaut au plus b, plus un reste » se lit dans une comparaison et dans une ligne de preuve ; ce n'est pas un énoncé que Lean affiche. Et nous n'avons pas relevé N₀.
 - **Toujours pas pourquoi ½** dans la preuve de novembre. La question de la perte locale reste ouverte.
 - **Aucun mathématicien n'a relu ces lectures.**
 - **Rien ici ne démontre l'hypothèse de Riemann.**
 
-**La suite possible.** Faire relancer Lean ailleurs que sur notre machine : c'est ce qui manque le plus à ces fichiers. Puis, bien plus loin, la fonction zêta de ces courbes.
+**La suite possible.** Faire relancer Lean ailleurs que sur notre machine : c'est ce qui manque le plus à ces fichiers. Puis, bien plus loin, la fonction zêta de ces courbes. *Depuis le 23 décembre :* le contrôle automatique est en place ; il reste à lire son premier résultat.
 
 Fichiers : [`verification/poids_et_caracteres.md`](verification/poids_et_caracteres.md) (le rapport : les deux lemmes, leurs sources et leurs comparaisons, les définitions, la version de Lean, la partie neuve du fichier et la réponse de Lean) ; [`verification/poids_et_caracteres_pour_claude_code.md`](verification/poids_et_caracteres_pour_claude_code.md) (la marche à suivre) ; [`verification/LICENCE_DES_EXTRAITS.md`](verification/LICENCE_DES_EXTRAITS.md) (la licence des extraits, mise à jour pour ce quinzième rapport). Fichiers Lean : [`lean/Stepanov4.lean`](lean/Stepanov4.lean) (le fichier accepté), [`lean/lakefile.toml`](lean/lakefile.toml) et [`lean/lean-toolchain`](lean/lean-toolchain) (le fichier de projet, non essayé), [`lean/LISEZ_MOI.md`](lean/LISEZ_MOI.md) (ce que les fichiers démontrent, leurs empreintes, les deux commandes). Programme : [`calculs/poids_et_caracteres.py`](calculs/poids_et_caracteres.py) (le fichier reconstitué et son empreinte, les deux comparaisons sur les poids, le fichier de projet comparé au rapport, les deux contrôles par le calcul ; sortie dans [`calculs/poids_et_caracteres.txt`](calculs/poids_et_caracteres.txt)).
 

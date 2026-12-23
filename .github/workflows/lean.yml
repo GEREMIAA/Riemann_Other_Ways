@@ -1,0 +1,64 @@
+# Relit, sur une machine de GitHub, les fichiers Lean du dossier exploration/lean.
+#
+# Ce que fait ce contrôle : il installe Lean, télécharge Mathlib déjà compilé (au commit fixé
+# par exploration/lean/lakefile.toml), puis fait relire les quatre fichiers Stepanov par Lean et
+# vérifie ses réponses (script exploration/lean/relire.sh).
+#
+# Ce qu'il ne peut pas faire : il n'a que le droit de lire le dépôt. Il n'écrit rien, ne publie
+# rien, n'emploie aucun secret. Il ne se lance pas sur les propositions de modification venues
+# d'autres comptes : seulement quand la branche main change dans les fichiers ci-dessous, ou à
+# la main, depuis l'onglet Actions.
+#
+# Ce qu'il ne dit pas : rien sur l'hypothèse de Riemann. Il relit des preuves sur des courbes.
+name: Relecture des fichiers Lean
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "exploration/lean/**"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  relecture:
+    name: Lean relit les quatre fichiers
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: exploration/lean
+    steps:
+      - name: Copier le dépôt
+        # l'outil de GitHub, fixé à un commit précis (version 7.0.1)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Installer Lean
+        # l'installateur officiel de Lean (elan), pris à un commit précis (version 4.5.0)
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh \
+            | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Télécharger Mathlib déjà compilé
+        run: |
+          set -euo pipefail
+          cat lean-toolchain
+          lake exe cache get
+
+      - name: Relire chaque fichier, et contrôler les réponses de Lean
+        run: bash relire.sh
+
+      - name: Construire le projet tel que le fichier de projet le déclare
+        run: lake build
