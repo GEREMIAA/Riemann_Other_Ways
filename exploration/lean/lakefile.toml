@@ -1,6 +1,7 @@
 # Le fichier de projet des fichiers Lean du dossier « La musique des nombres premiers ».
 # Il fixe la version de Lean (fichier lean-toolchain) et le commit de Mathlib avec lesquels
-# ces fichiers ont été acceptés sur notre machine. Il n'a pas encore été essayé : voir LISEZ_MOI.md.
+# ces fichiers ont été acceptés sur notre machine. Essayé le 23 décembre 2026 sur une machine de
+# GitHub, par le contrôle automatique du dépôt : voir LISEZ_MOI.md.
 name = "dossier"
 defaultTargets = ["Dossier"]
 

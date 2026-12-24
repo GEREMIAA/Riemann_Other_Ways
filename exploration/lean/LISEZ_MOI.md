@@ -71,7 +71,18 @@ Ces commandes créent ici un dossier `.lake` et un fichier `lake-manifest.json`,
 
 Depuis le 23 décembre 2026, le dépôt contient un contrôle automatique : [`../../.github/workflows/lean.yml`](../../.github/workflows/lean.yml). À chaque changement de ce dossier, une machine de GitHub installe Lean, télécharge Mathlib, lance `relire.sh`, puis `lake build`. On peut aussi le lancer à la main, depuis l'onglet Actions du dépôt.
 
-Son dernier résultat :
+**Le premier lancement a réussi.** Le 23 décembre 2026, à 17 h 41, pour le commit `87a8659` qui ajoutait ce contrôle : succès, en 3 minutes et 2 secondes (lancement n° 1, d'après la page Actions du dépôt). Le script `relire.sh` ne réussit que si Lean accepte les quatre fichiers sans erreur, sans preuve laissée en blanc, et répond 43 fois sur les axiomes, chaque fois par les trois ordinaires. Le journal de ce lancement est public, sous l'onglet Actions ; il n'a pas été relu depuis l'endroit où cette notice est écrite.
+
+Ce que ce succès établit : une machine qui n'est pas la nôtre, partie de rien, a installé le même Lean, pris le même Mathlib, et accepté les mêmes preuves. Le fichier de projet et les commandes ci-dessus marchent donc.
+
+Ce qu'il n'établit pas :
+
+- **Ce n'est pas un second regard.** C'est le même programme, Lean, dans la même version. Une erreur de Lean lui-même passerait deux fois.
+- **Mathlib n'y est pas recompilé.** Il est téléchargé déjà compilé, depuis le serveur de Mathlib. Ce sont nos quatre fichiers qui sont relus en entier.
+- **Les énoncés ne sont pas relus.** Lean dit que les preuves établissent les énoncés, pas que les énoncés disent ce qu'on croit. Aucun mathématicien ne les a relus.
+- **Rien sur ζ.** Ce sont des preuves sur des courbes.
+
+Son dernier résultat, en direct :
 
 [![Relecture des fichiers Lean](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/lean.yml/badge.svg)](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/lean.yml)
 
@@ -84,4 +95,4 @@ Ce contrôle n'a que le droit de lire le dépôt. Il n'emploie aucun secret, et 
 
 Il ne revérifie pas ces fichiers : il n'y a pas de Lean ici. Quatre programmes contrôlent seulement qu'ils sont, au caractère près, les textes recopiés dans les rapports : [`../calculs/cinq_pieces.py`](../calculs/cinq_pieces.py) pour les deux premiers, [`../calculs/stepanov_demontre.py`](../calculs/stepanov_demontre.py) pour le troisième, [`../calculs/stepanov_corps_demontre.py`](../calculs/stepanov_corps_demontre.py) pour le quatrième, [`../calculs/poids_et_caracteres.py`](../calculs/poids_et_caracteres.py) pour le cinquième. Les trois derniers contrôlent aussi que les énoncés sont ceux des marches à suivre, que le fichier ne contient aucun raccourci, et quelle preuve cite quelle autre.
 
-Hors de notre machine, seul le contrôle automatique décrit plus haut relance Lean sur ces fichiers ; voir son résultat.
+Hors de notre machine, seul le contrôle automatique décrit plus haut relance Lean sur ces fichiers.

@@ -1,0 +1,174 @@
+Pourquoi ½ : le bras de levier, l'étau, et ce que les ondes interdisent
+Sources : cinq rapports déjà publiés dans verification/, et deux fichiers de données (reste_m1_d9239.txt, zeros_L_d9239.txt).
+(Ce programme ne revérifie pas la preuve : il n'y a pas de Lean ici.)
+
+1. Les 33 lignes de Lean citées figurent mot pour mot dans 5 rapports publiés.
+   l'inégalité principale (plan_des_auteurs) :
+      lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.budget :=
+   l'unité d'erreur (plan_des_auteurs) :
+      set L := D.logB * D.budget
+   la hauteur par forme (plan_des_auteurs) :
+      set h := D.mainHeight - D.m * D.remainder + L with def_h
+   la borne grossière (plan_des_auteurs) :
+      have crude : -h ≤ D.b ^ 2 * D.x ^ 99 := by
+   l'étau, en une ligne (plan_des_auteurs) :
+      _ ≤ d * h + (d - n) * -h + 2 * δ := (integral_forms_long i big I short).trans_eq (by ring)
+   les trois majorations (plan_des_auteurs) :
+      grw [crude, index, show d - n ≤ 4 / D.b ^ 2 * d by linarith]
+   ce qui en sort (plan_des_auteurs) :
+      calc D.m * D.remainder ≤ 4 * L + 4 * D.x ^ 99 + 10 * log (1 + D.b ^ 2) * D.budget := by
+   la comparaison de tailles qui conclut (plan_des_auteurs) :
+      _ ≤ _ := D.le_of_hasLogBound
+   la borne du haut : le nombre de formes (plan_des_auteurs) :
+      (1 - 4 / D.b ^ 2) * ↑D.rowDim ≤ ↑n ∧
+   la borne du haut : l'indice (plan_des_auteurs) :
+      (∃ δ ≤ 5 * ↑D.rowDim * Real.log (1 + D.b ^ 2) * D.budget, D.IndexLe y δ) ∧
+   la borne du haut : le volume (plan_des_auteurs) :
+      Real.exp (↑n * (D.mainHeight - ↑D.m * D.remainder + D.logB * D.budget))
+   la borne du bas (plan_des_auteurs) :
+      ↑D.rowDim * (D.mainHeight - 3 * (D.logB * D.budget)) ≤ V + 2 * δ
+   la borne grossière, énoncé (plan_des_auteurs) :
+      |D.mainHeight| + ↑D.m * |D.remainder| ≤ D.b ^ 2 * D.x ^ 99
+   le reste (plan_des_auteurs) :
+      fun {P} D => ∑ τ ∈ D.tops, (D.primeSum (↑D.a) τ - D.mainAsk)
+   la somme sur les nombres premiers (plan_des_auteurs) :
+      lambdaClass P.d 1 ν * (y / ν - D.nominalWeight (D.placeOfInt (-ν) * σ))⁺
+   le poids nominal (plan_des_auteurs) :
+      def nominalWeight (σ : D.Φ) := D.a / ite (σ ∈ D.thick) D.x D.x₁
+   le budget (plan_des_auteurs) :
+      abbrev budget := D.f * D.a * D.logB ^ 3
+   la hauteur par ligne (les_cinq_comparaisons) :
+      ↑D.m * (∑ τ ∈ D.tops, (D.jetSize D.a - D.primeSum (↑D.a) τ) + ↑D.k * D.dirCost) - ↑D.tops.card * ↑D.a * Real.log ↑D.N
+   la hauteur principale (les_cinq_comparaisons) :
+      fun {P} D => ↑D.m * ↑D.k * D.dirCost
+   le niveau paie : énoncé (longueur_de_la_chaine) :
+      Data.heightPerRow_le {P : Parameters} (D : Data P) : D.heightPerRow ≤ D.mainHeight - ↑D.m * D.remainder + D.budget
+   l'excès d'un relèvement (longueur_de_la_chaine) :
+      have excess : D.jetSize D.a - D.mainAsk ≤ D.a * (w + G) + (1 + log D.a / 2) := by
+   le choix du niveau (longueur_de_la_chaine) :
+      have level : D.m * (w + G) - (G + 15 / 2 * D.logB) ≤
+   ce qui reste à payer (longueur_de_la_chaine) :
+      _ = _ + #D.tops * (D.m * (1 + log D.a / 2) + D.a * (G + 15 / 2 * D.logB)) := by ring
+   le reste, en erreurs sur les nombres premiers (longueur_de_la_chaine) :
+      ↑D.a * (↑D.thick.card * (primeError P.d P.N₀ D.x - primeError P.d P.N₀ D.x₁) + ↑D.tops.card * primeError P.d 1 D.x₁)
+   la dernière ligne (d_ou_vient_le_facteur_m) :
+      _ ≤ D'.logB ^ 2 * D'.budget / D'.m / D'.a / #D.thick + exp
+   son commentaire (d_ou_vient_le_facteur_m) :
+      -- the first term is `f log⁵ b / (m #thick) ≤ φ(N₀) log⁶ b / √x`, and `log b = x ^ ε`
+   la seconde échelle (d_ou_vient_le_facteur_m) :
+      w : primeError P.d P.N₀ (rexp u) - ↑(towerDeg D.s) / ↑(#D.thick) * primeError P.d 1 (rexp u) ≤ rexp (-(1e6 * D.logX))
+   l'exposant final (d_ou_vient_le_facteur_m) :
+      D.logX * (8 * ε + 2⁻¹ - 1)
+   l'erreur sur les nombres premiers (definition_de_l_erreur) :
+      x := lambdaSum d M 0 x - lambdaSum d M 1 x - x.log / φ M - (logDerivMean d M 1).re
+   le poids d'un entier (definition_de_l_erreur) :
+      def lambdaClass ν := @residueClass M 1 ν * (1 - chiK d ν)
+   la constante (definition_de_l_erreur) :
+      (∑ ξ, (logDeriv (entireL (quadTwist ξ d)) s - logDeriv (@entireL M _ ξ) s) - 1) / φ M
+   la fonction rendue entière (definition_de_l_erreur) :
+      def entireL := ite (χ = 1) (DirichletCharacter.LFunctionTrivChar₁ N) χ.LFunction
+   le critère (definition_de_l_erreur) :
+      lemma entireL_ne_zero_of_primeError_le {M} [NeZero M] {a : ZMod M} {β} (hβ : 1 / 2 < β)
+
+2. Le bras de levier : où naît le facteur 1/m.
+   D'après les trois définitions citées (hauteur par ligne, hauteur principale, reste), on a l'identité
+      hauteur par ligne = hauteur principale − m·reste + #sommets·(m·(taille d'un jet − part attendue) − a·log N).
+   Refaite en fractions exactes sur 2 000 tirages : elle tient à chaque fois. Lean la prouve par « simp » puis « ring ».
+   Lecture : chacun des m relèvements apporte la même somme sur les nombres premiers. Le reste est donc compté m fois.
+   Le niveau N est choisi pour payer m fois l'excès attendu : m·a·(w̄ + G) s'annule (« m a (w + G) cancels »).
+   Il reste à payer #sommets·(m·(1 + log a / 2) + a·(G + 15/2·log b)) : vérifié sur les mêmes tirages.
+   Dans ce reste à payer, le terme en m pèse au plus e^(−6,4·10²⁷) fois le terme en a, sur les 192 points de la grille :
+   rien. Il ne compterait que pour une chaîne presque aussi longue que a, c'est-à-dire x·b.
+
+3. L'étau : deux bornes sur le même volume.
+   Borne du haut (théorèmes A et B, et le choix du niveau) : il existe n formes indépendantes, n ≥ (1 − 4/b²)·D,
+      d'indice au plus 5·D·log(1 + b²)·budget, dont le volume, au carré, vaut au plus exp(n·h), où h = principal − m·reste + L.
+   Borne du bas (théorème C) : pour une telle famille, D·(principal − 3L) ≤ n·h + 2·indice.
+   Le terme principal s'annule, et il sort : m·reste ≤ 4·L + 4·x⁹⁹ + 10·log(1 + b²)·budget.
+   Refait en fractions exactes sur 20 000 tirages qui respectent les hypothèses : la conclusion tient à chaque fois,
+   et un cas construit à la main l'atteint exactement : rien n'est perdu dans cette déduction.
+   Avec L = log b · budget et log(1 + b²) ≈ 2·log b, cela fait 24·log b·budget : 4 pour les longueurs et le volume,
+   20 pour l'indice. La preuve l'arrondit à (log b)²·budget.
+   Sur les 192 points de la grille, le petit côté vaut de 1,6·10⁻³⁹ à 3,7·10⁻²⁷ fois le grand :
+   la marge est log b / 24. En exposant de x : un ε entier, puisque log b = x^ε.
+   Les erreurs de l'étau ne dépendent pas de m. Divisées par m, puis par a·#places épaisses, elles donnent la dernière ligne :
+      erreur sur les nombres premiers ≤ f·(log b)⁵ / (m·#places épaisses), plus un terme négligeable.
+
+4. D'où vient x : la coupure des nombres premiers.
+   La somme de la preuve pèse l'entier ν par max(a/ν − poids, 0). Aux places épaisses, le poids nominal vaut a/x.
+   Elle y vaut donc a fois la somme, sur les ν ≤ x, de λ(ν)·(1/ν − 1/x) : c'est la somme de l'erreur de Lean.
+   (Ailleurs, le poids vaut a/x₁, et la coupure est la seconde échelle x₁.)
+   Vérifié en fractions exactes sur 300 tirages. Donc x n'est pas choisi à part : x = a / poids.
+   Le budget d'erreur est f·a·(log b)³ : proportionnel à a, donc à x fois le poids. Chaque relèvement coûte, lui,
+   à peu près m fois f fois le poids (sections précédentes), et il y en a m. D'où m² ≤ x, aux puissances de log b près.
+
+5. Le reste R_1(x) de la preuve pour d = 9 239, mesuré sur tous les nombres premiers.
+   37 607 912 018 nombres premiers jusqu'à 10¹² (le compte connu), dont 18 803 955 074 avec un poids non nul ;
+   657 puissances de nombres premiers ajoutées. Le nombre de classes de Q(√−9239) : 139.
+   La constante de Lean pour le module 1 : c = L'/L(1) − γ − 1 = −3,474241815440, calculée à part, non réglée.
+   On pose r(x) = √x · R_1(x), aux jalons x = 10^(j/200).
+   décade            r le plus bas    r le plus haut    r à la fin
+   10³ à 10⁴                −0,599            +1,604        +1,604
+   10⁴ à 10⁵                −1,514            +1,655        −1,514
+   10⁵ à 10⁶                −1,531            +1,889        +1,889
+   10⁶ à 10⁷                −0,670            +1,909        −0,323
+   10⁷ à 10⁸                −1,185            −0,323        −1,149
+   10⁸ à 10⁹                −1,149            +2,392        +1,925
+   10⁹ à 10¹⁰               −1,967            +1,925        −1,245
+   10¹⁰ à 10¹¹              −1,245            +1,077        +0,165
+   10¹¹ à 10¹²              −0,517            +1,251        −0,517
+   De 10³ à 10¹² : r reste entre −1,967 et +2,392, pendant que √x est multiplié par 31 623.
+
+6. Le même reste, recalculé à partir des zéros : une onde par zéro.
+   369 zéros de L(s, (./9239)) jusqu'à la hauteur 200, et 202 zéros de zêta jusqu'à 400, tous sur la droite critique.
+   Formule : √x·R_1(x) = 2·Σ_zêta cos(γ ln x)/(¼ + γ²) − 2·Σ_L cos(γ ln x)/(¼ + γ²) − D(0)/√x + des termes en x^(−3/2).
+   Contrôle en x = 1, où la formule doit donner −c : les sommes complètes y valent
+      zêta : 0,046191 (valeur connue, 2 + γ − ln 4π) ; L : 3,615191 (tirée de c et de D(0)).
+   Les zéros calculés en donnent 0,042095 et 3,593555. Il manque 0,0041 et 0,0216 : le poids des zéros plus hauts.
+   La densité des zéros prévoit 0,0041 et 0,0216. Aucun zéro ne manque donc à l'appel, à ce contrôle près.
+   Comparaison aux nombres premiers, jalon par jalon, sans aucun réglage :
+   décade            plus grand écart    écart quadratique moyen
+   10³ à 10⁴                   0,0010                  0,0003
+   10⁴ à 10⁵                   0,0010                  0,0003
+   10⁵ à 10⁶                   0,0013                  0,0005
+   10⁶ à 10⁷                   0,0010                  0,0004
+   10⁷ à 10⁸                   0,0012                  0,0005
+   10⁸ à 10⁹                   0,0016                  0,0005
+   10⁹ à 10¹⁰                  0,0010                  0,0004
+   10¹⁰ à 10¹¹                 0,0011                  0,0004
+   10¹¹ à 10¹²                 0,0012                  0,0004
+   Plus grand écart : 0,0016, pour une courbe qui parcourt 4,36 de bas en haut ; il ne peut pas dépasser le poids
+   des zéros non calculés, 0,0257. L'écart quadratique moyen vaut 0,0004.
+   Les nombres premiers d'un côté, les zéros de l'autre : la même courbe. Une erreur d'un cent-millième sur c
+   la ferait dériver de 10 à la fin du trajet.
+
+   La somme des ondes, suivie bien au-delà des nombres premiers calculés (les termes en 1/√x y sont nuls) :
+      ln x de     6,9 à    27,6 : de −1,97 à +2,39
+      ln x de    27,6 à   100,0 : de −2,68 à +2,36
+      ln x de   100,0 à  1000,0 : de −2,88 à +2,88
+      ln x de  1000,0 à  3000,0 : de −2,98 à +2,86
+   Sur chacun de ces trajets elle dépasse +2,3 et descend sous −1,9 : elle ne s'éteint pas. C'est une somme finie de
+   cosinus ; elle repasse indéfiniment près de chacune de ses valeurs. Les zéros non calculés n'y changent que
+   0,026 au plus. Tant que ces zéros sont sur la droite, √x·R_1(x) ne tend donc pas vers 0.
+
+7. La fenêtre, avec un troisième bord.
+   Si la chaîne avait la longueur m = x^θ, la dernière ligne donnerait R ≤ (log b)^6,2 / m = x^(6,2·ε − θ), à une constante près.
+   Or √x·R repasse sans cesse au-dessus d'un niveau positif (mesuré pour le module 18 480, expliqué par les ondes pour
+   le module 1). Si c'est bien le cas, il faut 6,2·ε − θ ≥ −½ : une chaîne plus longue que x^(½ + 6,2·ε) ne peut pas
+   à la fois exister et passer toutes les comparaisons. L'une d'elles devait céder avant.
+             à partir de θ = ½ − 1,8·ε  (0,482 pour ε = 0,01) : la dernière ligne de la preuve : la chaîne doit être assez longue
+             à partir de θ = ½ − 2,8·ε  (0,472 pour ε = 0,01) : la même, sans l'arrondi de l'inégalité principale
+                 jusqu'à θ = ½ + 0,9·ε  (0,509 pour ε = 0,01) : trois comparaisons de la preuve : la chaîne coûte trop cher
+       jamais au-delà de θ = ½ + 5,2·ε  (0,552 pour ε = 0,01) : les ondes, sans l'arrondi de l'inégalité principale
+       jamais au-delà de θ = ½ + 6,2·ε  (0,562 pour ε = 0,01) : les ondes : au-delà, la dernière ligne affirmerait une chose fausse
+   La preuve cède à ½ + 0,9·ε : bien avant le bord des ondes. Les trois bords se rejoignent en ½ quand ε tend vers 0.
+   Réserve : le reste de la dernière ligne est celui du module 18 480, pas du module 1. Pour lui, le dossier n'a que
+   des mesures (cinq courbes qui restent entre −0,20 et +0,25 jusqu'à 10¹⁵), pas les zéros de ses 7 680 fonctions.
+
+Ce que ça ne montre pas.
+   Ce n'est pas la raison profonde du ½ : c'est la place de m dans les inégalités, et une borne que la vérité impose.
+   Les points 2 à 4 relisent des énoncés acceptés par Lean ; les preuves des théorèmes A, B et C ne sont pas lues.
+   Le troisième bord suppose que les ondes ne s'éteignent pas : établi ici pour une somme finie et pour le module 1,
+   classique au-delà, non formalisé. Un zéro placé exactement en ½ déplacerait la bande ; pour le module 1, le calcul
+   n'en voit pas (L(½) n'est pas nul).
+   Rien ici ne démontre l'hypothèse de Riemann.

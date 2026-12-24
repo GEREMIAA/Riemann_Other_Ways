@@ -81,7 +81,8 @@ Source : verification/poids_et_caracteres.md, sa marche à suivre, et le dossier
 4. Le fichier de projet.
    lean/lean-toolchain fixe Lean 4.35.0, et lean/lakefile.toml fixe Mathlib au commit 56a005855ea1… : ce sont la
    version et le commit que le rapport a relevés dans le dossier vérifié. Les quatre fichiers Stepanov y sont déclarés.
-   Ce fichier de projet n'a été essayé nulle part : ni ici, ni sur notre machine, où le réseau est coupé.
+   Ce programme ne l'essaie pas : il n'y a pas de Lean ici. Il l'a été le 23 décembre 2026 sur une machine de GitHub,
+   par le contrôle automatique du dépôt : voir lean/LISEZ_MOI.md.
 
 5. Deux contrôles par le calcul.
    C1 et C2 : sur douze corps de 3 à 125 éléments, 2 400 polynômes de degré 1 à 9 tirés au hasard. Chaque fois
@@ -100,4 +101,4 @@ Source : verification/poids_et_caracteres.md, sa marche à suivre, et le dossier
 Bilan.
   Les poids valent au plus b, à très peu près : le compte des pertes permises a une marge de 4, à cette lecture.
   Lean a accepté, d'après le rapport, quatre énoncés de plus, tels qu'écrits ; le fichier publié a la bonne empreinte.
-  Le fichier de projet n'est pas essayé. Rien ici ne touche à la fonction zêta de Riemann.
+  Le fichier de projet n'est pas essayé par ce programme. Rien ici ne touche à la fonction zêta de Riemann.

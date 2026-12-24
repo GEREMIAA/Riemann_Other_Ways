@@ -194,7 +194,8 @@ if __name__ == "__main__":
     assert "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)" in R
     print("   lean/lean-toolchain fixe Lean 4.35.0, et lean/lakefile.toml fixe Mathlib au commit 56a005855ea1… : ce sont la")
     print("   version et le commit que le rapport a relevés dans le dossier vérifié. Les quatre fichiers Stepanov y sont déclarés.")
-    print("   Ce fichier de projet n'a été essayé nulle part : ni ici, ni sur notre machine, où le réseau est coupé.")
+    print("   Ce programme ne l'essaie pas : il n'y a pas de Lean ici. Il l'a été le 23 décembre 2026 sur une machine de GitHub,")
+    print("   par le contrôle automatique du dépôt : voir lean/LISEZ_MOI.md.")
 
     # ---------------------------------------------------------------- 5. deux contrôles par le calcul
     print("\n5. Deux contrôles par le calcul.")
@@ -234,6 +235,6 @@ if __name__ == "__main__":
     print("\nBilan.")
     print("  Les poids valent au plus b, à très peu près : le compte des pertes permises a une marge de 4, à cette lecture.")
     print("  Lean a accepté, d'après le rapport, quatre énoncés de plus, tels qu'écrits ; le fichier publié a la bonne empreinte.")
-    print("  Le fichier de projet n'est pas essayé. Rien ici ne touche à la fonction zêta de Riemann.")
+    print("  Le fichier de projet n'est pas essayé par ce programme. Rien ici ne touche à la fonction zêta de Riemann.")
     if sortie:
         json.dump(J, open(sortie, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
