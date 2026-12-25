@@ -17,6 +17,8 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 > **Mise à jour du 23 décembre 2026.** Un contrôle automatique relit désormais les fichiers Lean du dossier sur une machine de GitHub, à chaque fois qu'ils changent. Son premier lancement a réussi : une seconde machine accepte ces preuves, avec le même Lean. Ce sont des preuves sur des courbes, pas sur ζ ([la notice des fichiers Lean](lean/LISEZ_MOI.md) dit ce que ce contrôle établit, et ce qu'il n'établit pas). Rien de cela ne démontre l'hypothèse.
 >
 > **Mise à jour du 24 décembre 2026.** Retour à la question de départ : pourquoi la chaîne de la preuve de novembre a-t-elle la longueur √x ? Une réponse partielle, lue dans des pièces déjà publiées. Le gain en 1/m est un bras de levier : m relèvements comptent m fois le même reste, contre des erreurs payées une fois. Et une chaîne nettement plus longue ferait affirmer à la preuve une chose fausse, car ce reste ne s'éteint pas : nous l'avons calculé jusqu'à 10¹², par les nombres premiers et par les zéros, et c'est la même courbe (« Pourquoi ½ : un bras de levier, un étau, et le bord des ondes »). Ce n'est pas la raison profonde du ½, et rien de cela ne démontre l'hypothèse.
+>
+> **Mise à jour du 25 décembre 2026.** La dernière réserve sur le bord de la fenêtre est reprise. Lean a accepté le lemme de la perte locale récrit cas par cas : le terme qui porte la longueur de la chaîne n'y sert que dans un cas sur quatre. Il a aussi refusé une constante de notre énoncé, qui oubliait un δ ; doublée, elle passe. La somme sur les nombres premiers reste un calcul : elle dit que cette perte est plus large que nécessaire. Le bilan devient : trois vraies contraintes, deux arrondis, une définition large ; la fenêtre ne change pas (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »). Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -3366,7 +3368,7 @@ Programmes : [`calculs/constante_erreur.c`](calculs/constante_erreur.c) (les co
 - **Ce compte est établi, et il vaut m.** Un lemme de dix lignes : au plus r + 1 − k sauts bas par plongement, et r + 1 = k + m.
 - **Le bilan : quatre vraies contraintes, dont deux avec une réserve, et deux arrondis.** La fenêtre laissée à la chaîne ne change pas.
 - **Lean accepte trois phrases du dossier sur les zéros de ζ**, du premier coup. Elles redisent le théorème des autres : ce n'est pas une démonstration nouvelle.
-- **Une question s'ouvre.** La perte locale est peut-être plus large que nécessaire. Ce n'est pas établi.
+- **Une question s'ouvre.** La perte locale est peut-être plus large que nécessaire. Ce n'est pas établi. *Depuis :* Lean a accepté le lemme récrit cas par cas ; la somme sur les nombres premiers reste un calcul (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »).
 
 **Ce qui a été fait.** Le 20 décembre 2026, Claude Code a suivi une sixième marche à suivre, tout entière dans le dossier vérifié, monté en lecture seule : douze secondes de Lean pour les lectures, six pour les trois phrases. Lean a affiché l'énoncé, le commentaire et la preuve de deux lemmes, leurs citeurs, et les comparaisons de tailles de cinq déclarations : 12 en tout, dont 4 où m figure. Une recherche de texte a retrouvé les déclarations qui fabriquent le compte des sauts bas. Puis Lean a lu un fichier d'appoint de trois énoncés. Rien n'a été reconstruit, et la copie n'a pas été touchée. Le dossier vérifié est dans l'état du début : statut git vide, cinq théorèmes, mêmes trois axiomes.
 
@@ -3435,7 +3437,7 @@ Il faut dire ce que c'est. Chaque preuve tient en quelques lignes et ne cite que
 |---|---|---|---|
 | Formes de comparaison | le partage du budget, et un compte : 3m coordonnées | vraie contrainte | compte accepté par Lean |
 | Multiplicateurs de ligne | le partage du budget, et un compte : un degré d'au plus 10m + 1 | vraie contrainte | compte accepté par Lean |
-| Budgets de ligne | le partage du budget, et un compte : au plus m sauts bas | vraie contrainte, avec une réserve | compte établi par un lemme lu ; la perte locale est peut-être large |
+| Budgets de ligne | le partage du budget, et un compte : au plus m sauts bas | vraie contrainte, avec une réserve ; *depuis :* une définition plus large que nécessaire | compte établi par un lemme lu ; la perte locale est peut-être large ; *depuis :* elle l'est, d'après un lemme récrit que Lean a accepté, et un calcul |
 | Pertes permises au niveau N | le logarithme du niveau, et un compte : les m relèvements | vraie contrainte, avec une réserve ; *depuis :* sans réserve | énoncé affiché par Lean : N^(3·m·f·b), pour 4·m·f·b permis ; le prix d'une paire n'est pas expliqué ; *depuis :* il l'est |
 | Rapports de valeurs de Hecke | le partage du budget, et un **arrondi** | arrondi | comparaison affichée par Lean |
 | Taille des colonnes | un compte, et un **arrondi** | arrondi | comparaison affichée par Lean |
@@ -3449,7 +3451,7 @@ Les trois comparaisons qui forment le bord de la fenêtre, à ½ + 0,9·ε, sont
 - **Le troisième arrondi ne change pas le bilan.** Il est dans un terme qui ne porte aucune des six comparaisons. Il montre seulement que la preuve met volontiers m là où un logarithme suffirait.
 - **Des listes coupées.** Dans le rapport, la liste des appuis de chacun des deux lemmes s'arrête après son premier nom. Leurs nombres sont donnés ; les noms manquent. *Depuis :* le rapport suivant donne les deux listes en entier.
 - **« Vraie contrainte » veut toujours dire : aucun arrondi vu** dans les comparaisons que Lean affiche pour les lemmes lus. Les lemmes plus profonds ne sont pas explorés.
-- **Notre lecture se trompe.** Une lecture de ce genre était fausse, et n'a été corrigée que parce que Lean a affiché la comparaison. Celle de la perte locale n'a pas eu ce contrôle.
+- **Notre lecture se trompe.** Une lecture de ce genre était fausse, et n'a été corrigée que parce que Lean a affiché la comparaison. Celle de la perte locale n'a pas eu ce contrôle. *Depuis :* elle l'a eu. Lean y a trouvé une erreur, qui ne touche pas la conclusion (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »).
 - **Une lecture.** Aucun mathématicien ne l'a relue.
 - **Rien ici ne démontre l'hypothèse de Riemann.** Les trois phrases acceptées par Lean redisent le théorème des autres. Le reste est leur preuve, lue par morceaux.
 
@@ -3519,7 +3521,7 @@ Le dernier tiers de l'exposant est donc une somme de m termes, un par relèvemen
 
 Deux choses s'y lisent. D'abord le troisième arrondi, en toutes lettres. Dans les deux premiers cas, la preuve du lemme reçoit ces exposants sous la forme 10⁴·K·x, avec x ≤ m. Ce x est un logarithme entier en base ℓ, plus un : celui de h³, puis celui de 2b. La longueur de la chaîne le remplace. Le relevé précédent le déduisait de l'énoncé du lemme ; c'est maintenant écrit dans l'énoncé de chaque cas.
 
-Ensuite la répartition. Le nombre de sauts bas ne figure que dans le troisième cas : la lecture de la section précédente est confirmée par les énoncés. Ce qu'elle en tirait ne l'est pas : que la somme des pertes locales sur tous les nombres premiers pourrait être plus petite. Lean vérifie la preuve telle qu'elle est écrite, avec une perte locale définie de la même façon pour tous les nombres premiers.
+Ensuite la répartition. Le nombre de sauts bas ne figure que dans le troisième cas : la lecture de la section précédente est confirmée par les énoncés. Ce qu'elle en tirait ne l'est pas : que la somme des pertes locales sur tous les nombres premiers pourrait être plus petite. Lean vérifie la preuve telle qu'elle est écrite, avec une perte locale définie de la même façon pour tous les nombres premiers. *Depuis :* Lean a accepté le lemme récrit cas par cas ; la somme sur les nombres premiers reste un calcul (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »).
 
 Le cas modéré confirme l'autre remarque. Doublé par un lemme de longueur, son exposant est terme à terme le besoin que Lean affichait : une puissance de x, sans b ni m.
 
@@ -3552,7 +3554,7 @@ Un programme essaie chacun sur de petits nombres premiers, pour qu'aucun ne soit
 - **Le plan n'est pas vérifié.** Ses treize énoncés sont essayés sur de petits cas, pas démontrés. Lean peut encore en refuser la forme. *Depuis :* il n'en a refusé aucune.
 - **Nous ne savons pas si d'autres ont déjà écrit cette démonstration en Lean.**
 - **Deux énoncés restent à lire** pour les pertes permises. *Depuis :* ils sont lus.
-- **La perte locale.** La répartition en trois cas est confirmée ; sa conséquence ne l'est pas.
+- **La perte locale.** La répartition en trois cas est confirmée ; sa conséquence ne l'est pas. *Depuis :* Lean a accepté le lemme récrit cas par cas ; la somme sur les nombres premiers reste un calcul (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »).
 - **Toujours pas pourquoi ½** dans la preuve de novembre.
 - **Une lecture.** Aucun mathématicien ne l'a relue.
 - **Rien ici ne démontre l'hypothèse de Riemann.**
@@ -3574,7 +3576,7 @@ Fichiers : [`verification/les_cinq_pieces.md`](verification/les_cinq_pieces.md)
 - **Qui a fait quoi.** Le dossier avait écrit la démonstration en sept pas, les énoncés, et chaque preuve en mots. Claude Code a écrit les preuves en Lean, en douze minutes. Lean les a vérifiées. C'est Lean qui fait foi, sur notre machine : ce dépôt n'a pas de Lean, et ne revérifie rien.
 - **En chiffres.** Pour le degré 3, 359 712 757 courbes ont été comptées une à une. Leur plus grand écart vaut chaque fois la partie entière de 2·√p. La borne démontrée est voisine de 7·√p ; elle dit plus que l'évidence à partir de p = 71.
 - **Dans la preuve de novembre, les deux énoncés qui manquaient sont lus.** Les facteurs m y sont bien des comptes. Mais le prix d'un relèvement est très largement arrondi : pour les pertes permises, la marge est de 2, et non de 4/3.
-- **Le bilan s'allège d'une réserve** : quatre vraies contraintes, dont une avec une réserve, et deux arrondis.
+- **Le bilan s'allège d'une réserve** : quatre vraies contraintes, dont une avec une réserve, et deux arrondis. *Depuis :* trois vraies contraintes, deux arrondis, et une définition plus large que nécessaire (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »).
 - **La suite a un plan** : la même borne sur tous les corps finis, là où se lit l'hypothèse de Riemann d'une courbe. Quatorze énoncés, essayés par le calcul.
 
 **Ce qui a été fait.** Le matin du 21 décembre 2026, Claude Code a suivi une huitième marche à suivre, dans le dossier vérifié, monté en lecture seule, réseau coupé. D'abord neuf secondes de Lean, pour lire deux énoncés de la preuve de novembre. Puis le fichier des sept briques, prolongé par trois objets et par les treize énoncés : Lean les a acceptés comme phrases du premier coup. Les preuves ont été écrites en trois lots, en douze minutes, lectures comprises. Lean lit le fichier final, 830 lignes, en moins de douze secondes. Rien n'a été reconstruit, et la copie n'a pas été touchée. Le dossier vérifié est dans l'état du début.
@@ -3670,7 +3672,7 @@ C'est une constante. Elle ne change aucun exposant, et la fenêtre laissée à l
 |---|---|---|
 | Formes de comparaison | vraie contrainte | compte accepté par Lean |
 | Multiplicateurs de ligne | vraie contrainte | compte accepté par Lean |
-| Budgets de ligne | vraie contrainte, avec une réserve | compte établi par un lemme lu ; la perte locale est peut-être large |
+| Budgets de ligne | vraie contrainte, avec une réserve ; *depuis :* une définition plus large que nécessaire | compte établi par un lemme lu ; la perte locale est peut-être large ; *depuis :* elle l'est, d'après un lemme récrit que Lean a accepté, et un calcul |
 | Pertes permises au niveau N | vraie contrainte | trois énoncés affichés par Lean : des comptes de paires et de relèvements, avec une marge de 2 ; un fait sur des poids n'est pas lu |
 | Rapports de valeurs de Hecke | arrondi | comparaison affichée par Lean |
 | Taille des colonnes | arrondi | comparaison affichée par Lean |
@@ -3869,7 +3871,7 @@ Le détail de la dernière ligne : ϱ + 1 paires, deux emplois par paire, un po
 
 **Une septième comparaison.** La première comparaison ci-dessus cite m, et Lean l'y borne comme ailleurs, par e²·√x. Elle n'était pas parmi les six qui cèdent quand on allonge la chaîne, et on voit pourquoi : avec les exposants que Lean connaît, elle demande m·h ≤ x^42 à peu près, et h vaut au plus x^40. Elle ne céderait que pour une chaîne longue comme x². Elle tient aussi à la constante N₀, que nous n'avons pas relevée : il suffit qu'elle soit plus petite que 2·10¹⁷ aux tailles essayées.
 
-**Le bilan des six comparaisons** ne change pas : quatre vraies contraintes, dont une avec une réserve, et deux arrondis. Pour les pertes permises, tous les lemmes nommés sont maintenant lus.
+**Le bilan des six comparaisons** ne change pas : quatre vraies contraintes, dont une avec une réserve, et deux arrondis. Pour les pertes permises, tous les lemmes nommés sont maintenant lus. *Depuis :* trois vraies contraintes, deux arrondis, et une définition plus large que nécessaire (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »).
 
 **Les quatre énoncés acceptés par Lean.** χ est le caractère quadratique de Mathlib : χ(a) vaut 1 si a est un carré non nul, −1 si a n'est pas un carré, 0 si a = 0.
 
@@ -3898,7 +3900,7 @@ Ce fichier de projet n'a été essayé nulle part : pas ici, où il n'y a pas d
 - **Pas l'énoncé sur les zéros** des fonctions zêta des courbes. C4 en est le dernier pas, sans ce qui le précède.
 - **Pas une vérification indépendante.** Le fichier de projet n'est pas essayé, et personne d'autre que nous n'a relancé Lean. *Depuis le 23 décembre :* un contrôle automatique le fait sur une machine de GitHub, à chaque changement de ces fichiers. Le 23 décembre 2026, son premier lancement a réussi, en trois minutes : une machine de GitHub a relu les quatre fichiers, avec le même Lean et le même Mathlib, et obtenu les réponses attendues. C'est une seconde machine, pas un second regard : même Lean, mêmes énoncés, et aucun mathématicien. Le détail est dans [la notice des fichiers Lean](lean/LISEZ_MOI.md).
 - **Sur les poids, une lecture.** « Le poids nominal vaut au plus b, plus un reste » se lit dans une comparaison et dans une ligne de preuve ; ce n'est pas un énoncé que Lean affiche. Et nous n'avons pas relevé N₀.
-- **Toujours pas pourquoi ½** dans la preuve de novembre. La question de la perte locale reste ouverte. *Depuis :* le ½ a une réponse partielle (« Pourquoi ½ : un bras de levier, un étau, et le bord des ondes ») ; la perte locale reste ouverte.
+- **Toujours pas pourquoi ½** dans la preuve de novembre. La question de la perte locale reste ouverte. *Depuis :* le ½ a une réponse partielle (« Pourquoi ½ : un bras de levier, un étau, et le bord des ondes ») ; pour la perte locale, Lean a accepté le lemme récrit cas par cas (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »).
 - **Aucun mathématicien n'a relu ces lectures.**
 - **Rien ici ne démontre l'hypothèse de Riemann.**
 
@@ -3990,7 +3992,7 @@ C'est le « x/m + m » que le plan en six étapes annonçait, lu cette fois de
 |---|---|---|
 | Les ondes : au-delà, la dernière ligne affirmerait une chose fausse | jamais au-delà de θ = ½ + 6,2·ε | 0,562 |
 | Le même bord, sans l'arrondi de l'inégalité principale | jamais au-delà de θ = ½ + 5,2·ε | 0,552 |
-| Budgets de ligne ; formes de comparaison ; multiplicateurs de ligne | jusqu'à θ = ½ + 0,9·ε | 0,509 |
+| Budgets de ligne (*depuis :* au plus juste, ½ + 1,4·ε environ) ; formes de comparaison ; multiplicateurs de ligne | jusqu'à θ = ½ + 0,9·ε | 0,509 |
 | Dernière ligne de la preuve | à partir de θ = ½ − 1,8·ε | 0,482 |
 | La même, sans l'arrondi de l'inégalité principale | à partir de θ = ½ − 2,8·ε | 0,472 |
 
@@ -4006,12 +4008,87 @@ Notre lecture, donc. Une preuve de cette forme, avec un gain en 1/m et des perte
 - **Des énoncés, pas leurs preuves.** Nous lisons ce que disent les théorèmes A, B et C, et la déduction qui les serre. Leurs preuves ne sont pas lues.
 - **Des calculs en virgule flottante**, sans encadrement démontré. Les zéros sont cherchés par changements de signe ; leur nombre s'accorde avec la formule de comptage, 369 pour 369,10 et 202 pour 201,64.
 - **Une lecture d'amateur.** Les mots « bras de levier », « étau » et « bord des ondes » sont de nous. Aucun mathématicien ne les a relus.
-- **La réserve sur la perte locale reste ouverte.**
+- **La réserve sur la perte locale reste ouverte.** *Depuis :* Lean a accepté le lemme récrit cas par cas ; la somme reste un calcul (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »).
 - **Rien ici ne démontre l'hypothèse de Riemann.**
 
-**La suite possible.** Revenir à la perte locale, la seule réserve qui reste sur le bord à ½ + 0,9·ε. Ou faire relire nos fichiers Lean par un second noyau, indépendant du premier.
+**La suite possible.** Revenir à la perte locale, la seule réserve qui reste sur le bord à ½ + 0,9·ε. Ou faire relire nos fichiers Lean par un second noyau, indépendant du premier. *Depuis :* la perte locale est reprise (« La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture »).
 
 Programmes : [`calculs/pourquoi_un_demi.py`](calculs/pourquoi_un_demi.py) (les citations, les trois déductions, la comparaison des deux calculs, la fenêtre ; sortie dans [`calculs/pourquoi_un_demi.txt`](calculs/pourquoi_un_demi.txt)) ; [`calculs/reste_m1.c`](calculs/reste_m1.c) (le crible, quarante minutes de calcul) et [`calculs/reste_m1_assemble.py`](calculs/reste_m1_assemble.py) ; [`calculs/zeros_L_reel.py`](calculs/zeros_L_reel.py) (les zéros et les constantes, dix minutes). Données : [`calculs/reste_m1_d9239.txt`](calculs/reste_m1_d9239.txt) (les sommes du crible, 200 jalons par décade) ; [`calculs/zeros_L_d9239.txt`](calculs/zeros_L_d9239.txt) (les 571 zéros).
+
+## La perte locale, cas par cas : Lean accepte l'énoncé, et corrige notre lecture
+
+**La question.** La comparaison des budgets de ligne tient la chaîne de la preuve de novembre à ½ + 0,9·ε. Depuis le 20 décembre, le dossier la classe « vraie contrainte, avec une réserve » : la perte locale, définie de la même façon pour tous les nombres premiers, semblait plus large que ce dont la preuve a besoin. Cette réserve reposait sur notre lecture d'une preuve de 64 lignes, sans contrôle. Lean la confirme-t-il ?
+
+**La réponse courte.**
+
+- **Oui, pour le lemme.** Lean a accepté le lemme des auteurs récrit avec une hypothèse plus faible, cas par cas. Le terme qui porte la longueur de la chaîne ne sert que dans un cas sur quatre, et le dernier cas ne demande rien.
+- **Avec une correction.** Notre énoncé oubliait un δ dans le deuxième cas. Lean l'a refusé, et une constante doublée a suffi. L'erreur est de notre lecture ; elle ne touche pas la conclusion.
+- **Le lemme d'origine s'en déduit.** Lean l'a accepté aussi. L'énoncé récrit dit donc au moins autant que celui des auteurs.
+- **La somme reste un calcul.** Additionné sur les nombres premiers, le besoin serait environ 6 000·ln b/ln x fois plus petit que la perte permise. Lean n'a pas démontré cette somme : il en a démontré deux pas. Pour le plus petit cas permis, nous l'avons calculée sur 12,3 milliards de nombres premiers.
+- **Le bilan change.** Trois vraies contraintes, deux arrondis, et une définition plus large que nécessaire. La fenêtre laissée à la chaîne ne change pas.
+- **Rien ici ne démontre l'hypothèse de Riemann.**
+
+**Ce qui a été fait.** Le 24 décembre 2026, Claude Code a suivi la marche à suivre [`la_perte_locale_pour_claude_code.md`](verification/la_perte_locale_pour_claude_code.md), dans le dossier vérifié, en lecture seule, réseau coupé. Son rapport est publié sans changement : [`la_perte_locale.md`](verification/la_perte_locale.md). Ce jour-là, chaque lecture par Lean a pris de 7 à 15 minutes, au lieu de quinze secondes : la mémoire de la machine était occupée par d'autres programmes.
+
+**Ce que Lean a accepté.** Tout tient dans un fichier d'appoint de 254 lignes, lu sans rien reconstruire.
+
+| Énoncé | Ce qu'il dit | Résultat |
+|---|---|---|
+| Le témoin | le lemme des auteurs, recopié tel quel dans le fichier d'appoint | accepté à la première lecture |
+| P1 | la même conclusion, dès que la borne couvre le besoin du cas où l'on est | démontré à la troisième lecture, une constante doublée |
+| P2 | le lemme des auteurs, déduit de P1 | démontré à la première lecture |
+| Deux lemmes d'appoint | au troisième cas, la valuation est la partie entière de 2b/ℓ | démontrés |
+| P3 | la somme du troisième cas vaut au plus 100·b·ln h | non démontré, faute de temps |
+
+Les cinq énoncés démontrés ne dépendent que des trois axiomes ordinaires. Le programme reconstitue le fichier à partir du rapport et retrouve son empreinte. Il compare aussi le témoin à la source du lemme, recopiée le 20 décembre dans un autre rapport : 64 lignes identiques, au nom près. Lean a donc relu la preuve d'origine avant sa version récrite.
+
+**Les quatre cas.** Le lemme borne une longueur, en une place au-dessus d'un nombre premier ℓ. On note v la valuation en ℓ d'un grand produit, surtout (2b)!, et K la partie entière de 2v/Q. L'ancienne hypothèse demandait la même chose à tous les nombres premiers : une borne d'au moins 10⁵·(rang·K·m + μ·v). Le nombre μ compte les sauts bas permis ; pour la ligne, il vaut rang·m/k, et c'est par lui que la longueur m de la chaîne entre dans la perte locale. La nouvelle hypothèse suit la preuve.
+
+| Cas | Quand | Ce que la borne doit couvrir |
+|---|---|---|
+| Premier | ℓ ≤ Q | 2·10⁴·rang·K·(log_ℓ(h³) + 1) |
+| Deuxième | ℓ > Q, et v ≥ h³ | 4·10⁴·rang·K·(log_ℓ(2b) + 1) |
+| Troisième | ℓ > Q, et v entre h/5 et h³ | 11·(μ·(2v + 3) + rang·(W + 1)) |
+| Quatrième | ℓ > Q, et v plus petit que h/5 | rien |
+
+De la preuve d'origine, 37 lignes sont gardées telles quelles ; 8 sont remplacées par 23. Le terme μ·v n'est revenu dans aucun des deux premiers cas : c'était le résultat à surveiller.
+
+**La correction.** Notre marche à suivre écrivait 2·10⁴ au deuxième cas, avec log_ℓ(2b). Lean l'a refusé. Dans ce cas, la preuve applique un lemme à la fenêtre b + δ, et son exposant porte log_ℓ(2(b + δ)). Les deux logarithmes diffèrent de 1 dès qu'une puissance de ℓ tombe entre 2b et 2(b + δ) ; le programme en construit 24 exemples. Dans la preuve d'origine, cela ne se voyait pas : les deux sont majorés par m. Claude Code a doublé la constante, comme la marche à suivre le permettait. C'est la deuxième fois que Lean corrige une de nos lectures.
+
+**La somme, par le calcul.** Le troisième cas est celui des nombres premiers compris, à peu près, entre 2b/h³ et 10b/h. Lean a démontré deux pas : pour eux, v est exactement la partie entière de 2b/ℓ. Le reste est un calcul.
+
+- **Pour le plus petit cas permis**, h = 20 et b = 627 264 000 000 : un programme parcourt les 12 333 834 364 nombres premiers jusqu'à 313 632 000 000, en calculant chaque valuation sans simplification. 12 324 865 271 sont du troisième cas. Pour tous, v est bien la partie entière de 2b/ℓ. La somme des (2v + 3)·ln ℓ vaut 10,49·b·ln h ; l'énoncé P3 en permettait 100.
+- **À cette taille**, le troisième cas porte 27,8 % de la somme des v·ln ℓ. La perte permise vaut déjà 156 000 fois le besoin, à cause des constantes : 10⁶ d'un côté, 11 de l'autre.
+- **Aux tailles de la preuve**, la part du troisième cas tombe à ln(5h²)/ln(2b), et les deux premiers cas pèsent une part de l'ordre de 1/(m·t) du troisième. La perte permise vaut alors environ 6 000·ln b/ln x fois le besoin. C'est une estimation, que Lean n'a pas vue.
+
+**Ce que cela changerait.** Si la perte était définie à la hauteur du besoin, la comparaison des budgets de ligne demanderait m² ≤ x·(ln b)³/(28 000·ln x), au lieu de m² ≤ x·(ln b)²/(1,9·10⁸). La chaîne y gagnerait une demi-puissance de ln b : jusqu'à ½ + 1,4·ε environ, dans l'arithmétique d'exposants de Lean, au lieu de ½ + 0,9·ε. Cette comparaison quitterait donc le bord de la fenêtre.
+
+**Le bilan des six comparaisons.**
+
+| Comparaison | Statut | Ce qui l'appuie |
+|---|---|---|
+| Formes de comparaison | vraie contrainte | compte accepté par Lean |
+| Multiplicateurs de ligne | vraie contrainte | compte accepté par Lean |
+| Pertes permises au niveau N | vraie contrainte | énoncés lus ; une marge de 4 |
+| Budgets de ligne | définition plus large que nécessaire | lemme récrit, accepté par Lean ; somme calculée, non démontrée |
+| Rapports de valeurs de Hecke | arrondi | comparaison affichée par Lean |
+| Taille des colonnes | arrondi | comparaison affichée par Lean |
+
+Le bord haut de la fenêtre reste à ½ + 0,9·ε : les formes de comparaison et les multiplicateurs de ligne le tiennent. Il n'est plus tenu que par deux comparaisons, au lieu de trois.
+
+**Ce que ça ne montre pas.**
+
+- **Un lemme récrit, pas une preuve récrite.** Cinq énoncés ou définitions de la preuve citent la perte locale. Nous ne les avons pas repris avec une perte plus petite : ce serait une autre preuve, que Lean n'a pas lue.
+- **La somme n'est pas démontrée.** P3 reste un énoncé. Le calcul est fait pour un seul couple, le plus petit ; aux tailles de la preuve, c'est une estimation.
+- **La chaîne ne pouvait pas être plus longue pour autant.** Deux comparaisons la tiennent au même endroit, et le bord des ondes est plus haut (« Pourquoi ½ : un bras de levier, un étau, et le bord des ondes »).
+- **Le relevé des buts de Lean est incomplet.** Le rapport le dit : deux sondes ont échoué. Le fichier final n'est pas concerné.
+- **Ce fichier d'appoint n'est pas relu par le contrôle automatique du dépôt.** Il s'appuie sur la preuve de novembre, qui n'est pas ici.
+- **Une lecture d'amateur.** Aucun mathématicien ne l'a relue.
+- **Rien ici ne démontre l'hypothèse de Riemann.**
+
+**La suite possible.** Démontrer P3 dans Lean, un jour où la machine est libre : il reste la borne de Tchebychev, découpée en blocs. Ou faire relire nos fichiers Lean par un second noyau.
+
+Programmes : [`calculs/perte_locale.py`](calculs/perte_locale.py) (le contrôle du rapport, le témoin comparé à la source, les quatre cas, la somme ; sortie dans [`calculs/perte_locale.txt`](calculs/perte_locale.txt)) ; [`calculs/somme_troisieme_cas.c`](calculs/somme_troisieme_cas.c) (la somme sur les nombres premiers, neuf minutes sur deux cœurs ; sortie dans [`calculs/somme_troisieme_cas.txt`](calculs/somme_troisieme_cas.txt)). Rapport : [`verification/la_perte_locale.md`](verification/la_perte_locale.md). Licence des extraits : [`verification/LICENCE_DES_EXTRAITS.md`](verification/LICENCE_DES_EXTRAITS.md).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -4181,7 +4258,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. La constante de cette erreur a été calculée à part, et la méthode de Stepanov, dont la preuve dit descendre, exécutée sur des courbes. Les deux énoncés qui manquaient ont été lus : la comparaison indécise est une vraie contrainte, avec une réserve, et Lean a accepté trois phrases du dossier sur les zéros de ζ. Les cinq pièces ont été lues, et sept briques de Stepanov sont démontrées dans Lean. Puis les treize énoncés et le théorème : la borne de Stepanov sur le corps à p éléments est démontrée dans Lean. Puis la même borne sur tout corps fini de caractéristique impaire. Les deux lemmes sur les poids sont lus, et un fichier de projet est publié. Lean a été relancé sur ces fichiers par une machine de GitHub, avec succès. Le ½ de la preuve de novembre a une réponse partielle : un bras de levier, un étau, et un bord que les ondes des zéros imposent. Restent, de ce côté : comparer les empreintes des exports, et, bien plus loin, écrire la fonction zêta de ces courbes.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. La constante de cette erreur a été calculée à part, et la méthode de Stepanov, dont la preuve dit descendre, exécutée sur des courbes. Les deux énoncés qui manquaient ont été lus : la comparaison indécise est une vraie contrainte, avec une réserve, et Lean a accepté trois phrases du dossier sur les zéros de ζ. Les cinq pièces ont été lues, et sept briques de Stepanov sont démontrées dans Lean. Puis les treize énoncés et le théorème : la borne de Stepanov sur le corps à p éléments est démontrée dans Lean. Puis la même borne sur tout corps fini de caractéristique impaire. Les deux lemmes sur les poids sont lus, et un fichier de projet est publié. Lean a été relancé sur ces fichiers par une machine de GitHub, avec succès. Le ½ de la preuve de novembre a une réponse partielle : un bras de levier, un étau, et un bord que les ondes des zéros imposent. La perte locale est reprise : Lean accepte le lemme récrit cas par cas, et corrige notre lecture sur un point. Restent, de ce côté : comparer les empreintes des exports, et, bien plus loin, écrire la fonction zêta de ces courbes.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.

@@ -1,0 +1,68 @@
+La perte locale, cas par cas : ce que Lean a accepté, et ce que le calcul en tire
+Sources : verification/la_perte_locale.md, verification/les_deux_enonces.md, somme_troisieme_cas.txt.
+(Il n'y a pas de Lean ici : ce que Lean a accepté est repris du rapport.)
+
+1. Le rapport.
+   Le fichier Lean final, reconstitué à partir du rapport : 254 lignes, 17 299 octets ; son empreinte
+   sha256 est celle que le rapport donne. Hors commentaires, il ne contient ni « sorry », ni « axiom », ni « native_decide ».
+   Cinq énoncés y sont démontrés, et Lean répond pour chacun : [propext, Classical.choice, Quot.sound].
+      temoin                            le lemme d'origine, recopié : accepté à la première lecture
+      defaut_cristallin_cas_par_cas     P1 : démontré, après une adaptation (une constante doublée)
+      defaut_cristallin_origine         P2 : démontré à partir de P1
+      quotient_le_lambdaLoss            appoint : la valuation vaut au moins la partie entière de 2b/l
+      lambdaLoss_le_quotient            appoint : au troisième cas, pour b ≥ 9801·h⁶, elle vaut au plus cela
+   P3, la somme du troisième cas, n'est pas démontré : son énoncé reste en commentaire.
+
+2. Le témoin est bien le lemme des auteurs.
+   Les lignes 11 à 74 de la source, recopiées le 20 décembre dans un autre rapport (les_deux_enonces.md), sont celles du
+   témoin, caractère pour caractère, au nom près : 64 lignes comparées. Lean a donc relu la preuve d'origine, dans le
+   fichier d'appoint, avant de lire sa version récrite.
+
+3. Ce qui change entre le témoin et l'énoncé récrit (P1).
+   L'énoncé : le nom, le mot « theorem », et l'hypothèse hy. Tout le reste est identique, caractère pour caractère.
+   L'ancienne hypothèse : y ≥ 10⁵·(rang·K·m + μ·v), pour tous les nombres premiers, avec v = lambdaLoss et K = 2v/Q.
+   La nouvelle, cas par cas :
+      ℓ ≤ Q                          y ≥ 2·10⁴·rang·K·(log_ℓ(h³) + 1)
+      Q < ℓ et h³ ≤ v                y ≥ 4·10⁴·rang·K·(log_ℓ(2b) + 1)        (nous avions écrit 2·10⁴ : voir le point 4)
+      Q < ℓ et h/5 ≤ v < h³          y ≥ 11·(μ·(2v + 3) + rang·(W + 1))
+      Q < ℓ et v < h/5               rien
+   La preuve : 37 lignes de la preuve d'origine sont gardées telles quelles, 8 sont remplacées par 23.
+   Le terme du compte, μ·v, ne figure plus que dans le troisième cas. La preuve de P2 applique P1, et ne cite ni le
+   lemme d'origine ni le témoin : le lemme des auteurs est une conséquence de l'énoncé récrit.
+
+4. La déduction de P2, refaite sur des entiers ; et l'oubli de notre lecture.
+   Sur 200 000 jeux d'entiers qui respectent les hypothèses de taille du lemme (48 957, 50 111, 50 616 et 50 316 par cas),
+   le besoin du cas est toujours sous l'ancienne borne ; il en vaut au plus 0,08 fois.
+   Notre marche à suivre écrivait 2·10⁴ au deuxième cas. Lean l'a refusé : le lemme de ce cas est appliqué à la fenêtre
+   b + δ, et son exposant porte log_ℓ(2(b + δ)), pas log_ℓ(2b). Les deux peuvent différer de 1, dès qu'une puissance de ℓ
+   tombe entre 2b et 2(b + δ). Exemple : ℓ = 7, b = 2 882 397, δ = 5 : log_ℓ(2b) = 7, log_ℓ(2(b + δ)) = 8.
+   (24 exemples construits sur 24 ; dans tous, l'écart est exactement 1, et doubler la constante suffit.)
+   C'est une erreur de notre lecture, sans effet sur la conclusion : le terme μ·v n'est pas revenu.
+
+5. La somme du troisième cas, pour le plus petit couple permis : h = 20, b = 9801·h⁶ = 627 264 000 000.
+   12 333 834 364 nombres premiers parcourus, jusqu'à 313 632 000 000 ; 12 324 865 271 sont du troisième cas.
+   Pour chacun, la valuation est calculée sans simplification (formule de Legendre, recherche d'un multiple dans la fenêtre).
+   Elle est égale à la partie entière de 2b/l pour tous : 0 écart. C'est ce que disent les deux lemmes d'appoint.
+   Aucun de ces nombres premiers ne dépasse 12,5·b/h : 0 cas. C'est le pas 3 de notre démonstration en mots.
+   Somme des (2v + 3)·ln l : 1,9703·10¹³, soit 10,49·b·ln h. L'énoncé P3 en permet 100 ; l'estimation 4b·ln(5h²) + 3·(2b/4)
+   en donne 10,65. À cette taille, le troisième cas porte 27,8 % de la somme des v·ln l sur tous les nombres premiers.
+   Pour le seul terme en λ, la perte permise vaut ici 156 000 fois le besoin du troisième cas.
+
+6. Aux tailles de la preuve : une estimation, que Lean n'a pas vue.
+   La perte permise, additionnée sur les nombres premiers avec le poids ln ℓ, vaut 10⁶·(m/k)·(b·ln g + ln (2b)! + …),
+   où g est un produit de nombres premiers choisis par la preuve, entre b²⁰ et b²². C'est au moins 10⁶·(m/k)·22·b·ln b.
+   Le besoin, d'après l'énoncé accepté : pour la ligne, de rang r, le troisième cas demande 11·(r·m/k)·(2v + 3) par nombre
+   premier, soit 11·(m/k)·4b·ln(5h²) par unité de rang ; les deux premiers cas en pèsent une part de l'ordre de 1/(m·t), et les nombres
+   premiers qui divisent g demandent une puissance de x, sans b (comparaison affichée par Lean le 20 décembre).
+   Rapport des deux : 22·10⁶·ln b / (11·(8·ln h + 6,4)), avec ln h ≤ 40·ln x + 25 : environ 6 250·ln b/ln x.
+   Sur les 192 points de la grille : de 6,2·10¹⁵ à 3,1·10²².
+   Si la perte était définie à la hauteur du besoin, la comparaison des budgets de ligne demanderait
+      m² ≤ x·(ln b)³ / (28 000·ln x), au lieu de m² ≤ x·(ln b)² / (1,9·10⁸) :
+   la chaîne y gagnerait une demi-puissance de ln b. Dans l'arithmétique d'exposants de Lean, qui perd 0,1·ε sur la taille
+   de f : jusqu'à ½ + 1,4·ε environ, au lieu de ½ + 0,9·ε. C'est là que cèdent, telles qu'écrites, les deux comparaisons arrondies.
+
+Ce que ça ne montre pas.
+   Lean a accepté un lemme récrit, pas une preuve récrite : la suite de la chaîne (cinq énoncés ou définitions citent la perte locale)
+   n'a pas été reprise avec une perte plus petite. La somme sur les nombres premiers est un calcul : P3 n'est pas démontré,
+   et le point 6 est une estimation. La fenêtre de la chaîne ne change pas : deux autres comparaisons la tiennent à
+   ½ + 0,9·ε. Rien ici ne démontre l'hypothèse de Riemann.
