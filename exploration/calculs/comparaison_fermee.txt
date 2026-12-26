@@ -1,0 +1,94 @@
+La perte locale : les deux côtés de la comparaison dans Lean
+Sources : verification/fermer_la_comparaison.md, sa marche à suivre, les rapports du 24 et du 26 décembre au matin,
+lean/Minoration.lean, lean/SommePremiers.lean, besoin_total.txt, essai_minoration.txt.
+(Il n'y a pas de Lean ici : ce que Lean a accepté est repris du rapport.)
+
+1. Le rapport et le fichier publié.
+   lean/Minoration.lean est, caractère pour caractère, le fichier recopié dans le rapport : 127 lignes, 5 363 octets,
+   et son empreinte sha256 est celle que le rapport donne. Il n'importe que Mathlib, ne cite aucun nom de la preuve de
+   novembre, et ne contient, hors commentaires, ni « sorry », ni « axiom », ni « native_decide », ni aucun « simp ».
+   Lean répond pour ses six théorèmes : [propext, Classical.choice, Quot.sound].
+   Le rapport dit : quatorze énoncés démontrés, aucun adapté, aucune hypothèse ajoutée. Huit preuves ont été acceptées
+   à la première lecture. Trois ont été corrigées, pour la forme : S1 (un argument explicite dans ce Mathlib), T3 (une
+   réécriture qui portait sur le mauvais produit) et B1 (un nom ambigu). Trois attendaient les précédentes : B2, B3, T4.
+   Durées : 108 secondes pour un fichier qui ne contient que « import Mathlib », puis de 5 à 37 secondes par lecture ;
+   la séance entière a tenu en dix minutes.
+
+2. Les six énoncés d'arithmétique sont ceux de la marche à suivre, au caractère près : aucun n'a été retouché.
+      S1  13 lignes   n·log n − n ≤ log n!                                      par la série de l'exponentielle (Mathlib)
+      S2   7 lignes   log n! ≤ n·log n                                          par n! ≤ nⁿ (Mathlib)
+      S3   6 lignes   la somme des valuations de N, fois log p, vaut log N     par la factorisation (Mathlib)
+      S4  27 lignes   sur des nombres premiers, la somme des valuations de N vaut au plus log N/log 2      par S3
+      S5  11 lignes   (log entier de H en base l, plus 1)·log l ≤ log H + log l
+      S6  18 lignes   la partie entière de 2b/⌊h/5⌋ vaut au plus 12,5·b/h, dès que h ≥ 20
+
+3. Les deux fichiers d'appoint, reconstitués en entier.
+   Ils importent la preuve de novembre : ils ne sont pas publiés à part, et le contrôle automatique ne peut pas les relire.
+   Mais les rapports en donnent tous les morceaux, et nous pouvons les recoller :
+      le fichier du 26 au matin   324 lignes   son empreinte est celle des deux rapports
+      le fichier du 26 au soir    812 lignes   son empreinte est celle du rapport
+   Pour le second, le rapport ne recopie pas la ligne 221, un commentaire de 120 octets. Nous l'avons retrouvée par
+   essais ; avec elle, l'empreinte est la bonne. Le fichier du soir ne contient, hors commentaires, ni « sorry », ni
+   « axiom », ni « native_decide ». Sa partie neuve emploie un seul « simp », avec la liste de ses lemmes.
+   Les deux définitions et les huit énoncés du soir sont ceux de la marche à suivre, au caractère près.
+   Le texte du besoin est, mot pour mot, l'hypothèse de l'énoncé récrit du 24 décembre, où « rang » remplace
+   « finrank O L » et « l » remplace « ℓ » : nous l'avons comparé au fichier du 24, reconstitué lui aussi.
+   Lean répond pour les huit théorèmes, et pour les trois du matin : [propext, Classical.choice, Quot.sound].
+   Ce que chaque preuve cite, parmi les énoncés du dossier :
+      L0  valuation_du_grand_produit    4 lignes   aucun
+      T1  somme_permise                 6 lignes   valuation_du_grand_produit, grandProduit_ne_zero, log_par_valuations
+      T2  permis_minore                15 lignes   log_grandProduit, stirling_bas
+      T3  permis_majore                39 lignes   log_grandProduit, factorielle_haut
+      B1  premier_au_plus_2b           16 lignes   valuation_du_grand_produit
+      B2  terme_des_deux_premiers_cas  56 lignes   premier_au_plus_2b, borne_produit, log_entier
+      B3  un_terme_du_besoin           33 lignes   terme_des_deux_premiers_cas
+      T4  besoin_total                 85 lignes   valuation_du_grand_produit, permis_majore, un_terme_du_besoin, grandProduit_ne_zero, quotient_le_lambdaLoss, lambdaLoss_le_quotient, somme_du_troisieme_cas, valuations_sans_poids, borne_de_c, logs_jusqu_a
+   Trois lemmes d'appoint s'y ajoutent, démontrés : le grand produit n'est pas nul ; son logarithme, séparé en deux ;
+   la forme commune des deux premiers cas. Dans B2, la constante 160 000 est atteinte exactement : 4·(4·10⁴).
+   T4 emploie la somme du troisième cas, démontrée le matin, comme un théorème : il n'a aucune hypothèse de plus.
+
+4. Les essais sur des nombres, faits avant la séance (essai_minoration.py, près de trois minutes).
+   Les six énoncés d'arithmétique et trois des huit autres avaient été essayés sur des tirages : tous tenaient.
+   Les plus serrés : S5, où l'égalité est atteinte ; B2, à 0,98 de sa borne ; S6, à 0,96.
+   Cette fois encore, Lean n'a corrigé aucun énoncé.
+
+5. Les bornes démontrées et la somme entière, pour h = 20, b = 9801·h⁶ = 627 264 000 000 et Q = 30.
+   besoin_total.c parcourt les 46 780 581 080 nombres premiers jusqu'à 2b, et calcule chaque valuation sans
+   simplification. Par cas : 10, 8 991 190, 12 324 865 271 et 34 446 724 609.
+   T1  la somme des v·ln l vaut 3,3798·10¹³ ; le logarithme du grand produit, calculé à part, lui est égal à 10⁻¹² près.
+   T2  la minoration 2b·ln(2b) − 2b vaut 0,9969 fois ce logarithme : elle est presque atteinte.
+   T3  ce logarithme vaut 0,645 fois la majoration 3b·ln(2b).
+   S4  la somme des valuations vaut 0,112 fois ln(grand produit)/ln 2.
+   T4  le besoin entier, morceau par morceau, pour tout choix de μ, du rang et de W :
+          les deux premiers cas          0,019 fois leur borne, 700 000·(rang/Q)·b·ln(2b)²
+          le troisième cas, part en μ     0,105 fois la sienne, 1 100·μ·b·ln h
+          le troisième cas, part en rang  0,55 fois la sienne, 200·rang·(W + 1)·b/h
+       La borne des deux premiers cas est large de quatre façons : terme à terme (0,27, par B2), puis par S4 (0,11),
+       par T3 (0,64), et par l'arrondi de 480 000/ln 2 à 700 000 (0,99).
+   Ce triplet essaie les énoncés, qui valent dès h = 20. Ce n'est pas une taille de la preuve : le lemme y demande
+   que h dépasse 99·(Q² + m), et b serait hors de portée d'un parcours.
+
+6. Aux tailles de la preuve : un quotient de deux bornes démontrées, calculé sur des tailles.
+   Le lemme est employé avec Q = k·t, h = h₂, b = b₁ et, pour la ligne, μ au plus égal à rang·m/k (rapport du 20 décembre).
+   Ses propres conditions donnent celles de T4 : h ≥ 99·3, et b ≥ 99·(99·h³·h³) = 9801·h⁶. Elles donnent aussi
+   (W + 1)·Q ≤ h/99 et ln(2b) < m/2. Au-delà de 2b, la valuation est nulle (B1), et le besoin aussi : la somme sur
+   tous les nombres premiers est une somme finie. Par unité de rang, T4 dit donc que le besoin, additionné sur tous
+   les nombres premiers avec le poids ln ℓ, vaut au plus
+        (m/k)·b·(1 100·ln h + (2,03 + 175 000·m)/t),   soit   1 100·(m/k)·b·ln h·(1 + δ),   avec δ < 160·m/t.
+   D'après les tailles lues dans Lean (m au plus e²·√x, t au moins x⁵), δ est plus petit que x⁻⁴ aux 192 points de la
+   grille : les deux premiers cas et la part en rang ne pèsent rien devant le compte des sauts.
+   La perte permise, elle, vaut 10⁶·(m/k)·(b·v(g) + λ) par nombre premier. Sa seconde part, additionnée de même, est
+   10⁶·(m/k) fois le logarithme du grand produit (T1), donc au moins 10⁶·(m/k)·(2b·ln(2b) − 2b) (T2).
+   Quotient des deux bornes : 2·10⁶·(ln(2b) − 1)/(1 100·ln h), avec ln h ≤ 40·ln x + 25 : environ 45·ln b/ln x.
+   Sur la grille : de 4,5·10¹³ à 2,3·10²⁰.
+   En comptant aussi la première part, b·ln g avec g au moins b²⁰ (lue dans la définition, sans énoncé de nous dans
+   Lean) : environ 500·ln b/ln x ; sur la grille, de 5,0·10¹⁴ à 2,5·10²¹.
+   Le 25 décembre, l'estimation disait 6 250 : la borne démontrée du troisième cas compte large, d'un facteur 12,5.
+   Ce qui compte pour l'exposant ne change pas : le besoin est en b·ln h, la perte permise en b·ln b.
+
+Ce que ça ne montre pas.
+   Lean a accepté une minoration et une majoration ; il n'a pas vu leur quotient, qui dépend de tailles lues dans la preuve.
+   Le besoin est celui d'un lemme, le défaut cristallin : d'après notre lecture, les nombres premiers qui divisent g
+   relèvent d'un autre cas, que nous n'avons pas repris. La preuve de novembre n'est pas récrite avec une perte plus petite. Et la chaîne ne
+   pouvait pas être plus longue pour autant : deux autres comparaisons la tiennent à ½ + 0,9·ε.
+   Rien ici ne démontre l'hypothèse de Riemann.

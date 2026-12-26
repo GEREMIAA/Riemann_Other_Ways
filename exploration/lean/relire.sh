@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# relire.sh : fait relire par Lean les quatre fichiers Stepanov et SommePremiers.lean, et contrôle ses réponses.
+# relire.sh : fait relire par Lean les quatre fichiers Stepanov, SommePremiers.lean et Minoration.lean, et contrôle ses réponses.
 #
 # usage, depuis ce dossier, après « lake exe cache get » :   bash relire.sh
 # C'est ce que fait le contrôle automatique du dépôt (.github/workflows/lean.yml).
@@ -11,7 +11,7 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 
-attendus="Stepanov:7 Stepanov2:14 Stepanov3:18 Stepanov4:4 SommePremiers:10"
+attendus="Stepanov:7 Stepanov2:14 Stepanov3:18 Stepanov4:4 SommePremiers:10 Minoration:6"
 tmp="$(mktemp -d)"
 echec=0
 total=0
@@ -56,13 +56,13 @@ if [ "$echec" -ne 0 ]; then
   echo "RÉSULTAT : ÉCHEC. Au moins un fichier n'a pas été accepté comme attendu."
   exit 1
 fi
-echo "RÉSULTAT : Lean a accepté les cinq fichiers ; $total réponses sur les axiomes, aucun autre axiome que propext, Classical.choice, Quot.sound."
+echo "RÉSULTAT : Lean a accepté les six fichiers ; $total réponses sur les axiomes, aucun autre axiome que propext, Classical.choice, Quot.sound."
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   {
-    echo "### Lean a accepté les cinq fichiers"
+    echo "### Lean a accepté les six fichiers"
     echo
     echo "$total réponses sur les axiomes ; aucune ne nomme d'autre axiome que \`propext\`, \`Classical.choice\`, \`Quot.sound\`."
     echo
-    echo "Ce contrôle relit des preuves sur des courbes et sur des sommes de nombres premiers. Il ne dit rien de l'hypothèse de Riemann."
+    echo "Ce contrôle relit des preuves sur des courbes, sur des sommes de nombres premiers et sur des factorielles. Il ne dit rien de l'hypothèse de Riemann."
   } >> "$GITHUB_STEP_SUMMARY"
 fi

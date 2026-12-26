@@ -1,6 +1,6 @@
 # Les fichiers Lean du dossier
 
-Six fichiers écrits pour ce dossier, tels que Lean les a acceptés sur notre machine les 20, 21 et 26 décembre 2026 ; un fichier de projet et un script pour les relire ailleurs ; et un contrôle automatique qui le fait sur une machine de GitHub. Ils sont de nous, sous la licence MIT du dépôt.
+Sept fichiers écrits pour ce dossier, tels que Lean les a acceptés sur notre machine les 20, 21 et 26 décembre 2026 ; un fichier de projet et un script pour les relire ailleurs ; et un contrôle automatique qui le fait sur une machine de GitHub. Ils sont de nous, sous la licence MIT du dépôt.
 
 | Fichier | Ce qu'il contient | Ce qu'il importe | Le rapport qui en rend compte |
 |---|---|---|---|
@@ -10,6 +10,7 @@ Six fichiers écrits pour ce dossier, tels que Lean les a acceptés sur notre ma
 | [`Stepanov3.lean`](Stepanov3.lean) | les mêmes, dix-huit énoncés de plus, et la même borne sur tout corps fini de caractéristique impaire | `Mathlib` seulement | [`../verification/stepanov_en_lean_3.md`](../verification/stepanov_en_lean_3.md) |
 | [`Stepanov4.lean`](Stepanov4.lean) | les mêmes, et quatre énoncés de plus : la borne dite avec le caractère quadratique, et un lemme sur des sommes de puissances | `Mathlib` seulement | [`../verification/poids_et_caracteres.md`](../verification/poids_et_caracteres.md) |
 | [`SommePremiers.lean`](SommePremiers.lean) | dix énoncés sur des sommes de logarithmes de nombres premiers : la borne de Tchebychev, découpée en blocs | `Mathlib` seulement | [`../verification/la_somme_du_troisieme_cas.md`](../verification/la_somme_du_troisieme_cas.md) |
+| [`Minoration.lean`](Minoration.lean) | six énoncés sur des factorielles et des valuations : la formule de Stirling par en bas, et le logarithme d'un entier, somme de ses valuations | `Mathlib` seulement | [`../verification/fermer_la_comparaison.md`](../verification/fermer_la_comparaison.md) |
 
 Chaque fichier `Stepanov` contient le précédent : les trois premiers sont gardés pour mémoire. Pour tout lire d'un coup, c'est `Stepanov4.lean` qu'il faut prendre.
 
@@ -22,6 +23,7 @@ Chaque fichier `Stepanov` contient le précédent : les trois premiers sont gard
 - **Il borne un nombre de points.** L'hypothèse de Riemann de ces courbes est un énoncé sur les zéros de leur fonction zêta. On sait qu'une borne en √q sur tous les corps finis l'entraîne ; ce passage n'est écrit dans aucun de ces fichiers.
 - **`Stepanov4.lean` la redit avec le caractère quadratique χ de Mathlib** : N = q + Σ χ(f(x)), et |Σ χ(f(x))| ≤ 5·d·√q (`Dossier.somme_de_caracteres`). C'est la forme des livres, avec une constante plus grande. Il contient aussi un lemme d'analyse isolé, `Dossier.sommes_de_puissances` : il servirait à passer de la borne aux zéros, si la fonction zêta de la courbe était écrite. Elle ne l'est pas.
 - **`SommePremiers.lean` démontre dix énoncés d'arithmétique élémentaire.** Le principal, `SommePremiers.somme_sur_un_intervalle` : pour un ensemble fini T de nombres premiers compris entre A et C, avec C ≤ 2^k·A, la somme des (2·⌊2b/ℓ⌋ + 3)·log ℓ vaut au plus 8·log 4·k·b + 3·log 4·C. Il s'appuie sur la borne de Tchebychev de Mathlib, découpée en blocs ]a, 2a]. Ce sont des faits classiques, sans rien de neuf. Ils servent, hors de ce dépôt, à borner une somme de la preuve de novembre : le rapport le raconte.
+- **`Minoration.lean` démontre six énoncés d'arithmétique élémentaire.** Les deux principaux : `Minoration.stirling_bas`, n·log n − n ≤ log n! pour tout entier n ; et `Minoration.log_par_valuations`, le logarithme d'un entier est la somme de ses valuations, chacune multipliée par le logarithme de son nombre premier. Ce sont des faits classiques, sans rien de neuf. Ils servent, hors de ce dépôt, à minorer une somme de la preuve de novembre et à en majorer une autre : le rapport le raconte.
 - **Aucun ne parle de ζ.**
 - **Nous ne savons pas si d'autres l'avaient déjà écrit en Lean.**
 
@@ -44,6 +46,7 @@ Dans le dossier vérifié de la preuve de novembre, sans rien y reconstruire :
 - `Stepanov3.lean` : 1 680 lignes. De même : dix-huit énoncés écrits sans Lean et essayés par le calcul sur des corps de 3 à 125 éléments, acceptés comme phrases du premier coup, aucun retouché ; des preuves écrites par Claude Code en treize minutes, avec deux corrections, toutes deux sur des noms ou des arguments de Mathlib.
 - `Stepanov4.lean` : 1 849 lignes. Ses quatre énoncés ont été acceptés comme phrases du premier coup, aucun retouché ; les preuves, écrites par Claude Code en quatre minutes, sont passées à la première lecture.
 - `SommePremiers.lean` : 228 lignes. Ses dix énoncés ont été écrits par le dossier, sans Lean, et essayés par le calcul ; aucun n'a été retouché. Les preuves, écrites par Claude Code en un quart d'heure, ont été acceptées à la première lecture. Une ligne de l'une d'elles a été récrite ensuite, pour qu'elle passe aussi dans un second fichier, qui charge la preuve de novembre. Lean a lu le fichier en 8 secondes, sans avertissement. L'un des dix énoncés ne dépend que de deux des trois axiomes.
+- `Minoration.lean` : 127 lignes. Ses six énoncés ont été écrits par le dossier, sans Lean, et essayés par le calcul ; aucun n'a été retouché. Cinq preuves ont été acceptées à la première lecture ; la sixième à la seconde, pour un argument que ce Mathlib veut explicite. Lean a lu le fichier en 5 secondes, sans avertissement. Il ne contient aucun `simp`.
 - Pour les fichiers `Stepanov`, Lean signale des avertissements : des noms de Mathlib dépréciés. Aucun fichier ne contient `sorry`, `axiom` ni `native_decide`.
 
 Les empreintes sha256 des fichiers publiés ici :
@@ -54,6 +57,7 @@ Les empreintes sha256 des fichiers publiés ici :
 | `Stepanov3.lean` | `d837256d8fb11ef71c92a3e9a439faea8157bfc92fa1517a58112c95147072ff` | oui, la même |
 | `Stepanov4.lean` | `d5355b8eafe4c901b58db682a82e2c1f56b18d6f4e1f828511089bc02fcc418d` | oui, la même |
 | `SommePremiers.lean` | `ce11772d0227b34015b0d00b76fd73161d304ee42962206e52053d08d73eb15b` | oui, la même |
+| `Minoration.lean` | `a426265d5ebe50ac64c8a103403d8693c9d02cf0a7deea2f6b16b0e060f8c84b` | oui, la même |
 
 ## Pour les relire ailleurs : le fichier de projet
 
@@ -64,7 +68,7 @@ Avec Lean installé (par `elan`) et une connexion, depuis ce dossier :
 | Commande | Ce qu'elle fait |
 |---|---|
 | `lake exe cache get` | télécharge Mathlib à ce commit, déjà compilé : plusieurs gigaoctets |
-| `bash relire.sh` | fait relire par Lean chaque fichier `Stepanov` et `SommePremiers.lean`, comme sur notre machine, et contrôle ses réponses : aucune erreur, aucune preuve laissée en blanc, et 53 réponses sur les axiomes, dont aucune ne nomme d'autre axiome que `propext`, `Classical.choice`, `Quot.sound` |
+| `bash relire.sh` | fait relire par Lean chaque fichier `Stepanov`, `SommePremiers.lean` et `Minoration.lean`, comme sur notre machine, et contrôle ses réponses : aucune erreur, aucune preuve laissée en blanc, et 59 réponses sur les axiomes, dont aucune ne nomme d'autre axiome que `propext`, `Classical.choice`, `Quot.sound` |
 | `lake build` | construit le projet tel que `lakefile.toml` le déclare |
 
 `Riemann.lean` n'y figure pas : il importe la preuve de novembre, qui n'est pas dans ce dépôt.
@@ -81,12 +85,14 @@ Ce que ce succès établit : une machine qui n'est pas la nôtre, partie de rien
 
 **Depuis le 26 décembre 2026**, le contrôle relit cinq fichiers au lieu de quatre, et attend 53 réponses au lieu de 43. Le script a changé pour cela : il admet une réponse qui ne nomme que deux des trois axiomes. Il a été essayé ici avec un faux Lean, pas avec le vrai. Son premier vrai essai est le lancement qui suit la publication de cette version ; son résultat se lit sur l'image plus bas. Le nom du travail, dans le fichier du contrôle, dit encore « quatre fichiers » : nous n'avons pas touché à ce fichier.
 
+**Depuis le 26 décembre au soir**, il en relit six, et attend 59 réponses : `Minoration.lean` s'y ajoute. Le script n'a changé que pour cela ; il a été essayé de la même façon, avec un faux Lean. Nous ne savons pas, d'ici, ce qu'a donné le lancement précédent : l'image plus bas le dit.
+
 Ce qu'il n'établit pas :
 
 - **Ce n'est pas un second regard.** C'est le même programme, Lean, dans la même version. Une erreur de Lean lui-même passerait deux fois. Un second contrôle, à l'essai, veut y répondre : voir « Un second noyau » plus bas.
 - **Mathlib n'y est pas recompilé.** Il est téléchargé déjà compilé, depuis le serveur de Mathlib. Ce sont nos fichiers qui sont relus en entier.
 - **Les énoncés ne sont pas relus.** Lean dit que les preuves établissent les énoncés, pas que les énoncés disent ce qu'on croit. Aucun mathématicien ne les a relus.
-- **Rien sur ζ.** Ce sont des preuves sur des courbes, et sur des sommes de nombres premiers.
+- **Rien sur ζ.** Ce sont des preuves sur des courbes, sur des sommes de nombres premiers et sur des factorielles.
 
 Son dernier résultat, en direct :
 
@@ -103,18 +109,18 @@ Depuis le 26 décembre 2026, un second contrôle automatique est en place : [`..
 
 - **Ce que dit la documentation de Lean.** `lake check` construit le projet dans un bac à sable, l'exporte, et rejoue le résultat dans un noyau, en refusant tout axiome qui n'est pas l'un des trois ordinaires. Avec `--paranoid`, il emploie en plus les vérificateurs livrés avec Lean. Pour Lean 4.35.0, la documentation de l'action officielle de Lean (version 1.8.0) en nomme cinq : `leanchecker-paranoid`, `con-leche`, `con-ron`, `lean4lean` et `nanoda`. Les deux derniers sont des noyaux écrits indépendamment de celui de Lean, l'un en Lean, l'autre en Rust.
 - **Ce que nous ne savons pas.** Ce contrôle n'a jamais été essayé : il n'y a pas de Lean ici. Nous ne savons pas s'il démarre sur une machine de GitHub, combien de temps il prend, ni jusqu'où il remonte dans Mathlib. Son journal le dira.
-- **Deux fichiers seulement.** Il fait relire `Stepanov4.lean` et `SommePremiers.lean`. `Stepanov4.lean` contient les trois autres fichiers `Stepanov` : les relire ensemble définirait quatre fois les mêmes noms.
+- **Trois fichiers seulement** (deux jusqu'au 26 décembre au soir). Il fait relire `Stepanov4.lean`, `SommePremiers.lean` et `Minoration.lean`. `Stepanov4.lean` contient les trois autres fichiers `Stepanov` : les relire ensemble définirait quatre fois les mêmes noms.
 - **Ce qu'il change sur la machine de GitHub.** Il y installe le bac à sable `bubblewrap`, et y lève une restriction qui l'empêche de démarrer, comme la documentation l'indique. Cette machine est jetable : elle est détruite à la fin. Comme le premier contrôle, il n'a que le droit de lire le dépôt, n'emploie aucun secret, et ne se lance pas sur les propositions de modification venues d'autres comptes.
 
 Son dernier résultat, en direct :
 
 [![Second noyau](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/noyaux.yml/badge.svg)](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/noyaux.yml)
 
-- **Si l'image dit « passing »**, d'autres programmes que Lean ont accepté les preuves de ces deux fichiers. Ce serait un second regard sur les preuves ; pas sur les énoncés, et rien sur ζ. Avant d'en dire plus, il faudra lire son journal : quels vérificateurs ont tourné, et sur quoi.
+- **Si l'image dit « passing »**, d'autres programmes que Lean ont accepté les preuves de ces fichiers. Ce serait un second regard sur les preuves ; pas sur les énoncés, et rien sur ζ. Avant d'en dire plus, il faudra lire son journal : quels vérificateurs ont tourné, et sur quoi.
 - **Si elle dit « failing », ou rien**, ce contrôle ne dit rien : un échec peut venir de son réglage plutôt que des preuves.
 
 ## Ce que ce dépôt ne fait pas
 
-Il ne revérifie pas ces fichiers : il n'y a pas de Lean ici. Cinq programmes contrôlent seulement qu'ils sont, au caractère près, les textes recopiés dans les rapports : [`../calculs/cinq_pieces.py`](../calculs/cinq_pieces.py) pour les deux premiers, [`../calculs/stepanov_demontre.py`](../calculs/stepanov_demontre.py) pour le troisième, [`../calculs/stepanov_corps_demontre.py`](../calculs/stepanov_corps_demontre.py) pour le quatrième, [`../calculs/poids_et_caracteres.py`](../calculs/poids_et_caracteres.py) pour le cinquième, [`../calculs/troisieme_cas_demontre.py`](../calculs/troisieme_cas_demontre.py) pour le sixième. Les quatre derniers contrôlent aussi que les énoncés sont ceux des marches à suivre, que le fichier ne contient aucun raccourci, et quelle preuve cite quelle autre.
+Il ne revérifie pas ces fichiers : il n'y a pas de Lean ici. Six programmes contrôlent seulement qu'ils sont, au caractère près, les textes recopiés dans les rapports : [`../calculs/cinq_pieces.py`](../calculs/cinq_pieces.py) pour les deux premiers, [`../calculs/stepanov_demontre.py`](../calculs/stepanov_demontre.py) pour le troisième, [`../calculs/stepanov_corps_demontre.py`](../calculs/stepanov_corps_demontre.py) pour le quatrième, [`../calculs/poids_et_caracteres.py`](../calculs/poids_et_caracteres.py) pour le cinquième, [`../calculs/troisieme_cas_demontre.py`](../calculs/troisieme_cas_demontre.py) pour le sixième, [`../calculs/comparaison_fermee.py`](../calculs/comparaison_fermee.py) pour le septième. Les cinq derniers contrôlent aussi que les énoncés sont ceux des marches à suivre, que le fichier ne contient aucun raccourci, et quelle preuve cite quelle autre.
 
 Hors de notre machine, seul le contrôle automatique décrit plus haut relance Lean sur ces fichiers.

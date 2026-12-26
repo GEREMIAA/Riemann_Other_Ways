@@ -1,0 +1,10 @@
+Les énoncés de « fermer la comparaison », essayés sur des nombres (graine 52)
+S1, S2 : tous les n de 1 à 200 000. Le plus grand écart n·log n − n − log n! vaut −1,000 : S1 tient, avec une marge d'au moins 1.
+         Le plus grand écart log n! − n·log n vaut 0,000 : S2 tient, avec égalité pour n = 1.
+S3, S4 : 3 000 entiers tirés jusqu'à 10¹², factorisés par divisions : les deux tiennent pour tous.
+S5 : 200 000 couples (l, H). Le rapport des deux membres vaut au plus 1,000000 : l'égalité est atteinte quand H est une puissance de l.
+S6 : h de 20 à 4 999, puis 5 000 tirages jusqu'à 10⁹, quatre b pour chacun, en fractions exactes. Rapport au plus 0,96.
+B1, B2, B3 : 6 000 nombres premiers tirés aux tailles que les énoncés permettent (h de 20 à 60, b à partir de 9801·h⁶),
+         valuations calculées sans simplification. Par cas : 724, 4897, 206, 173. Les trois énoncés tiennent pour tous.
+         Pour B2, le rapport des deux membres vaut au plus 0,98 : sa constante n'a presque pas de marge.
+Ce sont des essais : ils ne démontrent aucun de ces énoncés.

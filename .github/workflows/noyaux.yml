@@ -62,13 +62,14 @@ jobs:
           cat lean-toolchain
           lake exe cache get
 
-      - name: Ne garder que les deux fichiers qui contiennent tout
+      - name: Ne garder que les trois fichiers qui contiennent tout
         # Stepanov4.lean contient les trois fichiers Stepanov précédents : les mêmes noms y sont
-        # définis quatre fois. Pour que rien ne se heurte, on ne fait relire que Stepanov4.lean et
-        # SommePremiers.lean. Le changement est fait sur la copie de cette machine, pas dans le dépôt.
+        # définis quatre fois. Pour que rien ne se heurte, on ne fait relire que Stepanov4.lean,
+        # SommePremiers.lean et Minoration.lean. Le changement est fait sur la copie de cette machine,
+        # pas dans le dépôt.
         run: |
           set -euo pipefail
-          sed -i 's/^roots = .*/roots = ["Stepanov4", "SommePremiers"]/' lakefile.toml
+          sed -i 's/^roots = .*/roots = ["Stepanov4", "SommePremiers", "Minoration"]/' lakefile.toml
           grep -n '^roots' lakefile.toml
           test -f lake-manifest.json
 
@@ -104,7 +105,7 @@ jobs:
           set -euo pipefail
           lake check --paranoid 2>&1 | tee "$RUNNER_TEMP/lake_check_paranoid.txt"
           {
-            echo "### « lake check --paranoid » a accepté Stepanov4.lean et SommePremiers.lean"
+            echo "### « lake check --paranoid » a accepté Stepanov4.lean, SommePremiers.lean et Minoration.lean"
             echo
             echo "Les dernières lignes de sa sortie :"
             echo
@@ -112,5 +113,5 @@ jobs:
             tail -n 40 "$RUNNER_TEMP/lake_check_paranoid.txt"
             echo '```'
             echo
-            echo "Ce contrôle relit des preuves sur des courbes et sur des sommes de nombres premiers. Il ne relit pas les énoncés, et ne dit rien de l'hypothèse de Riemann."
+            echo "Ce contrôle relit des preuves sur des courbes, sur des sommes de nombres premiers et sur des factorielles. Il ne relit pas les énoncés, et ne dit rien de l'hypothèse de Riemann."
           } >> "$GITHUB_STEP_SUMMARY"
