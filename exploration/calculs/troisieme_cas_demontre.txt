@@ -1,0 +1,59 @@
+La somme du troisième cas, démontrée dans Lean
+Sources : verification/la_somme_du_troisieme_cas.md, sa marche à suivre, lean/SommePremiers.lean, somme_troisieme_cas.txt.
+(Il n'y a pas de Lean ici : ce que Lean a accepté est repris du rapport.)
+
+1. Le rapport et le fichier publié.
+   lean/SommePremiers.lean est, caractère pour caractère, le fichier recopié dans le rapport : 228 lignes, 9 992 octets,
+   et son empreinte sha256 est celle que le rapport donne. Il n'importe que Mathlib, ne cite aucun nom de la preuve de
+   novembre, et ne contient, hors commentaires, ni « sorry », ni « axiom », ni « native_decide ».
+   Lean répond pour ses dix théorèmes : [propext, Classical.choice, Quot.sound] ; pour borne_du_haut, deux axiomes
+   seulement, [propext, Quot.sound]. Le rapport dit : dix énoncés démontrés, aucun adapté, aucun lemme d'appoint.
+
+2. Les dix énoncés sont ceux de la marche à suivre, au caractère près : aucun n'a été retouché.
+   Qui cite qui, parmi eux :
+      K1  tchebychev                      5 lignes   aucun des neuf autres
+      K2  un_bloc                        24 lignes   tchebychev
+      K3  des_blocs                      14 lignes   un_bloc
+      K4  inverses_dans_un_intervalle    12 lignes   des_blocs
+      K5  logs_jusqu_a                   12 lignes   tchebychev
+      K6  un_terme                       10 lignes   aucun des neuf autres
+      M   somme_sur_un_intervalle        13 lignes   inverses_dans_un_intervalle, logs_jusqu_a, un_terme
+      N1  deux_bornes                    32 lignes   aucun des neuf autres
+      N2  borne_du_haut                   5 lignes   aucun des neuf autres
+      R1  compte_final                   26 lignes   aucun des neuf autres
+   K1 vient de Mathlib : la borne de Tchebychev y est déjà (Chebyshev.theta_le_log4_mul_x). Les neuf autres s'enchaînent
+   jusqu'à M, la somme sur un intervalle ; N1, N2 et R1 sont des comptes, que seul le second fichier assemble.
+
+3. Le second fichier, celui de P3.
+   Sa partie neuve tient en 50 lignes. L'énoncé P3 y est celui des deux marches à suivre, au caractère près ; son
+   théorème ne prend aucune hypothèse de plus. Sa preuve cite les deux lemmes d'appoint du 24 décembre (la valuation
+   est la partie entière de 2b/l), puis N1, M, R1 et N2. Lean répond : [propext, Classical.choice, Quot.sound].
+   Ce fichier importe la preuve de novembre : il n'est pas publié à part, et nous ne l'avons pas reconstitué en entier.
+   Son empreinte est celle du rapport, non recalculée ici.
+
+4. Les essais sur des nombres, refaits. Le rapport est le plus grand quotient trouvé, gauche sur droite.
+      K1   tous les n jusqu'à 2 000 000                                   0,72
+      K2   tous les a jusqu'à 1 000 000                                   0,27
+      K3   600 valeurs de a, tous les k possibles                           0,27
+      K4, K5, M   3 000 ensembles de nombres premiers tirés au hasard       0,25 ; 0,70 ; 0,25
+      K6   100 000 couples, en fractions exactes                            tient à chaque fois
+      N1, N2   39 920 couples (h, b), b au plus juste et au-delà             le membre de droite de N1 vaut au moins 1,57 fois l'autre
+      R1   200 000 tirages                                                  0,49
+   Ce sont les essais de la marche à suivre, refaits avec d'autres tirages. Lean a ensuite accepté les dix preuves.
+
+5. La borne démontrée, à côté de la somme calculée.
+   Pour le plus petit couple permis, h = 20 et b = 627 264 000 000, en unités de b·ln h :
+      la somme calculée sur 12 324 865 271 nombres premiers      10,49
+      la borne de l'énoncé M, avec k = 13 blocs                     48,8
+      la borne de P3, que Lean a acceptée                           100
+   La borne démontrée est donc large : près de dix fois la somme, à cette taille. Elle suffit pour ce qu'on lui demande.
+   Aux tailles de la preuve : le troisième cas demande, par unité de rang, 11·(m/k) fois la somme des (2v + 3)·ln ℓ,
+   donc au plus 1 100·(m/k)·b·ln h d'après P3, avec ln h ≤ 40·ln x + 25. La perte permise vaut au moins
+   10⁶·(m/k)·22·b·ln b. Le rapport des deux : au moins 500·ln b/ln x avec la borne démontrée ; environ 6 250·ln b/ln x
+   avec l'estimation du 25 décembre. Dans les deux cas, il grandit comme ln b/ln x : c'est ce qui compte pour l'exposant.
+
+Ce que ça ne montre pas.
+   Lean borne la somme du troisième cas, pas la comparaison entière. La minoration de la perte permise (la formule
+   de Stirling pour (2b)!) et la somme des deux premiers cas ne sont pas écrites dans Lean. La suite de la chaîne, qui
+   cite la perte locale, n'est pas reprise avec une perte plus petite : ce serait une autre preuve. La fenêtre de la
+   chaîne ne change pas. Rien ici ne démontre l'hypothèse de Riemann.

@@ -1,8 +1,8 @@
 # Licence des extraits recopiés dans ce dossier
 
-Rédigé le 19 décembre 2026, complété le 20 décembre pour un sixième, un septième, un huitième, un neuvième, un dixième, un onzième, puis un douzième rapport, et le 21 décembre pour un treizième, un quatorzième et un quinzième, puis le 25 décembre pour un seizième.
+Rédigé le 19 décembre 2026, complété le 20 décembre pour un sixième, un septième, un huitième, un neuvième, un dixième, un onzième, puis un douzième rapport, et le 21 décembre pour un treizième, un quatorzième et un quinzième, puis le 25 décembre pour un seizième, et le 26 pour un dix-septième.
 
-Les textes, les figures et les programmes de ce dépôt sont sous la licence MIT du dépôt (fichier `LICENSE` à sa racine). **Font exception les extraits recopiés depuis deux autres projets**, dans seize rapports de ce dossier. Ces extraits ne sont pas de nous : ils restent sous la licence de leur projet d'origine, la licence Apache 2.0.
+Les textes, les figures et les programmes de ce dépôt sont sous la licence MIT du dépôt (fichier `LICENSE` à sa racine). **Font exception les extraits recopiés depuis deux autres projets**, dans dix-sept rapports de ce dossier. Ces extraits ne sont pas de nous : ils restent sous la licence de leur projet d'origine, la licence Apache 2.0.
 
 Cette note n'est pas un avis juridique. Elle dit d'où viennent les extraits, sous quelle licence, et ce qui a été changé.
 
@@ -15,7 +15,7 @@ Cette note n'est pas un avis juridique. Elle dit d'où viennent les extraits, so
 
 Le texte de la licence Apache 2.0 : <https://www.apache.org/licenses/LICENSE-2.0>. Il est aussi dans le fichier `LICENSE` de chacun des deux projets.
 
-## Les seize rapports
+## Les dix-sept rapports
 
 | Rapport | Ce qu'il recopie |
 |---|---|
@@ -35,6 +35,7 @@ Le texte de la licence Apache 2.0 : <https://www.apache.org/licenses/LICENSE-2.0
 | `stepanov_en_lean_3.md` | un énoncé, son commentaire de documentation, sa preuve d'une ligne, et des sorties de Lean ; le reste de ce rapport, dont un fichier Lean de 1 680 lignes, est de nous |
 | `poids_et_caracteres.md` | deux lemmes en entier avec leurs commentaires, deux définitions, un commentaire d'en-tête, une entrée de `lake-manifest.json`, la ligne de `lean-toolchain`, et des sorties de Lean ; le reste de ce rapport, dont 190 lignes de Lean, est de nous |
 | `la_perte_locale.md` | les dix premières lignes d'un fichier, un énoncé de lemme, et des sorties de Lean. Et surtout le fichier d'appoint `Perte.lean`, recopié en entier : il contient un lemme des auteurs avec sa preuve (le « témoin »), puis deux énoncés repris du sien et deux preuves adaptées de la sienne. Ces parties sont un travail dérivé du leur, sous Apache 2.0 ; le rapport dit, ligne par ligne, ce qui vient d'eux et ce qui a été changé. Les deux lemmes d'appoint de la fin du fichier et le reste du rapport sont de nous |
+| `la_somme_du_troisieme_cas.md` | des sorties de Lean, et le nom d'une définition des auteurs, `lambdaLoss`, cité dans un énoncé et dans une preuve qui sont de nous. Le rapport ne recopie aucune ligne de leur dépôt. Le fichier `SommePremiers.lean`, qu'il donne en entier, n'importe que Mathlib : il est de nous, sous la licence MIT de ce dépôt. Le second fichier, dont le rapport donne la partie neuve, importe leur preuve et en dépend |
 
 ## Ce qui a été changé
 

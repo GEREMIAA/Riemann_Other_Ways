@@ -13,4 +13,4 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 # Chaque fichier se lit seul. Riemann.lean n'y est pas : il importe la preuve de novembre.
 [[lean_lib]]
 name = "Dossier"
-roots = ["Stepanov", "Stepanov2", "Stepanov3", "Stepanov4"]
+roots = ["Stepanov", "Stepanov2", "Stepanov3", "Stepanov4", "SommePremiers"]
