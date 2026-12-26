@@ -83,7 +83,7 @@ Ce que ce succès établit : une machine qui n'est pas la nôtre, partie de rien
 
 Ce qu'il n'établit pas :
 
-- **Ce n'est pas un second regard.** C'est le même programme, Lean, dans la même version. Une erreur de Lean lui-même passerait deux fois.
+- **Ce n'est pas un second regard.** C'est le même programme, Lean, dans la même version. Une erreur de Lean lui-même passerait deux fois. Un second contrôle, à l'essai, veut y répondre : voir « Un second noyau » plus bas.
 - **Mathlib n'y est pas recompilé.** Il est téléchargé déjà compilé, depuis le serveur de Mathlib. Ce sont nos fichiers qui sont relus en entier.
 - **Les énoncés ne sont pas relus.** Lean dit que les preuves établissent les énoncés, pas que les énoncés disent ce qu'on croit. Aucun mathématicien ne les a relus.
 - **Rien sur ζ.** Ce sont des preuves sur des courbes, et sur des sommes de nombres premiers.
@@ -96,6 +96,22 @@ Son dernier résultat, en direct :
 - **Si elle dit « failing », ou rien**, ce contrôle ne dit rien : ni le fichier de projet ni ce contrôle n'avaient été essayés avant d'être publiés, et un échec peut venir d'eux plutôt que des preuves. Le détail est dans le journal de l'exécution.
 
 Ce contrôle n'a que le droit de lire le dépôt. Il n'emploie aucun secret, et ne se lance pas sur les propositions de modification venues d'autres comptes.
+
+## Un second noyau : un essai
+
+Depuis le 26 décembre 2026, un second contrôle automatique est en place : [`../../.github/workflows/noyaux.yml`](../../.github/workflows/noyaux.yml). Il lance la commande `lake check`, d'abord seule, puis avec l'option `--paranoid`. Le premier contrôle fait relire les preuves par Lean ; celui-ci veut les faire relire par d'autres programmes que Lean.
+
+- **Ce que dit la documentation de Lean.** `lake check` construit le projet dans un bac à sable, l'exporte, et rejoue le résultat dans un noyau, en refusant tout axiome qui n'est pas l'un des trois ordinaires. Avec `--paranoid`, il emploie en plus les vérificateurs livrés avec Lean. Pour Lean 4.35.0, la documentation de l'action officielle de Lean (version 1.8.0) en nomme cinq : `leanchecker-paranoid`, `con-leche`, `con-ron`, `lean4lean` et `nanoda`. Les deux derniers sont des noyaux écrits indépendamment de celui de Lean, l'un en Lean, l'autre en Rust.
+- **Ce que nous ne savons pas.** Ce contrôle n'a jamais été essayé : il n'y a pas de Lean ici. Nous ne savons pas s'il démarre sur une machine de GitHub, combien de temps il prend, ni jusqu'où il remonte dans Mathlib. Son journal le dira.
+- **Deux fichiers seulement.** Il fait relire `Stepanov4.lean` et `SommePremiers.lean`. `Stepanov4.lean` contient les trois autres fichiers `Stepanov` : les relire ensemble définirait quatre fois les mêmes noms.
+- **Ce qu'il change sur la machine de GitHub.** Il y installe le bac à sable `bubblewrap`, et y lève une restriction qui l'empêche de démarrer, comme la documentation l'indique. Cette machine est jetable : elle est détruite à la fin. Comme le premier contrôle, il n'a que le droit de lire le dépôt, n'emploie aucun secret, et ne se lance pas sur les propositions de modification venues d'autres comptes.
+
+Son dernier résultat, en direct :
+
+[![Second noyau](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/noyaux.yml/badge.svg)](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/noyaux.yml)
+
+- **Si l'image dit « passing »**, d'autres programmes que Lean ont accepté les preuves de ces deux fichiers. Ce serait un second regard sur les preuves ; pas sur les énoncés, et rien sur ζ. Avant d'en dire plus, il faudra lire son journal : quels vérificateurs ont tourné, et sur quoi.
+- **Si elle dit « failing », ou rien**, ce contrôle ne dit rien : un échec peut venir de son réglage plutôt que des preuves.
 
 ## Ce que ce dépôt ne fait pas
 

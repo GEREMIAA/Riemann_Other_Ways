@@ -1,0 +1,116 @@
+# Essai : fait relire les preuves du dossier exploration/lean par d'autres noyaux que celui de Lean.
+#
+# Ce que fait ce contrôle : il installe Lean, télécharge Mathlib déjà compilé, puis lance la commande
+# « lake check », d'abord seule, puis avec l'option « --paranoid ». D'après la documentation de Lean,
+# cette commande construit le projet dans un bac à sable, l'exporte, et rejoue le résultat dans un ou
+# plusieurs noyaux, en refusant tout axiome qui n'est pas l'un des trois ordinaires. Avec « --paranoid »
+# et Lean 4.35.0, elle emploie les vérificateurs livrés avec Lean, écrits indépendamment de son noyau.
+#
+# Ce qu'il ne peut pas faire : il n'a que le droit de lire le dépôt. Il n'écrit rien, ne publie rien,
+# n'emploie aucun secret. Il ne se lance pas sur les propositions de modification venues d'autres
+# comptes : seulement quand la branche main change dans les fichiers ci-dessous, ou à la main.
+# Il règle la machine de GitHub où il tourne (une machine jetable, détruite à la fin) : il y installe
+# le bac à sable « bubblewrap » et y lève une restriction qui l'empêche de démarrer. Rien de cela ne
+# touche le dépôt ni aucune autre machine.
+#
+# Ce qu'il ne dit pas : rien sur l'hypothèse de Riemann. Il ne relit pas non plus les énoncés.
+# Ce contrôle n'avait jamais été essayé avant d'être publié : un échec peut venir de son réglage.
+name: Second noyau
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "exploration/lean/**"
+      - ".github/workflows/noyaux.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: noyaux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  noyaux:
+    name: D'autres noyaux relisent les preuves
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+        working-directory: exploration/lean
+    steps:
+      - name: Copier le dépôt
+        # l'outil de GitHub, fixé à un commit précis (version 7.0.1)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Installer Lean
+        # l'installateur officiel de Lean (elan), pris à un commit précis (version 4.5.0)
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh \
+            | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Télécharger Mathlib déjà compilé
+        run: |
+          set -euo pipefail
+          cat lean-toolchain
+          lake exe cache get
+
+      - name: Ne garder que les deux fichiers qui contiennent tout
+        # Stepanov4.lean contient les trois fichiers Stepanov précédents : les mêmes noms y sont
+        # définis quatre fois. Pour que rien ne se heurte, on ne fait relire que Stepanov4.lean et
+        # SommePremiers.lean. Le changement est fait sur la copie de cette machine, pas dans le dépôt.
+        run: |
+          set -euo pipefail
+          sed -i 's/^roots = .*/roots = ["Stepanov4", "SommePremiers"]/' lakefile.toml
+          grep -n '^roots' lakefile.toml
+          test -f lake-manifest.json
+
+      - name: Ce que cette version de Lean sait faire
+        # pour le journal : l'aide de la commande, et les vérificateurs livrés avec Lean
+        run: |
+          lake check --help 2>&1 | head -n 80 || true
+          for outil in leanchecker con-leche con-ron lean4lean nanoda_bin leanexport; do
+            echo "$outil : $(elan which "$outil" 2>/dev/null || echo absent)"
+          done
+
+      - name: Préparer le bac à sable
+        # « lake check » enferme ce qu'il relit dans un bac à sable, bubblewrap. Les machines de GitHub
+        # ne l'ont pas, et l'empêchent de démarrer : on l'installe, et on lève cette restriction,
+        # comme la documentation de l'action officielle de Lean l'indique.
+        run: |
+          set -euo pipefail
+          if ! command -v bwrap > /dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / true
+          echo "Le bac à sable démarre."
+
+      - name: Le noyau de Lean, par « lake check »
+        run: |
+          set -euo pipefail
+          lake check 2>&1 | tee "$RUNNER_TEMP/lake_check.txt"
+
+      - name: Les autres noyaux, par « lake check --paranoid »
+        run: |
+          set -euo pipefail
+          lake check --paranoid 2>&1 | tee "$RUNNER_TEMP/lake_check_paranoid.txt"
+          {
+            echo "### « lake check --paranoid » a accepté Stepanov4.lean et SommePremiers.lean"
+            echo
+            echo "Les dernières lignes de sa sortie :"
+            echo
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/lake_check_paranoid.txt"
+            echo '```'
+            echo
+            echo "Ce contrôle relit des preuves sur des courbes et sur des sommes de nombres premiers. Il ne relit pas les énoncés, et ne dit rien de l'hypothèse de Riemann."
+          } >> "$GITHUB_STEP_SUMMARY"
