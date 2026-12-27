@@ -1,0 +1,76 @@
+La perte locale entière, et son quotient par le besoin, vus par Lean
+Sources : verification/la_perte_entiere.md, sa marche à suivre, les rapports du 24 et du 26 décembre, lean/Minoration.lean.
+(Il n'y a pas de Lean ici : ce que Lean a accepté est repris du rapport.)
+
+1. Le rapport.
+   Cinq énoncés sur des nombres, E1, G1, G2, G3 et G4 : démontrés, sans qu'aucun soit retouché, sans hypothèse ajoutée.
+   Les quatre premiers sont passés à la première lecture. G4 est passé à la troisième : d'un seul tenant, sa preuve
+   dépassait la limite de calcul que Lean accorde à une déclaration. Elle a été découpée en neuf lemmes d'appoint ;
+   la limite n'a pas été relevée, et l'énoncé n'a pas changé.
+   L'énoncé facultatif M1, dans le cadre des auteurs : démontré lui aussi, énoncé inchangé, à la deuxième lecture.
+   Lean répond pour les seize théorèmes du premier fichier : [propext, Classical.choice, Quot.sound] ; pour les deux
+   du second, les mêmes trois axiomes, « choice » étant écrit sans préfixe parce que le fichier ouvre « Classical ».
+   La machine était occupée : 230 puis 258 secondes pour un fichier qui ne contient que « import Mathlib », au-dessus
+   de la limite fixée. Claude Code l'a dit et a attendu ; la consigne a été de continuer. Chaque lecture a pris de
+   4 min 30 à 6 min 20.
+
+2. Les énoncés sont ceux de la marche à suivre, au caractère près : la définition du besoin modéré, les cinq
+   énoncés E1 à G4, et l'énoncé M1. Le besoin modéré a le même texte dans les deux fichiers.
+      E1  sur des nombres premiers qui contiennent ceux de N, les valuations pondérées donnent log N
+      G1  la perte locale, additionnée : 10⁶·(m/k)·(b₁·log g + log du grand produit), une égalité
+      G2  elle vaut au moins 10⁶·(m/k)·b₁·(20·log b + 2·log(2b₁) − 2)
+      G3  le besoin de la ligne, additionné : l'énoncé T4 du 26 décembre aux grandeurs de la preuve
+      G4  (besoin cristallin + besoin modéré)·400·log b/log x ≤ perte permise, pour la ligne
+      M1  le cas modéré du lemme des auteurs, avec le besoin modéré à la place de la perte
+
+3. Les deux fichiers de la séance.
+   Le premier, 1 115 lignes, n'est pas donné en entier : ce sont les 799 premières lignes du fichier du 26 décembre au
+   soir, la partie neuve, puis les réponses demandées à Lean. Nous le recollons : son empreinte est celle du rapport.
+   La ligne 221 du fichier du 26, que nous avions retrouvée par essais, est confirmée : le rapport la recopie, et
+   c'est elle. Hors commentaires, le fichier ne contient ni « sorry », ni « axiom », ni « native_decide », et ne relève
+   aucune limite de calcul. Sa partie neuve n'emploie aucun « simp ».
+   Le second, 131 lignes, est donné en entier : son empreinte est celle du rapport. Il recopie quatre réglages du
+   projet des auteurs, dont une limite de calcul vingt fois plus haute : ce sont ceux avec lesquels leur preuve est
+   construite, et qu'une lecture à part ne reçoit pas.
+   Comparé à la source des auteurs (copie du dépôt public, au commit vérifié ; son empreinte est celle du rapport) :
+      le témoin est leur lemme, lignes 15 à 84, à deux changements près : son nom, et « loss » écrit « _root_.loss »
+      trois fois, parce qu'un autre « loss » existe une fois toute la preuve chargée ;
+      la preuve de M1 est la leur jusqu'à la ligne 43, branche modérée seule, avec une ligne ajoutée pour fixer une
+      inconnue que l'autre branche fixait ; ses quatre dernières lignes sont neuves, et finissent par une égalité.
+
+4. Ce que chaque preuve cite, parmi les énoncés du dossier et les deux outils de taille des auteurs.
+      E1  somme_elargie             9 lignes   log_par_valuations
+      G1  somme_de_la_perte        17 lignes   somme_elargie, valuation_du_grand_produit, grandProduit_ne_zero
+      G2  perte_entiere_minoree    18 lignes   somme_de_la_perte, permis_minore
+      G3  besoin_de_la_ligne        8 lignes   besoin_total, D.nat_le_of_hasLogBound
+      G4  la_ligne_comparee        29 lignes   perte_entiere_minoree, besoin_de_la_ligne, echelle_de_la_ligne, tailles_de_la_ligne, terme_principal, part_en_rang, terme_des_premiers_cas, terme_modere
+   G4 emploie donc la minoration de la perte (G2, par la formule de Stirling du 26 décembre) et la majoration du
+   besoin (G3, par T4). Deux de ses lemmes d'appoint sont des comparaisons de tailles, démontrées par le mécanisme
+   des auteurs : leurs instances donnent les exposants, et les conditions d'échelle les ordonnent.
+
+5. Le compte de G4, refait.
+   Chaque terme du besoin, multiplié par 400, est borné par une constante fois rang·(m/k)·b₁·log x :
+      le terme des sauts bas (troisième cas, part en μ)      1,77·10⁷     c'est 400·1 100·(40 + 25/log x), et log x ≥ 110
+      la part en rang du troisième cas                       10⁵
+      les deux premiers cas                                  10⁵          par une comparaison de tailles
+      le cas modéré, pour les deux nombres premiers de g     10⁵          par une comparaison de tailles
+   Total : 1,8·10⁷. De l'autre côté, la perte permise vaut au moins 2·10⁷·rang·(m/k)·b₁·log b, par G2.
+   À l'échelle de la preuve, log x dépasse 6,4·10¹⁵ : le premier terme vaut 1,7600·10⁷, et les trois autres ne
+   pèsent rien. La constante 400 pourrait donc monter jusqu'à 500 à la limite, pas au-delà : 2,2·10⁷/(1 100·40).
+   Les deux comparaisons de tailles, refaites en exposants au pire de l'échelle : larges toutes les deux.
+   L'hypothèse de G4 sur W, 99·(W + 1)·k·t ≤ h₂, est une partie de la condition du lemme des auteurs. La preuve
+   l'emploie avec W = 4·t : elle demande alors un exposant de 15·log x environ, contre 40·log x pour h₂.
+
+6. Ce que cela donne.
+   G4 : pour la ligne, la perte locale permise, additionnée sur les nombres premiers avec le poids log ℓ, vaut au
+   moins 400·log b/log x fois le besoin additionné. Dans la preuve, log b vaut au moins 10¹²·log x : le quotient
+   dépasse 4·10¹⁴. Le 26 décembre, c'était un calcul du dossier sur des tailles lues ; c'est un théorème de Lean.
+   M1 : pour un nombre premier qui divise g, le lemme des auteurs passe avec le besoin modéré, qui ne contient ni b
+   ni m : c'est 300·h₂² à peu de chose près, soit x⁸⁰ fois une constante. La perte que la preuve lui accorde vaut
+   10⁶·(m/k)·b₁ au moins : elle contient b. Le quotient des deux est de l'ordre de b/x^84,5.
+
+Ce que ça ne montre pas.
+   G4 parle de la ligne : pour les autres réseaux, la perte et le nombre de sauts permis sont divisés par t, et le
+   compte n'est pas refait. Il compare deux sommes ; il ne récrit aucun énoncé de la preuve de novembre avec une perte
+   plus petite. Et la chaîne ne pouvait pas être plus longue pour autant : deux autres comparaisons la tiennent à
+   ½ + 0,9·ε. Les deux fichiers ne sont pas relus ici. Rien ici ne démontre l'hypothèse de Riemann.

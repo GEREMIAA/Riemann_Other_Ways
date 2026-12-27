@@ -17,7 +17,7 @@
 # Ses deux premiers lancements (26 décembre 2026) : le bac à sable démarre et « lake check » réussit ;
 # « lake check --paranoid » n'avait pas fini au bout de trois heures. Depuis, la première commande
 # est lancée à chaque changement, la seconde seulement à la main (onglet Actions, « Run workflow »),
-# avec plus de temps. Chaque étape écrit un résumé, lisible sans connexion sur la page du lancement.
+# avec plus de temps. Chaque étape écrit un résumé sur la page du lancement, pour qui est connecté à GitHub.
 name: Second noyau
 
 on:

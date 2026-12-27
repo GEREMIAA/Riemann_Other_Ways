@@ -89,6 +89,8 @@ Ce que ce succès établit : une machine qui n'est pas la nôtre, partie de rien
 
 **Lu le 27 décembre 2026 sur la page Actions du dépôt :** les trois lancements du 26 décembre ont réussi. Le n° 3, avec cinq fichiers et 53 réponses attendues, en 3 minutes 50 secondes ; le n° 4 en 2 minutes 52 secondes ; le n° 5, avec six fichiers et 59 réponses attendues, en 3 minutes 54 secondes. Le script modifié marche donc avec le vrai Lean.
 
+Le même jour, le lancement n° 6 a réussi aussi, en 4 minutes 2 secondes.
+
 Ce qu'il n'établit pas :
 
 - **Ce n'est pas un second regard.** C'est le même programme, Lean, dans la même version. Une erreur de Lean lui-même passerait deux fois. Un second contrôle, à l'essai, veut y répondre : voir « Un second noyau » plus bas.
@@ -113,6 +115,7 @@ Depuis le 26 décembre 2026, un second contrôle automatique est en place : [`..
 - **Ce que nous ne savons pas.** Ce contrôle n'a jamais été essayé : il n'y a pas de Lean ici. Nous ne savons pas s'il démarre sur une machine de GitHub, combien de temps il prend, ni jusqu'où il remonte dans Mathlib. Son journal le dira.
 - **Ce que ses deux premiers lancements ont donné** (lu le 27 décembre 2026 sur la page Actions). Le bac à sable démarre sur une machine de GitHub, et `lake check` a réussi sur les trois fichiers. `lake check --paranoid` tournait encore au bout de trois heures, la limite que nous lui avions donnée : le lancement a été arrêté. Aucun autre noyau n'a donc rendu de verdict. Ce n'est pas un refus. Le premier lancement, lui, avait été annulé par le suivant au bout d'une heure. Les journaux détaillés demandent une connexion à GitHub : nous ne les avons pas lus.
 - **Ce qui a changé le 27 décembre.** À chaque changement du dossier, le contrôle ne lance plus que `lake check`. La commande longue, `--paranoid`, ne part que si on lance le contrôle à la main, depuis l'onglet Actions, avec cinq heures vingt devant elle. Chaque étape écrit un résumé sur la page du lancement, lisible sans connexion : l'aide de la commande, les vérificateurs présents, les dernières lignes de chaque sortie.
+- **Le troisième lancement** (27 décembre, après ce réglage) a réussi, en 58 minutes 55 secondes : `lake check` seule, sur les trois fichiers. La commande des autres noyaux n'a pas été relancée. **Une correction :** les résumés des étapes ne se lisent pas sans connexion, contrairement à ce que dit la ligne précédente. La page ne les montre qu'à qui est connecté à GitHub.
 - **Trois fichiers seulement** (deux jusqu'au 26 décembre au soir). Il fait relire `Stepanov4.lean`, `SommePremiers.lean` et `Minoration.lean`. `Stepanov4.lean` contient les trois autres fichiers `Stepanov` : les relire ensemble définirait quatre fois les mêmes noms.
 - **Ce qu'il change sur la machine de GitHub.** Il y installe le bac à sable `bubblewrap`, et y lève une restriction qui l'empêche de démarrer, comme la documentation l'indique. Cette machine est jetable : elle est détruite à la fin. Comme le premier contrôle, il n'a que le droit de lire le dépôt, n'emploie aucun secret, et ne se lance pas sur les propositions de modification venues d'autres comptes.
 

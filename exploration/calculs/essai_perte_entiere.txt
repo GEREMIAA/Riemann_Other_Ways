@@ -1,0 +1,8 @@
+G1 : petit cas (h = 3, b = 2000, g = 10007·10009, 1240 nombres premiers) : somme/formule − 1 = 0.0e+00
+G4 : ln B = 6.4e+13, X au plus petit : terme principal 1.760000e+07 ≤ 2,2·10⁷ − 4,7·10⁶/B ; ln(part en rang) ≤ -3.52e+16 ; ln(deux premiers cas) ≤ -3.51e+16 ; ln(cas modéré) ≈ −B·(1 − 10⁻¹⁰)
+G4 : ln B = 6.4e+13, X au plus grand, B/10¹² : terme principal 1,76·10⁷·(1 + 25·10¹²/(40·B)) ; les trois autres en e^(−5,5·X)·B² et e^(86·X − B) : négligeables puisque X = B/10¹²
+G4 : ln B = 1.0e+15, X au plus petit : terme principal 1.760000e+07 ≤ 2,2·10⁷ − 4,7·10⁶/B ; ln(part en rang) ≤ -5.50e+17 ; ln(deux premiers cas) ≤ -5.48e+17 ; ln(cas modéré) ≈ −B·(1 − 10⁻¹⁰)
+G4 : ln B = 1.0e+15, X au plus grand, B/10¹² : terme principal 1,76·10⁷·(1 + 25·10¹²/(40·B)) ; les trois autres en e^(−5,5·X)·B² et e^(86·X − B) : négligeables puisque X = B/10¹²
+G4 : ln B = 1.0e+18, X au plus petit : terme principal 1.760000e+07 ≤ 2,2·10⁷ − 4,7·10⁶/B ; ln(part en rang) ≤ -5.50e+20 ; ln(deux premiers cas) ≤ -5.48e+20 ; ln(cas modéré) ≈ −B·(1 − 10⁻¹⁰)
+G4 : ln B = 1.0e+18, X au plus grand, B/10¹² : terme principal 1,76·10⁷·(1 + 25·10¹²/(40·B)) ; les trois autres en e^(−5,5·X)·B² et e^(86·X − B) : négligeables puisque X = B/10¹²
+constante la plus grande possible à la limite :  500.0 ; nous donnons 400
