@@ -4399,7 +4399,7 @@ Les deux comparaisons de tailles sont démontrées par le mécanisme des auteurs
 - **Une lecture d'amateur.** Aucun mathématicien ne l'a relue.
 - **Rien ici ne démontre l'hypothèse de Riemann.**
 
-**La suite possible.** Lancer le second contrôle à la main, pour tenter les autres noyaux : c'est un essai de plus de cinq heures. Ou refaire le compte de la perte pour les autres réseaux.
+**La suite possible.** Lancer le second contrôle à la main, pour tenter les autres noyaux : c'est un essai de plus de cinq heures. Ou refaire le compte de la perte pour les autres réseaux. *Depuis :* le second contrôle peut aussi lancer cet essai quand le message d'un commit contient « [autres noyaux] », et il laisse des annotations lisibles sans connexion ; une marche à suivre est prête pour les autres réseaux.
 
 Programmes : [`calculs/perte_entiere.py`](calculs/perte_entiere.py) (le contrôle du rapport, les énoncés comparés à la marche à suivre, les deux fichiers, le compte de G4 ; sortie dans [`calculs/perte_entiere.txt`](calculs/perte_entiere.txt)) ; [`calculs/essai_perte_entiere.py`](calculs/essai_perte_entiere.py) (les essais faits avant la séance ; sortie dans [`calculs/essai_perte_entiere.txt`](calculs/essai_perte_entiere.txt)). Rapport : [`verification/la_perte_entiere.md`](verification/la_perte_entiere.md).
 
