@@ -133,7 +133,9 @@ jobs:
         # seulement quand le contrôle est lancé à la main, ou par un commit dont le message contient
         # « [autres noyaux] » : cette commande n'avait pas fini en trois heures
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[autres noyaux]')
-        timeout-minutes: 320
+        # 280 minutes : « lake check » en prend jusqu'à 60 avant elle, et le travail entier en a 350.
+        # Arrêtée à cette limite, la commande laisse à l'étape suivante le temps d'écrire où elle en était.
+        timeout-minutes: 280
         run: |
           set -euo pipefail
           date -u +"début : %H:%M UTC" | tee "$RUNNER_TEMP/lake_check_paranoid.txt"

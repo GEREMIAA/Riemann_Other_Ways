@@ -29,6 +29,8 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 > **Mise à jour du 27 décembre 2026.** Les deux contrôles automatiques ont répondu. Le premier a réussi trois fois de suite : six fichiers Lean relus, 59 réponses attendues. Le second démarre, et sa première commande réussit ; celle des autres noyaux n'avait pas fini au bout de trois heures, et a été arrêtée. Aucun second noyau n'a donc rendu de verdict. Le contrôle est réglé en conséquence (« Ce que répondent les deux contrôles automatiques »). Rien de cela ne démontre l'hypothèse.
 >
 > **Mise à jour du 27 décembre 2026, au soir.** Lean voit maintenant le quotient que le dossier calculait : pour la ligne, la perte locale permise par la preuve de novembre vaut au moins 400·log b/log x fois le besoin, cas cristallin et cas modéré ensemble. Cinq énoncés sur les données de la preuve, aucun retouché. La preuve n'est pas récrite, le compte ne vaut que pour la ligne, et la fenêtre ne change pas (« La perte entière : Lean voit le quotient »). Le second contrôle automatique a réussi pour sa première commande, en un peu moins d'une heure. Rien de cela ne démontre l'hypothèse.
+>
+> **Mise à jour du 27 décembre 2026, en fin de soirée.** Le même quotient vaut pour les autres réseaux du lemme : Lean l'accepte, à la première lecture. Un seul énoncé couvre maintenant la ligne et les autres réseaux, le cas cristallin et le cas modéré. La preuve n'est pas récrite, et la fenêtre ne change pas (« Les autres réseaux : le même quotient pour tout le lemme »). L'essai des autres noyaux est lancé ; son résultat n'est pas connu. Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -4080,7 +4082,7 @@ De la preuve d'origine, 37 lignes sont gardées telles quelles ; 8 sont remplac
 | Formes de comparaison | vraie contrainte | compte accepté par Lean |
 | Multiplicateurs de ligne | vraie contrainte | compte accepté par Lean |
 | Pertes permises au niveau N | vraie contrainte | énoncés lus ; une marge de 4 |
-| Budgets de ligne | définition plus large que nécessaire | lemme récrit, accepté par Lean ; somme calculée, non démontrée ; *depuis :* somme du troisième cas bornée dans Lean, puis perte permise minorée et besoin entier majoré, puis leur quotient pour la ligne |
+| Budgets de ligne | définition plus large que nécessaire | lemme récrit, accepté par Lean ; somme calculée, non démontrée ; *depuis :* somme du troisième cas bornée dans Lean, puis perte permise minorée et besoin entier majoré, puis leur quotient pour la ligne, puis pour tout le lemme |
 | Rapports de valeurs de Hecke | arrondi | comparaison affichée par Lean |
 | Taille des colonnes | arrondi | comparaison affichée par Lean |
 
@@ -4269,7 +4271,7 @@ La minoration est presque atteinte : c'est la formule de Stirling. Les majorati
 **Ce que ça ne montre pas.**
 
 - **Lean n'a pas vu le quotient.** Il a accepté deux bornes. Leur comparaison emploie des tailles lues dans la preuve par le dossier : Q = k·t, la taille de t, celle de h. *Depuis :* Lean l'a vu, pour la ligne (« La perte entière : Lean voit le quotient »).
-- **Le compte est fait pour la ligne.** Pour les autres réseaux, la perte et le nombre de sauts permis sont tous deux divisés par t. Nous n'avons pas refait ce compte-là.
+- **Le compte est fait pour la ligne.** Pour les autres réseaux, la perte et le nombre de sauts permis sont tous deux divisés par t. Nous n'avons pas refait ce compte-là. *Depuis :* il est refait, dans Lean (« Les autres réseaux : le même quotient pour tout le lemme »).
 - **Pas tous les nombres premiers de la perte.** Le besoin est celui d'un lemme, le défaut cristallin. D'après notre lecture, les nombres premiers qui divisent g relèvent d'un autre cas, que nous n'avons pas repris. *Depuis :* il est repris, et Lean l'accepte (« La perte entière : Lean voit le quotient »).
 - **Pas une preuve récrite.** Cinq énoncés ou définitions de la preuve de novembre citent la perte locale. Personne ne les a repris avec une perte plus petite.
 - **La chaîne ne pouvait pas être plus longue pour autant.** Deux autres comparaisons tiennent le bord de la fenêtre au même endroit.
@@ -4392,7 +4394,7 @@ Les deux comparaisons de tailles sont démontrées par le mécanisme des auteurs
 
 **Ce que ça ne montre pas.**
 
-- **Les autres réseaux.** G4 parle de la ligne. Pour les autres, la perte et le nombre de sauts permis sont tous deux divisés par t, et le compte n'est pas refait.
+- **Les autres réseaux.** G4 parle de la ligne. Pour les autres, la perte et le nombre de sauts permis sont tous deux divisés par t, et le compte n'est pas refait. *Depuis :* il est refait, avec le même facteur (« Les autres réseaux : le même quotient pour tout le lemme »).
 - **Pas une preuve récrite.** Lean compare deux sommes. Aucun énoncé de la preuve de novembre n'est repris avec une perte plus petite.
 - **La chaîne ne pouvait pas être plus longue pour autant.** Deux autres comparaisons tiennent le bord de la fenêtre au même endroit.
 - **Les deux fichiers ne sont pas relus ici.** Ils importent la preuve de novembre. Nous retrouvons leurs empreintes.
@@ -4402,6 +4404,63 @@ Les deux comparaisons de tailles sont démontrées par le mécanisme des auteurs
 **La suite possible.** Lancer le second contrôle à la main, pour tenter les autres noyaux : c'est un essai de plus de cinq heures. Ou refaire le compte de la perte pour les autres réseaux. *Depuis :* le second contrôle peut aussi lancer cet essai quand le message d'un commit contient « [autres noyaux] », et il laisse des annotations lisibles sans connexion ; une marche à suivre est prête pour les autres réseaux.
 
 Programmes : [`calculs/perte_entiere.py`](calculs/perte_entiere.py) (le contrôle du rapport, les énoncés comparés à la marche à suivre, les deux fichiers, le compte de G4 ; sortie dans [`calculs/perte_entiere.txt`](calculs/perte_entiere.txt)) ; [`calculs/essai_perte_entiere.py`](calculs/essai_perte_entiere.py) (les essais faits avant la séance ; sortie dans [`calculs/essai_perte_entiere.txt`](calculs/essai_perte_entiere.txt)). Rapport : [`verification/la_perte_entiere.md`](verification/la_perte_entiere.md).
+
+## Les autres réseaux : le même quotient pour tout le lemme
+
+**La question.** Le matin du 27 décembre, Lean acceptait que la perte locale permise dépasse le besoin d'un facteur 400·log b/log x, pour la ligne. Le lemme des auteurs traite aussi d'autres réseaux, pour lesquels la perte et le nombre de sauts permis sont tous deux divisés par t. Le même quotient vaut-il pour eux ?
+
+**La réponse courte.**
+
+- **Oui.** Lean accepte la même inégalité, avec le même facteur, pour les autres réseaux.
+- **Un seul énoncé couvre maintenant tout le lemme** : la ligne et les autres réseaux, le cas cristallin et le cas modéré.
+- **Trois énoncés, acceptés à la première lecture**, sans qu'aucun soit retouché.
+- **Le classement ne change pas.** Les budgets de ligne restent « une définition plus large que nécessaire ». La preuve n'est pas récrite, et la fenêtre laissée à la chaîne ne change pas.
+- **Rien ici ne démontre l'hypothèse de Riemann.**
+
+**Ce qui a été fait.** Le 27 décembre 2026, au soir, Claude Code a suivi la marche à suivre [`les_autres_reseaux_pour_claude_code.md`](verification/les_autres_reseaux_pour_claude_code.md), dans le dossier vérifié, en lecture seule, réseau coupé. Son rapport est publié sans changement : [`les_autres_reseaux.md`](verification/les_autres_reseaux.md). Les trois énoncés étaient acceptés un quart d'heure après le début de la séance.
+
+| | Ce qu'il dit | Résultat |
+|---|---|---|
+| G3b | le besoin des autres réseaux, additionné : la borne du 26 décembre, avec un nombre de sauts divisé par t | démontré |
+| G5 | (besoin cristallin + besoin modéré)·400·log b/log x ≤ perte permise/t, pour les autres réseaux | démontré |
+| G6 | la même inégalité avec x à la place de t, pour x = 1 ou x = t | démontré |
+
+- **G6 est l'énoncé final.** Dans le lemme des auteurs, x vaut 1 pour la ligne et t pour les autres réseaux. G6 réunit l'énoncé du matin et G5.
+- **Les constantes sont celles de la ligne** : 1,77·10⁷ et trois fois 10⁵, soit 1,8·10⁷, contre 2·10⁷ pour la perte permise.
+- **Une comparaison de tailles est plus serrée que le matin.** Pour les deux premiers cas, il faut 280 000 000·(log b + 3)² ≤ 100 000·m, sans le facteur t qu'avait la ligne. La marche à suivre la donnait comme le point où Lean pouvait résister. Elle est passée du premier coup, par le mécanisme des auteurs : m vaut au moins √x, et log x dépasse cent fois log log b.
+- **Aucune preuve n'a dépassé la limite de calcul.** Claude Code a écrit d'emblée la preuve en lemmes, six, et en a réemployé trois de la ligne.
+
+**Le fichier.** C'est le sixième d'une même suite, commencée le 24 décembre : chacun contient le précédent. Il fait 1 321 lignes et importe la preuve de novembre ; il n'est donc pas publié à part. Le programme le recolle à partir des rapports et retrouve son empreinte.
+
+**Ce que la suite a établi, du 24 au 27 décembre.**
+
+| Jour | Ce que Lean a accepté |
+|---|---|
+| 24 décembre | le lemme de la perte locale, récrit cas par cas : le terme en m ne sert que dans un cas sur quatre |
+| 26 décembre, matin | la somme du troisième cas, bornée, par dix énoncés d'arithmétique |
+| 26 décembre, soir | la perte permise minorée, et le besoin des quatre cas majoré |
+| 27 décembre | le quotient pour la ligne, avec la part des nombres premiers de g ; le cas modéré avec son besoin |
+| 27 décembre, soir | le même quotient pour les autres réseaux, puis pour tout le lemme |
+
+Seize énoncés d'arithmétique pure sont publiés dans [`lean/`](lean/), et le premier contrôle automatique les relit. Les autres citent la preuve de novembre et restent dans les rapports.
+
+**Le second contrôle, depuis la version précédente.** Lu le 27 décembre au soir sur la page Actions.
+
+- **Son quatrième lancement a réussi**, en 46 min 13 s : la première commande seule.
+- **Le cinquième est le premier lancé par un message de commit.** La première commande y a réussi, et celle des autres noyaux tournait, une heure et dix minutes après le départ. Le déclenchement marche donc. Son résultat n'est pas connu.
+- **Une faute de réglage.** Nous avions donné 320 minutes à la commande longue, et 350 au travail entier, première commande comprise. Si elle ne finit pas, ce lancement peut être arrêté sans laisser d'annotation. La limite est ramenée à 280 minutes pour les suivants.
+
+**Ce que ça ne montre pas.**
+
+- **Pas une preuve récrite.** Lean compare deux sommes. Aucun énoncé de la preuve de novembre n'est repris avec une perte plus petite, et personne n'a vérifié qu'une telle récriture passerait.
+- **La chaîne ne pouvait pas être plus longue pour autant.** Deux autres comparaisons tiennent le bord de la fenêtre à ½ + 0,9·ε.
+- **Le fichier n'est pas relu ici.** Nous retrouvons son empreinte.
+- **Une lecture d'amateur.** Aucun mathématicien ne l'a relue.
+- **Rien ici ne démontre l'hypothèse de Riemann.**
+
+**La suite possible.** Lire ce que les autres noyaux auront répondu. Sur la perte locale, il n'y a plus de compte à refaire ; ce qui resterait est d'un autre ordre : récrire les énoncés de la preuve qui citent la perte, avec une perte plus petite.
+
+Programme : [`calculs/autres_reseaux.py`](calculs/autres_reseaux.py) (le contrôle du rapport, les énoncés comparés à la marche à suivre, le fichier recollé, le compte ; sortie dans [`calculs/autres_reseaux.txt`](calculs/autres_reseaux.txt)). Rapport : [`verification/les_autres_reseaux.md`](verification/les_autres_reseaux.md).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -4571,7 +4630,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. La constante de cette erreur a été calculée à part, et la méthode de Stepanov, dont la preuve dit descendre, exécutée sur des courbes. Les deux énoncés qui manquaient ont été lus : la comparaison indécise est une vraie contrainte, avec une réserve, et Lean a accepté trois phrases du dossier sur les zéros de ζ. Les cinq pièces ont été lues, et sept briques de Stepanov sont démontrées dans Lean. Puis les treize énoncés et le théorème : la borne de Stepanov sur le corps à p éléments est démontrée dans Lean. Puis la même borne sur tout corps fini de caractéristique impaire. Les deux lemmes sur les poids sont lus, et un fichier de projet est publié. Lean a été relancé sur ces fichiers par une machine de GitHub, avec succès. Le ½ de la preuve de novembre a une réponse partielle : un bras de levier, un étau, et un bord que les ondes des zéros imposent. La perte locale est reprise : Lean accepte le lemme récrit cas par cas, et corrige notre lecture sur un point. La somme de son troisième cas est bornée dans Lean, puis la perte permise et le besoin entier, puis leur quotient pour la ligne. Un essai de second noyau est en place : sa première commande réussit, la seconde n'a pas fini en trois heures. Restent, de ce côté : comparer les empreintes des exports, et, bien plus loin, écrire la fonction zêta de ces courbes.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. La constante de cette erreur a été calculée à part, et la méthode de Stepanov, dont la preuve dit descendre, exécutée sur des courbes. Les deux énoncés qui manquaient ont été lus : la comparaison indécise est une vraie contrainte, avec une réserve, et Lean a accepté trois phrases du dossier sur les zéros de ζ. Les cinq pièces ont été lues, et sept briques de Stepanov sont démontrées dans Lean. Puis les treize énoncés et le théorème : la borne de Stepanov sur le corps à p éléments est démontrée dans Lean. Puis la même borne sur tout corps fini de caractéristique impaire. Les deux lemmes sur les poids sont lus, et un fichier de projet est publié. Lean a été relancé sur ces fichiers par une machine de GitHub, avec succès. Le ½ de la preuve de novembre a une réponse partielle : un bras de levier, un étau, et un bord que les ondes des zéros imposent. La perte locale est reprise : Lean accepte le lemme récrit cas par cas, et corrige notre lecture sur un point. La somme de son troisième cas est bornée dans Lean, puis la perte permise et le besoin entier, puis leur quotient pour la ligne, puis pour tous les réseaux du lemme. Un essai de second noyau est en place : sa première commande réussit, la seconde n'a pas fini en trois heures. Restent, de ce côté : comparer les empreintes des exports, et, bien plus loin, écrire la fonction zêta de ces courbes.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.

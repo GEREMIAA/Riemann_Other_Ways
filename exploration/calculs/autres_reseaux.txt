@@ -1,0 +1,45 @@
+Le quotient de la perte par le besoin, pour tous les réseaux du lemme
+Sources : verification/les_autres_reseaux.md, sa marche à suivre, les rapports précédents, lean/Minoration.lean.
+(Il n'y a pas de Lean ici : ce que Lean a accepté est repris du rapport.)
+
+1. Le rapport.
+   Trois énoncés, G3b, G5 et G6 : démontrés à la première lecture, sans qu'aucun soit retouché, sans hypothèse
+   ajoutée. Aucune preuve n'a dépassé la limite de calcul de Lean, qui n'a pas été relevée.
+   Lean répond pour les dix-neuf théorèmes du fichier : [propext, Classical.choice, Quot.sound].
+   La machine était occupée : 244 secondes pour un fichier qui ne contient que « import Mathlib ». C'était entre les
+   deux seuils de la marche à suivre : Claude Code l'a dit et a continué. Chaque lecture a pris cinq minutes environ.
+
+2. Les trois énoncés sont ceux de la marche à suivre, au caractère près.
+      G3b  le besoin des autres réseaux, additionné : la borne du 26 décembre, avec un nombre de sauts divisé par t
+      G5   (besoin cristallin + besoin modéré)·400·log b/log x ≤ perte permise/t, pour les autres réseaux
+      G6   la même inégalité avec x à la place de t, pour x = 1 (la ligne) ou x = t : tout le lemme des auteurs
+
+3. Le fichier de la séance, 1 321 lignes : les 1 097 premières lignes du fichier précédent, la partie neuve, puis les
+   réponses demandées à Lean. Nous le recollons : son empreinte est celle du rapport. Hors commentaires, il ne
+   contient ni « sorry », ni « axiom », ni « native_decide », et ne relève aucune limite de calcul.
+   C'est le sixième fichier d'une même suite, commencée le 24 décembre : chacun contient le précédent.
+
+4. Ce que chaque preuve cite.
+      G3b  besoin_des_autres_reseaux     8 lignes   besoin_total, D.nat_le_of_hasLogBound
+      G5   les_autres_reseaux_compares  44 lignes   besoin_des_autres_reseaux, terme_principal_reseaux, part_en_rang_reseaux, premiers_cas_reseaux, terme_modere_reseaux, perte_entiere_minoree, entiers_de_la_ligne, echelle_de_la_ligne, tailles_de_la_ligne
+      G6   la_perte_comparee             6 lignes   les_autres_reseaux_compares, la_ligne_comparee
+   G5 reprend la minoration de la perte du matin (G2) et trois lemmes de la ligne qui ne dépendent pas de t.
+   Ses deux comparaisons de tailles sont démontrées par le mécanisme des auteurs, sans rien d'autre :
+      280 000 000·(log b + 3)² ≤ 100 000·m          sans le facteur t qu'avait celle de la ligne
+      8 800·besoin modéré·log b·k·t ≤ 100 000·m·b₁   avec un facteur t de plus
+   La première est la plus serrée de toute la suite. Elle passe parce que log x dépasse cent fois log log b :
+   m, qui vaut au moins √x, dépasse (log b)⁵⁰.
+
+5. Le compte, et ce que cela donne.
+   Les constantes sont celles de la ligne : 1,77·10⁷ et trois fois 10⁵, soit 1,8·10⁷, contre 2·10⁷ pour la perte.
+   La comparaison la plus serrée, refaite en exposants au pire de l'échelle : 2·log log b à gauche, à une constante
+   près, contre 50·log log b à droite. Elle reste large.
+   G6 : pour chaque réseau du lemme des auteurs, la ligne comme les autres, la perte locale que la preuve permet,
+   additionnée sur les nombres premiers avec le poids log ℓ, vaut au moins 400·log b/log x fois le besoin additionné,
+   cas cristallin et cas modéré ensemble. Dans la preuve, log b vaut au moins 10¹²·log x : le quotient dépasse 4·10¹⁴.
+
+Ce que ça ne montre pas.
+   Lean compare deux sommes, pour x = 1 et x = t. Il ne récrit aucun énoncé de la preuve de novembre avec une perte
+   plus petite, et personne n'a vérifié qu'une telle récriture passerait. La chaîne ne pouvait pas être plus longue
+   pour autant : deux autres comparaisons la tiennent à ½ + 0,9·ε. Le fichier n'est pas relu ici.
+   Rien ici ne démontre l'hypothèse de Riemann.
