@@ -14,7 +14,10 @@
 # touche le dépôt ni aucune autre machine.
 #
 # Ce qu'il ne dit pas : rien sur l'hypothèse de Riemann. Il ne relit pas non plus les énoncés.
-# Ce contrôle n'avait jamais été essayé avant d'être publié : un échec peut venir de son réglage.
+# Ses deux premiers lancements (26 décembre 2026) : le bac à sable démarre et « lake check » réussit ;
+# « lake check --paranoid » n'avait pas fini au bout de trois heures. Depuis, la première commande
+# est lancée à chaque changement, la seconde seulement à la main (onglet Actions, « Run workflow »),
+# avec plus de temps. Chaque étape écrit un résumé, lisible sans connexion sur la page du lancement.
 name: Second noyau
 
 on:
@@ -30,13 +33,13 @@ permissions:
 
 concurrency:
   group: noyaux-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   noyaux:
     name: D'autres noyaux relisent les preuves
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     defaults:
       run:
         shell: bash
@@ -76,10 +79,19 @@ jobs:
       - name: Ce que cette version de Lean sait faire
         # pour le journal : l'aide de la commande, et les vérificateurs livrés avec Lean
         run: |
-          lake check --help 2>&1 | head -n 80 || true
-          for outil in leanchecker con-leche con-ron lean4lean nanoda_bin leanexport; do
-            echo "$outil : $(elan which "$outil" 2>/dev/null || echo absent)"
-          done
+          {
+            lake check --help 2>&1 | head -n 80 || true
+            for outil in leanchecker con-leche con-ron lean4lean nanoda_bin leanexport; do
+              echo "$outil : $(elan which "$outil" 2>/dev/null || echo absent)"
+            done
+          } | tee "$RUNNER_TEMP/aide.txt"
+          {
+            echo "### Ce que cette version de Lean sait faire"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/aide.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Préparer le bac à sable
         # « lake check » enferme ce qu'il relit dans un bac à sable, bubblewrap. Les machines de GitHub
@@ -98,12 +110,26 @@ jobs:
       - name: Le noyau de Lean, par « lake check »
         run: |
           set -euo pipefail
+          debut=$(date +%s)
           lake check 2>&1 | tee "$RUNNER_TEMP/lake_check.txt"
+          {
+            echo "### « lake check » a accepté Stepanov4.lean, SommePremiers.lean et Minoration.lean"
+            echo
+            echo "Durée : $(( ($(date +%s) - debut) / 60 )) minutes. Les dernières lignes de sa sortie :"
+            echo
+            echo '```'
+            tail -n 25 "$RUNNER_TEMP/lake_check.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Les autres noyaux, par « lake check --paranoid »
+        # seulement quand le contrôle est lancé à la main : cette commande n'avait pas fini en trois heures
+        if: github.event_name == 'workflow_dispatch'
+        timeout-minutes: 320
         run: |
           set -euo pipefail
-          lake check --paranoid 2>&1 | tee "$RUNNER_TEMP/lake_check_paranoid.txt"
+          date -u +"début : %H:%M UTC" | tee "$RUNNER_TEMP/lake_check_paranoid.txt"
+          lake check --paranoid 2>&1 | tee -a "$RUNNER_TEMP/lake_check_paranoid.txt"
           {
             echo "### « lake check --paranoid » a accepté Stepanov4.lean, SommePremiers.lean et Minoration.lean"
             echo
@@ -114,4 +140,17 @@ jobs:
             echo '```'
             echo
             echo "Ce contrôle relit des preuves sur des courbes, sur des sommes de nombres premiers et sur des factorielles. Il ne relit pas les énoncés, et ne dit rien de l'hypothèse de Riemann."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Où « lake check --paranoid » en était
+        # écrit dans le résumé les dernières lignes de sa sortie, qu'il ait fini ou non
+        if: always() && github.event_name == 'workflow_dispatch'
+        run: |
+          {
+            echo "### Les dernières lignes de « lake check --paranoid », qu'il ait fini ou non"
+            echo
+            echo '```'
+            tail -n 60 "$RUNNER_TEMP/lake_check_paranoid.txt" 2>/dev/null || echo "aucune sortie"
+            date -u +"relevé : %H:%M UTC"
+            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

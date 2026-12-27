@@ -87,6 +87,8 @@ Ce que ce succès établit : une machine qui n'est pas la nôtre, partie de rien
 
 **Depuis le 26 décembre au soir**, il en relit six, et attend 59 réponses : `Minoration.lean` s'y ajoute. Le script n'a changé que pour cela ; il a été essayé de la même façon, avec un faux Lean. Nous ne savons pas, d'ici, ce qu'a donné le lancement précédent : l'image plus bas le dit.
 
+**Lu le 27 décembre 2026 sur la page Actions du dépôt :** les trois lancements du 26 décembre ont réussi. Le n° 3, avec cinq fichiers et 53 réponses attendues, en 3 minutes 50 secondes ; le n° 4 en 2 minutes 52 secondes ; le n° 5, avec six fichiers et 59 réponses attendues, en 3 minutes 54 secondes. Le script modifié marche donc avec le vrai Lean.
+
 Ce qu'il n'établit pas :
 
 - **Ce n'est pas un second regard.** C'est le même programme, Lean, dans la même version. Une erreur de Lean lui-même passerait deux fois. Un second contrôle, à l'essai, veut y répondre : voir « Un second noyau » plus bas.
@@ -109,6 +111,8 @@ Depuis le 26 décembre 2026, un second contrôle automatique est en place : [`..
 
 - **Ce que dit la documentation de Lean.** `lake check` construit le projet dans un bac à sable, l'exporte, et rejoue le résultat dans un noyau, en refusant tout axiome qui n'est pas l'un des trois ordinaires. Avec `--paranoid`, il emploie en plus les vérificateurs livrés avec Lean. Pour Lean 4.35.0, la documentation de l'action officielle de Lean (version 1.8.0) en nomme cinq : `leanchecker-paranoid`, `con-leche`, `con-ron`, `lean4lean` et `nanoda`. Les deux derniers sont des noyaux écrits indépendamment de celui de Lean, l'un en Lean, l'autre en Rust.
 - **Ce que nous ne savons pas.** Ce contrôle n'a jamais été essayé : il n'y a pas de Lean ici. Nous ne savons pas s'il démarre sur une machine de GitHub, combien de temps il prend, ni jusqu'où il remonte dans Mathlib. Son journal le dira.
+- **Ce que ses deux premiers lancements ont donné** (lu le 27 décembre 2026 sur la page Actions). Le bac à sable démarre sur une machine de GitHub, et `lake check` a réussi sur les trois fichiers. `lake check --paranoid` tournait encore au bout de trois heures, la limite que nous lui avions donnée : le lancement a été arrêté. Aucun autre noyau n'a donc rendu de verdict. Ce n'est pas un refus. Le premier lancement, lui, avait été annulé par le suivant au bout d'une heure. Les journaux détaillés demandent une connexion à GitHub : nous ne les avons pas lus.
+- **Ce qui a changé le 27 décembre.** À chaque changement du dossier, le contrôle ne lance plus que `lake check`. La commande longue, `--paranoid`, ne part que si on lance le contrôle à la main, depuis l'onglet Actions, avec cinq heures vingt devant elle. Chaque étape écrit un résumé sur la page du lancement, lisible sans connexion : l'aide de la commande, les vérificateurs présents, les dernières lignes de chaque sortie.
 - **Trois fichiers seulement** (deux jusqu'au 26 décembre au soir). Il fait relire `Stepanov4.lean`, `SommePremiers.lean` et `Minoration.lean`. `Stepanov4.lean` contient les trois autres fichiers `Stepanov` : les relire ensemble définirait quatre fois les mêmes noms.
 - **Ce qu'il change sur la machine de GitHub.** Il y installe le bac à sable `bubblewrap`, et y lève une restriction qui l'empêche de démarrer, comme la documentation l'indique. Cette machine est jetable : elle est détruite à la fin. Comme le premier contrôle, il n'a que le droit de lire le dépôt, n'emploie aucun secret, et ne se lance pas sur les propositions de modification venues d'autres comptes.
 
@@ -116,7 +120,7 @@ Son dernier résultat, en direct :
 
 [![Second noyau](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/noyaux.yml/badge.svg)](https://github.com/GEREMIAA/Riemann_Other_Ways/actions/workflows/noyaux.yml)
 
-- **Si l'image dit « passing »**, d'autres programmes que Lean ont accepté les preuves de ces fichiers. Ce serait un second regard sur les preuves ; pas sur les énoncés, et rien sur ζ. Avant d'en dire plus, il faudra lire son journal : quels vérificateurs ont tourné, et sur quoi.
+- **Si l'image dit « passing »**, il faut regarder de quel lancement il s'agit. Après un simple changement du dossier, seule `lake check` a tourné : c'est encore le noyau de Lean, par un autre chemin. Après un lancement à la main qui réussit, d'autres programmes que Lean ont accepté les preuves de ces fichiers. Ce serait un second regard sur les preuves ; pas sur les énoncés, et rien sur ζ. Avant d'en dire plus, il faudra lire son journal : quels vérificateurs ont tourné, et sur quoi.
 - **Si elle dit « failing », ou rien**, ce contrôle ne dit rien : un échec peut venir de son réglage plutôt que des preuves.
 
 ## Ce que ce dépôt ne fait pas
