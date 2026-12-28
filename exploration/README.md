@@ -33,6 +33,8 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 > **Mise à jour du 27 décembre 2026, en fin de soirée.** Le même quotient vaut pour les autres réseaux du lemme : Lean l'accepte, à la première lecture. Un seul énoncé couvre maintenant la ligne et les autres réseaux, le cas cristallin et le cas modéré. La preuve n'est pas récrite, et la fenêtre ne change pas (« Les autres réseaux : le même quotient pour tout le lemme »). L'essai des autres noyaux est lancé ; son résultat n'est pas connu. Rien de cela ne démontre l'hypothèse.
 >
 > **Mise à jour du 28 décembre 2026.** Un second noyau a répondu. Le vérificateur lean4lean, un autre programme que le noyau de Lean, a relu les trois fichiers du dossier et tout ce dont ils dépendent dans Mathlib, soit 712 513 déclarations, et il accepte. Le vérificateur suivant, nanoda, a été tué en route ; deux autres n'ont pas commencé. Les énoncés, eux, ne sont relus par personne (« Un second noyau a répondu : lean4lean accepte »). Rien de cela ne démontre l'hypothèse.
+>
+> **Mise à jour du 28 décembre 2026, après-midi.** Second essai des autres noyaux : lean4lean accepte encore ; nanoda a étouffé la machine de GitHub, malgré la mémoire d'échange. Il n'y a toujours qu'un autre noyau qui ait répondu pour les fichiers du dossier. Pour la preuve de novembre, les cinq vérificateurs avaient accepté dès le 19 décembre, sur notre machine. Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -4510,7 +4512,7 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 - **Un fragment de journal.** Nous publions les 63 dernières lignes, recopiées à la main depuis la page de GitHub. Nous n'avons pas lu le reste.
 - **Rien sur ζ.**
 
-**La suite possible.** Relancer la commande longue, pour tenter nanoda avec plus de mémoire : il suffit d'un commit dont le message contient « [autres noyaux] ». L'essai prend plusieurs heures.
+**La suite possible.** Relancer la commande longue, pour tenter nanoda avec plus de mémoire : il suffit d'un commit dont le message contient « [autres noyaux] ». L'essai prend plusieurs heures. *Depuis :* l'essai a été refait le 28 décembre. lean4lean accepte une seconde fois les 712 513 déclarations. nanoda, lui, a étouffé la machine au bout de cinquante minutes, malgré 26 Go d'échange : GitHub a perdu le contact avec elle. Ces machines n'ont pas la mémoire qu'il lui faut pour un export de cette taille. L'autre voie serait l'outil de comparaison du 19 décembre, qui n'exporte que ce dont des théorèmes nommés dépendent ; elle n'est pas essayée.
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 

@@ -24,6 +24,10 @@
 # strict, lean4lean a accepté les trois fichiers. Le vérificateur suivant, nanoda, a été tué en route.
 # Depuis : la machine reçoit de la mémoire d'échange, et chaque vérificateur laisse une annotation
 # quand il commence et quand il accepte, pour qu'un arrêt brutal ne fasse plus perdre ce qui précède.
+# Le 28 décembre, second essai : lean4lean accepte encore ; nanoda, même avec 26 Go d'échange, a rendu
+# la machine injoignable au bout de cinquante minutes. Ces machines n'ont pas la mémoire qu'il lui faut
+# pour 712 513 déclarations. L'étape d'aide écrit maintenant aussi l'aide de « lake comparator », l'outil
+# qui n'exporte que ce dont des théorèmes nommés dépendent : c'est la piste pour la suite.
 name: Second noyau
 
 on:
@@ -98,6 +102,12 @@ jobs:
             echo
             echo '```'
             cat "$RUNNER_TEMP/aide.txt"
+            echo '```'
+            echo
+            echo "### L'aide de « lake comparator »"
+            echo
+            echo '```'
+            lake help comparator 2>&1 | head -n 200 || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
