@@ -4489,7 +4489,7 @@ Programme : [`calculs/autres_reseaux.py`](calculs/autres_reseaux.py) (le contr�
 
 - **Trois fichiers relus** : `Stepanov4.lean`, qui contient les trois autres fichiers sur les courbes, `SommePremiers.lean`, et `Minoration.lean`. Tous leurs théorèmes y passent, dont les seize énoncés d'arithmétique du 26 décembre.
 - **Ce que le journal montre de `lean4lean`.** Il signale 53 déclarations de Mathlib qui lui ont pris plus de temps que les autres, puis écrit qu'il a contrôlé 712 513 déclarations et qu'il accepte.
-- **L'arrêt de `nanoda`.** Le processus a reçu un signal d'arrêt, deux heures environ après le début de la commande longue. Ce n'était pas la limite de temps. Nous supposons que la machine de GitHub a manqué de mémoire ; nous ne l'avons pas vérifié.
+- **L'arrêt de `nanoda`.** Le processus a reçu un signal d'arrêt, deux heures environ après le début de la commande longue. Ce n'était pas la limite de temps. Nous supposons que la machine de GitHub a manqué de mémoire ; nous ne l'avons pas vérifié. *Précision du 28 décembre :* le 19 décembre, sur notre machine, nanoda avait fini avec 10 Go pour la preuve de novembre. L'outil d'alors n'exportait que ce dont les cinq théorèmes dépendent, 204 583 déclarations. Celui-ci exporte tout ce que nos fichiers importent, 712 513 : c'est sans doute ce qui fait la différence.
 - **L'étape qui devait noter où en était la commande a été sautée.** Sans le journal recopié, nous n'aurions pas su que lean4lean avait fini.
 
 **Ce que cela vaut.** Avant ce lancement, tout ce qui avait accepté nos preuves employait le même programme : le noyau de Lean, sur notre machine puis sur celles de GitHub. Un second programme les accepte maintenant. Il a ses limites, que la section suivante donne.
@@ -4506,7 +4506,7 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 - **Un seul autre noyau.** `nanoda`, le seul des quatre qui ne doive rien au langage Lean, n'a pas répondu.
 - **`lean4lean` est écrit en Lean.** Il est compilé par Lean, et il lit l'export que Lean a produit. Une erreur dans le compilateur ou dans l'export lui échapperait comme au noyau.
 - **Les énoncés ne sont pas relus.** Un noyau contrôle qu'une preuve démontre son énoncé, pas que l'énoncé dit ce que nous croyons. Aucun mathématicien ne les a relus.
-- **Pas la preuve de novembre.** Ce contrôle ne relit que les fichiers du dossier qui n'importent que Mathlib. Les fichiers d'appoint qui citent la preuve de novembre, et cette preuve elle-même, n'y passent pas.
+- **Pas la preuve de novembre.** Ce contrôle ne relit que les fichiers du dossier qui n'importent que Mathlib. Les fichiers d'appoint qui citent la preuve de novembre, et cette preuve elle-même, n'y passent pas. *Précision du 28 décembre :* la preuve de novembre, elle, a déjà été rejouée par ces vérificateurs, tous les cinq, le 19 décembre, sur notre machine, avec l'outil officiel de comparaison (« La démonstration, revérifiée sur notre machine »). Ce contrôle-ci n'y ajoute rien et n'y retire rien.
 - **Un fragment de journal.** Nous publions les 63 dernières lignes, recopiées à la main depuis la page de GitHub. Nous n'avons pas lu le reste.
 - **Rien sur ζ.**
 
