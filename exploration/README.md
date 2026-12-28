@@ -37,6 +37,8 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 > **Mise à jour du 28 décembre 2026, après-midi.** Second essai des autres noyaux : lean4lean accepte encore ; nanoda a étouffé la machine de GitHub, malgré la mémoire d'échange. Il n'y a toujours qu'un autre noyau qui ait répondu pour les fichiers du dossier. Pour la preuve de novembre, les cinq vérificateurs avaient accepté dès le 19 décembre, sur notre machine. Rien de cela ne démontre l'hypothèse.
 >
 > **Mise à jour du 28 décembre 2026, au soir.** Pour donner moins à relire aux vérificateurs, le dossier présente maintenant seize de ses énoncés sous la forme d'un défi, comme la preuve de novembre le fait pour les siens. L'essai est en place ; il n'a pas été essayé (« Un défi pour tous les vérificateurs : l'essai est en place »). Rien de cela ne démontre l'hypothèse.
+>
+> **Mise à jour du 28 décembre 2026, en fin d'après-midi.** Le défi est relevé, du premier coup. Les cinq vérificateurs livrés avec Lean acceptent les seize énoncés d'arithmétique du dossier : nanoda, lean4lean, con-leche, con-ron et le noyau de Lean. L'export ne compte plus que 27 166 déclarations. Les énoncés sur les courbes n'y sont pas encore (« Le défi est relevé : cinq vérificateurs acceptent seize énoncés du dossier »). Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -4507,7 +4509,7 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 
 **Ce que ça ne montre pas.**
 
-- **Un seul autre noyau.** `nanoda`, le seul des quatre qui ne doive rien au langage Lean, n'a pas répondu.
+- **Un seul autre noyau.** `nanoda`, le seul des quatre qui ne doive rien au langage Lean, n'a pas répondu. *Depuis :* il a répondu, pour seize énoncés (« Le défi est relevé : cinq vérificateurs acceptent seize énoncés du dossier »).
 - **`lean4lean` est écrit en Lean.** Il est compilé par Lean, et il lit l'export que Lean a produit. Une erreur dans le compilateur ou dans l'export lui échapperait comme au noyau.
 - **Les énoncés ne sont pas relus.** Un noyau contrôle qu'une preuve démontre son énoncé, pas que l'énoncé dit ce que nous croyons. Aucun mathématicien ne les a relus.
 - **Pas la preuve de novembre.** Ce contrôle ne relit que les fichiers du dossier qui n'importent que Mathlib. Les fichiers d'appoint qui citent la preuve de novembre, et cette preuve elle-même, n'y passent pas. *Précision du 28 décembre :* la preuve de novembre, elle, a déjà été rejouée par ces vérificateurs, tous les cinq, le 19 décembre, sur notre machine, avec l'outil officiel de comparaison (« La démonstration, revérifiée sur notre machine »). Ce contrôle-ci n'y ajoute rien et n'y retire rien.
@@ -4524,7 +4526,7 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 
 - **C'est ce que fait l'outil du 19 décembre.** Comparator n'exporte que ce dont des théorèmes nommés dépendent. Pour la preuve de novembre, cela faisait 204 583 déclarations, et les cinq vérificateurs avaient fini sur notre machine. Notre contrôle en exportait 712 513.
 - **Un essai est en place**, pour les seize énoncés d'arithmétique du dossier. Il n'a pas été essayé : il n'y a pas de Lean ici.
-- **Ce n'est pas encore un résultat.**
+- **Ce n'est pas encore un résultat.** *Depuis :* c'en est un (« Le défi est relevé : cinq vérificateurs acceptent seize énoncés du dossier »).
 - **Rien ici ne démontre l'hypothèse de Riemann.** Ces énoncés parlent de sommes de nombres premiers et de factorielles.
 
 **Ce qui est ajouté.**
@@ -4541,9 +4543,47 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 - **Où il tourne.** Dans un second travail du contrôle « Second noyau », à chaque changement des fichiers Lean, à côté du premier.
 - **Les énoncés sur les courbes n'y sont pas.** Ils s'appuient sur des définitions du dossier, qu'il faudrait redonner dans le défi.
 
-**Ce que nous ne savons pas.** Si la commande démarre sur une machine de GitHub ; si Lean accepte le défi et la réponse tels qu'ils sont écrits ; si l'export est assez petit pour nanoda. La page du lancement le dira.
+**Ce que nous ne savons pas.** Si la commande démarre sur une machine de GitHub ; si Lean accepte le défi et la réponse tels qu'ils sont écrits ; si l'export est assez petit pour nanoda. La page du lancement le dira. *Depuis :* les trois réponses sont oui (« Le défi est relevé : cinq vérificateurs acceptent seize énoncés du dossier »).
 
 **Ce que ça ne montrerait pas, même réussi.** Que ces énoncés disent ce que nous croyons : un vérificateur contrôle les preuves, pas le sens. Et rien sur ζ.
+
+## Le défi est relevé : cinq vérificateurs acceptent seize énoncés du dossier
+
+**La question.** Le dossier avait présenté seize de ses énoncés sous la forme d'un défi, pour donner moins à relire aux vérificateurs. L'essai n'avait jamais tourné. Qu'a-t-il donné ?
+
+**La réponse courte.**
+
+- **Il a réussi du premier coup.** Lean a accepté le défi et la réponse tels qu'ils étaient écrits, sans Lean.
+- **Les cinq vérificateurs acceptent**, nanoda compris. C'est le premier verdict, pour des fichiers du dossier, d'un noyau qui ne doit rien au langage Lean.
+- **L'export est vingt-six fois plus petit** : 27 166 déclarations, au lieu de 712 513. Le travail a pris moins de cinq minutes.
+- **Ce sont seize énoncés d'arithmétique**, sur des sommes de nombres premiers et sur des factorielles. Les énoncés sur les courbes n'y sont pas.
+- **Rien ici ne démontre l'hypothèse de Riemann.**
+
+**Ce qui a été lu.** Le neuvième lancement du contrôle « Second noyau », le 28 décembre 2026, sur sa page. La fin de la sortie de la commande est publiée : [`verification/journal_defi.txt`](verification/journal_defi.txt).
+
+| Vérificateur | Ce qu'il a répondu |
+|---|---|
+| nanoda, un noyau écrit en Rust | accepte, deux fois |
+| le noyau de Lean, en mode strict | accepte |
+| lean4lean, une transcription du noyau en Lean | accepte, 27 163 déclarations |
+| con-leche, un noyau écrit en Lean avec une preuve qu'il n'accepte jamais une contradiction | accepte, 27 166 déclarations |
+| con-ron, sa transcription en Rust | accepte, 27 166 déclarations |
+| le noyau de Lean, par défaut | accepte |
+
+- **Avant les vérificateurs**, l'outil a construit le défi et la réponse dans son bac à sable, et comparé chaque énoncé de la réponse à celui du défi. Il n'a signalé aucune différence.
+- **Les axiomes.** Quinze énoncés emploient les trois axiomes ordinaires ; le seizième, deux seulement.
+- **C'est la même commande, et la même dernière ligne**, que pour la preuve de novembre le 19 décembre : « Your solution is okay! ».
+
+**Ce que cela vaut.** Pour ces seize énoncés, la confiance ne repose plus sur un seul programme. Et qui veut savoir ce qui est affirmé n'a qu'un fichier d'une centaine de lignes à lire, [`lean/Defi.lean`](lean/Defi.lean), qui n'importe que Mathlib.
+
+**Ce que ça ne montre pas.**
+
+- **Le sens des énoncés.** Les vérificateurs contrôlent que les preuves démontrent le défi. Que le défi dise ce que nous croyons reste à la charge de qui le lit.
+- **Les autres fichiers.** Les énoncés sur les courbes ne sont pas dans le défi. Pour eux, un seul autre noyau a répondu, lean4lean.
+- **Les fichiers d'appoint.** Ceux qui citent la preuve de novembre ne passent par aucun de ces contrôles ; Lean les a acceptés sur notre machine, et nous retrouvons leurs empreintes.
+- **Rien sur ζ.**
+
+**La suite possible.** Ajouter au défi les quatre énoncés sur les courbes, en y redonnant leurs définitions.
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
@@ -4713,7 +4753,7 @@ Ce que toute cette exploration montre, et ce qu'elle ne montre pas.
 17. **Les doubles premiers plus loin, et d'autres règles de retenue.** Pousser les deux cribles jusqu'à 2⁴⁴ (quelques heures) pour voir les fuites continuer de s'éteindre ; refaire l'expérience en base 3 ; et essayer d'autres règles, comme 1 + 1 = X² + X³, qui donne les entiers de Gauss écrits en base −1 + i.
 18. **Aller voir là où ça force.** Chercher, avec l'algorithme LLL, des hauteurs où les ondes des premiers nombres premiers s'alignent, et y calculer ζ directement, comme Odlyzko puis Bober et Hiary : c'est là que |Z| est le plus grand et que les zéros sont le plus bousculés. Vers 10¹⁵, une fenêtre demande quelques minutes.
 19. **Les sentinelles plus haut.** Calculer la sentinelle des 30 836 paires serrées relevées jusqu'à 10⁸ (il faut la formule de Riemann–Siegel hors de la droite), et tester sur elles la loi que les matrices aléatoires prévoient pour leurs distances à la droite (Dueñez, Farmer et leurs coauteurs). Et faire passer à la pièce mauvaise les autres contrôles de la liste : d'après sa première paire fautive, ses coefficients de Li devraient devenir négatifs vers n ≈ 300 000 (notre estimation).
-20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. La constante de cette erreur a été calculée à part, et la méthode de Stepanov, dont la preuve dit descendre, exécutée sur des courbes. Les deux énoncés qui manquaient ont été lus : la comparaison indécise est une vraie contrainte, avec une réserve, et Lean a accepté trois phrases du dossier sur les zéros de ζ. Les cinq pièces ont été lues, et sept briques de Stepanov sont démontrées dans Lean. Puis les treize énoncés et le théorème : la borne de Stepanov sur le corps à p éléments est démontrée dans Lean. Puis la même borne sur tout corps fini de caractéristique impaire. Les deux lemmes sur les poids sont lus, et un fichier de projet est publié. Lean a été relancé sur ces fichiers par une machine de GitHub, avec succès. Le ½ de la preuve de novembre a une réponse partielle : un bras de levier, un étau, et un bord que les ondes des zéros imposent. La perte locale est reprise : Lean accepte le lemme récrit cas par cas, et corrige notre lecture sur un point. La somme de son troisième cas est bornée dans Lean, puis la perte permise et le besoin entier, puis leur quotient pour la ligne, puis pour tous les réseaux du lemme. Un essai de second noyau est en place : sa première commande réussit, la seconde n'a pas fini en trois heures. Depuis, un autre noyau, lean4lean, a accepté les preuves du dossier ; un troisième a été tué en route. Restent, de ce côté : comparer les empreintes des exports, et, bien plus loin, écrire la fonction zêta de ces courbes.
+20. **Lire la démonstration.** Suivre le cahier d'exercices de Paul Nelson, feuille par feuille, en refaisant chaque cas d'école par le calcul comme on l'a fait pour le sinus lemniscatique : le déterminant des nombres premiers 4k + 1 (un produit de différences d'entiers de Gauss), puis une chaîne de deux ou trois maillons. Et faire vérifier par Lean les énoncés démontrés de la note `demontre.pdf` : ce serait le même geste, en petit. Depuis : le premier chaînon (le critère à sens unique, par le théorème de Landau) est regardé par le calcul, avec des sommes jusqu'à 10¹⁵ ; restent le second déterminant et la chaîne, calculer à part la constante du critère, et la regarder pour d'autres d. La version courte a été revérifiée sur notre machine les 18 et 19 décembre ; les définitions de Mathlib derrière les cinq énoncés ont été lues le 19. Le fond et le neuf ont été mesurés le même jour. L'erreur que la preuve majore a été lue dans Lean : c'est notre R(y). Le plan écrit par les auteurs a été lu et comparé à nos six étapes. Un essai dans une copie a montré où la preuve a besoin que la chaîne ne dépasse pas √x : cinq comparaisons de la forme m² ≤ x. Les grandeurs que ces comparaisons opposent ont été lues dans Lean, et l'essai refait du côté de la borne basse. L'origine de leur facteur m a été cherchée dans les énoncés : un budget partagé entre les m relèvements, et un compte voisin de m pour chacun. Les trois pièces qui manquaient à ce relevé ont été lues : deux comparaisons doivent leur m² à un arrondi, que Lean a affiché ; trois sont de vraies contraintes ; une reste indécise, après une erreur de lecture corrigée. La constante de cette erreur a été calculée à part, et la méthode de Stepanov, dont la preuve dit descendre, exécutée sur des courbes. Les deux énoncés qui manquaient ont été lus : la comparaison indécise est une vraie contrainte, avec une réserve, et Lean a accepté trois phrases du dossier sur les zéros de ζ. Les cinq pièces ont été lues, et sept briques de Stepanov sont démontrées dans Lean. Puis les treize énoncés et le théorème : la borne de Stepanov sur le corps à p éléments est démontrée dans Lean. Puis la même borne sur tout corps fini de caractéristique impaire. Les deux lemmes sur les poids sont lus, et un fichier de projet est publié. Lean a été relancé sur ces fichiers par une machine de GitHub, avec succès. Le ½ de la preuve de novembre a une réponse partielle : un bras de levier, un étau, et un bord que les ondes des zéros imposent. La perte locale est reprise : Lean accepte le lemme récrit cas par cas, et corrige notre lecture sur un point. La somme de son troisième cas est bornée dans Lean, puis la perte permise et le besoin entier, puis leur quotient pour la ligne, puis pour tous les réseaux du lemme. Un essai de second noyau est en place : sa première commande réussit, la seconde n'a pas fini en trois heures. Depuis, un autre noyau, lean4lean, a accepté les preuves du dossier ; un troisième a été tué en route. Puis les cinq vérificateurs, celui-là compris, ont accepté seize énoncés du dossier présentés comme un défi. Restent, de ce côté : comparer les empreintes des exports, et, bien plus loin, écrire la fonction zêta de ces courbes.
 21. **La phrase des jumeaux, plus loin.** Le crible `calculs/phrase_jumeaux.c` suit l'écart à chaque paire ; il est allé ici jusqu'à 10¹³ en quelques heures sur deux cœurs, et 10¹⁴ en demanderait dix fois plus. Écrire la même phrase pour les motifs de cinq et six nombres premiers, pousser tous les cribles d'une décade, lire l'article de Wolf sur sa marche au hasard (1998), et chercher la constante de la phrase audacieuse que les ondes des zéros laissent attendre.
 22. **L'analogique, pour de vrai.** Construire la machine de van der Pol : un disque de carton à vingt dents, une photodiode, une carte son, et la transformée de Fourier d'un ordinateur à la place de son circuit. La largeur du nuage des écarts (0,49 en 10⁷) est maintenant suivie jusqu'à 10¹³ (section « Que vaut un tirage au hasard ? ») ; il reste à chercher d'où elle vient. Faire vérifier par Lean l'identité de la somme des écarts, puis la course des jumeaux et des cousins jusqu'à une borne.
 23. **Les liens entre les écarts, plus loin.** Refaire la mesure à d'autres hauteurs (10⁹, 10¹⁵) pour voir le lien décroître comme 1/ln x. Pousser le calcul jusqu'à la largeur des cases du grand crible. L'écrire pour les triplets et les quadruplets, où il faudrait Hardy et Littlewood pour cinq à huit nombres premiers. Chercher le couple d'écarts le plus lié.
