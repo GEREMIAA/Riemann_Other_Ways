@@ -39,6 +39,8 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 > **Mise à jour du 28 décembre 2026, au soir.** Pour donner moins à relire aux vérificateurs, le dossier présente maintenant seize de ses énoncés sous la forme d'un défi, comme la preuve de novembre le fait pour les siens. L'essai est en place ; il n'a pas été essayé (« Un défi pour tous les vérificateurs : l'essai est en place »). Rien de cela ne démontre l'hypothèse.
 >
 > **Mise à jour du 28 décembre 2026, en fin d'après-midi.** Le défi est relevé, du premier coup. Les cinq vérificateurs livrés avec Lean acceptent les seize énoncés d'arithmétique du dossier : nanoda, lean4lean, con-leche, con-ron et le noyau de Lean. L'export ne compte plus que 27 166 déclarations. Les énoncés sur les courbes n'y sont pas encore (« Le défi est relevé : cinq vérificateurs acceptent seize énoncés du dossier »). Rien de cela ne démontre l'hypothèse.
+>
+> **Mise à jour du 28 décembre 2026, dans la soirée.** Un second défi est en place, pour dix-sept énoncés sur les courbes : la borne de Stepanov, l'exposant ½ sur les corps finis, la borne des sommes du caractère quadratique. Il n'a pas été essayé (« Un second défi, pour les courbes : l'essai est en place »). Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -4541,7 +4543,7 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 - **Ce que l'outil doit faire**, d'après sa notice : comparer chaque énoncé de la réponse à celui du défi ; contrôler que les preuves n'emploient que les axiomes permis ; exporter ce dont ces énoncés dépendent ; le faire relire par le noyau de Lean et par les quatre autres vérificateurs.
 - **Ce que cela apporterait de plus.** Le défi tient en une centaine de lignes et n'importe que Mathlib. Qui le lit sait ce qui est affirmé, sans ouvrir une seule preuve.
 - **Où il tourne.** Dans un second travail du contrôle « Second noyau », à chaque changement des fichiers Lean, à côté du premier.
-- **Les énoncés sur les courbes n'y sont pas.** Ils s'appuient sur des définitions du dossier, qu'il faudrait redonner dans le défi.
+- **Les énoncés sur les courbes n'y sont pas.** Ils s'appuient sur des définitions du dossier, qu'il faudrait redonner dans le défi. *Depuis :* c'était trop dire. Dix-sept d'entre eux se disent avec Mathlib seul, et un second défi les présente (« Un second défi, pour les courbes : l'essai est en place »).
 
 **Ce que nous ne savons pas.** Si la commande démarre sur une machine de GitHub ; si Lean accepte le défi et la réponse tels qu'ils sont écrits ; si l'export est assez petit pour nanoda. La page du lancement le dira. *Depuis :* les trois réponses sont oui (« Le défi est relevé : cinq vérificateurs acceptent seize énoncés du dossier »).
 
@@ -4583,7 +4585,64 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 - **Les fichiers d'appoint.** Ceux qui citent la preuve de novembre ne passent par aucun de ces contrôles ; Lean les a acceptés sur notre machine, et nous retrouvons leurs empreintes.
 - **Rien sur ζ.**
 
-**La suite possible.** Ajouter au défi les quatre énoncés sur les courbes, en y redonnant leurs définitions.
+**La suite possible.** Ajouter au défi les quatre énoncés sur les courbes, en y redonnant leurs définitions. *Depuis :* un second défi est en place, pour dix-sept énoncés, sans définition à redonner (« Un second défi, pour les courbes : l'essai est en place »).
+
+## Un second défi, pour les courbes : l'essai est en place
+
+**La question.** Les cinq vérificateurs ont accepté seize énoncés d'arithmétique du dossier. Les énoncés sur les courbes n'étaient pas dans ce défi. Peut-on les présenter de la même façon ?
+
+**La réponse courte.**
+
+- **Oui, pour dix-sept d'entre eux, et sans rien redéfinir.** Nous avions écrit qu'il faudrait redonner des définitions du dossier. C'était trop dire : dix-sept des trente-six énoncés nommés du fichier se disent avec Mathlib seul.
+- **Les résultats y sont tous** : la borne de Stepanov, l'exposant ½ sur tout corps fini de caractéristique impaire, la borne des sommes du caractère quadratique.
+- **Les autres énoncés servent dans leurs preuves.** Ils parlent de polynômes auxiliaires définis par le dossier. D'après le texte du fichier, dix-huit des dix-neuf sont appelés par les preuves des dix-sept.
+- **Un essai est en place. Ce n'est pas encore un résultat** : il n'y a pas de Lean ici.
+- **Rien ici ne démontre l'hypothèse de Riemann.** Ces énoncés parlent de courbes sur des corps finis.
+
+**Les dix-sept énoncés.** Ici f est un polynôme de degré impair d, q est le nombre d'éléments du corps, N est le nombre de points de la courbe y² = f(x), et χ est le caractère quadratique de Mathlib.
+
+| Énoncé | Ce qu'il dit |
+|---|---|
+| `exposant_un_demi` | sur tout corps fini de caractéristique impaire, N s'écarte de q d'au plus 5·d·√q |
+| `sur_les_extensions` | la même borne, sur les corps à pⁿ éléments que Mathlib construit |
+| `exposant_un_demi_premier` | la même, modulo un nombre premier impair |
+| `somme_de_caracteres` | la somme des χ(f(x)) vaut au plus 5·d·√q, en valeur absolue |
+| `points_et_caractere` | N vaut q plus la somme des χ(f(x)) |
+| `borne_de_stepanov_corps` | la borne de Stepanov sur tout corps fini de caractéristique impaire, avec une multiplicité à choisir |
+| `borne_de_stepanov` | la même, modulo p |
+| `comptage`, `comptage_q` | le décompte des points, abscisse par abscisse |
+| `un_signe`, `un_signe_q` | le cœur de la méthode : un nombre d'abscisses, borné par un degré |
+| `arithmetique` | le choix des deux paramètres de la méthode |
+| `bloc_dominant`, `bloc_dominant_q` | le degré d'une somme de blocs |
+| `puissances_de_X`, `multiplicite_hasse` | deux faits sur les dérivées de Hasse |
+| `sommes_de_puissances` | des nombres complexes dont les sommes de puissances restent sous C·Rⁿ sont de module au plus R |
+
+**Ce qui est ajouté.**
+
+| Fichier | Ce que c'est |
+|---|---|
+| [`lean/DefiCourbes.lean`](lean/DefiCourbes.lean) | le second défi : les dix-sept énoncés, mot pour mot, sans leurs preuves ; il n'importe que Mathlib |
+| [`lean/ReponseCourbes.lean`](lean/ReponseCourbes.lean) | la réponse : les mêmes énoncés, chacun démontré par le théorème du quatrième fichier sur les courbes qui porte son nom |
+| [`lean/comparator_courbes.json`](lean/comparator_courbes.json) | la liste des dix-sept noms, et les trois axiomes permis |
+| [`calculs/second_defi.py`](calculs/second_defi.py) | le tri des énoncés, le contrôle du défi et de la réponse, et ce que les preuves appellent |
+
+- **Le programme du premier défi écrit maintenant les six fichiers.** Il recopie chaque énoncé, et refuse celui qui nommerait une déclaration du dossier. Les trois fichiers du premier défi n'ont pas changé d'un caractère.
+- **Où il tourne.** Dans le même travail du contrôle « Second noyau », après le premier défi, et même si celui-ci échouait. La machine reçoit 12 Go de mémoire d'échange ; la commande a quatre heures.
+- **Ce que les preuves appellent.** En suivant les noms cités dans le texte, on atteint 117 des 119 déclarations du fichier, et 42 des 43 théorèmes dont les quatre fichiers demandent les axiomes. Le seul qui manque dit que le théorème général redonne le cas modulo p ; rien ne s'en sert. C'est une lecture de texte : ce que l'outil exportera vraiment, seul le lancement le dira.
+
+**Ce que nous ne savons pas.**
+
+- **Si Lean accepte les deux fichiers.** Deux nouveautés par rapport au premier défi : neuf énoncés valent pour tout univers de types, et quinze demandent une structure, un corps ou un nombre premier.
+- **Comment l'option s'écrit.** La notice de l'outil l'écrit de deux façons ; l'étape essaie l'une, puis l'autre.
+- **Combien l'outil exportera, et si nanoda y tiendra.** Le premier défi exportait 27 166 déclarations ; les fichiers entiers, 712 513, et nanoda n'y tenait pas.
+
+**Ce que ça ne montrerait pas, même réussi.**
+
+- **Le sens des énoncés.** Un vérificateur contrôle les preuves. Que le défi dise ce que nous croyons reste à la charge de qui le lit.
+- **Les dix-neuf autres énoncés, un à un.** Les vérificateurs reliraient leurs preuves, là où les dix-sept s'en servent. Mais leur texte ne serait confronté à aucun défi.
+- **Rien sur ζ.** Pour les courbes, l'hypothèse de Riemann est un théorème depuis Weil (1948) ; ces énoncés en redonnent un cas, avec une moins bonne constante. Ce théorème ne dit rien de ζ.
+
+Programme : [`calculs/second_defi.py`](calculs/second_defi.py) (instantané ; sortie dans [`calculs/second_defi.txt`](calculs/second_defi.txt)).
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 

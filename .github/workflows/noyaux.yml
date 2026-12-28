@@ -31,6 +31,10 @@
 # Depuis le 28 décembre au soir, un second travail, « defi », lance cet outil sur les seize énoncés
 # d'arithmétique du dossier : Defi.lean les donne sans preuve, Reponse.lean les démontre. Il tourne à
 # chaque changement, à côté du premier travail. Il n'a pas été essayé avant d'être publié.
+# Le 28 décembre, à son premier lancement, les cinq vérificateurs ont accepté ces seize énoncés (27 166
+# déclarations exportées, moins de cinq minutes). Depuis, le même travail lance ensuite un second défi,
+# pour dix-sept énoncés sur les courbes : DefiCourbes.lean, ReponseCourbes.lean, comparator_courbes.json.
+# Ce second défi n'a pas été essayé avant d'être publié. S'il échoue, le premier garde son résultat.
 name: Second noyau
 
 on:
@@ -209,7 +213,7 @@ jobs:
   defi:
     name: Le défi, relu par tous les vérificateurs
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 300
     defaults:
       run:
         shell: bash
@@ -250,8 +254,8 @@ jobs:
           echo "Le bac à sable démarre."
 
       - name: Le défi est bien celui que le dossier fabrique
-        # fabrique_defi.py recopie les énoncés de SommePremiers.lean et de Minoration.lean ; on vérifie que
-        # Defi.lean, Reponse.lean et comparator.json sont ceux qu'il écrit
+        # fabrique_defi.py recopie les énoncés de SommePremiers.lean, de Minoration.lean et de Stepanov4.lean ;
+        # on vérifie que les six fichiers des deux défis sont ceux qu'il écrit
         run: |
           set -euo pipefail
           python3 fabrique_defi.py --verifier
@@ -301,5 +305,71 @@ jobs:
             echo
             echo '```'
             tail -n 80 "$RUNNER_TEMP/defi.txt" 2>/dev/null || echo "aucune sortie"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Donner de la mémoire d'échange à la machine
+        # Le second défi exporte plus que le premier, on ne sait pas encore combien. On ajoute 12 Go d'échange
+        # sur le second disque de la machine. Si cela échoue, on continue sans.
+        if: ${{ !cancelled() }}
+        run: |
+          noter() { t="${2:0:3500}"; t="${t//'%'/%25}"; t="${t//$'\r'/}"; t="${t//$'\n'/%0A}"; echo "::notice title=$1::$t"; }
+          if sudo fallocate -l 12G /mnt/echange_defi && sudo chmod 600 /mnt/echange_defi && sudo mkswap /mnt/echange_defi > /dev/null && sudo swapon /mnt/echange_defi; then
+            noter "machine du defi" "$(nproc) processeurs ; échange ajouté : $(free -g | sed -n 2p) ; $(free -g | sed -n 3p)"
+          else
+            noter "machine du defi" "$(nproc) processeurs ; échange non ajouté : $(free -g | sed -n 2p) ; $(free -g | sed -n 3p)"
+          fi
+
+      - name: Les dix-sept énoncés sur les courbes, par « lake comparator --paranoid »
+        # le second défi : il se lance même si le premier a échoué, pour que chacun ait son verdict.
+        # La notice de l'outil écrit l'option de deux façons ; si la première ne mène à aucun export, on essaie l'autre.
+        if: ${{ !cancelled() }}
+        timeout-minutes: 240
+        run: |
+          set -uo pipefail
+          ulimit -s unlimited || true
+          export PATH="$(dirname "$(elan which lean)"):$PATH"
+          date -u +"début : %H:%M UTC" | tee "$RUNNER_TEMP/courbes.txt"
+          juger() {
+            lake comparator "$@" --paranoid 2>&1 | tee -a "$RUNNER_TEMP/courbes.txt" | while IFS= read -r ligne; do
+              printf '%s\n' "$ligne"
+              case "$ligne" in
+                *"accepts the solution"*|*"solution is okay"*) echo "::notice title=courbes::$(date -u +%H:%M) UTC : $ligne" ;;
+              esac
+            done
+          }
+          code=0
+          juger --config=comparator_courbes.json || code=$?
+          if [ "$code" -ne 0 ] && ! grep -q "^Exporting" "$RUNNER_TEMP/courbes.txt"; then
+            echo "code $code sans aucun export : second essai, avec l'autre écriture de l'option" | tee -a "$RUNNER_TEMP/courbes.txt"
+            code=0
+            juger --config comparator_courbes.json || code=$?
+          fi
+          echo "code de sortie : $code" | tee -a "$RUNNER_TEMP/courbes.txt"
+          if [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+          echo "FINI" >> "$RUNNER_TEMP/courbes.txt"
+          {
+            echo "### « lake comparator --paranoid » a accepté les dix-sept énoncés sur les courbes"
+            echo
+            echo '```'
+            grep -v "depends on axioms" "$RUNNER_TEMP/courbes.txt" | tail -n 40
+            echo '```'
+            echo
+            echo "Ce contrôle relit des preuves sur des courbes sur des corps finis. Il ne dit rien de l'hypothèse de Riemann."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Où le second défi en était
+        if: always()
+        run: |
+          noter() { t="${2:0:3500}"; t="${t//'%'/%25}"; t="${t//$'\r'/}"; t="${t//$'\n'/%0A}"; echo "::notice title=$1::$t"; }
+          noter "fin du second defi" "Fin de la sortie du second défi, sans les lignes sur les axiomes (la dernière ligne dit FINI s'il a fini) :
+          $(if [ -f "$RUNNER_TEMP/courbes.txt" ]; then grep -v "depends on axioms" "$RUNNER_TEMP/courbes.txt" | tail -n 30; else echo "aucune sortie"; fi)"
+          {
+            echo "### La fin de la sortie du second défi, qu'il ait fini ou non"
+            echo
+            echo '```'
+            tail -n 120 "$RUNNER_TEMP/courbes.txt" 2>/dev/null || echo "aucune sortie"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

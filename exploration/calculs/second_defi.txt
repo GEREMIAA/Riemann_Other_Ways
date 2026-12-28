@@ -1,0 +1,72 @@
+Le second défi : les énoncés sur les courbes
+============================================
+
+1. Ce que Stepanov4.lean déclare
+   1849 lignes ; 119 déclarations, toutes de noms différents.
+   Les trois autres fichiers Stepanov en sont le début, mot pour mot : oui.
+   Les quatre fichiers demandent à Lean les axiomes de 43 théorèmes : 7 énoncés écrits directement,
+   et 36 énoncés nommés, de la forme « def Nom : Prop := … » puis « theorem nom : Nom ».
+   Rien dans le fichier ne change la lecture d'un énoncé ailleurs (ni instance, ni notation, ni réglage) : oui.
+
+2. Le tri des énoncés nommés
+   17 énoncés ne nomment aucune déclaration du fichier : ils se disent avec Mathlib seul.
+      borne_de_stepanov
+      bloc_dominant
+      un_signe
+      arithmetique
+      comptage
+      puissances_de_X            pour tout univers de types
+      multiplicite_hasse         pour tout univers de types
+      bloc_dominant_q            pour tout univers de types
+      un_signe_q                 pour tout univers de types
+      comptage_q                 pour tout univers de types
+      borne_de_stepanov_corps    pour tout univers de types
+      exposant_un_demi           pour tout univers de types
+      sur_les_extensions
+      points_et_caractere        pour tout univers de types
+      somme_de_caracteres        pour tout univers de types
+      exposant_un_demi_premier
+      sommes_de_puissances
+   19 énoncés nomment une déclaration du fichier : BorneDeStepanov, BorneDeStepanovCorps, opT, polyF, polyFq, polyQ, polyQq, suite.
+      regle_iteree               suite
+      derivee_de_F               polyF, suite
+      aux_points                 polyF, polyQ
+      racines_de_F               polyF, polyQ
+      degre_de_la_suite          suite
+      degre_de_Q                 polyQ
+      existence                  polyQ
+      non_nul                    polyF
+      degre_de_F                 polyF
+      regle_de_hasse             opT
+      degre_de_T                 opT
+      linearite_de_T             opT
+      aux_points_hasse           polyFq, polyQq
+      racines_hasse              polyFq, polyQq
+      degre_de_Qq                polyQq
+      existence_hasse            polyQq
+      non_nul_q                  polyFq
+      degre_de_Fq                polyFq
+      redonne_le_cas_premier     BorneDeStepanov, BorneDeStepanovCorps
+   Parmi les premiers, 9 valent pour tout univers de types, et 15 demandent une structure entre crochets
+   (un corps, un corps fini, un nombre premier). Le premier défi n'avait ni l'un ni l'autre.
+
+3. Le défi et la réponse
+   DefiCourbes.lean : 164 lignes ; il n'importe que Mathlib ; 17 énoncés, chacun suivi de sorry.
+   ReponseCourbes.lean : 181 lignes ; il n'importe que Stepanov4 ; 17 énoncés, aucun sorry ;
+      chacun est démontré par le théorème du même nom de Stepanov4.lean.
+   Le texte de chaque énoncé est, au caractère près, celui du fichier d'origine, dans le défi et dans la réponse : oui.
+   comparator_courbes.json : les 17 noms, dans l'ordre du fichier ; les trois axiomes ordinaires ; nanoda demandé.
+
+4. Ce que les preuves appellent, d'après le texte
+   En partant des 17 énoncés et en suivant les noms cités, on atteint 117 des 119 déclarations du fichier.
+   Des 43 théorèmes dont les fichiers demandent les axiomes, 42 sont atteints.
+   Non atteints : RedonneLeCasPremier, redonne_le_cas_premier.
+   Des 19 énoncés qui nomment une définition du fichier, 18 servent donc dans les preuves des 17.
+
+5. Le premier défi
+   Defi.lean        sha256 920332f3c432bc9e… : celui que les vérificateurs ont accepté le 28 décembre.
+   Reponse.lean     sha256 7bf6fbcb5b5edaf1… : celui que les vérificateurs ont accepté le 28 décembre.
+   comparator.json  sha256 a7c1d99d9d9d5534… : celui que les vérificateurs ont accepté le 28 décembre.
+
+Ce que ce programme ne dit pas : si Lean accepte le second défi et sa réponse. Il n'y a pas de Lean ici.
+Ces énoncés parlent de courbes sur des corps finis. Rien ici ne démontre l'hypothèse de Riemann.

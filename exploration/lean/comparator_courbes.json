@@ -1,0 +1,30 @@
+{
+  "challenge_module": "DefiCourbes",
+  "solution_module": "ReponseCourbes",
+  "theorem_names": [
+    "DefiCourbes.borne_de_stepanov",
+    "DefiCourbes.bloc_dominant",
+    "DefiCourbes.un_signe",
+    "DefiCourbes.arithmetique",
+    "DefiCourbes.comptage",
+    "DefiCourbes.puissances_de_X",
+    "DefiCourbes.multiplicite_hasse",
+    "DefiCourbes.bloc_dominant_q",
+    "DefiCourbes.un_signe_q",
+    "DefiCourbes.comptage_q",
+    "DefiCourbes.borne_de_stepanov_corps",
+    "DefiCourbes.exposant_un_demi",
+    "DefiCourbes.sur_les_extensions",
+    "DefiCourbes.points_et_caractere",
+    "DefiCourbes.somme_de_caracteres",
+    "DefiCourbes.exposant_un_demi_premier",
+    "DefiCourbes.sommes_de_puissances"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
