@@ -41,6 +41,8 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 > **Mise à jour du 28 décembre 2026, en fin d'après-midi.** Le défi est relevé, du premier coup. Les cinq vérificateurs livrés avec Lean acceptent les seize énoncés d'arithmétique du dossier : nanoda, lean4lean, con-leche, con-ron et le noyau de Lean. L'export ne compte plus que 27 166 déclarations. Les énoncés sur les courbes n'y sont pas encore (« Le défi est relevé : cinq vérificateurs acceptent seize énoncés du dossier »). Rien de cela ne démontre l'hypothèse.
 >
 > **Mise à jour du 28 décembre 2026, dans la soirée.** Un second défi est en place, pour dix-sept énoncés sur les courbes : la borne de Stepanov, l'exposant ½ sur les corps finis, la borne des sommes du caractère quadratique. Il n'a pas été essayé (« Un second défi, pour les courbes : l'essai est en place »). Rien de cela ne démontre l'hypothèse.
+>
+> **Mise à jour du 28 décembre 2026, tard dans la soirée.** Le second défi est relevé, du premier coup. Les cinq vérificateurs livrés avec Lean acceptent les dix-sept énoncés sur les courbes, nanoda compris ; l'export compte 32 969 déclarations. Avec les seize énoncés d'arithmétique, cela fait trente-trois énoncés du dossier acceptés par cinq programmes différents (« Le second défi est relevé : cinq vérificateurs acceptent dix-sept énoncés sur les courbes »). Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -4581,7 +4583,7 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 **Ce que ça ne montre pas.**
 
 - **Le sens des énoncés.** Les vérificateurs contrôlent que les preuves démontrent le défi. Que le défi dise ce que nous croyons reste à la charge de qui le lit.
-- **Les autres fichiers.** Les énoncés sur les courbes ne sont pas dans le défi. Pour eux, un seul autre noyau a répondu, lean4lean.
+- **Les autres fichiers.** Les énoncés sur les courbes ne sont pas dans le défi. Pour eux, un seul autre noyau a répondu, lean4lean. *Depuis :* dix-sept d'entre eux ont le verdict des cinq vérificateurs (« Le second défi est relevé : cinq vérificateurs acceptent dix-sept énoncés sur les courbes »).
 - **Les fichiers d'appoint.** Ceux qui citent la preuve de novembre ne passent par aucun de ces contrôles ; Lean les a acceptés sur notre machine, et nous retrouvons leurs empreintes.
 - **Rien sur ζ.**
 
@@ -4596,7 +4598,7 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 - **Oui, pour dix-sept d'entre eux, et sans rien redéfinir.** Nous avions écrit qu'il faudrait redonner des définitions du dossier. C'était trop dire : dix-sept des trente-six énoncés nommés du fichier se disent avec Mathlib seul.
 - **Les résultats y sont tous** : la borne de Stepanov, l'exposant ½ sur tout corps fini de caractéristique impaire, la borne des sommes du caractère quadratique.
 - **Les autres énoncés servent dans leurs preuves.** Ils parlent de polynômes auxiliaires définis par le dossier. D'après le texte du fichier, dix-huit des dix-neuf sont appelés par les preuves des dix-sept.
-- **Un essai est en place. Ce n'est pas encore un résultat** : il n'y a pas de Lean ici.
+- **Un essai est en place. Ce n'est pas encore un résultat** : il n'y a pas de Lean ici. *Depuis :* c'en est un (« Le second défi est relevé : cinq vérificateurs acceptent dix-sept énoncés sur les courbes »).
 - **Rien ici ne démontre l'hypothèse de Riemann.** Ces énoncés parlent de courbes sur des corps finis.
 
 **Les dix-sept énoncés.** Ici f est un polynôme de degré impair d, q est le nombre d'éléments du corps, N est le nombre de points de la courbe y² = f(x), et χ est le caractère quadratique de Mathlib.
@@ -4634,7 +4636,7 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 
 - **Si Lean accepte les deux fichiers.** Deux nouveautés par rapport au premier défi : neuf énoncés valent pour tout univers de types, et quinze demandent une structure, un corps ou un nombre premier.
 - **Comment l'option s'écrit.** La notice de l'outil l'écrit de deux façons ; l'étape essaie l'une, puis l'autre.
-- **Combien l'outil exportera, et si nanoda y tiendra.** Le premier défi exportait 27 166 déclarations ; les fichiers entiers, 712 513, et nanoda n'y tenait pas.
+- **Combien l'outil exportera, et si nanoda y tiendra.** Le premier défi exportait 27 166 déclarations ; les fichiers entiers, 712 513, et nanoda n'y tenait pas. *Depuis :* Lean accepte les deux fichiers, la première écriture de l'option était la bonne, l'outil exporte 32 969 déclarations et nanoda accepte (« Le second défi est relevé : cinq vérificateurs acceptent dix-sept énoncés sur les courbes »).
 
 **Ce que ça ne montrerait pas, même réussi.**
 
@@ -4643,6 +4645,45 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 - **Rien sur ζ.** Pour les courbes, l'hypothèse de Riemann est un théorème depuis Weil (1948) ; ces énoncés en redonnent un cas, avec une moins bonne constante. Ce théorème ne dit rien de ζ.
 
 Programme : [`calculs/second_defi.py`](calculs/second_defi.py) (instantané ; sortie dans [`calculs/second_defi.txt`](calculs/second_defi.txt)).
+
+## Le second défi est relevé : cinq vérificateurs acceptent dix-sept énoncés sur les courbes
+
+**La question.** Le dossier avait présenté dix-sept de ses énoncés sur les courbes sous la forme d'un second défi. L'essai n'avait jamais tourné. Qu'a-t-il donné ?
+
+**La réponse courte.**
+
+- **Il a réussi du premier coup.** Lean a accepté le second défi et sa réponse tels qu'ils étaient écrits, sans Lean.
+- **Les cinq vérificateurs acceptent**, nanoda compris.
+- **L'export compte 32 969 déclarations**, vingt et une fois moins que les fichiers entiers. Ce second défi a pris deux minutes.
+- **Ce sont les résultats du dossier sur les courbes** : la borne de Stepanov, l'exposant ½ sur tout corps fini de caractéristique impaire, la borne des sommes du caractère quadratique.
+- **Rien ici ne démontre l'hypothèse de Riemann.** Ces énoncés parlent de courbes sur des corps finis.
+
+**Ce qui a été lu.** Le onzième lancement du contrôle « Second noyau », le 28 décembre 2026 au soir, sur sa page. La fin de la sortie de la commande est publiée : [`verification/journal_defi_courbes.txt`](verification/journal_defi_courbes.txt).
+
+| Vérificateur | Ce qu'il a répondu |
+|---|---|
+| nanoda, un noyau écrit en Rust | accepte, deux fois |
+| le noyau de Lean, en mode strict | accepte |
+| lean4lean, une transcription du noyau en Lean | accepte, 32 966 déclarations |
+| con-leche, un noyau écrit en Lean avec une preuve qu'il n'accepte jamais une contradiction | accepte, 32 969 déclarations |
+| con-ron, sa transcription en Rust | accepte, 32 969 déclarations |
+| le noyau de Lean, par défaut | accepte |
+
+- **Avant les vérificateurs**, l'outil a construit le défi et la réponse dans son bac à sable, et comparé chaque énoncé de la réponse à celui du défi. Il n'a signalé aucune différence.
+- **Les axiomes.** Les dix-sept énoncés emploient les trois axiomes ordinaires, et aucun autre.
+- **Les trois inconnues sont levées.** Lean accepte les énoncés qui valent pour tout univers de types et ceux qui demandent une structure. La première écriture de l'option était la bonne. Et nanoda tient sans peine sur cet export.
+- **Le premier défi a été accepté de nouveau**, dans le même travail : 27 166 déclarations, les cinq vérificateurs. Le travail entier a pris 6 minutes 17 secondes.
+
+**Ce que cela vaut.** Trente-trois énoncés du dossier, seize d'arithmétique et dix-sept sur les courbes, sont maintenant acceptés par cinq programmes différents. Pour savoir ce qui est affirmé, il suffit de lire deux fichiers qui n'importent que Mathlib : [`lean/Defi.lean`](lean/Defi.lean) et [`lean/DefiCourbes.lean`](lean/DefiCourbes.lean).
+
+**Ce que ça ne montre pas.**
+
+- **Le sens des énoncés.** Les vérificateurs contrôlent que les preuves démontrent le défi. Que le défi dise ce que nous croyons reste à la charge de qui le lit.
+- **Les dix-neuf autres énoncés sur les courbes, un à un.** Ils parlent de polynômes auxiliaires définis par le dossier. Les vérificateurs ont relu ce dont les dix-sept dépendent ; le texte de ces dix-neuf énoncés n'a été confronté à aucun défi.
+- **Les fichiers d'appoint.** Ceux qui citent la preuve de novembre ne passent par aucun de ces contrôles ; Lean les a acceptés sur notre machine, et nous retrouvons leurs empreintes.
+- **Rien sur ζ.** Pour les courbes, l'hypothèse de Riemann est un théorème depuis Weil (1948). Ces énoncés en redonnent un cas, avec une moins bonne constante.
+
+**La suite.** Sur cette voie, nous ne voyons plus rien à faire pour les fichiers publiés : les énoncés qui portent leurs résultats, en arithmétique et sur les courbes, ont maintenant le verdict des cinq vérificateurs.
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 
