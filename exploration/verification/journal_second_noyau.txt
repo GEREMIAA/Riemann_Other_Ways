@@ -1,0 +1,63 @@
+info: Stepanov4.lean:1846:0: 'Dossier.exposant_un_demi_premier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stepanov4.lean:1847:0: 'Dossier.sommes_de_puissances' depends on axioms: [propext, Classical.choice, Quot.sound]
+Building and exporting
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_1: lean4lean took 1050
+[anonymous]:thmDecl KaehlerDifferential.mvPolynomialEquiv._proof_2: lean4lean took 1133
+[anonymous]:thmDecl Algebra.Generators.CotangentSpace.fst_compEquiv: lean4lean took 1876
+[anonymous]:thmDecl ModuleCat.monoidalCategory._proof_4: lean4lean took 2133
+[anonymous]:thmDecl commHopfAlgCatEquivCogrpCommAlgCat._proof_9: lean4lean took 1142
+[anonymous]:thmDecl commHopfAlgCatEquivCogrpCommAlgCat._proof_10: lean4lean took 1087
+[anonymous]:thmDecl commHopfAlgCatEquivCogrpCommAlgCat._proof_13: lean4lean took 1415
+[anonymous]:thmDecl SheafOfModules.instHasColimitsOfShapeOfPresheafOfModulesObjFunctorOppositeRingCatIsSheaf: lean4lean took 1537
+[anonymous]:thmDecl Submodule.pow_induction_on_left': lean4lean took 1659
+[anonymous]:thmDecl CliffordAlgebra.GradedAlgebra.lift_ι_eq: lean4lean took 4164
+[anonymous]:thmDecl PresheafOfModules.freeObj._proof_2: lean4lean took 52434
+[anonymous]:defnDecl SheafOfModules.pushforwardComp: lean4lean took 1253
+[anonymous]:defnDecl CategoryTheory.MonoidalCategory.ofBifunctor.Pentagon.firstMap: lean4lean took 3052
+[anonymous]:defnDecl CategoryTheory.MonoidalCategory.ofBifunctor.Pentagon.secondMap: lean4lean took 4193
+[anonymous]:thmDecl _private.Mathlib.Combinatorics.SimpleGraph.Regularity.Chunk.0.SzemerediRegularity.edgeDensity_star_not_uniform._proof_1_10: lean4lean took 2016
+[anonymous]:defnDecl SheafOfModules.pushforwardId: lean4lean took 1014
+[anonymous]:thmDecl Valuation.HasExtension.restrict_map_mapValueGroup₀: lean4lean took 2297
+[anonymous]:thmDecl ExteriorAlgebra.liftAlternatingEquiv._proof_1: lean4lean took 1456
+[anonymous]:thmDecl AlgebraicGeometry.compactSpace_of_universallyClosed: lean4lean took 1438
+[anonymous]:thmDecl CategoryTheory.Abelian.Ext.covariant_sequence_exact₃': lean4lean took 1489
+[anonymous]:thmDecl CategoryTheory.Abelian.Ext.covariant_sequence_exact₁': lean4lean took 1456
+[anonymous]:thmDecl PiTensorProduct.ofDirectSumEquiv_tprod_lof: lean4lean took 1909
+[anonymous]:thmDecl Ideal.powQuotSuccInclusion_apply_coe: lean4lean took 1441
+[anonymous]:thmDecl fromModuleCatToModuleCatLinearEquivtoModuleCatObj._proof_5: lean4lean took 1464
+[anonymous]:thmDecl MatrixModCat.unitIso._proof_2: lean4lean took 2112
+[anonymous]:thmDecl Std.Tactic.BVDecide.BVExpr.bitblast.goCache._mutual.eq_def: lean4lean took 1382
+[anonymous]:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupMulEquiv: lean4lean took 1920
+[anonymous]:thmDecl Std.Tactic.BVDecide.BVExpr.bitblast.goCache_Inv_of_Inv._mutual: lean4lean took 2772
+[anonymous]:thmDecl Unitary.conjStarAlgEquiv_unitaryLinearIsometryEquiv: lean4lean took 4844
+[anonymous]:thmDecl CommRingCat.preservesLimit_parallelPair_tensorProd_iff_tensorEqualizer_bijective: lean4lean took 1995
+[anonymous]:thmDecl IntermediateField.Lifts.union_isExtendible: lean4lean took 1016
+[anonymous]:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderMonoidIso._proof_11: lean4lean took 2792
+[anonymous]:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderMonoidIso: lean4lean took 2158
+[anonymous]:thmDecl Polynomial.iterate_derivative_derivative_mul_X: lean4lean took 56737
+[anonymous]:thmDecl alternatingGroup.normalClosure_swap_mul_swap_five: lean4lean took 1042
+[anonymous]:defnDecl AlgebraicGeometry.tildeSelf: lean4lean took 1319
+[anonymous]:thmDecl Field.Emb.Cardinal.succEquiv_coherence: lean4lean took 1440
+[anonymous]:thmDecl PiTensorProduct.ofDirectSumEquiv_symm_lof_tprod: lean4lean took 2215
+[anonymous]:thmDecl LinearMap.BilinForm.tensorDistribEquiv_toLinearMap: lean4lean took 1110
+[anonymous]:defnDecl AffineIsometryEquiv.ofEq: lean4lean took 1299
+[anonymous]:thmDecl CoalgCat.MonoidalCategoryAux.comul_tensorObj_tensorObj_left: lean4lean took 1084
+[anonymous]:thmDecl AffineIsometryEquiv.ofEq_symm: lean4lean took 1485
+[anonymous]:thmDecl _private.Mathlib.AlgebraicGeometry.EllipticCurve.Affine.AddSubMap.0.WeierstrassCurve.Affine.Point.sym2x_add_sub_eq_addSubMap_sym2x._proof_1_8: lean4lean took 6034
+[anonymous]:thmDecl PadicInt.coe_adicCompletionIntegersEquiv_apply: lean4lean took 33272
+[anonymous]:thmDecl LinearMap.lTensor_tensor: lean4lean took 2465
+[anonymous]:thmDecl SheafOfModules.pushforwardCongr_symm: lean4lean took 4565
+[anonymous]:thmDecl Algebra.TensorProduct.algEquivIncludeRange_toAlgHom: lean4lean took 1252
+[anonymous]:defnDecl SheafOfModules.sheafificationCompPullback: lean4lean took 1342
+[anonymous]:thmDecl CoalgCat.MonoidalCategoryAux.comul_tensorObj_tensorObj_right: lean4lean took 1223
+[anonymous]:thmDecl AddCommGrpCat.Colimits.Quot.desc_quotQuotUliftAddEquiv: lean4lean took 1749
+[anonymous]:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.coe_valueGroupMulEquiv: lean4lean took 1953
+[anonymous]:thmDecl Unitary.conjStarAlgAut_symm_unitaryLinearIsometryEquiv: lean4lean took 3825
+[anonymous]:thmDecl commHopfAlgCatEquivCogrpCommAlgCat_unitIso_hom_app: lean4lean took 1539
+checked 712513 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+Error: Process completed with exit code 143.

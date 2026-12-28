@@ -20,6 +20,10 @@
 # avec plus de temps. Chaque étape écrit un résumé sur la page du lancement, pour qui est connecté à GitHub.
 # Depuis le 27 décembre au soir : la seconde commande part aussi quand le message du commit poussé sur main
 # contient « [autres noyaux] » ; et chaque étape laisse une annotation, lisible sans connexion.
+# Le 27 décembre au soir, cette commande a donné un premier verdict : après le noyau de Lean en mode
+# strict, lean4lean a accepté les trois fichiers. Le vérificateur suivant, nanoda, a été tué en route.
+# Depuis : la machine reçoit de la mémoire d'échange, et chaque vérificateur laisse une annotation
+# quand il commence et quand il accepte, pour qu'un arrêt brutal ne fasse plus perdre ce qui précède.
 name: Second noyau
 
 on:
@@ -110,6 +114,8 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           bwrap --ro-bind / / true
           echo "Le bac à sable démarre."
+          noter() { t="${2:0:3500}"; t="${t//'%'/%25}"; t="${t//$'\r'/}"; t="${t//$'\n'/%0A}"; echo "::notice title=$1::$t"; }
+          noter "machine" "$(nproc) processeurs ; $(free -g | sed -n 2p) ; $(free -g | sed -n 3p)"
 
       - name: Le noyau de Lean, par « lake check »
         run: |
@@ -129,6 +135,18 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Donner de la mémoire d'échange à la machine
+        # Le troisième vérificateur a été tué en route le 27 décembre, sans doute faute de mémoire.
+        # On ajoute un fichier d'échange sur le second disque de la machine. Si cela échoue, on continue sans.
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[autres noyaux]')
+        run: |
+          noter() { t="${2:0:3500}"; t="${t//'%'/%25}"; t="${t//$'\r'/}"; t="${t//$'\n'/%0A}"; echo "::notice title=$1::$t"; }
+          if sudo fallocate -l 24G /mnt/echange_noyaux && sudo chmod 600 /mnt/echange_noyaux && sudo mkswap /mnt/echange_noyaux > /dev/null && sudo swapon /mnt/echange_noyaux; then
+            noter "echange" "ajouté : $(free -g | sed -n 3p)"
+          else
+            noter "echange" "non ajouté : $(free -g | sed -n 3p) ; $(df -h /mnt | tail -n 1)"
+          fi
+
       - name: Les autres noyaux, par « lake check --paranoid »
         # seulement quand le contrôle est lancé à la main, ou par un commit dont le message contient
         # « [autres noyaux] » : cette commande n'avait pas fini en trois heures
@@ -139,7 +157,12 @@ jobs:
         run: |
           set -euo pipefail
           date -u +"début : %H:%M UTC" | tee "$RUNNER_TEMP/lake_check_paranoid.txt"
-          lake check --paranoid 2>&1 | tee -a "$RUNNER_TEMP/lake_check_paranoid.txt"
+          lake check --paranoid 2>&1 | tee -a "$RUNNER_TEMP/lake_check_paranoid.txt" | while IFS= read -r ligne; do
+            printf '%s\n' "$ligne"
+            case "$ligne" in
+              Running*|*"accepts the solution"*) echo "::notice title=autres noyaux::$(date -u +%H:%M) UTC : $ligne" ;;
+            esac
+          done
           echo "FINI" >> "$RUNNER_TEMP/lake_check_paranoid.txt"
           {
             echo "### « lake check --paranoid » a accepté Stepanov4.lean, SommePremiers.lean et Minoration.lean"
