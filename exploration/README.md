@@ -35,6 +35,8 @@ Ce dossier complète la page *La musique des nombres premiers*. Il résume où e
 > **Mise à jour du 28 décembre 2026.** Un second noyau a répondu. Le vérificateur lean4lean, un autre programme que le noyau de Lean, a relu les trois fichiers du dossier et tout ce dont ils dépendent dans Mathlib, soit 712 513 déclarations, et il accepte. Le vérificateur suivant, nanoda, a été tué en route ; deux autres n'ont pas commencé. Les énoncés, eux, ne sont relus par personne (« Un second noyau a répondu : lean4lean accepte »). Rien de cela ne démontre l'hypothèse.
 >
 > **Mise à jour du 28 décembre 2026, après-midi.** Second essai des autres noyaux : lean4lean accepte encore ; nanoda a étouffé la machine de GitHub, malgré la mémoire d'échange. Il n'y a toujours qu'un autre noyau qui ait répondu pour les fichiers du dossier. Pour la preuve de novembre, les cinq vérificateurs avaient accepté dès le 19 décembre, sur notre machine. Rien de cela ne démontre l'hypothèse.
+>
+> **Mise à jour du 28 décembre 2026, au soir.** Pour donner moins à relire aux vérificateurs, le dossier présente maintenant seize de ses énoncés sous la forme d'un défi, comme la preuve de novembre le fait pour les siens. L'essai est en place ; il n'a pas été essayé (« Un défi pour tous les vérificateurs : l'essai est en place »). Rien de cela ne démontre l'hypothèse.
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GEREMIAA/Riemann_Other_Ways/blob/main/exploration/weil_haute_precision.ipynb) Le carnet `weil_haute_precision.ipynb` refait l'expérience en haute précision, en moins d'une minute.
 
@@ -4512,7 +4514,36 @@ Ces réglages n'ont pas été essayés sur GitHub. L'étape a été essayée ici
 - **Un fragment de journal.** Nous publions les 63 dernières lignes, recopiées à la main depuis la page de GitHub. Nous n'avons pas lu le reste.
 - **Rien sur ζ.**
 
-**La suite possible.** Relancer la commande longue, pour tenter nanoda avec plus de mémoire : il suffit d'un commit dont le message contient « [autres noyaux] ». L'essai prend plusieurs heures. *Depuis :* l'essai a été refait le 28 décembre. lean4lean accepte une seconde fois les 712 513 déclarations. nanoda, lui, a étouffé la machine au bout de cinquante minutes, malgré 26 Go d'échange : GitHub a perdu le contact avec elle. Ces machines n'ont pas la mémoire qu'il lui faut pour un export de cette taille. L'autre voie serait l'outil de comparaison du 19 décembre, qui n'exporte que ce dont des théorèmes nommés dépendent ; elle n'est pas essayée.
+**La suite possible.** Relancer la commande longue, pour tenter nanoda avec plus de mémoire : il suffit d'un commit dont le message contient « [autres noyaux] ». L'essai prend plusieurs heures. *Depuis :* l'essai a été refait le 28 décembre. lean4lean accepte une seconde fois les 712 513 déclarations. nanoda, lui, a étouffé la machine au bout de cinquante minutes, malgré 26 Go d'échange : GitHub a perdu le contact avec elle. Ces machines n'ont pas la mémoire qu'il lui faut pour un export de cette taille. L'autre voie serait l'outil de comparaison du 19 décembre, qui n'exporte que ce dont des théorèmes nommés dépendent ; elle n'est pas essayée. Un essai est en place (« Un défi pour tous les vérificateurs : l'essai est en place »).
+
+## Un défi pour tous les vérificateurs : l'essai est en place
+
+**La question.** Pour les fichiers Lean du dossier, un seul autre noyau a répondu : lean4lean, deux fois. Le suivant, nanoda, a étouffé deux fois la machine de GitHub. Peut-on lui donner moins à relire ?
+
+**La réponse courte.**
+
+- **C'est ce que fait l'outil du 19 décembre.** Comparator n'exporte que ce dont des théorèmes nommés dépendent. Pour la preuve de novembre, cela faisait 204 583 déclarations, et les cinq vérificateurs avaient fini sur notre machine. Notre contrôle en exportait 712 513.
+- **Un essai est en place**, pour les seize énoncés d'arithmétique du dossier. Il n'a pas été essayé : il n'y a pas de Lean ici.
+- **Ce n'est pas encore un résultat.**
+- **Rien ici ne démontre l'hypothèse de Riemann.** Ces énoncés parlent de sommes de nombres premiers et de factorielles.
+
+**Ce qui est ajouté.**
+
+| Fichier | Ce que c'est |
+|---|---|
+| [`lean/Defi.lean`](lean/Defi.lean) | le défi : les seize énoncés, mot pour mot, sans leurs preuves ; il n'importe que Mathlib |
+| [`lean/Reponse.lean`](lean/Reponse.lean) | la réponse : les mêmes énoncés, chacun démontré par le théorème du dossier qui porte son nom |
+| [`lean/comparator.json`](lean/comparator.json) | la liste des seize noms, et les trois axiomes permis |
+| [`lean/fabrique_defi.py`](lean/fabrique_defi.py) | le programme qui écrit les trois fichiers à partir des deux fichiers publiés |
+
+- **Ce que l'outil doit faire**, d'après sa notice : comparer chaque énoncé de la réponse à celui du défi ; contrôler que les preuves n'emploient que les axiomes permis ; exporter ce dont ces énoncés dépendent ; le faire relire par le noyau de Lean et par les quatre autres vérificateurs.
+- **Ce que cela apporterait de plus.** Le défi tient en une centaine de lignes et n'importe que Mathlib. Qui le lit sait ce qui est affirmé, sans ouvrir une seule preuve.
+- **Où il tourne.** Dans un second travail du contrôle « Second noyau », à chaque changement des fichiers Lean, à côté du premier.
+- **Les énoncés sur les courbes n'y sont pas.** Ils s'appuient sur des définitions du dossier, qu'il faudrait redonner dans le défi.
+
+**Ce que nous ne savons pas.** Si la commande démarre sur une machine de GitHub ; si Lean accepte le défi et la réponse tels qu'ils sont écrits ; si l'export est assez petit pour nanoda. La page du lancement le dira.
+
+**Ce que ça ne montrerait pas, même réussi.** Que ces énoncés disent ce que nous croyons : un vérificateur contrôle les preuves, pas le sens. Et rien sur ζ.
 
 ## L'analogique et l'à-peu-près : à quelle démonstration pourrions-nous aboutir ?
 

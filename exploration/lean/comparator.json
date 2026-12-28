@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Defi",
+  "solution_module": "Reponse",
+  "theorem_names": [
+    "Defi.tchebychev",
+    "Defi.un_bloc",
+    "Defi.des_blocs",
+    "Defi.inverses_dans_un_intervalle",
+    "Defi.logs_jusqu_a",
+    "Defi.un_terme",
+    "Defi.somme_sur_un_intervalle",
+    "Defi.deux_bornes",
+    "Defi.borne_du_haut",
+    "Defi.compte_final",
+    "Defi.stirling_bas",
+    "Defi.factorielle_haut",
+    "Defi.log_par_valuations",
+    "Defi.valuations_sans_poids",
+    "Defi.log_entier",
+    "Defi.borne_de_c"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

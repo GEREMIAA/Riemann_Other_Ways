@@ -28,6 +28,9 @@
 # la machine injoignable au bout de cinquante minutes. Ces machines n'ont pas la mémoire qu'il lui faut
 # pour 712 513 déclarations. L'étape d'aide écrit maintenant aussi l'aide de « lake comparator », l'outil
 # qui n'exporte que ce dont des théorèmes nommés dépendent : c'est la piste pour la suite.
+# Depuis le 28 décembre au soir, un second travail, « defi », lance cet outil sur les seize énoncés
+# d'arithmétique du dossier : Defi.lean les donne sans preuve, Reponse.lean les démontre. Il tourne à
+# chaque changement, à côté du premier travail. Il n'a pas été essayé avant d'être publié.
 name: Second noyau
 
 on:
@@ -200,5 +203,103 @@ jobs:
             echo '```'
             tail -n 60 "$RUNNER_TEMP/lake_check_paranoid.txt" 2>/dev/null || echo "aucune sortie"
             date -u +"relevé : %H:%M UTC"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  defi:
+    name: Le défi, relu par tous les vérificateurs
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+        working-directory: exploration/lean
+    steps:
+      - name: Copier le dépôt
+        # l'outil de GitHub, fixé à un commit précis (version 7.0.1)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Installer Lean
+        # l'installateur officiel de Lean (elan), pris à un commit précis (version 4.5.0)
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh \
+            | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Télécharger Mathlib déjà compilé
+        run: |
+          set -euo pipefail
+          cat lean-toolchain
+          lake exe cache get
+
+      - name: Préparer le bac à sable
+        # « lake check » enferme ce qu'il relit dans un bac à sable, bubblewrap. Les machines de GitHub
+        # ne l'ont pas, et l'empêchent de démarrer : on l'installe, et on lève cette restriction,
+        # comme la documentation de l'action officielle de Lean l'indique.
+        run: |
+          set -euo pipefail
+          if ! command -v bwrap > /dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / true
+          echo "Le bac à sable démarre."
+
+      - name: Le défi est bien celui que le dossier fabrique
+        # fabrique_defi.py recopie les énoncés de SommePremiers.lean et de Minoration.lean ; on vérifie que
+        # Defi.lean, Reponse.lean et comparator.json sont ceux qu'il écrit
+        run: |
+          set -euo pipefail
+          python3 fabrique_defi.py --verifier
+
+      - name: L'aide de « lake comparator »
+        run: |
+          {
+            echo "### L'aide de « lake comparator »"
+            echo
+            echo '```'
+            lake help comparator 2>&1 | head -n 200 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Les seize énoncés, par « lake comparator --paranoid »
+        # la commande employée le 19 décembre 2026 pour la preuve de novembre, sur notre machine
+        run: |
+          set -euo pipefail
+          ulimit -s unlimited || true
+          export PATH="$(dirname "$(elan which lean)"):$PATH"
+          date -u +"début : %H:%M UTC" | tee "$RUNNER_TEMP/defi.txt"
+          lake comparator --paranoid 2>&1 | tee -a "$RUNNER_TEMP/defi.txt" | while IFS= read -r ligne; do
+            printf '%s\n' "$ligne"
+            case "$ligne" in
+              *"accepts the solution"*|*"solution is okay"*) echo "::notice title=defi::$(date -u +%H:%M) UTC : $ligne" ;;
+            esac
+          done
+          echo "FINI" >> "$RUNNER_TEMP/defi.txt"
+          {
+            echo "### « lake comparator --paranoid » a accepté les seize énoncés du défi"
+            echo
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/defi.txt"
+            echo '```'
+            echo
+            echo "Ce contrôle relit des preuves sur des sommes de nombres premiers et sur des factorielles. Il ne dit rien de l'hypothèse de Riemann."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Où « lake comparator » en était
+        if: always()
+        run: |
+          noter() { t="${2:0:3500}"; t="${t//'%'/%25}"; t="${t//$'\r'/}"; t="${t//$'\n'/%0A}"; echo "::notice title=$1::$t"; }
+          noter "fin du defi" "Fin de la sortie de lake comparator --paranoid (la dernière ligne dit FINI s'il a fini) :
+          $(tail -n 30 "$RUNNER_TEMP/defi.txt" 2>/dev/null || echo "aucune sortie")"
+          {
+            echo "### La fin de la sortie de « lake comparator --paranoid », qu'il ait fini ou non"
+            echo
+            echo '```'
+            tail -n 80 "$RUNNER_TEMP/defi.txt" 2>/dev/null || echo "aucune sortie"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
